@@ -1,61 +1,638 @@
-# The staging area
 
-TODO: 
+# The staging area {#sec-git-index}
 
-- add an appendix going into more detail what the staging area is
-
-- The central message of the chapter should be: The staging area is not simply a place where Git keeps a list of files to include in the next commit. It represents the proposed contents of the next commit.
-
-Below is an initial draft of the scope of the chapter.
-
-
-## The three states of a file
-
-TODO:
-
-- Recap of the working tree, staging area, and current commit, and how they relate to one another.
+Throughout this tutorial, we have used the staging area to prepare changes for inclusion in commits. We have also compared the contents of the staging area with those of the working tree and the current commit, and used several commands to modify the staging area. In this appendix, we will examine the staging area in more detail to gain a better understanding of how these operations work. We will also learn how to stage individual changes to a file rather than all changes to the file.
 
 
 ## What is the staging area?
 
-TODO:
+As explained in @sec-getting-started, the staging area represents the proposed snapshot of the files to be recorded in the next commit. It is also commonly referred to as the *index* in Git's documentation.
 
-Explain the index as a representation of the next commit's proposed file tree, not a list of pending changes.
+When we create a commit, we are not simply recording the changes that we have staged since the current commit was created. We are recording a snapshot of the files in the repository. The staging area represents this entire snapshot, including the files that have not changed since the current commit. When we stage changes, we modify this proposed snapshot.
+
+To illustrate this, consider a repository in which the current commit contains three files, `file1.txt`, `file2.txt`, and `file3.txt`. Suppose that we have subsequently modified both `file2.txt` and `file3.txt` in the working tree but have only staged the changes to `file2.txt`. The following figure illustrates the versions of the files represented in the current commit, the staging area, and the working tree.
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/app-git-index01.drawio.svg" alt="Three columns show all three files in the current commit, staging area and working tree, with only the changes to file2.txt staged." style="max-width:100%;height:auto;">
+    <figcaption>The staging area represents all three files, even though only the changes to <code>file2.txt</code> have been staged.</figcaption>
+  </figure>
+</div>
+
+Although we have only staged changes to `file2.txt`, the staging area represents versions of all three files. If we were to create a commit at this point, it would record the updated version of `file2.txt` along with the original versions of `file1.txt` and `file3.txt`.
+
+When we use `git status`, Git does not display all the files represented in the staging area. Instead, it compares the staging area with the current commit to determine which changes have been staged. It also compares the working tree with the staging area to determine which changes to tracked files have not been staged. Git also reports any untracked files that are not ignored.
+
+Thus, we should distinguish between the files represented in the staging area and the changes that have been staged. The former constitute the proposed snapshot, while the latter are the differences between this snapshot and the snapshot in the current commit.
+
+When we use `git add` to stage a new file, Git adds an entry for the file to the staging area. When we stage changes to an existing file, Git updates its entry. When we stage the deletion of a file, for example using `git rm`, Git removes its entry from the staging area. In each case, we modify the snapshot that will be recorded in the next commit.
+
+
+## Why do we have a staging area?
+
+Throughout much of this tutorial, we have used `git add` followed immediately by `git commit` to record changes in the repository. You may therefore wonder why Git has a staging area at all rather than simply allowing us to commit changes directly from the working tree.
+
+When working on a project, we often make several changes before creating a commit, and these changes may serve different purposes. For example, while implementing a new feature, we may discover and fix an unrelated bug. Rather than recording all the changes in a single commit, we may want to create one commit for the bug fix and another for the new feature. Using the staging area, we can stage and commit the changes related to the bug fix while leaving the changes related to the new feature in the working tree to be committed later.
+
+The staging area also allows us to prepare a commit gradually by staging changes as we decide which changes to include in the next commit. Before creating the commit, we can use `git diff --staged` to review the changes we have staged and, if necessary, stage additional changes or unstage changes that should not be included.
+
+As we will see later in this appendix, we can even stage individual changes to a file rather than staging all changes to the file at once.
+
+The staging area thus allows us to separate the process of making changes to a project from the process of deciding which changes to record together in a commit. This helps us create commits that each serve a well-defined purpose and thereby maintain a more meaningful commit history.
+
 
 ## How the staging area works
 
-TODO:
+So far, we have described the staging area as representing a snapshot of the files in the repository. However, the contents of these files are not stored directly in the staging area.
 
-Explain snapshots, the index file, and how staging a file updates the index without creating a commit.
+In a typical Git repository, the staging area is stored in a binary file named `index` in the Git directory (`.git/index`). The contents of the files represented in the staging area are stored separately as objects in the Git directory. A Git object containing the contents of an ordinary file is called a *blob* (short for *binary large object*). 
+
+As explained in @sec-inspecting-the-commit-history, Git uses checksums to identify the objects stored in its internal database. By default, these checksums are calculated using the SHA-1 hashing algorithm. To calculate the checksum of a blob, Git uses the contents of the blob together with information about its type and size. The resulting checksum is the object ID of the blob.
+
+When we stage an ordinary file using `git add`, Git stores its contents as a blob if the corresponding blob does not already exist. Git then records the path of the file relative to the root of the repository, the object ID of the blob, and some additional information in the index. If the file already has an entry in the index, Git updates that entry to represent the version we have just staged. The blob itself does not contain information about the path of the file.
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/app-git-index02.drawio.svg" alt="The index records three file paths and the object IDs of the corresponding blobs in the Git object database." style="max-width:100%;height:auto;">
+    <figcaption>The index records file paths and object IDs, while the contents of the files are stored as blob objects in the Git directory.</figcaption>
+  </figure>
+</div>
+
+We can use `git ls-files --stage` to examine the entries in the index. Let's create a new repository, create three files in the working tree, and add them to the staging area:
+
+<pre class="terminal">
+$ mkdir ~/example-staging-area
+$ cd ~/example-staging-area
+$ git init
+$ echo "Original contents of file1" > file1.txt
+$ echo "Original contents of file2" > file2.txt
+$ echo "Original contents of file3" > file3.txt
+$ git add .
+$ git ls-files --stage
+100644 7808d22282b7b0b618b4bbb5ca085d669cd5c84e 0       file1.txt
+100644 90268164ca5861890a917879c7b09a0f7c93f514 0       file2.txt
+100644 994e4be8b752fa9ea15655efa78d815eb9c2250d 0       file3.txt
+</pre>
+
+In the examples in this appendix, some output from setup and commit commands has been omitted. The examples are based on a repository using SHA-1 to calculate object IDs. Depending on your Git configuration, the object IDs and the lengths of abbreviated object IDs displayed in your repository may differ from those shown here.
+
+The output contains one line for each of the three files that we have added to the staging area. The following table describes the four columns of the output, using the first line of the output as an example.
+
+```{=html}
+<table>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Name</th>
+      <th>Example</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>File mode</td>
+      <td><code>100644</code></td>
+      <td>Indicates the type of file and, for ordinary files, whether the file is executable. The value <code>100644</code> represents an ordinary non-executable file.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Object ID</td>
+      <td><code>7808d22...</code></td>
+      <td>The ID of the object containing the version of the file represented in the staging area (a blob for an ordinary file). The object ID in this table has been abbreviated.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Stage number</td>
+      <td><code>0</code></td>
+      <td>Normally <code>0</code>. Other values are used to represent different versions of a file during the resolution of merge conflicts.</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>File path</td>
+      <td><code>file1.txt</code></td>
+      <td>The path of the file relative to the current directory.</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+Notice that Git has already stored the contents of the three files as objects and recorded their object IDs in the index, even though we have not yet created a commit in the repository. Staging a file does not create a commit.
+
+Now let's create the first commit in the repository:
+
+<pre class="terminal">
+$ git commit -m "Add three files"
+$ git ls-files --stage
+100644 7808d22282b7b0b618b4bbb5ca085d669cd5c84e 0       file1.txt
+100644 90268164ca5861890a917879c7b09a0f7c93f514 0       file2.txt
+100644 994e4be8b752fa9ea15655efa78d815eb9c2250d 0       file3.txt
+</pre>
+
+The output is identical to the output we obtained before creating the commit. The entries for the three files remain in the index, even though there are no longer any staged changes in the repository.
+
+Next, we modify `file2.txt` and `file3.txt` in the working tree and stage only the changes to `file2.txt`, as in the first figure of this appendix:
+
+<pre class="terminal">
+$ echo "Updated contents of file2" > file2.txt
+$ echo "Updated contents of file3" > file3.txt
+$ git add file2.txt
+$ git ls-files --stage
+100644 7808d22282b7b0b618b4bbb5ca085d669cd5c84e 0       file1.txt
+100644 6787d0b110dfd75261b53b1f5a0a58759a32c854 0       file2.txt
+100644 994e4be8b752fa9ea15655efa78d815eb9c2250d 0       file3.txt
+</pre>
+
+Notice that the output still contains entries for all three files. However, the object ID associated with `file2.txt` has changed, as its entry in the index now points to a blob containing the updated contents of the file. The object IDs associated with `file1.txt` and `file3.txt` have not changed.
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/app-git-index03.drawio.svg" alt="Before and after staging file2.txt: its index entry changes to point to a new blob, while the original blob remains unchanged." style="max-width:100%;height:auto;">
+    <figcaption>Staging a modified file updates its index entry to point to a blob containing the staged version of the file.</figcaption>
+  </figure>
+</div>
+
+If we use `git status -s`, we see the following:
+
+<pre class="terminal">
+$ git status -s
+<span class="col-green">M</span>  file2.txt
+ <span class="col-red">M</span> file3.txt
+</pre>
+
+The output shows that the changes to `file2.txt` have been staged, while the changes to `file3.txt` have not. Unlike the output of `git ls-files --stage`, the output of `git status -s` does not contain an entry for `file1.txt`, as the version of this file is the same in the current commit, the staging area, and the working tree.
+
+We can use `git ls-files --stage` whenever we want to examine the entries in the index. In practice, however, we will generally be more interested in the staged and unstaged changes than in the entries themselves.
+
+
+## Different versions of a file
+
+In the previous example, the versions of `file2.txt` in the staging area and the working tree are identical but differ from the version in the current commit. In contrast, the versions of `file3.txt` in the staging area and the current commit are identical but differ from the version in the working tree.
+
+However, all three versions of a file can also differ from one another. To illustrate this, let's modify `file2.txt` again without staging the new changes:
+
+<pre class="terminal">
+$ echo "Further updated contents of file2" > file2.txt
+$ git status -s
+<span class="col-green">M</span><span class="col-red">M</span> file2.txt
+ <span class="col-red">M</span> file3.txt
+</pre>
+
+Notice that the output of `git status -s` now contains an `M` in both columns for `file2.txt`. This indicates that there are both staged and unstaged changes to the file. The `M` in the first column indicates that the version in the staging area differs from the version in the current commit. The `M` in the second column indicates that the version in the working tree differs from the version in the staging area.
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/app-git-index04.drawio.svg" alt="Three versions of file2.txt and the comparisons made by git diff --staged, git diff, and git diff HEAD." style="max-width:100%;height:auto;">
+    <figcaption>The current commit, staging area, and working tree can contain three different versions of the same file.</figcaption>
+  </figure>
+</div>
+
+We can use `git diff --staged` to examine the staged changes to `file2.txt`:
+
+<pre class="terminal">
+$ git diff --staged -- file2.txt
+<span class="col-diff-file-header">diff --git a/file2.txt b/file2.txt</span>
+<span class="col-diff-metadata">index 9026816..6787d0b 100644</span>
+<span class="col-diff-markers">--- a/file2.txt</span>
+<span class="col-diff-markers">+++ b/file2.txt</span>
+<span class="col-diff-hunk-header">@@ -1 +1 @@</span>
+<span class="col-diff-deletion">-Original contents of file2</span>
+<span class="col-diff-addition">+Updated contents of file2</span>
+</pre>
+
+The output shows the difference between the version of `file2.txt` in the current commit and the version represented in the staging area.
+
+We can use `git diff` to examine the unstaged changes to the same file:
+
+<pre class="terminal">
+$ git diff -- file2.txt
+<span class="col-diff-file-header">diff --git a/file2.txt b/file2.txt</span>
+<span class="col-diff-metadata">index 6787d0b..514ba2d 100644</span>
+<span class="col-diff-markers">--- a/file2.txt</span>
+<span class="col-diff-markers">+++ b/file2.txt</span>
+<span class="col-diff-hunk-header">@@ -1 +1 @@</span>
+<span class="col-diff-deletion">-Updated contents of file2</span>
+<span class="col-diff-addition">+Further updated contents of file2</span>
+</pre>
+
+Notice that the line shown as deleted in this output is the same as the line shown as added in the output of `git diff --staged`. This is because the version of the file represented in the staging area is used in both comparisons.
+
+The example illustrates an important property of the staging area: when we use `git add` to stage a file, the staging area is updated to represent its contents at that particular point in time. Subsequent modifications to the file in the working tree do not affect the version represented in the staging area.
+
+What happens if we create a commit at this point without staging any further changes? We will examine this in the following section.
+
+
+## From the staging area to a commit
+
+When we use `git commit` without specifying any files or using options that modify what is committed, Git creates a commit based on the snapshot represented in the staging area. As explained in @sec-inspecting-the-commit-history, the commit also contains information such as the author, the commit message, and references to its parent commits.
+
+More specifically, Git uses the entries in the index to construct one or more objects called *tree objects*, which represent the snapshot. Tree objects represent the structure of the files and directories in the snapshot. They point to blob objects containing file contents and, where necessary, to other tree objects representing subdirectories. The commit object points to the tree object representing the root directory of the snapshot. Git can reuse objects that already exist in the object database. In particular, the blobs containing the file contents represented in the staging area were already stored when the files were staged.
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/app-git-index05.drawio.svg" alt="The index and the root tree object refer to the same three blobs, and the new commit points to the tree object." style="max-width:100%;height:auto;">
+    <figcaption>Git creates a commit pointing to a tree object that represents the snapshot in the staging area. The tree object and the index refer to the same blob objects.</figcaption>
+  </figure>
+</div>
+
+Recall that we staged changes to `file2.txt` and subsequently modified the file again without staging the new changes. We also have unstaged changes to `file3.txt`. Let's create a commit without staging any further changes:
+
+<pre class="terminal">
+$ git commit -m "Update file2.txt"
+$ git status -s
+ <span class="col-red">M</span> file2.txt
+ <span class="col-red">M</span> file3.txt
+</pre>
+
+Notice that there are still unstaged changes to both `file2.txt` and `file3.txt`, but there are no staged changes. The new commit records the version of `file2.txt` that we previously staged and the original versions of the other two files. The contents of the files in the working tree have not changed.
+
+Let's examine the entries in the index again:
+
+<pre class="terminal">
+$ git ls-files --stage
+100644 7808d22282b7b0b618b4bbb5ca085d669cd5c84e 0       file1.txt
+100644 6787d0b110dfd75261b53b1f5a0a58759a32c854 0       file2.txt
+100644 994e4be8b752fa9ea15655efa78d815eb9c2250d 0       file3.txt
+</pre>
+
+As when we created the first commit in the repository, the entries in the index remain unchanged. The snapshot in the current commit now matches the snapshot represented in the staging area, even though the working tree still contains unstaged changes.
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/app-git-index06.drawio.svg" alt="Before and after git commit: the snapshot in the new current commit matches the snapshot in the staging area, while the working tree remains unchanged." style="max-width:100%;height:auto;">
+    <figcaption>After creating a commit, the snapshot in the current commit matches the snapshot represented in the staging area, while the working tree remains unchanged.</figcaption>
+  </figure>
+</div>
 
 
 ## Partial staging
 
-TODO:
+So far, whenever we have staged changes to a file, we have staged all changes to that file. However, sometimes we may want to include only some of the changes to a file in a commit. For example, we may have corrected an error and implemented a new feature in the same file, and we may want to record these two changes in separate commits.
 
-Explain how the staging area can contain a different version of a file from both the working tree and the current commit.
+We can selectively stage changes to a file using `git add -p`, where `-p` is short for `--patch`. When we use this option, Git displays the differences between the staging area and the working tree one hunk at a time and prompts us to decide whether to stage each hunk. This is commonly referred to as *partial staging*.
 
-## Inspecting and modifying the staging area
+Let's create a new repository to illustrate how this works. In this example, we use `echo` with a quoted string spanning several lines to create a text file. When we enter the command one line at a time, Git Bash displays a continuation prompt (`>`) at the beginning of each subsequent line until we enter the closing quotation mark. We do not type the continuation prompts ourselves.
 
-TODO:
+<pre class="terminal">
+$ mkdir ~/example-partial-staging
+$ cd ~/example-partial-staging
+$ git init
+$ echo "Old title
+> Main text
+> Old footer" > file.txt
+$ git add file.txt
+$ git commit -m "Add file.txt"
+</pre>
 
-- Connect the conceptual model to git status, git diff, git add, git restore, and optionally git add -p.
+Next, let's modify the first and last lines of `file.txt` by replacing the contents of the file with the following:
 
-## From the staging area to a commit
+<pre class="terminal">
+$ echo "New title
+> Main text
+> New footer" > file.txt
+</pre>
 
-TODO:
+We have now made two independent changes to the file. We have updated the title on the first line and the footer on the last line. Since the two changes are separated by only one unchanged line, Git displays them in the same hunk when we examine the differences using the default diff settings.
 
-- Explain how git commit uses the indexto construct the next commit's tree.
+Suppose that we want to record the change to the title in one commit and the change to the footer in another commit. We can use `git add -p file.txt` to stage only the change to the title.
+
+For each hunk, Git presents us with several options. The available options may vary depending on the hunk being displayed and the version of Git we are using. The following options are sufficient for our example:
+
+```{=html}
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>y</code></td>
+      <td>Stage the current hunk.</td>
+    </tr>
+    <tr>
+      <td><code>n</code></td>
+      <td>Do not stage the current hunk.</td>
+    </tr>
+    <tr>
+      <td><code>s</code></td>
+      <td>Split the current hunk into smaller hunks, if possible.</td>
+    </tr>
+    <tr>
+      <td><code>q</code></td>
+      <td>Quit without staging the current hunk or any of the remaining hunks. Any changes already staged remain staged.</td>
+    </tr>
+    <tr>
+      <td><code>?</code></td>
+      <td>Display a description of the available options.</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+<pre class="terminal">
+$ git add -p file.txt
+<span class="col-diff-file-header">diff --git a/file.txt b/file.txt</span>
+<span class="col-diff-metadata">index 16f9364..2ad3bbd 100644</span>
+<span class="col-diff-markers">--- a/file.txt</span>
+<span class="col-diff-markers">+++ b/file.txt</span>
+<span class="col-diff-hunk-header">@@ -1,3 +1,3 @@</span>
+<span class="col-diff-deletion">-Old title</span>
+<span class="col-diff-addition">+New title</span>
+ Main text
+<span class="col-diff-deletion">-Old footer</span>
+<span class="col-diff-addition">+New footer</span>
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? s
+Split into 2 hunks.
+<span class="col-diff-hunk-header">@@ -1,2 +1,2 @@</span>
+<span class="col-diff-deletion">-Old title</span>
+<span class="col-diff-addition">+New title</span>
+ Main text
+(1/2) Stage this hunk [y,n,q,a,d,j,J,g,/,e,p,?]? y
+<span class="col-diff-hunk-header">@@ -2,2 +2,2 @@</span>
+ Main text
+<span class="col-diff-deletion">-Old footer</span>
+<span class="col-diff-addition">+New footer</span>
+(2/2) Stage this hunk [y,n,q,a,d,K,g,/,e,p,?]? n
+</pre>
+
+Initially, Git displays both changes in the same hunk. Since we want to stage only one of the changes, we enter `s` when Git prompts us to stage the hunk. Git splits the hunk into two smaller hunks, each containing one of the changes.
+
+We then enter `y` when Git prompts us to stage the first hunk and `n` when it prompts us to stage the second hunk. Consequently, the change to the title has been staged, whereas the change to the footer remains unstaged.
+
+Git can split a hunk into smaller hunks when it contains separate blocks of changes separated by unchanged lines. If Git cannot split a hunk, we may still be able to stage individual changes within the hunk by manually editing the patch using the `e` option. However, this requires a more detailed understanding of patches and is beyond the scope of this tutorial.
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/app-git-index07.drawio.svg"
+         alt="Three versions of file.txt in the current commit, staging area, and working tree. After we use s, y, and n during partial staging, the staging area contains the new title and the original footer, while the working tree contains the new title and the new footer."
+         style="max-width:100%;height:auto;">
+    <figcaption>By splitting the original hunk and staging only the first resulting hunk, we create a version of <code>file.txt</code> in the staging area that contains the new title and the original footer.</figcaption>
+  </figure>
+</div>
+
+Notice that the version of `file.txt` represented in the staging area differs from both the version in the current commit and the version in the working tree. Unlike in the previous example, this version has never existed in the working tree. Git has applied the changes that we chose to stage to the version of the file previously represented in the staging area and stored the resulting file contents as a blob.
+
+Let's examine the staged changes:
+
+<pre class="terminal">
+$ git diff --staged
+<span class="col-diff-file-header">diff --git a/file.txt b/file.txt</span>
+<span class="col-diff-metadata">index 16f9364..80caeec 100644</span>
+<span class="col-diff-markers">--- a/file.txt</span>
+<span class="col-diff-markers">+++ b/file.txt</span>
+<span class="col-diff-hunk-header">@@ -1,3 +1,3 @@</span>
+<span class="col-diff-deletion">-Old title</span>
+<span class="col-diff-addition">+New title</span>
+ Main text
+ Old footer
+</pre>
+
+As expected, the change to the title has been staged. We can also examine the unstaged changes:
+
+<pre class="terminal">
+$ git diff
+<span class="col-diff-file-header">diff --git a/file.txt b/file.txt</span>
+<span class="col-diff-metadata">index 80caeec..2ad3bbd 100644</span>
+<span class="col-diff-markers">--- a/file.txt</span>
+<span class="col-diff-markers">+++ b/file.txt</span>
+<span class="col-diff-hunk-header">@@ -1,3 +1,3 @@</span>
+ New title
+ Main text
+<span class="col-diff-deletion">-Old footer</span>
+<span class="col-diff-addition">+New footer</span>
+</pre>
+
+The change to the footer remains unstaged. We can therefore commit the change to the title and subsequently stage and commit the remaining change to the footer:
+
+<pre class="terminal">
+$ git commit -m "Update title"
+$ git add file.txt
+$ git commit -m "Update footer"
+</pre>
+
+We have now recorded the two modifications to the file in separate commits, even though we made both modifications in the working tree before creating either commit.
+
+When we make several unrelated changes to a file, partial staging allows us to organize these changes into separate commits. This is particularly useful when we want each commit to represent a single logical change, thereby making the commit history easier to understand, as discussed in @sec-inspecting-the-commit-history.
 
 
+## Summary
+
+The staging area, also referred to as the *index*, represents the proposed snapshot that will be recorded in the next commit. It represents the versions of all files to be included in the snapshot, not just the versions of files that have been modified since the current commit was created.
+
+The index contains information about the files represented in the staging area, including their paths and the IDs of the objects containing their contents. For ordinary files, these objects are referred to as blobs. When we stage changes, Git adds, updates, or removes entries in the index. Creating a commit does not empty the staging area. We can examine the entries in the index using `git ls-files --stage`.
+
+The current commit, the staging area, and the working tree can contain different versions of the same file. Git determines which changes have been staged by comparing the staging area with the current commit and which changes to tracked files have not been staged by comparing the working tree with the staging area.
+
+The staging area allows us to separate the process of making changes to a project from the process of deciding which changes to record together in a commit. Using `git add -p`, we can even stage individual hunks of changes to a file rather than staging all changes to the file at once. This helps us create commits that each serve a well-defined purpose.
 
 
-Subject to maybe include in chapter 
+## Exercises
 
-- Explain the content of the .git/index file
+### Exercise 1 - Investigating the staging area
+
+The purpose of this exercise is to investigate how different Git operations affect the entries in the index. Throughout the exercise, try to predict how each operation will affect entries in the index before examining them using `git ls-files --stage`.
+
+<b>Step 1.</b>
+
+Use the following commands to create a new Git repository, create two files with identical contents in the working tree, and stage the files:
+
+<pre class="terminal">
+$ mkdir ~/ex01-staging-area
+$ cd ~/ex01-staging-area
+$ git init
+$ echo "Line 1" > file1.txt
+$ echo "Line 1" > file2.txt
+$ git add .
+</pre>
+
+Use `git ls-files --stage` to examine the entries in the index.
+
+- Which files are represented in the staging area?
+- Are the object IDs associated with the two files identical? Why or why not?
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
+
+<pre class="terminal">
+$ git ls-files --stage
+100644 3be9c81fd3d8fcf01e59701e5ee48041bcdf8631 0       file1.txt
+100644 3be9c81fd3d8fcf01e59701e5ee48041bcdf8631 0       file2.txt
+</pre>
+
+Both `file1.txt` and `file2.txt` are represented in the staging area. The output contains two entries with different file paths but identical object IDs. This is because the contents of the two files are identical. Git therefore uses the same blob object to represent the contents of both files. The file paths are recorded in the index, not in the blob.
+
+:::
+
+<b>Step 2.</b>
+
+Create a commit with the commit message "Add two files". Examine the index again using `git ls-files --stage` and check whether there are any staged or unstaged changes using `git status`.
+
+- Have any of the entries in the index changed?
+- Why does `git status` report no staged changes even though the index still contains entries for both files?
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
+
+<pre class="terminal">
+$ git commit -m "Add two files"
+$ git ls-files --stage
+$ git status
+</pre>
+
+The entries in the index are unchanged. Git has created a commit that records the snapshot represented in the staging area. The versions of both files in the current commit, the staging area, and the working tree are now identical, so there are no staged or unstaged changes.
+
+:::
+
+<b>Step 3.</b>
+
+Append the line `Line 2` to `file1.txt` without staging the change. Examine the entries in the index using `git ls-files --stage`.
+
+Next, stage the change to `file1.txt` and examine the entries in the index again.
+
+Finally, append the line `Line 3` to `file1.txt` without staging the new change and examine the entries in the index once more.
+
+- Which of these three operations changes the object ID associated with `file1.txt` in the index?
+- Does the object ID associated with `file2.txt` change?
+- Which versions of the two files are now represented in the staging area?
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
+
+<pre class="terminal">
+$ echo "Line 2" >> file1.txt
+$ git ls-files --stage
+$ git add file1.txt
+$ git ls-files --stage
+$ echo "Line 3" >> file1.txt
+$ git ls-files --stage
+</pre>
+
+The object ID associated with `file1.txt` changes only when we stage the addition of `Line 2` using `git add`. When we modify the file in the working tree without staging the change, the entry in the index remains unchanged.
+
+The object ID associated with `file2.txt` remains unchanged throughout the step, as we have not staged any changes to this file.
+
+The staging area now represents the version of `file1.txt` containing two lines and the version of `file2.txt` containing one line. The addition of `Line 3` to `file1.txt` has not been staged and is therefore not included in the version of the file represented in the staging area.
+
+:::
+
+<b>Step 4.</b>
+
+Commit the staged changes with a descriptive commit message without staging the remaining changes. Examine the entries in the index using `git ls-files --stage` and check whether there are any staged or unstaged changes using `git status`.
+
+- Have any of the entries in the index changed?
+- Which versions of `file1.txt` are now represented in the current commit, the staging area, and the working tree?
+- Why does `git status` report unstaged changes to `file1.txt`?
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
+
+<pre class="terminal">
+$ git commit -m "Add second line to file1.txt"
+$ git ls-files --stage
+$ git status
+</pre>
+
+As in step 2, the entries displayed by `git ls-files --stage` remain unchanged after creating a commit.
+
+Both the current commit and the staging area now represent the version of `file1.txt` containing two lines, whereas the version in the working tree still contains three lines.
+
+Git therefore reports unstaged changes to `file1.txt`. The addition of `Line 3` was not included in the commit and remains in the working tree.
+
+:::
 
 
-- use git ls-files --stage to inspect index entries
+### Exercise 2 - Practising partial staging
 
+The purpose of this exercise is to practise staging individual changes to a file and recording them in separate commits.
 
-- Introduce "git add -p" in this chapter.
+<b>Step 1.</b>
+
+Use the following commands to create a repository, create a file containing ten lines of text, and commit the file:
+
+<pre class="terminal">
+$ mkdir ~/ex02-staging-area
+$ cd ~/ex02-staging-area
+$ git init
+$ echo "Project: Example
+> Line 2
+> Line 3
+> Line 4
+> Line 5
+> Line 6
+> Line 7
+> Line 8
+> Line 9
+> Version: 1" > file.txt
+$ git add file.txt
+$ git commit -m "Add project information"
+</pre>
+
+<b>Step 2.</b>
+
+Modify the contents of the file as follows:
+
+<pre class="terminal">
+$ echo "Project: Git tutorial
+> Line 2
+> Line 3
+> Line 4
+> Line 5
+> Line 6
+> Line 7
+> Line 8
+> Line 9
+> Version: 2" > file.txt
+</pre>
+
+Use `git diff` to examine the changes to the file.
+
+- How many hunks are displayed, and which changes are shown in each hunk?
+
+- Why is it not necessary to split a hunk in this exercise?
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
+
+<pre class="terminal">
+$ git diff
+</pre>
+
+With the default number of context lines, the output contains two hunks. The first hunk shows that `Project: Example` has been replaced with `Project: Git tutorial`. The second hunk shows that `Version: 1` has been replaced with `Version: 2`. Since the two changes are already displayed in separate hunks, we do not need to use the `s` option to stage them separately.
+
+:::
+
+<b>Step 3.</b>
+
+Suppose that you want to commit the change to the version number before committing the change to the project name. Use `git add -p` to stage only the change to the version number.
+
+Before creating a commit, use `git diff --staged` and `git diff` to verify that the intended change has been staged and the other change remains unstaged.
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
+
+Use `git add -p file.txt` and enter `n` when prompted to stage the first hunk and `y` when prompted to stage the second hunk.
+
+<pre class="terminal">
+$ git add -p file.txt
+$ git diff --staged
+$ git diff
+</pre>
+
+The output of `git diff --staged` now shows only the change from `Version: 1` to `Version: 2`, whereas the output of `git diff` shows only the change to the project name.
+
+:::
+
+<b>Step 4.</b>
+
+Commit the staged change, then stage the remaining change. Use `git diff --staged` to verify that the remaining change has been staged before creating another commit. Use descriptive commit messages for both commits.
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
+
+<pre class="terminal">
+$ git commit -m "Update version number"
+$ git add file.txt
+$ git diff --staged
+$ git commit -m "Update project name"
+</pre>
+
+After we create the first commit and stage the remaining change, the output of `git diff --staged` shows only the change from `Project: Example` to `Project: Git tutorial`.
+
+We have thus recorded the two changes to the file in separate commits in the intended order, even though both changes were made before either commit was created.
+
+:::
