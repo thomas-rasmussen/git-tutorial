@@ -10,7 +10,8 @@ How to render tutorial and slides:
 
 Note, that the slides are not hosted on GitHub Pages.
 
-The tutorial was developed using Quarto and RStudio.
+The tutorial was developed using Quarto and RStudio. ChatGPT was used for language and technical review.
+
 
 **---TODO: DCE seminar---**
 
@@ -31,12 +32,14 @@ The tutorial was developed using Quarto and RStudio.
 
 **---TODO: content---**
 
-**"Merging and branching" and "Remotes" chapters**
+**"Remotes"and "Rebasing" chapters**
 
-Only rough outlines / first draft of chapters so far. These chapters need a lot of work still. A lot of the current content is now only explained in appendixes, so some topics can be removed/simplified to make the main chapters more focused on learning how to use Git without introducing too many technical details.
+Only rough outlines / first draft of chapters so far. These chapters need a lot of work still. A lot of the current content is now explained in appendixes, so some topics can be removed/simplified to make the main chapters more focused on learning how to use Git without introducing too many technical details.
 
 
 **---TODO: technical stuff---**
+
+- Develop a style guide for coloring terminal output. This first step will enable ChatGPT to the coloring instead of me having to do it manually. The second step might be to develop a script to do it, so an LLM does not need to be involved.
 
 - I would prefer the chapter title to be more prominently displayed in the start of each chapter. Try to figure out if the current quarto theme can be modified or if other themes displays the title is other ways.
 

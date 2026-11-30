@@ -1,0 +1,286 @@
+# Diagram style guide
+
+This guide defines the visual conventions for diagrams in the Git tutorial. It is intended for authors and maintainers, not as part of the tutorial itself.
+
+The conventions were established during the revision of the diagrams in Part I, Chapter 6, *Branching and merging*. Apply them when creating new diagrams or revising existing ones, including diagrams in the appendices and the chapters on remotes, workflows, rebasing and the reflog.
+
+The principal aim is to make Git concepts and operations easy to understand for beginners. Prefer a simple, accurate diagram over a visually elaborate one. Use the same visual element to represent the same concept throughout the tutorial.
+
+## 1. General design principles
+
+- Give each diagram a clear pedagogical purpose. Include only elements relevant to that purpose.
+- Represent commits, references, parent relationships and operations as distinct kinds of graphical elements.
+- Use color to communicate meaning, not for decoration. In commit-history diagrams, color distinguishes references, not commits or their parent relationships.
+- Prefer direct relationships and simple geometry. Avoid crossing arrows and unnecessary bends.
+- Avoid repeating information already conveyed by the diagram or its accompanying prose or caption.
+- Use the same visual conventions across related diagrams so that readers do not need to learn a new graphical language for each example.
+- Ensure that the meaning remains understandable without relying on color alone. Labels, shapes, positions and arrow directions should communicate the relationships.
+
+## 2. Color palette
+
+Use the following colors as the standard palette. Hexadecimal values are intended to be reused in draw.io.
+
+### Neutral elements
+
+| Element | Color | Hex value |
+|---|---|---|
+| Canvas and commit/file backgrounds | White | `#FFFFFF` |
+| Panel background | Very light slate | `#F8FAFC` |
+| Panel border and file-header separator | Light slate | `#E2E8F0` |
+| Commit and file borders | Slate | `#CBD5E1` |
+| Primary text and commit labels | Dark slate | `#1E293B` |
+| Parent arrows and secondary text | Dark grey | `#475569` |
+| Subtitles, annotations and transition arrows | Muted grey | `#64748B` |
+| Conflict-marker background | Light grey | `#F1F5F9` |
+
+### References
+
+| Reference | Fill | Border | Text and arrow |
+|---|---|---|---|
+| Central branch, e.g. `main` | `#DBEAFE` | `#93C5FD` | `#1D4ED8` |
+| Development branch, e.g. `feature` | `#CCFBF1` | `#5EEAD4` | `#0F766E` |
+| `HEAD` | `#FEF3C7` | `#FCD34D` | `#92400E` |
+
+Use the same reference color consistently within a diagram and across diagrams belonging to the same example. Use the branch name as the primary means of identifying a branch. Do not assign a different color to every development branch merely to distinguish its name.
+
+The existing palette does not yet assign dedicated styles to remote-tracking branches, tags or other kinds of references. Extend the palette only where a new distinction has a pedagogical purpose; document the extension here rather than inventing unrelated colors in individual diagrams.
+
+## 3. Typography and geometry
+
+The following are baseline design values in draw.io diagram units. They describe the agreed Chapter 6 previews, not fixed page dimensions. Adjust spacing and the canvas size to accommodate the content without changing the visual hierarchy. The existing Diagram 1 may retain its original dimensions and styling.
+
+| Element | Font | Typical size | Weight |
+|---|---|---:|---|
+| Main diagram heading | Arial | 20 | Bold |
+| Panel heading | Arial | 18–20 | Bold |
+| Panel subtitle / annotation | Arial | 12–14 | Regular |
+| Commit label | Consolas | 17–18 | Bold |
+| Reference label | Consolas | 15–16 | Bold |
+| Git command above transition arrow | Consolas | 12–14 | Regular |
+| Filename | Consolas | 16 | Bold |
+| File contents | Consolas | 15 | Regular |
+
+Use monospace fonts for Git commands, reference names, commit identifiers, filenames and file contents. Use a sans-serif font for explanatory prose. If Consolas is unavailable, use a comparable monospace font.
+
+| Element | Baseline geometry / stroke |
+|---|---|
+| Commit circle | Diameter approximately 46–54; border 1.6 |
+| Branch reference box | Approximately 100 × 32; border 1.3; corner radius 5 |
+| `HEAD` box | Approximately 92 × 32; same border and corners as branch boxes |
+| Longer branch name | Widen box to fit comfortably; do not reduce font excessively |
+| State panel | Light background, border 1.3, rounded corners (radius approximately 12–14) |
+| Parent/reference arrows | Stroke 1.6; filled triangular arrowhead |
+| Transition arrow | Stroke approximately 2; open arrowhead |
+
+Keep comparable elements the same size within a diagram. Maintain consistent padding and whitespace. The previews typically use a gap of about 23 units between vertically aligned reference boxes and between a reference box and a commit. These dimensions are useful defaults, not mandatory measurements for all figures.
+
+## 4. Commits and commit histories
+
+### Commits
+
+- Represent every commit by a white circle with a grey border and a bold, dark monospace label (e.g. `C1`, `C2`, `C3`).
+- Use the same styling for initial commits, newly created commits, ordinary commits and merge commits.
+- Do not color a commit according to the branch on which it was created. A commit can be part of the histories of multiple branches.
+- Do not highlight a newly created commit merely because it is new; its appearance in the After panel conveys this information.
+- Use consistent commit identifiers throughout a sequence of diagrams illustrating the same repository. Follow the identifiers used in the chapter text.
+
+### Parent relationships
+
+- Draw arrows **from a commit to its parent commit(s)**, not in the direction in which the commits were created.
+- Arrange earlier ancestors on the left and descendants farther to the right wherever possible.
+- Use straight horizontal arrows between commits on the same level and straight diagonal arrows between commits on different levels.
+- Use the neutral parent-arrow color `#475569` and a filled arrowhead. Do not color parent arrows by branch.
+- Connect arrows to the boundaries of commit circles. Do not let arrows run through the circles or text.
+- Introduce bends only when needed to avoid crossing or obscuring elements.
+
+### Divergent histories
+
+- Represent the first-parent history of the central branch (usually `main`) along the primary horizontal axis.
+- Place divergent development histories on separate horizontal levels below that axis.
+- Represent common ancestors only once. Connect divergent histories back to their common parent with direct diagonal arrows.
+- Where practical, align sibling commits vertically, particularly when they share the same parent. The layout represents the topology of the commit graph, not a time scale. There is no need to encode the precise chronological order of independent commits.
+- Keep an integrated side history on its existing level after merging or deleting its branch reference. Do not redraw it as a linear sequence on the central axis.
+
+## 5. References
+
+### Branch references
+
+- Represent a branch reference by a rounded, colored rectangle containing its name in bold monospace text.
+- Draw a direct arrow from the reference box to the commit it points to. The arrow uses the same dark color as the reference label.
+- Place the central branch reference above its commit and development branch references below their commits, wherever the layout permits.
+- If two references point to the same commit, show both arrows terminating at the same commit circle. For `main` and `feature`, use opposite sides of the circle rather than placing both boxes above it with crossing or diagonal arrows.
+- If several references need to be displayed on the same side, adapt the placement to avoid overlap while keeping the targets unambiguous.
+
+### HEAD
+
+- Represent `HEAD` as an amber reference box of consistent size and style.
+- When `HEAD` is attached to a branch, draw its arrow to the branch reference box, not directly to the commit.
+- Place `HEAD` immediately outside the current branch reference, aligned with its arrow to the commit. If the branch reference is above the commit, place `HEAD` above that reference; if it is below the commit, place `HEAD` below it.
+- Use a short, straight vertical arrow where possible.
+- When switching branches, move the `HEAD` box to the new current branch while leaving branch references and commits unchanged.
+- When the current branch advances, move its reference box and the attached `HEAD` box together, preserving their relationship. This graphical movement does not mean that `HEAD` has started pointing to a different reference.
+- In a detached HEAD illustration, draw `HEAD` directly to the commit it points to. This is a semantic exception to the attached-HEAD layout, not a new color convention.
+
+Do not include `HEAD` in every diagram by default. Include it when the current branch or current commit is relevant to the concept being illustrated.
+
+## 6. Merge commits
+
+- Use an ordinary white commit circle for a merge commit. Its defining graphical characteristic is that multiple parent arrows originate from it.
+- For a two-parent merge into the central branch, place the merge commit to the right of the previous tip on the primary horizontal axis.
+- Draw a straight horizontal arrow to its first parent (the tip of the current branch before the merge) and a straight diagonal arrow to its second parent (the tip of the branch being merged), when using the standard two-level history layout.
+- For a merge into another branch, place the merge commit on that branch's history level and adapt the parent arrows to the actual topology.
+- Advance the current branch reference to the merge commit, leaving the other branch reference and all existing commits unchanged. `HEAD` continues to point to the current branch reference.
+- Do not add a special fill, border, shape or redundant "Merge commit" label. Introduce the term in the accompanying prose or caption instead.
+
+A fast-forward merge is illustrated by advancing the current branch reference to an existing commit without adding a commit circle or parent arrow.
+
+## 7. Before/After diagrams
+
+Use a Before/After diagram when comparing two repository states makes the effect of an operation easier to understand.
+
+### State panels
+
+- Use two equally sized, light-grey panels with identical styling and headings `Before` and `After`.
+- Position Before on the left and After on the right.
+- Add short subtitles only where they clarify the states (e.g. "Current branch: main", "Current branch: feature").
+- Keep all unchanged elements in exactly the same relative positions in both panels. Reserve room in the Before panel for elements that will appear in the After panel. Leave empty space in the After panel where elements have disappeared.
+- Do not independently recenter or rearrange the commit history in either panel. Readers should be able to identify the effect of the command by comparing the two states.
+- When a reference changes its target, reposition its box as needed to maintain the established alignment with its target. Preserve all unchanged reference relationships.
+
+### Transition arrow
+
+- Place a thin, neutral-grey, left-to-right transition arrow in the gap between the panels.
+- Use `#64748B`, an open arrowhead and a stroke of approximately 2 units. Keep the arrow visually subordinate to the states.
+- Center the command above the arrow in regular monospace text, using `#475569`.
+- Do not put the command in a box or add a terminal prompt (`$`) to the command label.
+- Allow sufficient space for the entire command between the panels.
+- The transition arrow represents an operation, not a Git reference or parent relationship. It points from Before to After, whereas parent arrows point from a commit towards its ancestors.
+
+### Typical operations
+
+| Command | Graphical change |
+|---|---|
+| `git branch feature` | Add a reference box and its arrow; leave the commit graph unchanged. |
+| `git switch feature` | Reposition `HEAD` and change its target to `feature`; leave commits and branch references unchanged. |
+| `git commit` | Add a new commit and parent arrow(s); advance the current branch reference. |
+| `git merge feature` (fast-forward) | Advance the current branch reference to an existing commit; leave the commit graph unchanged. |
+| `git merge update-file2` (three-way merge creating a merge commit) | Add a merge commit and its parent arrows; advance the current branch reference. |
+| `git branch -d feature` (after merging) | Remove the branch reference box and its arrow; retain the commit graph and remaining references. |
+
+These examples describe the specific scenarios in Chapter 6. Illustrate the actual effect of the command in each new example rather than assuming it always behaves the same way.
+
+When deleting a merged branch, do not show a faded, crossed-out or dashed representation of its former reference in the After panel. Simply omit it. In this example, the commits remain reachable through the branch into which it was merged.
+
+## 8. File contents and merge conflicts
+
+Diagrams illustrating file contents use a related visual style but do not require a commit graph.
+
+For the merge-conflict example in Chapter 6, use three panels arranged from left to right:
+
+1. **Current branch** (`main`).
+2. **Working tree**, with the subtitle "After the attempted merge".
+3. **Branch being merged** (`feature`).
+
+Use the established blue and teal styles for the branch-name badges. In this file illustration, the badges label the source snapshots; they need no reference arrows because the diagram does not depict a commit graph.
+
+Represent each version of a file as a white, lightly bordered card with a monospace filename in the header, a subtle divider and left-aligned monospace file contents below. Keep file headers aligned across panels. Make the middle panel wide and tall enough to accommodate the entire conflict block without wrapping the lines.
+
+Use continuous rectangular line backgrounds rather than separate rounded, bordered boxes around each line:
+
+| Content | Background | Text |
+|---|---|---|
+| Unchanged file content | `#FFFFFF` | `#1E293B` |
+| Conflicting content from `main` | `#DBEAFE` | `#1D4ED8` |
+| Conflicting content from `feature` | `#CCFBF1` | `#0F766E` |
+| Conflict markers | `#F1F5F9` | `#64748B` |
+
+Retain the actual file contents and conflict markers verbatim, including `<<<<<<< HEAD`, `=======` and `>>>>>>> feature`. Match the output in the example. Do not use amber to highlight conflict markers; reserve that reference color for `HEAD`.
+
+Using branch-associated colors for conflicting file contents is a deliberate exception to the reference-only coloring rule for commit-history diagrams. Here the colors help the reader trace the origin of particular lines. Matching colors are sufficient to connect the content across panels; additional connecting arrows are unnecessary in this example.
+
+## 9. Headings, annotations and captions
+
+- Use descriptive panel headings or a short title for a single-state diagram when useful.
+- Avoid annotations that merely restate a visible arrow or relationship (e.g. "The branch points to C3").
+- Use a concise annotation when it introduces a useful concept that is not otherwise obvious (e.g. "Common ancestor").
+- Use figure captions to convey the main point of the diagram. Keep the diagram and the caption complementary rather than repetitive.
+- Ensure alternative text describes the relevant relationships or state change, not just the colors and shapes. For example: "Before and after switching to feature. HEAD points to main before the switch and to feature afterwards. Both branches point to C2 in both states."
+- Keep terminology, branch names, commit identifiers and commands consistent with the surrounding tutorial text.
+
+## 10. Source files and exports
+
+Follow the established file organization in `diagrams/`:
+
+### Naming convention
+
+Use one multi-page draw.io source file per chapter or appendix where practical. The source filename, page names and exported SVG filenames follow this pattern:
+
+| Item | Naming pattern | Example |
+|---|---|---|
+| Editable source | `<chapter>.drawio` | `part1-ch06.drawio` |
+| Page name | `<number>` (two digits) | `01` |
+| Exported SVG | `<chapter>-<number>.drawio.svg` | `part1-ch06-01.drawio.svg` |
+
+- Use a short chapter or appendix identifier as the source filename stem (e.g. `part1-ch06` or `app-git-index`). Do not append `-diagrams`.
+- Name pages sequentially using zero-padded numbers: `01`, `02`, `03`, etc. Do not repeat the chapter identifier in the page names.
+- With the draw.io export naming behavior that combines the source filename stem and page name, this produces the intended SVG filenames without manual renaming.
+- Use the `.drawio.svg` extension for exported SVGs, and keep the exported filenames consistent with the figure references in the chapter source.
+
+Examples:
+
+| Editable source | Page name | Exported SVG |
+|---|---|---|
+| `part1-ch06.drawio` | `01` | `part1-ch06-01.drawio.svg` |
+| `part1-ch06.drawio` | `10` | `part1-ch06-10.drawio.svg` |
+| `part1-ch07.drawio` | `01` | `part1-ch07-01.drawio.svg` |
+| `app-git-index.drawio` | `01` | `app-git-index-01.drawio.svg` |
+| `app-git-references.drawio` | `01` | `app-git-references-01.drawio.svg` |
+
+### Maintaining source files and exports
+
+- Keep the editable `.drawio` source and its exported SVGs in the repository. Prefer SVG for the figures embedded in the tutorial.
+- When revising a diagram, update its editable source and re-export the corresponding SVG. Preserve existing export filenames where practical. If a filename changes, update the corresponding references in the chapter source.
+- Crop exported SVGs to the diagram with appropriate outer whitespace, and ensure text and arrows are not clipped.
+- Check the rendered figure in the tutorial at its actual display width; adjust the layout if text becomes too small or command labels do not fit.
+- Avoid unnecessary renaming of legacy source files or exports solely to adopt a newer naming convention.
+
+## 11. Reference examples from Chapter 6
+
+The following designs are the baseline examples for the conventions in this guide. They refer to the finalized design decisions; the editable source and SVG exports should reflect those decisions after implementation.
+
+| Diagram | Subject | Main convention illustrated |
+|---|---|---|
+| [01](part1-ch06-01.drawio.svg) | Parent relationships | Neutral commits; arrows point to parents. Original diagram retained. |
+| [02](part1-ch06-02.drawio.svg) | Branch reference | Reference box points to a commit; omit redundant label. |
+| [03](part1-ch06-03.drawio.svg) | Creating a branch | Opposite-side references; Before/After transition. |
+| [04](part1-ch06-04.drawio.svg) | Switching branches | HEAD aligned outside its target branch reference. |
+| [05](part1-ch06-05.drawio.svg) | Creating a commit | Before/After comparison; all commits remain white. |
+| [06](part1-ch06-06.drawio.svg) | Fast-forward merge | Current branch advances without a new commit. |
+| [07](part1-ch06-07.drawio.svg) | Diverging histories | Horizontal central history; lower development history; direct diagonal arrows. |
+| [08](part1-ch06-08.drawio.svg) | Three-way merge | Merge commit on central axis; multiple parent arrows; no special highlighting. |
+| [09](part1-ch06-09.drawio.svg) | Conflict markers | File cards; matching source colors; neutral conflict markers. |
+| [10](part1-ch06-10.drawio.svg) | Deleting a merged branch | Only the deleted reference and its arrow disappear. |
+
+Editable source: [part1-ch06.drawio](part1-ch06.drawio).
+
+## 12. Review checklist
+
+Before finalizing a diagram, check the following:
+
+- [ ] The diagram has a clear pedagogical purpose and accurately represents Git behavior.
+- [ ] Commit circles are neutral and parent arrows point to the correct parents.
+- [ ] Branch references and HEAD point to the correct targets, using the established colors and positioning where applicable.
+- [ ] Divergent histories and merges preserve the actual commit topology.
+- [ ] The Before/After panels keep unchanged elements in the same positions and show only the intended state changes.
+- [ ] Transition arrows are visually distinct from parent and reference arrows.
+- [ ] Labels, commands and file contents agree with the surrounding text.
+- [ ] There are no unnecessary annotations, crossed arrows, clipped labels or misleading visual encodings.
+- [ ] The figure remains readable at its rendered size.
+- [ ] Source and page names follow the naming convention, and exported SVG filenames match the chapter source references.
+- [ ] Editable source, SVG export and any affected caption or alternative text are consistent.
+
+## 13. Maintaining this guide
+
+Treat this document as the reference for future diagram revisions. Extend it when new concepts require additional conventions, such as remote-tracking references, multiple repositories, fetch and push operations, or rebasing. Preserve the existing conventions unless a deliberate, documented change improves the visual language of the tutorial as a whole.
+
+When requesting diagram revisions, refer to `diagrams/STYLE-GUIDE.md` and the relevant reference diagrams. Use the written conventions as the authoritative starting point rather than reproducing incidental details of an older diagram.
