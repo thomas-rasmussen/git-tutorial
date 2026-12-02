@@ -16,7 +16,7 @@ The tutorial assumes the following setup:
 
 A GitHub account and the [GitHub CLI](https://cli.github.com/) are also required to follow the chapter on GitHub. They are not required for the rest of the tutorial.
 
-See the [preface](index.qmd) and the [Git Bash appendix](app-git-bash.qmd) for further details.
+See the [Preface](https://thomas-rasmussen.github.io/git-tutorial/) and the [Git Bash appendix](https://thomas-rasmussen.github.io/git-tutorial/app-git-bash.html) for further details.
 
 ## Development tools and dependencies
 
