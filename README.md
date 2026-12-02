@@ -46,8 +46,6 @@ Only rough outlines / first draft of chapters so far. These chapters need a lot 
 
 - Make sure that "git commit -m 'message'" is consistently used instead of "git commit -m'message'".
 
-- When exporting .drawio diagrmas to .svg, remember to set "Appereance" to "light" to make sure diagrams are displayed correctly when viewed in a browser using a dark theme. Is there a way to automatate this process?
-
 - Make a fresh installation of Git for Windows and check what the default branch name is using the newest
 version of Git for Windows. If it is not "main", consider if "master" should be used in tutorial.
 
