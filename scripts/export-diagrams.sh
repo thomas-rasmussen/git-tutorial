@@ -4,7 +4,7 @@ set -euo pipefail
 
 # Configuration. DRAWIO can also be supplied as an environment variable.
 DRAWIO=${DRAWIO:-'/c/Program Files/draw.io/draw.io.exe'}
-EXPORT_OPTIONS=(--format svg --border 0 --tranparent --svg-theme light)
+EXPORT_OPTIONS=(--format svg --border 0 --transparent --svg-theme light)
 EXPORT_TIMEOUT=60  # Seconds to wait for a detached Windows export.
 
 repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
