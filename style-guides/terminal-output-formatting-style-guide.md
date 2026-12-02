@@ -526,6 +526,10 @@ Apply these implementation principles:
 
 Enable `preserve-tabs: true` in the HTML format configuration in `_quarto.yml`. Pandoc otherwise expands tabs within literal code blocks before the Lua filter receives their text, using a default tab stop of four spaces. This can change alignment and prevent recognition of tab-indented Git status entries. Preserve literal tabs so that `styles.css` controls their displayed width (currently eight spaces). The requirement was verified with representative tutorial transcripts using Quarto 1.11.9 and Pandoc 3.10. Apply the same option when rendering isolated test documents, and include tab-indented entries in regression tests. This setting applies to literal code generally, not just terminal blocks.
 
+### Regression tests
+
+The regression tests in [`tests/terminal-output/`](../tests/terminal-output/) compare the output of the production filter against independently specified expected results. Run the suite before and after modifying automatic formatting. Add cases for new rules and relevant edge cases, including output that should remain unformatted. Update existing expectations only for intentional changes in behavior. See the [regression test instructions](../tests/terminal-output/README.md) for the command and maintenance procedure. These tests complement, rather than replace, Quarto rendering and visual review.
+
 ### Initial automation scope
 
 | Output type | Intended approach |
