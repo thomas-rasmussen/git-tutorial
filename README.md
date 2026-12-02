@@ -45,8 +45,6 @@ Only rough outlines / first draft of chapters so far. These chapters need a lot 
 
 - Need to go through all the CSS classes defined in styles.css. Some are not used anymore, and it might be worth it to rename some of the existing classes to something more appropriate.
 
-- Preface diagram: consider deleting this diagram. It does not add anything of values, and its design is fundamentally incompatible with the design that is going to be used for diagrams in the tutorial itself.
-
 - Rerun all examples and exercises from a clean Git for Windows installation,
   to make sure everything works as intended.
 

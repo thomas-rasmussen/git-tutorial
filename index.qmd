@@ -1,5 +1,3 @@
-![](diagrams/preface-commit-log-illustration.drawio.svg)
-
 # Preface {.unnumbered .unlisted}
 
 <div style="display:flex">
