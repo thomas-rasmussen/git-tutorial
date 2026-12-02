@@ -1,55 +1,133 @@
 # Git tutorial
 
-Source code for a Git tutorial for beginners. The rendered tutorial can be found [here](https://thomas-rasmussen.github.io/git-tutorial/).
+A tutorial for beginners with no prior experience with Git. The aim is to teach readers how to use Git from the terminal while also developing a basic understanding of how Git works.
 
-How to render tutorial and slides:
+The rendered tutorial is available at [https://thomas-rasmussen.github.io/git-tutorial/](https://thomas-rasmussen.github.io/git-tutorial/).
 
-- To render the tutorial use the command "quarto render".
+Part I covers the fundamentals of Git. Part II contains standalone chapters on additional topics, and the appendices provide supplementary material. The chapters include examples and exercises designed to help readers develop practical skills.
 
-- To render the slides use the command "quarto render slides.qmd"
+## Prerequisites for following the tutorial
 
-Note, that the slides are not hosted on GitHub Pages.
+The tutorial assumes the following setup:
 
-The tutorial was developed using Quarto and RStudio. ChatGPT was used for language and technical review.
+- [Git](https://git-scm.com/) version 2.51.0 or newer.
+- [Git for Windows](https://gitforwindows.org/), including Git Bash, as the primary environment used in the examples. Readers using macOS or Linux should also be able to follow the tutorial, with minor adjustments where necessary.
+- `main` as the default initial branch name for new Git repositories.
 
+A GitHub account and the [GitHub CLI](https://cli.github.com/) are also required to follow the chapter on GitHub. They are not required for the rest of the tutorial.
 
-**---TODO: DCE seminar---**
+See the [preface](index.qmd) and the [Git Bash appendix](app-git-bash.qmd) for further details.
 
-- Slides currently just rendered in root of project with a separate "quarto render slides.qmd" command. This means that the rendered .html file is not published on GitHub pages. this is probably irrelevant. In any case it is not clear to me how to make a better solution. Could maybe manually move rendered slides to doc folder before making commits, but this does not seem feasible.
+## Development tools and dependencies
 
-- Make slides for seminar. Focus on including slides with diagrams from tutorial, and reminders on when to do live-coding examples. Add notes on these slides for what to go through in example?
+The tutorial is written in [Quarto](https://quarto.org/) Markdown (`.qmd`) and rendered as an HTML book. It uses Quarto's Lumen theme, with custom styling defined in [`styles.css`](styles.css). HTML is also used within the source files where needed.
 
-- How do I best remember what to do in examples without having to do excessive preparations for the seminar? Keep tutorial open on phone beside computer for help if I can't remember exact commands I want to illustrate?
+The tutorial has been developed using the following tools:
 
-- Keep switching between full-screen slides and a full-screen terminal? Have to test this before seminar, and maybe configure font-size in terminal.
+| Tool | Purpose | Required to render the tutorial? |
+|---|---|---|
+| [Quarto CLI](https://quarto.org/docs/get-started/) | Rendering the tutorial and seminar slides | Yes |
+| [RStudio](https://posit.co/products/open-source/rstudio/) | Editing source files and working with the Quarto project | No |
+| Git for Windows (including Git Bash) | Version control, developing and testing examples and exercises, and running maintenance scripts | No |
+| [draw.io Desktop](https://github.com/jgraph/drawio-desktop) | Creating, editing and exporting diagrams | No |
+| GitHub CLI | Developing and testing examples involving GitHub | No |
 
-- Have to prepare laptop for seminar. Make sure that the Git installation has not been configured, and is up to date. Remember to set core.editor to Vim if it has been changed. Maybe best to delete Git for Windows and make a fresh installation of everything needed for the seminar.
+The source files do not contain executable R, Python or other computational code cells. No R or Python installation, additional language packages or LaTeX installation is required to render the HTML tutorial. The Git commands presented in the tutorial are examples, not commands executed during rendering.
 
-- Need to familiarize myself with the projector equipment. Pointer/slide changer often seems to not be working. Make sure to check this beforehand.
+The diagrams are maintained in draw.io and included in the tutorial as SVG files. Both the editable diagram sources and the generated SVGs are tracked in the repository. This makes it possible to render the tutorial without installing draw.io or regenerating the diagrams.
 
-- Make a program for the day. Include information on each planned session and estimated start and end time. Include information on (lunch) breaks to get a timeline for the entire day.
+The tutorial was initially developed without the use of generative AI. During subsequent development, ChatGPT has been used extensively to assist with language, technical and pedagogical review, drafting and revising content, developing diagrams, and creating maintenance scripts and supporting documentation. All material is reviewed by the author, who retains responsibility for the content and the pedagogical and technical decisions made throughout the development of the tutorial.
 
+## Rendering the tutorial
 
-**---TODO: content---**
+Install Quarto and obtain a local copy of the repository, for example by cloning it:
 
-**"Remotes"and "Rebasing" chapters**
+```bash
+git clone https://github.com/thomas-rasmussen/git-tutorial.git
+cd git-tutorial
+```
 
-Only rough outlines / first draft of chapters so far. These chapters need a lot of work still. A lot of the current content is now explained in appendixes, so some topics can be removed/simplified to make the main chapters more focused on learning how to use Git without introducing too many technical details.
+Run the following command from the root of the repository to render the HTML book:
 
+```bash
+quarto render
+```
 
-**---TODO: technical stuff---**
+The rendered tutorial is written to the `docs/` directory, as specified in [`_quarto.yml`](_quarto.yml). Open `docs/index.html` to view the rendered tutorial locally. The rendered files in `docs/` are tracked in Git and used to publish the tutorial on GitHub Pages.
 
-- Develop a style guide for coloring terminal output. This first step will enable ChatGPT to the coloring instead of me having to do it manually. The second step might be to develop a script to do it, so an LLM does not need to be involved. In connection with this, I need to go through all the CSS classes defined in styles.css. Some are not used anymore, and it might be worth it to rename some of the existing classes to something more appropriate.
+During development, the tutorial can also be previewed using:
 
-- Rerun all examples and exercises from a clean Git for Windows installation,
-  to make sure everything works as intended.
+```bash
+quarto preview
+```
 
-- Make sure that "git commit -m 'message'" is consistently used instead of "git commit -m'message'".
+This opens a local preview in the browser and updates it when source files change. RStudio can also be used to render or preview the project, but is not required.
 
-- Make a fresh installation of Git for Windows and check what the default branch name is using the newest
-version of Git for Windows. If it is not "main", consider if "master" should be used in tutorial.
+## Rendering the seminar slides
 
-- Use style guides for exercises, diagrams, and output colouring when developing/reviewing the tutorial.
+The repository also contains slides for a seminar based on the tutorial. The slides are written in [`slides.qmd`](slides.qmd) and use Quarto's Reveal.js format.
 
+Render the slides separately from the book by running:
 
+```bash
+quarto render slides.qmd
+```
 
+The rendered presentation is written to `slides.html` in the root of the repository. The slides are not part of the book and are not published on GitHub Pages.
+
+## Maintaining diagrams
+
+The editable `.drawio` files and the generated SVG files are stored in [`diagrams/`](diagrams/). When creating or modifying a diagram, edit its `.drawio` source and regenerate the corresponding SVGs using [`scripts/export-diagrams.sh`](scripts/export-diagrams.sh).
+
+The script requires Git Bash and draw.io Desktop with a command-line interface supporting the specified SVG export options. By default, it expects draw.io to be installed at `/c/Program Files/draw.io/draw.io.exe`. If it is installed elsewhere, the executable path can be specified using the `DRAWIO` environment variable.
+
+Run the following commands in Git Bash from the root of the repository:
+
+```bash
+# Export all diagrams
+bash scripts/export-diagrams.sh
+
+# Export diagrams for a specific chapter or appendix
+bash scripts/export-diagrams.sh part1-ch06
+
+# Preview the planned exports without modifying any files
+bash scripts/export-diagrams.sh --dry-run part1-ch06
+
+# Display usage information
+bash scripts/export-diagrams.sh --help
+```
+
+The intended export settings are SVG format, a transparent background, Light appearance, zero export border and no embedded copy of the editable diagram.
+
+The export script is run manually and is independent of Quarto rendering. When diagrams are modified, review the regenerated SVGs and commit them together with their editable sources. See the [diagram style guide](style-guides/diagram-style-guide.md) for the naming conventions, visual conventions and detailed export procedure.
+
+## Repository structure
+
+| File or directory | Purpose |
+|---|---|
+| `README.md` | Overview and development instructions |
+| `_quarto.yml` | Quarto project configuration and book structure |
+| `index.qmd` | Preface |
+| `part1-*.qmd` | Part I chapters |
+| `part2-*.qmd` | Part II chapters |
+| `app-*.qmd` | Appendices |
+| `styles.css` | Custom CSS for the rendered tutorial |
+| `diagrams/` | Editable diagrams and generated SVG files |
+| `scripts/` | Maintenance scripts |
+| `style-guides/` | Authoring and maintenance conventions |
+| `docs/` | Rendered HTML tutorial published on GitHub Pages |
+| `slides.qmd` / `slides.html` | Seminar slide source and rendered presentation |
+| `git-tutorial.Rproj` | RStudio project file |
+
+## Style guides
+
+The repository contains style guides intended for authors and maintainers. Refer to them when developing or reviewing the tutorial:
+
+- [Diagram style guide](style-guides/diagram-style-guide.md): visual conventions, source file organization and SVG export procedures.
+- [Exercise style guide](style-guides/exercise-style-guide.md): principles for designing and reviewing exercises and their progression throughout the tutorial.
+
+When revising the tutorial, edit the source files rather than the generated HTML files in `docs/`. Regenerate any affected diagrams, render the tutorial, review the resulting changes, and commit the updated sources and rendered files as appropriate.
+
+## License
+
+The tutorial is made available under the [CC0 1.0 Universal](LICENSE) public domain dedication. Third-party material referenced or reproduced in the tutorial may be subject to its own terms.

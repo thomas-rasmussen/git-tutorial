@@ -312,6 +312,11 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>TODO:</p>
+<ul>
+<li><p>add a section “Rewriting shared history”. Introduce the distinction between rewriting private and shared history. Illustrate the consequences for collaborators, and explain why Git normally prevents non-fast-forward pushes.</p></li>
+<li><p>Introduce “git revert” in this chapter.</p></li>
+</ul>
 <p>Remote repositories, also just called remotes, are versions of your repository that are hosted somewhere else. This could be on the internet somewhere, for example on a Git hosting website like GitHub, or somewhere else on your computer/network.</p>
 <p>Remotes are essential for collaboration on a Git project. When collaborating with others, a remote can be used as a central repository where the “true” code lives. Each collaborator has their own local clone of the project where they make changes. When a collaborator wants to share changes they have made with others, they can “push” the changes from their local clone of the project to the remote, and other collaborators can integrate these changes into their own local clones by “fetching”/“pulling” the changes from the remote.</p>
 <p>Remotes are also useful outside of collaborating with others. When working alone on a project, using a Git hosting website makes it easy to share your code with others, or even with yourself if you are working on a project from different computers. Having a (local) remote as a backup can also be handy. It is possible to undo most commands in Git, but sometimes (especially if you are not an experienced Git user) it happens that you so thoroughly mess something up in a Git repository, that it is just easier to delete the whole thing and make a new clone from your backup instead of trying to undo your mistake<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
