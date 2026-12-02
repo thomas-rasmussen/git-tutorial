@@ -1,3 +1,15 @@
+---
+format:
+  html:
+    include-in-header:
+      - text: |
+          <style>
+          .quarto-title {
+              display: none;
+          }
+          </style>
+---
+
 # Preface {.unnumbered .unlisted}
 
 <div style="display:flex">

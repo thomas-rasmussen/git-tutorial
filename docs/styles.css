@@ -1,9 +1,3 @@
-/* Remove the title from the index page. */
-.quarto-title {
-  display: none;
-}
-
-
 /* Class to emulate terminal */
 .terminal {
   font-family: monospace;

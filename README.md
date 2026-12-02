@@ -39,33 +39,22 @@ Only rough outlines / first draft of chapters so far. These chapters need a lot 
 
 **---TODO: technical stuff---**
 
-- Develop a style guide for coloring terminal output. This first step will enable ChatGPT to the coloring instead of me having to do it manually. The second step might be to develop a script to do it, so an LLM does not need to be involved.
-
-- I would prefer the chapter title to be more prominently displayed in the start of each chapter. Try to figure out if the current quarto theme can be modified or if other themes displays the title is other ways.
-
-- Need to go through all the CSS classes defined in styles.css. Some are not used anymore, and it might be worth it to rename some of the existing classes to something more appropriate.
+- Develop a style guide for coloring terminal output. This first step will enable ChatGPT to the coloring instead of me having to do it manually. The second step might be to develop a script to do it, so an LLM does not need to be involved. In connection with this, I need to go through all the CSS classes defined in styles.css. Some are not used anymore, and it might be worth it to rename some of the existing classes to something more appropriate.
 
 - Rerun all examples and exercises from a clean Git for Windows installation,
   to make sure everything works as intended.
-
-- Use of CSS to colour terminal output has been streamlined. Currently using some of the default mintty colours, but they don't seem to correspond exactly with what is shown in Git BASH by default for some colours, even though they should be the same as the default mintty colours. Consider tweaking colours to match better.
 
 - Make sure that "git commit -m 'message'" is consistently used instead of "git commit -m'message'".
 
 - In some cases, simulated output from the terminal and notepad documents contains blank lines at the end. Figure out how to remove these. This has probably something to do with multiple nested div and pre tags, and/or making a new line after starting a pre tag or putting </pre> on a new line.
 
-- When exporting .drawio diagrmas to .svg, remember to set "Appereance" to "light" to make sure diagrams are displayed correctly when viewed in a browser using a dark theme.
+- When exporting .drawio diagrmas to .svg, remember to set "Appereance" to "light" to make sure diagrams are displayed correctly when viewed in a browser using a dark theme. Is there a way to automatate this process?
 
-- So far, when colouring commit IDs in lines from git log output that includes eg "(HEAD -> main)", the opening "(" has been included in the colouring of the commit ID, since the same colour is (currently) used. This was originally a decision based on laziness. Fix this throughout the entire tutorial, giving the "() its own span using the .col-yellow CSS class.
-
-- Align the style of all diagrams to the style used in the "The staging area" appendix. Also combine all .drawi diagrams for a chapter in single files, including the individual diagrams in tabs.
+- Update all diagrams in the tutorial using the style guide. Expand the style guide in the process. Also combine all diagrams in each chapter in a single .drawio file, as described in the style guide.
 
 - Make a fresh installation of Git for Windows and check what the default branch name is using the newest
 version of Git for Windows. If it is not "main", consider if "master" should be used in tutorial.
 
-- Colouring git status output: it seems like the arrow after HEAD is sometimes blue
-  instead of yellow. This is some colouring error in Git for Windows? Make sure that
-  the arrow is consistently coloured yellow in output.
 
 **---TODO: exercises---**
 
