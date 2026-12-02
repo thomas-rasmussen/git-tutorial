@@ -46,8 +46,6 @@ Only rough outlines / first draft of chapters so far. These chapters need a lot 
 
 - Make sure that "git commit -m 'message'" is consistently used instead of "git commit -m'message'".
 
-- In some cases, simulated output from the terminal and notepad documents contains blank lines at the end. Figure out how to remove these. This has probably something to do with multiple nested div and pre tags, and/or making a new line after starting a pre tag or putting </pre> on a new line.
-
 - When exporting .drawio diagrmas to .svg, remember to set "Appereance" to "light" to make sure diagrams are displayed correctly when viewed in a browser using a dark theme. Is there a way to automatate this process?
 
 - Update all diagrams in the tutorial using the style guide. Expand the style guide in the process. Also combine all diagrams in each chapter in a single .drawio file, as described in the style guide.

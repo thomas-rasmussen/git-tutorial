@@ -51,6 +51,10 @@
   font-size:0.9em
 }
 
+.notepad-body pre {
+  margin: 0;
+}
+
 /* Classes used to colour git-specific output in terminal */
 .col-branch-local {
   color: #00F200;
