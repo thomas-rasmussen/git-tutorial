@@ -49,4 +49,7 @@ format:
     toc-depth: 3
     css: styles.css
     theme: lumen
+    preserve-tabs: true
+    filters:
+      - filters/format-terminal-output.lua
     link-external-newwindow: true

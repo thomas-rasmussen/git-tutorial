@@ -522,6 +522,10 @@ Apply these implementation principles:
 - Apply the same rules consistently on repeated renders. Do not add duplicate formatting or overwrite existing deliberate manual formatting.
 - Keep colour values and text attributes in `styles.css`; the formatter selects semantic classes rather than specifying their visual appearance directly.
 
+### Tab preservation
+
+Enable `preserve-tabs: true` in the HTML format configuration in `_quarto.yml`. Pandoc otherwise expands tabs within literal code blocks before the Lua filter receives their text, using a default tab stop of four spaces. This can change alignment and prevent recognition of tab-indented Git status entries. Preserve literal tabs so that `styles.css` controls their displayed width (currently eight spaces). The requirement was verified with representative tutorial transcripts using Quarto 1.11.9 and Pandoc 3.10. Apply the same option when rendering isolated test documents, and include tab-indented entries in regression tests. This setting applies to literal code generally, not just terminal blocks.
+
 ### Initial automation scope
 
 | Output type | Intended approach |
