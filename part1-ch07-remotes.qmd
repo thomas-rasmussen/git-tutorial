@@ -1,3 +1,9 @@
+TODO: 
+
+- add a section "Rewriting shared history". Introduce the distinction between rewriting private and shared history. Illustrate the consequences for collaborators, and explain why Git normally prevents non-fast-forward pushes.
+
+- Introduce "git revert" in this chapter.
+
 # Remote repositories {#sec-remotes}
 
 Remote repositories, also just called remotes, are versions of your repository that are hosted somewhere else. This could be on the internet somewhere, for example on a Git hosting website like GitHub, or somewhere else on your computer/network. 

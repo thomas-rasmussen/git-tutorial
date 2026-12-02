@@ -48,18 +48,10 @@ Only rough outlines / first draft of chapters so far. These chapters need a lot 
 
 - When exporting .drawio diagrmas to .svg, remember to set "Appereance" to "light" to make sure diagrams are displayed correctly when viewed in a browser using a dark theme. Is there a way to automatate this process?
 
-- Update all diagrams in the tutorial using the style guide. Expand the style guide in the process. Also combine all diagrams in each chapter in a single .drawio file, as described in the style guide.
-
 - Make a fresh installation of Git for Windows and check what the default branch name is using the newest
 version of Git for Windows. If it is not "main", consider if "master" should be used in tutorial.
 
+- Use style guides for exercises, diagrams, and output colouring when developing/reviewing the tutorial.
 
-**---TODO: exercises---**
 
-In some cases, the exercises are almost identical replications of examples in the corresponding chapters. Think about how the exercises can be modified to feel more unique. Maybe by trying to describe more realistic examples, or by introducing details and twists that separates them from the examples. At least for some exercises.
 
-**---TODO: potential topics that are not yet included---**
-
-- it could be useful to introduce "git revert" in the context of how to safely revert changes that have shared with collaborators. Consider adding in remotes chapter or another appropriate place.
-
-- Scenarios where rewriting history is problematic is currently discussed in part2-git-rebase. Would it be more appropriate to move this to part1-ch07-remotes?
