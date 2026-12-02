@@ -30,8 +30,6 @@ Only rough outlines / first draft of chapters so far. These chapters need a lot 
 
 - Rerun all examples and exercises from a clean Git for Windows installation, to make sure everything works as intended.
 
-- Make sure that "git commit -m 'message'" is consistently used instead of "git commit -m'message'".
-
 - Make a fresh installation of Git for Windows and check what the default branch name is using the newest version of Git for Windows. If it is not "main", consider if "master" should be used in tutorial.
 
-- Use style guides for exercises, diagrams, and output colouring when developing/reviewing the tutorial.
+- Use style guides for exercises, diagrams, commands, and output colouring when developing/reviewing the tutorial.
