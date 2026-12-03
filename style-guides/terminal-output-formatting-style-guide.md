@@ -41,6 +41,8 @@ The colour descriptions in the tables below refer to the current stylesheet. Som
 
 The current palette is based on the appearance of Git Bash for Windows using Mintty. The palette may be adjusted to improve readability while preserving the semantic distinctions in the output. The guide specifies the intended formatting, not the exact ANSI escape sequences emitted by a particular application version.
 
+Use a minimum foreground/background contrast ratio of 4.5:1 for ordinary terminal text and all semantic foreground colours, following the [WCAG 2.2 contrast (minimum) criterion](https://www.w3.org/TR/WCAG22/#contrast-minimum). Prefer a margin above this minimum where practical. The palette retains the meaningful colour distinctions of Git Bash while improving the readability of red, the prompt environment colour, and bright blue. General-purpose ANSI utility colours are retained for deliberate exceptions; their availability does not imply that they are suitable for ordinary text. Recheck contrast against the terminal background when adjusting the palette. Contrast alone does not establish accessibility: preserve textual indicators and structural distinctions so that colour is not the sole means of communicating meaning.
+
 ### Commands, prompts, and output
 
 Leave the following elements in the default terminal style unless specified otherwise:
