@@ -18,6 +18,10 @@ Development notes. Review and update these as work progresses.
 
 - Make a program for the day. Include information on each planned session and estimated start and end time. Include information on (lunch) breaks to get a timeline for the entire day.
 
+- slides:
+
+  - Consider making some bonus slides illustrating how ChatGPT was used.
+
 ## Content
 
 ### "Remotes" and "Rebasing" chapters
@@ -26,10 +30,7 @@ Only rough outlines / first draft of chapters so far. These chapters need a lot 
 
 ## Technical stuff
 
-- Develop a style guide for coloring terminal output. This first step will enable ChatGPT to the coloring instead of me having to do it manually. The second step might be to develop a script to do it, so an LLM does not need to be involved. In connection with this, I need to go through all the CSS classes defined in styles.css. Some are not used anymore, and it might be worth it to rename some of the existing classes to something more appropriate.
-
 - Rerun all examples and exercises from a clean Git for Windows installation, to make sure everything works as intended.
 
 - Make a fresh installation of Git for Windows and check what the default branch name is using the newest version of Git for Windows. If it is not "main", consider if "master" should be used in tutorial.
 
-- Use style guides for exercises, diagrams, commands, and output colouring when developing/reviewing the tutorial.
