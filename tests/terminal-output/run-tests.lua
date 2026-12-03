@@ -1973,6 +1973,187 @@ local cases = {
       "<span class=\"fmt-git-diff-deletion\">-Old footer</span>\n" ..
       "<span class=\"fmt-git-diff-addition\">+New footer</span>\n" ..
       "<span class=\"fmt-git-interactive-prompt\">(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?</span></pre>"
+  },
+  {
+    name = "GitHub CLI: Tutorial authentication status",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ gh auth status\n" ..
+      "<span class=\"fmt-gh-value\">github.com</span>\n" ..
+      "  <span class=\"fmt-gh-success\">✓</span> Logged in to github.com account <span class=\"fmt-gh-value\">your-user-name</span> (keyring)\n" ..
+      "  - Active account: <span class=\"fmt-gh-value\">true</span>\n" ..
+      "  - Git operations protocol: <span class=\"fmt-gh-value\">https</span>\n" ..
+      "  - Token: <span class=\"fmt-gh-value\">gho_************************************</span>\n" ..
+      "  - Token scopes: <span class=\"fmt-gh-value\">'gist', 'read:org', 'repo', 'workflow'</span></pre>"
+  },
+  {
+    name = "GitHub CLI: Multiple hosts and accounts",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ gh auth status --active --hostname=github.example.com\n" ..
+      "<span class=\"fmt-gh-value\">github.example.com</span>\n" ..
+      "  <span class=\"fmt-gh-success\">✓</span> Logged in to github.example.com account <span class=\"fmt-gh-value\">first-user</span> (keyring)\n" ..
+      "  - Active account: <span class=\"fmt-gh-value\">true</span>\n" ..
+      "  - Git operations protocol: <span class=\"fmt-gh-value\">ssh</span>\n" ..
+      "  - Token: <span class=\"fmt-gh-value\">github_pat_******</span>\n" ..
+      "  - Token scopes: <span class=\"fmt-gh-value\">none</span>\n" ..
+      "\n" ..
+      "  <span class=\"fmt-gh-success\">✓</span> Logged in to github.example.com account <span class=\"fmt-gh-value\">second-user</span> (GH_CONFIG_DIR/hosts.yml)\n" ..
+      "  - Active account: <span class=\"fmt-gh-value\">false</span>\n" ..
+      "  - Git operations protocol: <span class=\"fmt-gh-value\">https</span>\n" ..
+      "  - Token: <span class=\"fmt-gh-value\">gho_******</span>\n" ..
+      "\n" ..
+      "<span class=\"fmt-gh-value\">github.com</span>\n" ..
+      "  <span class=\"fmt-gh-error\">X</span> Failed to log in to github.com account <span class=\"fmt-gh-value\">third-user</span> (keyring)\n" ..
+      "  - Active account: <span class=\"fmt-gh-value\">true</span>\n" ..
+      "  - The token in keyring is invalid.</pre>"
+  },
+  {
+    name = "GitHub CLI: Failure and timeout using token",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ gh auth status\n" ..
+      "<span class=\"fmt-gh-value\">github.com</span>\n" ..
+      "  <span class=\"fmt-gh-error\">X</span> Failed to log in to github.com using token (GH_TOKEN)\n" ..
+      "  - Active account: <span class=\"fmt-gh-value\">true</span>\n" ..
+      "\n" ..
+      "<span class=\"fmt-gh-value\">github.example.com</span>\n" ..
+      "  <span class=\"fmt-gh-error\">X</span> Timeout trying to log in to github.example.com account <span class=\"fmt-gh-value\">sample-user</span> (keyring)\n" ..
+      "  - Active account: <span class=\"fmt-gh-value\">false</span></pre>"
+  },
+  {
+    name = "GitHub CLI: Unrecognised fields and unredacted placeholder",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ gh auth status\n" ..
+      "<span class=\"fmt-gh-value\">github.com</span>\n" ..
+      "  <span class=\"fmt-gh-success\">✓</span> Logged in to github.com account <span class=\"fmt-gh-value\">your-user-name</span> (keyring)\n" ..
+      "  - Active account: maybe\n" ..
+      "  - Git operations protocol: other\n" ..
+      "  - Token: NOT_A_REAL_TOKEN\n" ..
+      "  - Token scopes: 'repo', unknown\n" ..
+      "  - Unknown: &lt;value&gt;&amp;\n" ..
+      "  ! Missing required token scopes: 'repo'\n" ..
+      "  - Active account: false\n" ..
+      "example.com\n" ..
+      "  X arbitrary message</pre>"
+  },
+  {
+    name = "GitHub CLI: Tutorial issue listing",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ gh issue list\n" ..
+      "\n" ..
+      "<span class=\"fmt-gh-table-header\">ID</span>  <span class=\"fmt-gh-table-header\">TITLE              </span>  <span class=\"fmt-gh-table-header\">LABELS</span>  <span class=\"fmt-gh-table-header\">UPDATED           </span>\n" ..
+      "<span class=\"fmt-gh-issue-id\">#1</span>  <span class=\"fmt-gh-value\">Implement feature A</span>          <span class=\"fmt-gh-muted\">about 1 minute ago</span></pre>"
+  },
+  {
+    name = "GitHub CLI: Column alignment and labels",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ gh issue list --state open --limit=10\n" ..
+      "<span class=\"fmt-gh-table-header\">ID  </span>  <span class=\"fmt-gh-table-header\">TITLE              </span>  <span class=\"fmt-gh-table-header\">LABELS     </span>  <span class=\"fmt-gh-table-header\">UPDATED</span>\n" ..
+      "<span class=\"fmt-gh-issue-id\">#123</span>  <span class=\"fmt-gh-value\">Fix  spacing &amp; &lt;x&gt;</span>   bug, help    <span class=\"fmt-gh-muted\">about 2 hours ago</span>\n" ..
+      "<span class=\"fmt-gh-issue-id\">#2</span>    <span class=\"fmt-gh-value\">Short title</span>                       <span class=\"fmt-gh-muted\">3 days ago</span>\n" ..
+      "<span class=\"fmt-gh-issue-id\">#42</span>   <span class=\"fmt-gh-value\">Another title</span>        docs         <span class=\"fmt-gh-muted\">about 1 year ago</span></pre>"
+  },
+  {
+    name = "GitHub CLI: Closed and mixed state listings",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ gh issue list --state closed\n" ..
+      "<span class=\"fmt-gh-table-header\">ID</span>  <span class=\"fmt-gh-table-header\">TITLE              </span>  <span class=\"fmt-gh-table-header\">LABELS</span>  <span class=\"fmt-gh-table-header\">UPDATED           </span>\n" ..
+      "#1  <span class=\"fmt-gh-value\">Implement feature A</span>          <span class=\"fmt-gh-muted\">about 1 minute ago</span>\n" ..
+      "$ gh issue list -s all\n" ..
+      "<span class=\"fmt-gh-table-header\">ID</span>  <span class=\"fmt-gh-table-header\">TITLE              </span>  <span class=\"fmt-gh-table-header\">LABELS</span>  <span class=\"fmt-gh-table-header\">UPDATED           </span>\n" ..
+      "#1  <span class=\"fmt-gh-value\">Implement feature A</span>          <span class=\"fmt-gh-muted\">about 1 minute ago</span></pre>"
+  },
+  {
+    name = "GitHub CLI: Issue summaries and unsupported rows",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ gh issue list\n" ..
+      "Showing 4 of 4 open issues in owner/repo\n" ..
+      "\n" ..
+      "<span class=\"fmt-gh-table-header\">ID</span>  <span class=\"fmt-gh-table-header\">TITLE              </span>  <span class=\"fmt-gh-table-header\">LABELS</span>  <span class=\"fmt-gh-table-header\">UPDATED           </span>\n" ..
+      "<span class=\"fmt-gh-issue-id\">#1</span>  <span class=\"fmt-gh-value\">Implement feature A</span>          <span class=\"fmt-gh-muted\">about 1 minute ago</span>\n" ..
+      "#2  Non-ASCII title é            about 1 minute ago\n" ..
+      "#3  Title without valid columns\n" ..
+      "#4  Implement feature A          sometime\n" ..
+      "\n" ..
+      "#5  Implement feature A          about 1 minute ago</pre>"
+  },
+  {
+    name = "GitHub CLI: No header or different table format",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ gh issue list\n" ..
+      "#1  Implement feature A          about 1 minute ago\n" ..
+      "ID  STATE  TITLE  LABELS  UPDATED\n" ..
+      "#1  OPEN   Issue          about 1 minute ago\n" ..
+      "1\tOPEN\tIssue\t\t2026-01-01\n" ..
+      "$ gh issue list\n" ..
+      "no open issues in owner/repo</pre>"
+  },
+  {
+    name = "GitHub CLI: Unsupported GitHub CLI invocations",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ gh issue list --json number,title\n" ..
+      "ID  TITLE                LABELS  UPDATED           \n" ..
+      "#1  Implement feature A          about 1 minute ago\n" ..
+      "$ gh issue list --search 'is:closed'\n" ..
+      "ID  TITLE                LABELS  UPDATED           \n" ..
+      "#1  Implement feature A          about 1 minute ago\n" ..
+      "$ gh auth status --show-token\n" ..
+      "github.com\n" ..
+      "  ✓ Logged in to github.com account your-user-name (keyring)\n" ..
+      "  - Active account: true\n" ..
+      "  - Git operations protocol: https\n" ..
+      "  - Token: gho_************************************\n" ..
+      "  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'\n" ..
+      "$ gh auth status --json hosts\n" ..
+      "github.com\n" ..
+      "  ✓ Logged in to github.com account your-user-name (keyring)\n" ..
+      "  - Active account: true\n" ..
+      "  - Git operations protocol: https\n" ..
+      "  - Token: gho_************************************\n" ..
+      "  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'\n" ..
+      "$ gh issue list | cat\n" ..
+      "ID  TITLE                LABELS  UPDATED           \n" ..
+      "#1  Implement feature A          about 1 minute ago\n" ..
+      "$ gh pr list\n" ..
+      "ID  TITLE                LABELS  UPDATED           \n" ..
+      "#1  Implement feature A          about 1 minute ago</pre>"
+  },
+  {
+    name = "GitHub CLI: Explicit command context",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\"><span class=\"fmt-gh-table-header\">ID</span>  <span class=\"fmt-gh-table-header\">TITLE              </span>  <span class=\"fmt-gh-table-header\">LABELS</span>  <span class=\"fmt-gh-table-header\">UPDATED           </span>\n" ..
+      "<span class=\"fmt-gh-issue-id\">#1</span>  <span class=\"fmt-gh-value\">Implement feature A</span>          <span class=\"fmt-gh-muted\">about 1 minute ago</span></pre>"
+  },
+  {
+    name = "GitHub CLI: Disabled formatting",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ gh auth status\n" ..
+      "github.com\n" ..
+      "  ✓ Logged in to github.com account your-user-name (keyring)\n" ..
+      "  - Active account: true\n" ..
+      "  - Git operations protocol: https\n" ..
+      "  - Token: gho_************************************\n" ..
+      "  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'\n" ..
+      "$ gh issue list\n" ..
+      "ID  TITLE                LABELS  UPDATED           \n" ..
+      "#1  Implement feature A          about 1 minute ago</pre>"
+  },
+  {
+    name = "GitHub CLI: Other command boundaries",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ gh issue list\n" ..
+      "<span class=\"fmt-gh-table-header\">ID</span>  <span class=\"fmt-gh-table-header\">TITLE              </span>  <span class=\"fmt-gh-table-header\">LABELS</span>  <span class=\"fmt-gh-table-header\">UPDATED           </span>\n" ..
+      "<span class=\"fmt-gh-issue-id\">#1</span>  <span class=\"fmt-gh-value\">Implement feature A</span>          <span class=\"fmt-gh-muted\">about 1 minute ago</span>\n" ..
+      "$ cat file.txt\n" ..
+      "ID  TITLE                LABELS  UPDATED           \n" ..
+      "#1  Implement feature A          about 1 minute ago\n" ..
+      "$ gh auth status\n" ..
+      "<span class=\"fmt-gh-value\">github.com</span>\n" ..
+      "  <span class=\"fmt-gh-success\">✓</span> Logged in to github.com account <span class=\"fmt-gh-value\">your-user-name</span> (keyring)\n" ..
+      "  - Active account: <span class=\"fmt-gh-value\">true</span>\n" ..
+      "  - Git operations protocol: <span class=\"fmt-gh-value\">https</span>\n" ..
+      "  - Token: <span class=\"fmt-gh-value\">gho_************************************</span>\n" ..
+      "  - Token scopes: <span class=\"fmt-gh-value\">'gist', 'read:org', 'repo', 'workflow'</span>\n" ..
+      "$ echo done\n" ..
+      "done</pre>"
   }
 }
 

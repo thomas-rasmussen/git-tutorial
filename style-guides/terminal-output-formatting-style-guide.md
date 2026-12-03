@@ -407,7 +407,7 @@ The GitHub CLI has its own formatting conventions. Use the following classes whe
 | Success indicator | `fmt-gh-success` | Green | None |
 | Error indicator | `fmt-gh-error` | Red | None |
 | Highlighted value or title | `fmt-gh-value` | Bright white | None |
-| Issue identifier in an issue listing | `fmt-gh-issue-id` | Bright green | None |
+| Open issue identifier in an issue listing | `fmt-gh-issue-id` | Bright green | None |
 | Table column heading | `fmt-gh-table-header` | Grey (muted) | Underline |
 | Secondary information | `fmt-gh-muted` | Grey (muted) | None |
 
@@ -427,7 +427,7 @@ github.com
   - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
 ```
 
-For `gh issue list`, format the column headings with `fmt-gh-table-header`, issue identifiers with `fmt-gh-issue-id`, issue titles with `fmt-gh-value`, and relative update times with `fmt-gh-muted`.
+For `gh issue list`, format the column headings with `fmt-gh-table-header`, open issue identifiers with `fmt-gh-issue-id`, issue titles with `fmt-gh-value`, and relative update times with `fmt-gh-muted`.
 
 ```text
 $ gh issue list
@@ -437,7 +437,15 @@ ID  TITLE                LABELS  UPDATED
 
 Preserve column alignment. Do not apply these classes to arbitrary tables or to every number preceded by `#`. Authentication credentials must be redacted before including output in the tutorial; the formatting process is not responsible for redaction.
 
-These conventions are based on the output currently illustrated in the GitHub chapter. Do not assume that all GitHub CLI commands, versions, or configurations use identical formatting. Leave other output in the default style unless a specific convention is established or manual formatting is justified.
+#### Automatic recognition
+
+The authentication formatter recognises ordinary `gh auth status`, including `--active` and simple hostname filters. Recognise host headings only when followed by a matching account-status line. Apply the success or error class to the indicator alone (`✓` or `X`); the verified failure and timeout forms can identify either an account or a token source. Apply the value class to recognised account names and fields, including boolean active-account values, HTTPS or SSH protocols, masked token strings, and scope lists. Leave unfamiliar messages and fields in the default style. The bright-white value class is a deliberate approximation of the emphasis in the CLI's output. A token must already be redacted: unmasked values are not automatically formatted, but remain in the output as literal text. Never rely on the formatter to remove secrets.
+
+The issue-list formatter recognises the terminal table with the four columns `ID`, `TITLE`, `LABELS`, and `UPDATED`. Derive the column boundaries from the header and preserve all spaces, including padding. Format only recognised rows with a numeric issue identifier and a recognised relative update time. The current column parser requires ASCII rows because byte positions do not reliably represent display widths for Unicode text. Leave other rows, alternate column layouts, and non-terminal tab-separated output unformatted. Labels can carry arbitrary repository-defined colours that cannot be reconstructed from their names; leave labels unformatted.
+
+GitHub CLI colours issue identifiers according to issue state and, for closed issues, the state reason. Its terminal issue list does not expose that reason. Use the existing green identifier class only for the default open-issue listing or an explicit open-state filter. Leave identifiers unformatted for `--state closed` and `--state all`; retain other supported table formatting. Support simple state, limit, and repository options. Do not infer state from issue titles.
+
+These conventions are based on the output currently illustrated in the GitHub chapter and checked against the GitHub CLI v2.80.0 [authentication status implementation](https://github.com/cli/cli/blob/v2.80.0/pkg/cmd/auth/status/status.go), [issue display implementation](https://github.com/cli/cli/blob/v2.80.0/pkg/cmd/issue/shared/display.go), and [issue state colours](https://github.com/cli/cli/blob/v2.80.0/pkg/cmd/pr/shared/display.go). They do not imply identical formatting across versions and configurations. JSON, templates, search queries, token exposure options, other GitHub CLI commands, and unrecognised options are outside the current automatic scope. Use manual formatting for other illustrated output when necessary.
 
 ## 6. General-purpose formatting and manual exceptions
 

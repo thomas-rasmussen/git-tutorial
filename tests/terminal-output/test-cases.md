@@ -2125,3 +2125,197 @@ index 16f9364..2ad3bbd 100644
 +New footer
 (1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?
 ```
+
+## GitHub CLI: Tutorial authentication status
+
+```{.terminal}
+$ gh auth status
+github.com
+  ✓ Logged in to github.com account your-user-name (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+```
+
+## GitHub CLI: Multiple hosts and accounts
+
+```{.terminal}
+$ gh auth status --active --hostname=github.example.com
+github.example.com
+  ✓ Logged in to github.example.com account first-user (keyring)
+  - Active account: true
+  - Git operations protocol: ssh
+  - Token: github_pat_******
+  - Token scopes: none
+
+  ✓ Logged in to github.example.com account second-user (GH_CONFIG_DIR/hosts.yml)
+  - Active account: false
+  - Git operations protocol: https
+  - Token: gho_******
+
+github.com
+  X Failed to log in to github.com account third-user (keyring)
+  - Active account: true
+  - The token in keyring is invalid.
+```
+
+## GitHub CLI: Failure and timeout using token
+
+```{.terminal}
+$ gh auth status
+github.com
+  X Failed to log in to github.com using token (GH_TOKEN)
+  - Active account: true
+
+github.example.com
+  X Timeout trying to log in to github.example.com account sample-user (keyring)
+  - Active account: false
+```
+
+## GitHub CLI: Unrecognised fields and unredacted placeholder
+
+```{.terminal}
+$ gh auth status
+github.com
+  ✓ Logged in to github.com account your-user-name (keyring)
+  - Active account: maybe
+  - Git operations protocol: other
+  - Token: NOT_A_REAL_TOKEN
+  - Token scopes: 'repo', unknown
+  - Unknown: <value>&
+  ! Missing required token scopes: 'repo'
+  - Active account: false
+example.com
+  X arbitrary message
+```
+
+## GitHub CLI: Tutorial issue listing
+
+```{.terminal}
+$ gh issue list
+
+ID  TITLE                LABELS  UPDATED           
+#1  Implement feature A          about 1 minute ago
+```
+
+## GitHub CLI: Column alignment and labels
+
+```{.terminal}
+$ gh issue list --state open --limit=10
+ID    TITLE                LABELS       UPDATED
+#123  Fix  spacing & <x>   bug, help    about 2 hours ago
+#2    Short title                       3 days ago
+#42   Another title        docs         about 1 year ago
+```
+
+## GitHub CLI: Closed and mixed state listings
+
+```{.terminal}
+$ gh issue list --state closed
+ID  TITLE                LABELS  UPDATED           
+#1  Implement feature A          about 1 minute ago
+$ gh issue list -s all
+ID  TITLE                LABELS  UPDATED           
+#1  Implement feature A          about 1 minute ago
+```
+
+## GitHub CLI: Issue summaries and unsupported rows
+
+```{.terminal}
+$ gh issue list
+Showing 4 of 4 open issues in owner/repo
+
+ID  TITLE                LABELS  UPDATED           
+#1  Implement feature A          about 1 minute ago
+#2  Non-ASCII title é            about 1 minute ago
+#3  Title without valid columns
+#4  Implement feature A          sometime
+
+#5  Implement feature A          about 1 minute ago
+```
+
+## GitHub CLI: No header or different table format
+
+```{.terminal}
+$ gh issue list
+#1  Implement feature A          about 1 minute ago
+ID  STATE  TITLE  LABELS  UPDATED
+#1  OPEN   Issue          about 1 minute ago
+1	OPEN	Issue		2026-01-01
+$ gh issue list
+no open issues in owner/repo
+```
+
+## GitHub CLI: Unsupported GitHub CLI invocations
+
+```{.terminal}
+$ gh issue list --json number,title
+ID  TITLE                LABELS  UPDATED           
+#1  Implement feature A          about 1 minute ago
+$ gh issue list --search 'is:closed'
+ID  TITLE                LABELS  UPDATED           
+#1  Implement feature A          about 1 minute ago
+$ gh auth status --show-token
+github.com
+  ✓ Logged in to github.com account your-user-name (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+$ gh auth status --json hosts
+github.com
+  ✓ Logged in to github.com account your-user-name (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+$ gh issue list | cat
+ID  TITLE                LABELS  UPDATED           
+#1  Implement feature A          about 1 minute ago
+$ gh pr list
+ID  TITLE                LABELS  UPDATED           
+#1  Implement feature A          about 1 minute ago
+```
+
+## GitHub CLI: Explicit command context
+
+```{.terminal command="gh issue list"}
+ID  TITLE                LABELS  UPDATED           
+#1  Implement feature A          about 1 minute ago
+```
+
+## GitHub CLI: Disabled formatting
+
+```{.terminal .no-format}
+$ gh auth status
+github.com
+  ✓ Logged in to github.com account your-user-name (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+$ gh issue list
+ID  TITLE                LABELS  UPDATED           
+#1  Implement feature A          about 1 minute ago
+```
+
+## GitHub CLI: Other command boundaries
+
+```{.terminal}
+$ gh issue list
+ID  TITLE                LABELS  UPDATED           
+#1  Implement feature A          about 1 minute ago
+$ cat file.txt
+ID  TITLE                LABELS  UPDATED           
+#1  Implement feature A          about 1 minute ago
+$ gh auth status
+github.com
+  ✓ Logged in to github.com account your-user-name (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+$ echo done
+done
+```
