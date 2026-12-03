@@ -365,6 +365,14 @@ Format the user and hostname as a single element, the environment as a single el
 
 Most examples use an abbreviated `$` prompt without the preceding information. Do not add the full prompt merely to make use of these formatting conventions. Do not colour a path, username, or branch name appearing elsewhere as though it were part of the prompt.
 
+#### Automatic recognition
+
+Recognise the standard `user@host MINGW64 directory (branch)` information line (also accepting `MINGW32`), with or without the branch suffix. In a transcript, require that the next line be a `$` shell prompt, with or without an entered command. A standalone information line is also supported when it is the only nonblank line in the block and no explicit command context is supplied. Treat a recognised information line as a new prompt boundary, independent of the preceding command's output. Preserve the separators and the original command line without formatting them. Directory paths may contain spaces.
+
+The simple parenthesised branch suffix is interpreted according to the tutorial's prompt convention. A directory name ending in a space and a parenthesised word can be indistinguishable from a branch suffix in plain text. Use manual formatting for such ambiguous directory names and for custom prompts, unfamiliar environment identifiers or more elaborate branch and operation indicators. The command should be placed on its own `$` line, not appended to the information line. Correct the existing same-line prompt example in the Getting Started chapter during source migration.
+
+Output containing a prompt-like information line without a following `$` line is not normally treated as a new prompt. Literal file contents can nevertheless imitate a complete two-line prompt, and the formatter cannot reliably distinguish that text from a genuine command boundary. Use `.no-format` or manual HTML for such transcripts, as described in Section 7.
+
 ### 4.2 Directory listings
 
 In output from `ls` and its variants, use `fmt-bash-ls-directory` for directory names. The class uses a directory-specific blue shade and normal font weight.

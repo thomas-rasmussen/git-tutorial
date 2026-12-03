@@ -272,7 +272,7 @@ local cases = {
     -- Source: `part1-ch02-getting-started.qmd`, line 234.
     name = "Example T2: Full Git Bash prompt and unstaged changes",
     kind = "RawBlock",
-    expected = "<pre class=\"terminal\">username@computer-id MINGW64 ~/example-getting-started (main)\n" ..
+    expected = "<pre class=\"terminal\"><span class=\"fmt-bash-prompt-user-host\">username@computer-id</span> <span class=\"fmt-bash-prompt-environment\">MINGW64</span> <span class=\"fmt-bash-prompt-cwd\">~/example-getting-started</span> <span class=\"fmt-bash-prompt-branch\">(main)</span>\n" ..
       "$ echo \"New changes\" &gt;&gt; file1.txt\n" ..
       "$ git status\n" ..
       "On branch main\n" ..
@@ -1597,6 +1597,117 @@ local cases = {
     expected = "<pre class=\"terminal\">$ git branch -avv\n" ..
       "* main 1234567 [origin/a&amp;b: ahead 2] Subject\n" ..
       "  remotes/origin/main 1234567 Subject</pre>"
+  },
+  {
+    name = "Bash prompt: Home directory and empty prompt",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\"><span class=\"fmt-bash-prompt-user-host\">username@computer-id</span> <span class=\"fmt-bash-prompt-environment\">MINGW64</span> <span class=\"fmt-bash-prompt-cwd\">~</span>\n" ..
+      "$</pre>"
+  },
+  {
+    name = "Bash prompt: Repeated full prompts and commands",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\"><span class=\"fmt-bash-prompt-user-host\">username@computer-id</span> <span class=\"fmt-bash-prompt-environment\">MINGW64</span> <span class=\"fmt-bash-prompt-cwd\">~</span>\n" ..
+      "$ mkdir ~/project\n" ..
+      "$ cd ~/project\n" ..
+      "<span class=\"fmt-bash-prompt-user-host\">username@computer-id</span> <span class=\"fmt-bash-prompt-environment\">MINGW64</span> <span class=\"fmt-bash-prompt-cwd\">~/project</span>\n" ..
+      "$ git init\n" ..
+      "Initialized empty Git repository\n" ..
+      "<span class=\"fmt-bash-prompt-user-host\">username@computer-id</span> <span class=\"fmt-bash-prompt-environment\">MINGW64</span> <span class=\"fmt-bash-prompt-cwd\">~/project</span> <span class=\"fmt-bash-prompt-branch\">(main)</span>\n" ..
+      "$</pre>"
+  },
+  {
+    name = "Bash prompt: Directory spaces and HTML characters",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\"><span class=\"fmt-bash-prompt-user-host\">user&amp;name@computer-id</span> <span class=\"fmt-bash-prompt-environment\">MINGW64</span> <span class=\"fmt-bash-prompt-cwd\">~/My Projects/a&amp;b</span> <span class=\"fmt-bash-prompt-branch\">(feature/topic)</span>\n" ..
+      "$ pwd\n" ..
+      "/c/Users/user&amp;name/My Projects/a&amp;b</pre>"
+  },
+  {
+    name = "Bash prompt: Absolute and relative directories",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\"><span class=\"fmt-bash-prompt-user-host\">user@host</span> <span class=\"fmt-bash-prompt-environment\">MINGW64</span> <span class=\"fmt-bash-prompt-cwd\">/c/test/some-folder</span>\n" ..
+      "$ pwd\n" ..
+      "/c/test/some-folder\n" ..
+      "<span class=\"fmt-bash-prompt-user-host\">user@host</span> <span class=\"fmt-bash-prompt-environment\">MINGW64</span> <span class=\"fmt-bash-prompt-cwd\">mv-test</span>\n" ..
+      "$ touch file.txt</pre>"
+  },
+  {
+    name = "Bash prompt: Separating tabs and spaces",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\"><span class=\"fmt-bash-prompt-user-host\">user@host</span>\t<span class=\"fmt-bash-prompt-environment\">MINGW32</span>  <span class=\"fmt-bash-prompt-cwd\">~/project</span>\t<span class=\"fmt-bash-prompt-branch\">(main)</span>\n" ..
+      "$ echo hello\n" ..
+      "hello</pre>"
+  },
+  {
+    name = "Bash prompt: Standalone information line",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\"><span class=\"fmt-bash-prompt-user-host\">user@host</span> <span class=\"fmt-bash-prompt-environment\">MINGW64</span> <span class=\"fmt-bash-prompt-cwd\">~/repo</span> <span class=\"fmt-bash-prompt-branch\">(main)</span></pre>"
+  },
+  {
+    name = "Bash prompt: Prompt after Git status",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -s\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt\n" ..
+      "<span class=\"fmt-bash-prompt-user-host\">user@host</span> <span class=\"fmt-bash-prompt-environment\">MINGW64</span> <span class=\"fmt-bash-prompt-cwd\">~/repo</span> <span class=\"fmt-bash-prompt-branch\">(main)</span>\n" ..
+      "$ git status -s\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file2.txt</pre>"
+  },
+  {
+    name = "Bash prompt: Prompt after truncated patch",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git diff\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/file.txt b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- a/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -0,0 +1,2 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+new line</span>\n" ..
+      "<span class=\"fmt-bash-prompt-user-host\">user@host</span> <span class=\"fmt-bash-prompt-environment\">MINGW64</span> <span class=\"fmt-bash-prompt-cwd\">~/repo</span> <span class=\"fmt-bash-prompt-branch\">(main)</span>\n" ..
+      "$</pre>"
+  },
+  {
+    name = "Bash prompt: Prompt and commit display",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\"><span class=\"fmt-bash-prompt-user-host\">user@host</span> <span class=\"fmt-bash-prompt-environment\">MINGW64</span> <span class=\"fmt-bash-prompt-cwd\">~/repo</span> <span class=\"fmt-bash-prompt-branch\">(main)</span>\n" ..
+      "$ git log --oneline\n" ..
+      "<span class=\"fmt-git-commit-id\">3a91b24</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-head\">HEAD</span> <span class=\"fmt-git-ref-punctuation\">-&gt;</span> <span class=\"fmt-git-ref-local\">main</span><span class=\"fmt-git-ref-punctuation\">)</span> Update file.txt\n" ..
+      "\n" ..
+      "<span class=\"fmt-bash-prompt-user-host\">user@host</span> <span class=\"fmt-bash-prompt-environment\">MINGW64</span> <span class=\"fmt-bash-prompt-cwd\">~/repo</span> <span class=\"fmt-bash-prompt-branch\">(main)</span>\n" ..
+      "$ echo done\n" ..
+      "done</pre>"
+  },
+  {
+    name = "Bash prompt: Literal prompt-like output",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ cat file.txt\n" ..
+      "user@host MINGW64 ~/repo (main)\n" ..
+      "A literal line of text\n" ..
+      "$ echo user@host MINGW64 ~/repo\n" ..
+      "user@host MINGW64 ~/repo</pre>"
+  },
+  {
+    name = "Bash prompt: Unsupported prompt forms",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">user@host UCRT64 ~/repo (main)\n" ..
+      "$ echo hello\n" ..
+      "hello\n" ..
+      "user@host MINGW64 ~/repo (main|REBASE 1/2)\n" ..
+      "$ echo hello\n" ..
+      "hello\n" ..
+      "user@host MINGW64 ~/repo (main) $ git log\n" ..
+      "commit deadbeef (HEAD -&gt; main)</pre>"
+  },
+  {
+    name = "Bash prompt: Explicit output-only context",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">user@host MINGW64 ~/repo (main)</pre>"
+  },
+  {
+    name = "Bash prompt: Disabled formatting",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">user@host MINGW64 ~/repo&amp;test (main)\n" ..
+      "$ git status -s\n" ..
+      " M file.txt</pre>"
   }
 }
 

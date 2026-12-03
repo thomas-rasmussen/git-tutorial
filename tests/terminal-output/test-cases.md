@@ -1723,3 +1723,127 @@ $ git branch -avv
 * main 1234567 [origin/a&b: ahead 2] Subject
   remotes/origin/main 1234567 Subject
 ```
+
+## Bash prompt: Home directory and empty prompt
+
+```{.terminal}
+username@computer-id MINGW64 ~
+$
+```
+
+## Bash prompt: Repeated full prompts and commands
+
+```{.terminal}
+username@computer-id MINGW64 ~
+$ mkdir ~/project
+$ cd ~/project
+username@computer-id MINGW64 ~/project
+$ git init
+Initialized empty Git repository
+username@computer-id MINGW64 ~/project (main)
+$
+```
+
+## Bash prompt: Directory spaces and HTML characters
+
+```{.terminal}
+user&name@computer-id MINGW64 ~/My Projects/a&b (feature/topic)
+$ pwd
+/c/Users/user&name/My Projects/a&b
+```
+
+## Bash prompt: Absolute and relative directories
+
+```{.terminal}
+user@host MINGW64 /c/test/some-folder
+$ pwd
+/c/test/some-folder
+user@host MINGW64 mv-test
+$ touch file.txt
+```
+
+## Bash prompt: Separating tabs and spaces
+
+```{.terminal}
+user@host	MINGW32  ~/project	(main)
+$ echo hello
+hello
+```
+
+## Bash prompt: Standalone information line
+
+```{.terminal}
+user@host MINGW64 ~/repo (main)
+```
+
+## Bash prompt: Prompt after Git status
+
+```{.terminal}
+$ git status -s
+ M file.txt
+user@host MINGW64 ~/repo (main)
+$ git status -s
+ M file2.txt
+```
+
+## Bash prompt: Prompt after truncated patch
+
+```{.terminal}
+$ git diff
+diff --git a/file.txt b/file.txt
+--- a/file.txt
++++ b/file.txt
+@@ -0,0 +1,2 @@
++new line
+user@host MINGW64 ~/repo (main)
+$
+```
+
+## Bash prompt: Prompt and commit display
+
+```{.terminal}
+user@host MINGW64 ~/repo (main)
+$ git log --oneline
+3a91b24 (HEAD -> main) Update file.txt
+
+user@host MINGW64 ~/repo (main)
+$ echo done
+done
+```
+
+## Bash prompt: Literal prompt-like output
+
+```{.terminal}
+$ cat file.txt
+user@host MINGW64 ~/repo (main)
+A literal line of text
+$ echo user@host MINGW64 ~/repo
+user@host MINGW64 ~/repo
+```
+
+## Bash prompt: Unsupported prompt forms
+
+```{.terminal}
+user@host UCRT64 ~/repo (main)
+$ echo hello
+hello
+user@host MINGW64 ~/repo (main|REBASE 1/2)
+$ echo hello
+hello
+user@host MINGW64 ~/repo (main) $ git log
+commit deadbeef (HEAD -> main)
+```
+
+## Bash prompt: Explicit output-only context
+
+```{.terminal command="cat file.txt"}
+user@host MINGW64 ~/repo (main)
+```
+
+## Bash prompt: Disabled formatting
+
+```{.terminal .no-format}
+user@host MINGW64 ~/repo&test (main)
+$ git status -s
+ M file.txt
+```
