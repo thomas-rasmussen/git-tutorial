@@ -714,7 +714,7 @@ The following findings from the audit of commit [`ccf36a1`](https://github.com/t
 | [`part2-git-rebase.qmd`](../part2-git-rebase.qmd) | 78, 328 | Add missing `$` prompts to command lines; follow the terminal command style guide when correcting the invocations. |
 | [`part2-git-rebase.qmd`](../part2-git-rebase.qmd) | 1035 | Include the `git reflog` command in the solution. |
 
-Review the surrounding examples when making these changes and confirm that the commands reproduce the intended output. Also review existing HTML entities, literal angle brackets, manual formatting, and incidental blank lines as part of the migration. Remove or mark these notes as resolved when the migration is complete.
+Review the surrounding examples when making these changes and confirm that the commands reproduce the intended output. Also review existing HTML entities, literal angle brackets, manual formatting, and incidental blank lines as part of the migration. The initial migration actions were addressed in Step 10; the output following `git commit` remains intentionally uncoloured, and the two checksum illustrations are now ordinary `text` code blocks. The other actions were implemented as recorded above.
 
 ### Stage 9.8 migration inventory
 
@@ -742,4 +742,19 @@ The review also identified the following additional source issues and candidates
 | `part1-ch07-remotes.qmd` | 465–482 | Correct `$git` to `$ git` and add missing prompts. |
 | `part2-git-rebase.qmd` | 328–335 | Correct the missing prompt and repeated `--oneline` option using the terminal command style guide. |
 
-These are migration notes, not changes to the tutorial's examples. Recheck the relevant source and rendered output in Step 10.
+### Step 10 migration outcome
+
+The source migration is complete at commit [`b3e665d`](https://github.com/thomas-rasmussen/git-tutorial/commit/b3e665db25b888a26563fcdfcaa7af09b02e9810). The final audit of all 19 `.qmd` files found:
+
+| Representation | Blocks |
+| --- | ---: |
+| Fenced terminal blocks | 352 |
+| Manually formatted terminal blocks | 32 |
+| Former terminal blocks reclassified as ordinary text code blocks | 2 |
+| Original blocks addressed | 386 |
+
+The original Stage 9.8 inventory counted 385 blocks because it missed an opening tag with unusual whitespace in the configuration appendix. The revised total includes this block. Of the 384 blocks that remain terminal illustrations, 352 (91.7%) use the fenced representation. The 32 raw HTML blocks are justified directory, graph, or reference-decoration exceptions; all their span classes are current semantic classes defined in `styles.css`. The final audit found no obsolete terminal span classes or inline styling in these raw terminal blocks. The GitHub and workflows chapters required no additional manual exceptions.
+
+The source corrections identified above have been addressed, with one deliberate deferral: the old remotes draft still contains an incomplete `git show origin/main` transcript and graph segments without recorded colours. These remain uncoloured where their context is insufficient; resolve them during the chapter's substantive review rather than inventing a commit ID or colour assignment. Other incomplete examples in that draft remain outside this formatting migration.
+
+The regression suite remains unchanged at 173 tests. The intermediate Windows/Quarto visual review was successful; the final complete book render and visual review remain to be performed before moving on. Text editor and directory-structure illustrations, the legacy diff schematic, and the final colour palette remain separate development steps. The historical inventories above record the pre-migration snapshots and are not outstanding work lists.
