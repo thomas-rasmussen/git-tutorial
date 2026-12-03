@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="Electron" version="26.0.16" compressed="false" type="device">
+  <diagram id="ch04-01" name="01">
+    <mxGraphModel dx="1100" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="464" pageHeight="504" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="file1" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="2" y="2" width="460" height="234" as="geometry" />
+        </mxCell>
+        <mxCell id="file1-title" value="File section 1" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontFamily=Arial;fontSize=18;fontColor=#1E293B;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="22" y="10" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="file1-header" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="22" y="44" width="420" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="file1-header-title" value="File header, metadata and markers" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#1E293B;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="48" width="404" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="file1-header-detail" value="diff --git, index, ---, +++" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontFamily=Consolas;fontSize=14;fontColor=#475569;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="70" width="404" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="file1-first" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="22" y="102" width="420" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="file1-first-title" value="Hunk 1" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#1E293B;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="106" width="404" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="file1-first-detail" value="@@ ... @@ followed by diff lines" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontFamily=Consolas;fontSize=14;fontColor=#475569;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="128" width="404" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="file1-omitted" value="…" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontFamily=Arial;fontSize=18;fontColor=#64748B;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="22" y="152" width="420" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="file1-last" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="22" y="172" width="420" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="file1-last-title" value="Last hunk" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#1E293B;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="176" width="404" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="file1-last-detail" value="@@ ... @@ followed by diff lines" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontFamily=Consolas;fontSize=14;fontColor=#475569;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="198" width="404" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="omitted-files" value="…" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontFamily=Arial;fontSize=20;fontColor=#64748B;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="2" y="238" width="460" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="fileN" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="2" y="268" width="460" height="234" as="geometry" />
+        </mxCell>
+        <mxCell id="fileN-title" value="Last file section" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontFamily=Arial;fontSize=18;fontColor=#1E293B;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="22" y="276" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="fileN-header" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="22" y="310" width="420" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="fileN-header-title" value="File header, metadata and markers" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#1E293B;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="314" width="404" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="fileN-header-detail" value="diff --git, index, ---, +++" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontFamily=Consolas;fontSize=14;fontColor=#475569;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="336" width="404" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="fileN-first" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="22" y="368" width="420" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="fileN-first-title" value="Hunk 1" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#1E293B;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="372" width="404" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="fileN-first-detail" value="@@ ... @@ followed by diff lines" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontFamily=Consolas;fontSize=14;fontColor=#475569;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="394" width="404" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="fileN-omitted" value="…" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontFamily=Arial;fontSize=18;fontColor=#64748B;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="22" y="418" width="420" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="fileN-last" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="22" y="438" width="420" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="fileN-last-title" value="Last hunk" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#1E293B;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="442" width="404" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="fileN-last-detail" value="@@ ... @@ followed by diff lines" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontFamily=Consolas;fontSize=14;fontColor=#475569;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="464" width="404" height="19" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
