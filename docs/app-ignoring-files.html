@@ -407,13 +407,12 @@ ul.task-list li input[type="checkbox"] {
 <p>Imagine you are a researcher who has to clean and analyse a large dataset using the R programming language.</p>
 <p><b>1. Set up the project directory structure.</b></p>
 <p>First, prepare the directory structure for the project. A diagram depicting the structure is shown below. For each file shown in the diagram, create an empty file with the specified name.</p>
-<pre class="dir-structure"><code>~/ex01-ignoring-files/
+<pre class="directory-structure">~/ex01-ignoring-files/
 ├── README.txt
 ├── data/
 │   └── large-dataset.rds
 ├── output/
-└── scripts/
-</code></pre>
+└── scripts/</pre>
 <div class="callout callout-style-default callout-note no-icon callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -430,8 +429,7 @@ ul.task-list li input[type="checkbox"] {
 <pre class="terminal">$ mkdir ~/ex01-ignoring-files
 $ cd ex01-ignoring-files
 $ mkdir data output scripts
-$ touch README.txt data/large-dataset.rds
-</pre>
+$ touch README.txt data/large-dataset.rds</pre>
 </div>
 </div>
 </div>
@@ -455,19 +453,18 @@ $ touch README.txt data/large-dataset.rds
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>You can create the <code>.gitignore</code> file shown below with the following commands:</p>
-<pre class="terminal"><span class="col-user-id">user-id@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/ex01-ignoring-files</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">user-id@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/ex01-ignoring-files</span>
 $ echo "data/large-dataset.rds" &gt;&gt; .gitignore
 $ echo "output/*.pdf" &gt;&gt; .gitignore
 $ cat .gitignore
 data/large-dataset.rds
-output/*.pdf
-</pre>
-<div class="notepad-file">
-<div class="notepad-header">.gitignore</div>
-<div class="notepad-body">
+output/*.pdf</pre>
+<div class="text-editor">
+  <div class="text-editor-header">.gitignore</div>
+  <div class="text-editor-body">
 <pre>data/large-dataset.rds
 output/*.pdf</pre>
-</div>
+  </div>
 </div>
 </div>
 </div>
@@ -493,15 +490,14 @@ On branch main
 No commits yet
 
 Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-<span class="col-status-untracked">        .gitignore</span>
-<span class="col-status-untracked">        README.txt</span>
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+        <span class="fmt-git-status-untracked">.gitignore</span>
+        <span class="fmt-git-status-untracked">README.txt</span>
 
 nothing added to commit but untracked files present (use "git add" to track)
 
 $ git add .
-$ git commit -m"Initial commit"
-</file></pre>
+$ git commit -m "Initial commit"</pre>
 <p>The files <code>.gitignore</code> and <code>README.txt</code> show up as untracked. The dataset <code>data/large-dataset.rds</code> does not show up because its path matches a pattern in <code>.gitignore</code>. Note that the empty directories <code>output/</code> and <code>scripts/</code> do not appear in the <code>git status</code> output, because Git does not track empty directories. Notice that <code>.gitignore</code> itself appears as an untracked file, even though its patterns are already being applied by Git.</p>
 </div>
 </div>
@@ -532,16 +528,15 @@ $ touch data/clean-data.rds output/analyses.pdf
 $ git status -u
 On branch main
 Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-<span class="col-status-untracked">        data/clean-data.rds</span>
-<span class="col-status-untracked">        scripts/analyses.R</span>
-<span class="col-status-untracked">        scripts/clean-data.R</span>
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+        <span class="fmt-git-status-untracked">data/clean-data.rds</span>
+        <span class="fmt-git-status-untracked">scripts/analyses.R</span>
+        <span class="fmt-git-status-untracked">scripts/clean-data.R</span>
 
 nothing added to commit but untracked files present (use "git add" to track)
 
 $ git add .
-$ git commit -m"Clean data and run analyses"
-</file></pre>
+$ git commit -m "Clean data and run analyses"</pre>
 <p>The files <code>data/clean-data.rds</code>, <code>scripts/analyses.R</code>, and <code>scripts/clean-data.R</code> appear as untracked files, but <code>output/analyses.pdf</code> does not, because the name matches a pattern in <code>.gitignore</code>.</p>
 </div>
 </div>
@@ -574,13 +569,12 @@ $ git add .
 $ git status
 On branch main
 Changes to be committed:
-  (use "git restore --staged <file>..." to unstage)
-<span class="col-status-modified">        modified:   .gitignore</span>
-<span class="col-status-modified">        deleted:    data/clean-data.rds</span>
+  (use "git restore --staged &lt;file&gt;..." to unstage)
+        <span class="fmt-git-status-staged">modified:   .gitignore</span>
+        <span class="fmt-git-status-staged">deleted:    data/clean-data.rds</span>
 
 
-$ git commit -m"Stop tracking clean-data.rds"
-</file></pre>
+$ git commit -m "Stop tracking clean-data.rds"</pre>
 <p>Notice that <code>data/clean-data.rds</code> is shown as deleted, even though the file still exists in the working tree. This is because Git is preparing to record the file’s removal in the next commit, rather than deleting it from your computer.</p>
 <p>Notice that <code>data/*.rds</code> also matches <code>data/large-dataset.rds</code>, so the earlier pattern is now redundant.</p>
 </div>

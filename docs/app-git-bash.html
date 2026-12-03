@@ -330,9 +330,8 @@ ul.task-list li input[type="checkbox"] {
 
 <p>Git Bash is a Bash emulation that allows you to use Git from the command line. It is part of <a href="https://gitforwindows.org/" target="_blank">Git for Windows</a>, which is a set of tools for Windows users, including a Bash emulator and a Git installation, among other things. Git Bash allows Windows users to run <code>git</code> commands in the same way as they would in Linux and Unix environments. Besides the full set of Git core commands, Git Bash is also packaged with additional basic Bash shell commands that can be useful.</p>
 <p>When you run Git Bash, a terminal window will open that looks something like this:</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
-$
-</pre>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
+$</pre>
 <p>Let’s break down what we see in the terminal:</p>
 <ul>
 <li><p><code>username@computer-id</code>: an ID based on the name of the logged-in user and the name of the device running Git Bash.</p></li>
@@ -367,12 +366,11 @@ $
 <section id="prompts-and-outputs" class="level3">
 <h3 class="anchored" data-anchor-id="prompts-and-outputs">Prompts and outputs</h3>
 <p>Imagine we have the following session in the terminal:</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
 $ echo hello
 hello
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
-$
-</pre>
+<span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
+$</pre>
 <p>The <em>prompt</em> is <code>username@computer-id MINGW64 ~ $</code>. The prompt indicates that the shell is ready to accept a new command. The command entered was <code>echo hello</code>, and the <em>output</em> is <code>hello</code>.</p>
 <p>After typing the command <code>echo hello</code> and pressing <kbd title="Enter" aria-hidden="true">Enter</kbd><span class="visually-hidden">Enter</span>, the shell reads the command, interprets it, executes it (or invokes another program to do so), prints any output, and then displays a new prompt, indicating that it is ready for another command.</p>
 <p>When illustrating sessions in the Git Bash terminal in this tutorial, we will often omit the <code>username@computer-id MINGW64 ~</code> part of the prompt when it is not relevant. We only show the <code>$</code> to avoid cluttering the terminal with the repeated long prompt.</p>
@@ -430,9 +428,8 @@ $
 <section id="comments" class="level3">
 <h3 class="anchored" data-anchor-id="comments">Comments</h3>
 <p>Lines starting with <code>#</code> are comments and will not be executed by the shell.</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
-$ # This is a comment that is not executed by the shell
-</pre>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
+$ # This is a comment that is not executed by the shell</pre>
 </section>
 <section id="the-current-working-directory-and-paths" class="level3">
 <h3 class="anchored" data-anchor-id="the-current-working-directory-and-paths">The current working directory and paths</h3>
@@ -454,51 +451,47 @@ $ # This is a comment that is not executed by the shell
 <section id="show-and-change-the-current-working-directory" class="level3">
 <h3 class="anchored" data-anchor-id="show-and-change-the-current-working-directory">Show and change the current working directory</h3>
 <p>You can use the <code>pwd</code> command to print the path of the current working directory, as illustrated below:</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
 $ pwd
-/c/Users/username
-</pre>
+/c/Users/username</pre>
 <p>To change the current working directory, use the <code>cd</code> command. If no path is provided, <code>cd</code> changes the current working directory to the user’s home directory:</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
 $ # Use absolute path to change working directory
 $ cd /c/test/some-folder
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">/c/test/some-folder</span>
+<span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">/c/test/some-folder</span>
 $ # Use `cd` to change the working directory back to the home directory
 $ cd
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+<span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
 $ # Use relative path to change working directory to an existing subdirectory of the home directory
 $ cd subdir
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/subdir</span>
-$
-</pre>
+<span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/subdir</span>
+$</pre>
 <p>Git for Windows also integrates Git Bash with File Explorer. Instead of opening a terminal window and using <code>cd</code> to change the working directory, you can also navigate to the directory using File Explorer, right-click the directory (<kbd title="Shift+right-click" aria-hidden="true">Shift+right-click</kbd><span class="visually-hidden">Shift+right-click</span> on Windows 11), and select “Open Git Bash here”. This opens a terminal window with that directory as the current working directory.</p>
 </section>
 <section id="list-files-and-directories" class="level3">
 <h3 class="anchored" data-anchor-id="list-files-and-directories">List files and directories</h3>
 <p>To list files and directories in a directory, use the <code>ls</code> command. If you do not specify a path, <code>ls</code> lists the files and directories in the current working directory:</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
 $ # If we have two files, `file1.txt` and `file2.txt`, and a subdirectory
 $ # named `sub-dir` in the current working directory, running `ls` would
 $ # produce the following output:
 $ ls
-file1.txt  file2.txt  <span class="col-dir">sub-dir</span>/
-</pre>
+file1.txt  file2.txt  <span class="fmt-bash-ls-directory">sub-dir</span>/</pre>
 </section>
 <section id="create-a-directory" class="level3">
 <h3 class="anchored" data-anchor-id="create-a-directory">Create a directory</h3>
 <p>You can create a new directory using the <code>mkdir</code> command:</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
 $ # Create a directory named `new-dir` in the current working directory using a relative path
 $ mkdir new-dir
 $ # Create a subdirectory named `sub-dir` in `new-dir` using an absolute path
-$ mkdir /c/Users/username/new-dir/sub-dir
-</pre>
+$ mkdir /c/Users/username/new-dir/sub-dir</pre>
 <p>If you attempt to create a directory that already exists, you will receive an error, and the existing directory will remain unchanged.</p>
 </section>
 <section id="create-an-empty-file" class="level3">
 <h3 class="anchored" data-anchor-id="create-an-empty-file">Create an empty file</h3>
 <p>The <code>touch</code> command can be used to create an empty file:</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
 $ # Create a subdirectory in the current working directory and use `ls` to show that it is empty
 $ mkdir new-dir
 $ ls ~/new-dir
@@ -506,24 +499,22 @@ $ ls ~/new-dir
 $ # Use the `touch` command to create an empty file in the `new-dir` directory
 $ touch ~/new-dir/file.txt
 $ ls ~/new-dir
-file.txt
-</pre>
+file.txt</pre>
 </section>
 <section id="append-to-or-overwrite-a-file" class="level3">
 <h3 class="anchored" data-anchor-id="append-to-or-overwrite-a-file">Append to or overwrite a file</h3>
 <p>To append a line of text to a file, you can use the <code>echo</code> command together with the <code>&gt;&gt;</code> redirection operator, as shown below:</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
 $ # Create an empty file, then append a string as a new line to the file
 $ touch file.txt
-$ echo "New line" &gt;&gt; file.txt
-</pre>
+$ echo "New line" &gt;&gt; file.txt</pre>
 <p>If you append a string of text to a file that does not exist, the file will be created and the string will be the first and only line of the file. So, in the above example, we do not actually need to use the <code>touch</code> command first.</p>
 <p>If you want to overwrite the contents of a file, use the <code>&gt;</code> redirection operator instead of <code>&gt;&gt;</code>.</p>
 </section>
 <section id="print-the-contents-of-a-file" class="level3">
 <h3 class="anchored" data-anchor-id="print-the-contents-of-a-file">Print the contents of a file</h3>
 <p>In the previous sections, we showed how to create files and modify their contents, but we did not inspect the contents of the files during the examples. You can print the contents of a file in the terminal using the <code>cat</code> command:</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
 $ # Create file with two lines
 $ echo "First line" &gt;&gt; file.txt
 $ echo "Second line" &gt;&gt; file.txt
@@ -534,17 +525,16 @@ Second line
 $ # Overwrite the contents of the file and print them again
 $ echo "New content" &gt; file.txt
 $ cat file.txt
-New content
-</pre>
+New content</pre>
 </section>
 <section id="move-or-rename-a-file" class="level3">
 <h3 class="anchored" data-anchor-id="move-or-rename-a-file">Move or rename a file</h3>
 <p>Moving and renaming files are both performed with the <code>mv</code> command in Bash. The basic syntax of the command is <code>mv source destination</code>, where <code>source</code> is the file or directory to move or rename, and <code>destination</code> is the destination to which <code>source</code> should be moved, or the new name to assign to it. How, then, does <code>mv</code> know whether we want to rename or move a file or directory? <code>mv</code> checks whether <code>destination</code> is an existing directory. If it is, then <code>source</code> is moved to <code>destination</code>. If it is not, then <code>source</code> is renamed to <code>destination</code>. Let’s illustrate this with some examples:</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
 $ # Create subdirectory, `cd` into it, and create a file named `file1.txt`
 $ mkdir mv-test
 $ cd mv-test
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">mv-test</span>
+<span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">mv-test</span>
 $ touch file1.txt
 $ # Rename `file1.txt` to `file2.txt`. Since `file2.txt` is not an existing
 $ # directory, `mv` will rename `file1.txt` to `file2.txt`
@@ -560,19 +550,17 @@ $ # directory.
 $ mkdir subdir
 $ mv file2.txt subdir
 $ ls subdir
-file2.txt
-</pre>
+file2.txt</pre>
 </section>
 <section id="delete-a-file-or-directory" class="level3">
 <h3 class="anchored" data-anchor-id="delete-a-file-or-directory">Delete a file or directory</h3>
 <p>The previous commands have left several files and directories in the home directory. The <code>rm</code> command can be used to delete files and directories. By default, <code>rm</code> does not delete directories, but you can do so by using the <code>-r</code> option, which allows <code>rm</code> to delete directories and their contents recursively. The <code>-f</code> option forces deletion without prompting for confirmation and suppresses errors for nonexistent files and directories. The two options can be used together, as demonstrated in the following example:</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
 $ # Create subdirectory named `rm-test` with a file named `file1.txt`
 $ mkdir rm-test
 $ touch rm-test/file1.txt
 $ # Delete the `rm-test` directory and its contents
-$ rm -r -f rm-test
-</pre>
+$ rm -rf rm-test</pre>
 <p><strong>Warning:</strong> Be careful when using <code>rm</code>, especially with the <code>-r</code> and <code>-f</code> options. Deleted files and directories are not moved to the Recycle Bin and generally cannot be recovered.</p>
 <p>Note that using the <code>-f</code> option is optional. Using the <code>-r</code> option alone is usually sufficient to delete directories and their contents.</p>
 </section>
@@ -612,13 +600,12 @@ $ rm -r -f rm-test
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>You can change the current working directory using the <code>cd</code> command. If you have just opened your terminal window, the current working directory is typically already set to your home directory, represented by the character <code>~</code>.</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">/your/current/working/directory</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">/your/current/working/directory</span>
 $ # If no path is specified, cd sets the current working directory to
 $ # the home directory.
 $ cd
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
-$
-</pre>
+<span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
+$</pre>
 </div>
 </div>
 </div>
@@ -653,10 +640,9 @@ $
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>You can use the <code>pwd</code> command to print the full path of the current working directory to the terminal:</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
 $ pwd
-/c/Users/username
-</pre>
+/c/Users/username</pre>
 <p>The form of the path shown above assumes you are using Windows.</p>
 </div>
 </div>
@@ -692,14 +678,13 @@ $ pwd
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>You can use the <code>mkdir</code> command to create a directory:</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
 $ # Create a directory in the current working directory using a relative path.
 $ # This is equivalent to using the absolute path /c/Users/username/ex01-git-bash
 $ mkdir ex01-git-bash
 $ cd ex01-git-bash
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/ex01-git-bash</span>
-$
-</pre>
+<span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/ex01-git-bash</span>
+$</pre>
 </div>
 </div>
 </div>
@@ -734,15 +719,14 @@ $
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>You can create files using <code>touch</code> and list them using <code>ls</code>:</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/ex01-git-bash</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/ex01-git-bash</span>
 $ # You can create a file in the current working directory by simply writing
 $ # the name of the file (relative path).
 $ touch file1.txt
 $ touch file2.txt
 $ # Using `ls` with no path lists files and directories in the current working directory.
 $ ls
-file1.txt file2.txt
-</pre>
+file1.txt file2.txt</pre>
 </div>
 </div>
 </div>
@@ -777,7 +761,7 @@ file1.txt file2.txt
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>You can add a line to a file using <code>echo</code> together with the <code>&gt;&gt;</code> redirection operator, and you can print the contents of the file using the <code>cat</code> command:</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/ex01-git-bash</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/ex01-git-bash</span>
 $ # Print the contents of the empty files `file1.txt` and `file2.txt` before
 $ # adding lines to them
 $ cat file1.txt
@@ -791,8 +775,7 @@ $ # Print the contents again to check that the lines have been added
 $ cat file1.txt
 This is file1.txt
 $ cat file2.txt
-This is file2.txt
-</pre>
+This is file2.txt</pre>
 </div>
 </div>
 </div>
@@ -843,7 +826,7 @@ This is file2.txt
 <div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The <code>mv</code> command can be used to both rename and move files. The option that you need to use with the <code>ls</code> command is <code>-R</code>, which will list subdirectories recursively.</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/ex01-git-bash</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/ex01-git-bash</span>
 $ # Rename `file1.txt` to `file1-new.txt`. The command below will rename,
 $ # not move the file, since `file1-new.txt` is not an existing directory.
 $ mv file1.txt file1-new.txt
@@ -856,11 +839,10 @@ $ # Recursively list all files and directories in the current
 $ # working directory using the `-R` option
 $ ls -R
 .:
-file1-new.txt <span class="col-dir">subdir</span>/
+file1-new.txt <span class="fmt-bash-ls-directory">subdir</span>/
 
 ./subdir:
-file2.txt
-</pre>
+file2.txt</pre>
 <p>We will address the character <code>.</code> in the output in the next exercise. Like <code>~</code>, <code>.</code> has a special meaning when used in a path: it represents the path to the current working directory.</p>
 </div>
 </div>
@@ -912,17 +894,16 @@ file2.txt
 <div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The <code>rm</code> command can be used to delete files and directories. Since we want to delete a directory and its contents, we need to use the <code>-r</code> option. Furthermore, we use the <code>-f</code> option to suppress confirmation prompts:</p>
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/ex01-git-bash</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/ex01-git-bash</span>
 $ # `cd` back to the home directory
 $ cd
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+<span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
 $ # Recursively delete the `ex01-git-bash` directory and its contents without prompting for confirmation
-$ rm -r -f ex01-git-bash
+$ rm -rf ex01-git-bash
 $ # Use the `ls` command to check that the directory has been deleted.
 $ # Output not shown here, since your home directory contains a long list
 $ # of files and directories that differs for each user.
-$ ls
-</pre>
+$ ls</pre>
 </div>
 </div>
 </div>
@@ -965,14 +946,13 @@ $ ls
 <div id="callout-18" class="callout-18-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ cd
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+<span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
 $ # Use `pwd` to find the absolute path of your home directory
 $ pwd
 /c/Users/username
 $ # Use an absolute path to create a directory named `ex02-git-bash` in your
 $ # home directory
-$ mkdir /c/Users/username/ex02-git-bash
-</pre>
+$ mkdir /c/Users/username/ex02-git-bash</pre>
 </div>
 </div>
 </div>
@@ -1005,7 +985,7 @@ $ mkdir /c/Users/username/ex02-git-bash
 </div>
 <div id="callout-20" class="callout-20-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
 $ # This can be done in different ways, some more convenient than others:
 $ # 1. Using an absolute path:
 $ mkdir /c/Users/username/ex02-git-bash/subdir
@@ -1014,8 +994,7 @@ $ mkdir ex02-git-bash/subdir
 $ # 3. Using the special character `~`:
 $ mkdir ~/ex02-git-bash/subdir
 $ # 4. Using the path component `.`:
-$ mkdir ./ex02-git-bash/subdir
-</pre>
+$ mkdir ./ex02-git-bash/subdir</pre>
 <p>Note that the paths specified in the last three solutions all refer to the same absolute path as the first solution:</p>
 <ol start="2" type="1">
 <li><p>This is a relative path from the current working directory <code>/c/Users/username</code>, so the relative path <code>ex02-git-bash/subdir</code> resolves to <code>/c/Users/username/ex02-git-bash/subdir</code>.</p></li>
@@ -1055,13 +1034,12 @@ $ mkdir ./ex02-git-bash/subdir
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ # `cd` to the `subdir` directory
 $ cd ex02-git-bash/subdir
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/ex02-git-bash/subdir</span>
+<span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/ex02-git-bash/subdir</span>
 $ # Create `file1.txt` in the parent directory `ex02-git-bash`
 $ # Approach using the path component `..`:
 $ touch ../file1.txt
 $ # Approach using the special character `~`:
-$ touch ~/ex02-git-bash/file1.txt
-</pre>
+$ touch ~/ex02-git-bash/file1.txt</pre>
 </div>
 </div>
 </div>
@@ -1086,8 +1064,7 @@ $ # 2. Using the `~` special character:
 $ cd ~
 $ # Delete the `ex02-git-bash` directory. We need to use the `-r` option
 $ # since we want to delete a directory and its contents.
-$ rm -r ex02-git-bash
-</pre>
+$ rm -r ex02-git-bash</pre>
 </div>
 </div>
 </div>
@@ -1140,9 +1117,8 @@ $ rm -r ex02-git-bash
 </div>
 <div id="callout-26" class="callout-26-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal"><span># Use the `-p` option to create non-existent parent directories</span>
-$ mkdir -p ~/dir1/dir2/dir3/dir4
-</pre>
+<pre class="terminal">$ # Use the `-p` option to create non-existent parent directories
+$ mkdir -p ~/dir1/dir2/dir3/dir4</pre>
 </div>
 </div>
 </div>
@@ -1175,20 +1151,18 @@ $ mkdir -p ~/dir1/dir2/dir3/dir4
 </div>
 <div id="callout-28" class="callout-28-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal"><span># Use the `-R` option to list subdirectories recursively</span>
+<pre class="terminal">$ # Use the `-R` option to list subdirectories recursively
 $ ls -R ~/dir1
 /c/Users/username/dir1:
-<span class="col-dir">dir2</span>/
+<span class="fmt-bash-ls-directory">dir2</span>/
 
 /c/Users/username/dir1/dir2:
-<span class="col-dir">dir3</span>/
+<span class="fmt-bash-ls-directory">dir3</span>/
 
 /c/Users/username/dir1/dir2/dir3:
-<span class="col-dir">dir4</span>/
+<span class="fmt-bash-ls-directory">dir4</span>/
 
-/c/Users/username/dir1/dir2/dir3/dir4:
-
-</pre>
+/c/Users/username/dir1/dir2/dir3/dir4:</pre>
 </div>
 </div>
 </div>
@@ -1205,8 +1179,7 @@ $ ls -R ~/dir1
 </div>
 <div id="callout-29" class="callout-29-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal">$ rm -r ~/dir1
-</pre>
+<pre class="terminal">$ rm -r ~/dir1</pre>
 </div>
 </div>
 </div>
@@ -1230,8 +1203,7 @@ $ ls -R ~/dir1
 <div id="callout-30" class="callout-30-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ # We can create multiple files at the same time with one `touch` command:
-$ touch ~/file1.txt ~/file2.txt
-</pre>
+$ touch ~/file1.txt ~/file2.txt</pre>
 </div>
 </div>
 </div>
@@ -1249,8 +1221,7 @@ $ touch ~/file1.txt ~/file2.txt
 <div id="callout-31" class="callout-31-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ ls ~/file*
-/c/Users/username/file1.txt  /c/Users/username/file2.txt
-</pre>
+/c/Users/username/file1.txt  /c/Users/username/file2.txt</pre>
 </div>
 </div>
 </div>
@@ -1268,8 +1239,7 @@ $ touch ~/file1.txt ~/file2.txt
 <div id="callout-32" class="callout-32-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ # We can delete multiple files at the same time with one `rm` command:
-$ rm ~/file1.txt ~/file2.txt
-</pre>
+$ rm ~/file1.txt ~/file2.txt</pre>
 </div>
 </div>
 </div>
@@ -1291,8 +1261,7 @@ $ rm ~/file1.txt ~/file2.txt
 <div id="callout-33" class="callout-33-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ mkdir ~/ex05-git-bash
-$ cd ~/ex05-git-bash
-</pre>
+$ cd ~/ex05-git-bash</pre>
 </div>
 </div>
 </div>
@@ -1309,10 +1278,9 @@ $ cd ~/ex05-git-bash
 </div>
 <div id="callout-34" class="callout-34-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/ex05-git-bash</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/ex05-git-bash</span>
 $ touch .gitignore
-$ mkdir .git
-</pre>
+$ mkdir .git</pre>
 </div>
 </div>
 </div>
@@ -1382,11 +1350,10 @@ $ mkdir .git
 </div>
 <div id="callout-38" class="callout-38-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal"><span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/ex05-git-bash</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/ex05-git-bash</span>
 $ ls -1A
-.git/
-.gitignore
-</pre>
+<span class="fmt-bash-ls-directory">.git</span>/
+.gitignore</pre>
 <p>When learning about Git, you will see that the Git object database is located in a <code>.git</code> directory. You will also see that <code>.gitignore</code> files can be used to tell Git which files to ignore. Understanding how <code>ls</code> handles these files therefore helps explain why they do not appear when using <code>ls</code> with no options, and how to include them in the <code>ls</code> output.</p>
 </div>
 </div>

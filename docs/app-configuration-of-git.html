@@ -324,15 +324,15 @@ ul.task-list li input[type="checkbox"] {
 <section id="git-configuration-file-structure" class="level2" data-number="B.1">
 <h2 data-number="B.1" class="anchored" data-anchor-id="git-configuration-file-structure"><span class="header-section-number">B.1</span> Git configuration file structure</h2>
 <p>Git stores configuration settings in plain-text files, such as <code>~/.gitconfig</code>. A simple Git configuration file might look like this:</p>
-<div class="notepad-file">
-<div class="notepad-header">.gitconfig</div>
-<div class="notepad-body">
-[user]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;name = Your Name<br>
-&nbsp;&nbsp;&nbsp;&nbsp;email = your@email.com<br>
-[core]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;editor = notepad<br>
-</div>
+<div class="text-editor">
+  <div class="text-editor-header">.gitconfig</div>
+  <div class="text-editor-body">
+<pre>[user]
+    name = Your Name
+    email = your@email.com
+[core]
+    editor = notepad</pre>
+  </div>
 </div>
 <p>The file contains <em>configuration settings</em> expressed as key-value pairs and grouped into sections identified by names in square brackets. A configuration setting is identified by its section name and key. For example, the <code>name</code> key in the <code>[user]</code> section is referenced as <code>user.name</code>. A configuration setting such as <code>user.name</code> is also called a <em>configuration variable</em>. The value assigned to this variable, such as <code>Your Name</code>, is called its <em>configuration value</em>.</p>
 </section>
@@ -374,8 +374,7 @@ Git configuration precedence
 core.editor=vim
 user.name=Your name
 user.email=your@email.com
-core.editor=notepad
-</pre>
+core.editor=notepad</pre>
 <p>In Exercise 1, you will learn how to display the source and scope of each setting.</p>
 </section>
 <section id="get-the-value-of-a-configuration-variable" class="level3">
@@ -383,22 +382,19 @@ core.editor=notepad
 <p>Use <code>git config get [&lt;scope&gt;] &lt;name&gt;</code> to retrieve the value of a configuration variable, where <code>[&lt;scope&gt;]</code> is optional. If the target scope is not provided, the command returns the effective value according to configuration precedence.</p>
 <p>To retrieve the configuration value of <code>user.name</code> from the global configuration scope, you could run the following command:</p>
 <pre class="terminal">$ git config get --global user.name
-Your name
-</pre>
+Your name</pre>
 <p>If the requested variable is not defined, the command produces no output and exits with a nonzero status.</p>
 </section>
 <section id="set-the-value-of-a-configuration-variable" class="level3">
 <h3 class="anchored" data-anchor-id="set-the-value-of-a-configuration-variable">Set the value of a configuration variable</h3>
 <p>Use <code>git config set [&lt;scope&gt;] &lt;name&gt; &lt;value&gt;</code> to set a configuration variable to a specified value. If no scope is specified, Git attempts to write the setting to the local repository configuration file. If the current working directory is not inside a Git repository, the command fails unless another target configuration file or scope is specified.</p>
 <p>For example, to set <code>user.email</code> to <code>some@email.com</code> in the global configuration file, run:</p>
-<pre class="terminal">$ git config set --global user.email some@email.com
-</pre>
+<pre class="terminal">$ git config set --global user.email some@email.com</pre>
 </section>
 <section id="unset-the-value-of-a-configuration-variable" class="level3">
 <h3 class="anchored" data-anchor-id="unset-the-value-of-a-configuration-variable">Unset the value of a configuration variable</h3>
 <p>Use <code>git config unset [&lt;scope&gt;] &lt;name&gt;</code> to remove a configuration setting. For example, to remove the value of <code>core.editor</code> in the global configuration file, run:</p>
-<pre class="terminal">$ git config unset --global core.editor
-</pre>
+<pre class="terminal">$ git config unset --global core.editor</pre>
 <p>Removing a setting does not necessarily remove its effective value if it is also defined in another scope.</p>
 </section>
 <section id="edit-a-configuration-file" class="level3">
@@ -413,31 +409,27 @@ Your name
 <h3 class="anchored" data-anchor-id="core.editor"><code>core.editor</code></h3>
 <p>The <code>core.editor</code> setting specifies what text editor Git uses for operations that require editing text, such as writing commit messages. Git for Windows includes Vim, which is commonly used as the default text editor.</p>
 <p>If you are not familiar with Vim, you can configure Git to use Windows Notepad with the following command:</p>
-<pre class="terminal">$ git config set --global core.editor notepad
-</pre>
+<pre class="terminal">$ git config set --global core.editor notepad</pre>
 <p>Git can normally locate the Notepad executable by its command name. Alternatively, you can specify the full path to the Notepad executable explicitly. For example:</p>
-<pre class="terminal">$ git config set --global core.editor "C:/Windows/System32/notepad.exe"
-</pre>
+<pre class="terminal">$ git config set --global core.editor "C:/Windows/System32/notepad.exe"</pre>
 </section>
 <section id="commit.template" class="level3">
 <h3 class="anchored" data-anchor-id="commit.template"><code>commit.template</code></h3>
 <p>The <code>commit.template</code> setting specifies a file whose contents Git uses as the initial text when Git opens a text editor for composing a commit message. For example, the following text could be used as a template containing reminders for writing a useful commit message.</p>
-<div class="notepad-file">
-<div class="notepad-header">.git-commit-template</div>
-<div class="notepad-body">
+<div class="text-editor">
+  <div class="text-editor-header">.git-commit-template</div>
+  <div class="text-editor-body">
 <pre># Subject: Brief summary in imperative mood (max. 50 characters)
 # Capitalize the first word; do not end with a period
 # This line is 50 characters######################
 # Body: Explain what changed and why, not how
 # Separate from subject with a blank line; wrap at 72 characters
-# This line is 72 characters############################################
-</pre>
-</div>
+# This line is 72 characters############################################</pre>
+  </div>
 </div>
 <p>By default, Git removes lines starting with <code>#</code> before saving the commit message. The template provides guidance, but you must write the commit message yourself.</p>
 <p>To use this file as a template for commit messages, save it as <code>~/.git-commit-template</code> and configure Git using the following command:</p>
-<pre class="terminal">$ git config set --global commit.template ~/.git-commit-template
-</pre>
+<pre class="terminal">$ git config set --global commit.template ~/.git-commit-template</pre>
 </section>
 <section id="user.name-and-user.email" class="level3">
 <h3 class="anchored" data-anchor-id="user.name-and-user.email"><code>user.name</code> and <code>user.email</code></h3>
@@ -447,16 +439,13 @@ Your name
 <section id="aliases" class="level2" data-number="B.5">
 <h2 data-number="B.5" class="anchored" data-anchor-id="aliases"><span class="header-section-number">B.5</span> Aliases</h2>
 <p>Git aliases let you define shortcuts for Git commands. Aliases are particularly useful for commands that are frequently used but difficult to remember or tedious to type. As a contrived example, consider the <code>git status</code> command. You will probably use this command frequently. Git does not automatically recognize abbreviated subcommand names, but you could set up an alias allowing you to type <code>git st</code> instead of <code>git status</code>.</p>
-<pre class="terminal">$ git config set --global alias.st status
-</pre>
+<pre class="terminal">$ git config set --global alias.st status</pre>
 <p>As seen above, aliases are settings in configuration files in the <code>alias</code> section. The value specifies the Git command and any additional arguments to use. If the alias value contains spaces, enclose the value in quotes. Choose a descriptive alias name that does not conflict with an existing Git subcommand.</p>
 <p>A more practical example is the <code>git log</code> command. Unlike graphical Git clients, Git’s command-line interface does not display the commit history as a graph by default. However, <code>git log --graph</code> can display a text-based representation of the history. For example, the following command displays a compact, text-based graph of the commit history:</p>
-<pre class="terminal">$ git log --graph --oneline --all
-</pre>
+<pre class="terminal">$ git log --oneline --all --graph</pre>
 <p>As mentioned above, <code>--graph</code> displays a text-based representation of the history, <code>--oneline</code> condenses information about each commit to one line, and <code>--all</code> tells Git to consider all references, including branches, when displaying the history. Because the command combines several flags, it is a useful candidate for an alias:</p>
-<pre class="terminal">$ git config set --global alias.graph "log --graph --oneline --all"
-</pre>
-<p>You can now run <code>git graph</code> to execute <code>git log --graph --oneline --all</code>.</p>
+<pre class="terminal">$ git config set --global alias.graph "log --oneline --all --graph"</pre>
+<p>You can now run <code>git graph</code> to execute <code>git log --oneline --all --graph</code>.</p>
 </section>
 <section id="exercises" class="level2" data-number="B.6">
 <h2 data-number="B.6" class="anchored" data-anchor-id="exercises"><span class="header-section-number">B.6</span> Exercises</h2>
@@ -495,8 +484,7 @@ Your name
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ git config set --global core.editor notepad
 $ git config set --global user.email your@email.com
-$ git config set --global user.name "Your Name"
-</pre>
+$ git config set --global user.name "Your Name"</pre>
 </div>
 </div>
 </div>
@@ -517,8 +505,7 @@ $ git config set --global user.name "Your Name"
 <pre class="terminal">$ mkdir ~/ex01-git-config
 $ cd ~/ex01-git-config
 $ git init
-$ git config set --local user.email another@email.com
-</pre>
+$ git config set --local user.email another@email.com</pre>
 </div>
 </div>
 </div>
@@ -539,8 +526,7 @@ $ git config set --local user.email another@email.com
 <pre class="terminal">$ git config get core.editor
 notepad
 $ git config get user.email
-another@email.com
-</pre>
+another@email.com</pre>
 <p>The effective value of <code>core.editor</code> is <code>notepad</code> because it is defined globally and is not overridden by a local setting. The <code>user.email</code> setting is defined in both the global and local configuration files. The local value, <code>another@email.com</code>, takes precedence and is therefore returned.</p>
 </div>
 </div>
@@ -577,11 +563,10 @@ another@email.com
 <div class="callout-body-container callout-body">
 <p>Your output may differ from the example below, which shows only settings relevant to this exercise.</p>
 <pre class="terminal">$ git config list --show-scope --show-origin
-global  file:C:/Users/<username>/.gitconfig       user.name=Your Name
-global  file:C:/Users/<username>/.gitconfig       user.email=your@email.com
-global  file:C:/Users/<username>/.gitconfig       core.editor=notepad
-local   file:.git/config        user.email=another@email.com
-</username></username></username></pre>
+global  file:C:/Users/&lt;username&gt;/.gitconfig       user.name=Your Name
+global  file:C:/Users/&lt;username&gt;/.gitconfig       user.email=your@email.com
+global  file:C:/Users/&lt;username&gt;/.gitconfig       core.editor=notepad
+local   file:.git/config        user.email=another@email.com</pre>
 </div>
 </div>
 </div>
@@ -599,8 +584,7 @@ local   file:.git/config        user.email=another@email.com
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal">$ git config set --global alias.config-show "config list --show-scope --show-origin"
-</pre>
+<pre class="terminal">$ git config set --global alias.config-show "config list --show-scope --show-origin"</pre>
 </div>
 </div>
 </div>
@@ -618,8 +602,7 @@ local   file:.git/config        user.email=another@email.com
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal">$ git config-show
-</pre>
+<pre class="terminal">$ git config-show</pre>
 </div>
 </div>
 </div>

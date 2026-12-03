@@ -323,27 +323,23 @@ ul.task-list li input[type="checkbox"] {
 <h2 data-number="8.1" class="anchored" data-anchor-id="create-a-github-account-and-install-the-github-cli"><span class="header-section-number">8.1</span> Create a GitHub account and install the GitHub CLI</h2>
 <p>To create repositories or contribute to projects on GitHub, you need a GitHub account. You can create a free account by visiting <a href="https://github.com">https://github.com</a> and signing up.</p>
 <p>To interact with GitHub from the command line, we will use the GitHub CLI. You can install it by running the following command:</p>
-<pre class="terminal">$ winget install --id GitHub.cli
-</pre>
+<pre class="terminal">$ winget install --id GitHub.cli</pre>
 <p>This should work from Git Bash. If not, try running the command in PowerShell. Alternatively, download and install it from <a href="https://cli.github.com/">https://cli.github.com/</a>.</p>
 <p>After installation, restart your terminal so that the <code>gh</code> command becomes available.</p>
 </section>
 <section id="authenticate-with-your-github-account" class="level2" data-number="8.2">
 <h2 data-number="8.2" class="anchored" data-anchor-id="authenticate-with-your-github-account"><span class="header-section-number">8.2</span> Authenticate with your GitHub account</h2>
 <p>Before using the GitHub CLI to create or modify repositories on GitHub, we need to authenticate with our GitHub account. This verifies our identity and allows the CLI to access our account. Git can communicate with GitHub using either HTTPS or SSH, but explaining the differences between these protocols is outside the scope of this tutorial. Here, we will use the GitHub CLI to authenticate with GitHub through a web browser and configure HTTPS as our preferred protocol for Git operations. This also allows the GitHub CLI to provide authentication credentials when pushing changes to GitHub using Git.</p>
-<pre class="terminal">$ gh auth login --git-protocol https --web --clipboard
-</pre>
+<pre class="terminal">$ gh auth login --git-protocol https --web --clipboard</pre>
 <p>Open the URL displayed in the terminal. If you are not logged into your GitHub account already, you will be prompted to do so first. Then you will be asked to enter the one-time code displayed in the terminal (which should already have been copied to the clipboard).</p>
 <p>Once you have completed the authentication process, verify that it succeeded using <code>gh auth status</code>. The output should resemble the following:</p>
 <pre class="terminal">$ gh auth status
-<span class="col-white">github.com</span>
-  <span class="col-green">✓</span> Logged in to github.com account <span class="col-white">your-user-name</span> (keyring)
-  - Active account: <span class="col-white">true</span>
-  - Git operations protocol: <span class="col-white">https</span>
-  - Token: <span class="col-white">gho_************************************</span>
-  - Token scopes: <span class="col-white">'gist', 'read:org', 'repo', 'workflow'</span>
-
-</pre>
+<span class="fmt-gh-value">github.com</span>
+  <span class="fmt-gh-success">✓</span> Logged in to github.com account <span class="fmt-gh-value">your-user-name</span> (keyring)
+  - Active account: <span class="fmt-gh-value">true</span>
+  - Git operations protocol: <span class="fmt-gh-value">https</span>
+  - Token: <span class="fmt-gh-value">gho_************************************</span>
+  - Token scopes: <span class="fmt-gh-value">'gist', 'read:org', 'repo', 'workflow'</span></pre>
 <p>The output may vary depending on your GitHub CLI configuration and the permissions granted to your account. In particular, the token scopes shown in the output indicate which permissions have been granted to the GitHub CLI.</p>
 <p>After authentication, the GitHub CLI normally stores your credentials securely in Windows Credential Manager, so you do not need to authenticate every time you use GitHub. If secure credential storage is unavailable, the GitHub CLI will instead store your credentials in a plain text file.</p>
 <p>The rest of this chapter assumes that you have created a GitHub account and authenticated using the GitHub CLI.</p>
@@ -355,21 +351,19 @@ ul.task-list li input[type="checkbox"] {
 <section id="initialize-a-new-git-repository-on-github" class="level3">
 <h3 class="anchored" data-anchor-id="initialize-a-new-git-repository-on-github">Initialize a new Git repository on GitHub</h3>
 <p>Let’s illustrate how to initialize a new Git repository directly on GitHub. We need to give the repository a name and specify whether it should be public or private. It is also common to initialize a repository with a README file:</p>
-<pre class="terminal">$ gh repo create init-on-github --public --add-readme
-</pre>
+<pre class="terminal">$ gh repo create init-on-github --public --add-readme</pre>
 <p>This creates a new public repository called <code>init-on-github</code> in your GitHub account with an initial <code>README.md</code> file.</p>
 <p>We can now clone the repository and start working on the project. Cloning automatically configures the GitHub repository as a remote:</p>
 <pre class="terminal">$ cd ~
 $ git clone https://github.com/your-user-name/init-on-github.git
 $ cd init-on-github
 $ git log --oneline
-<span class="col-hash">9caef1d</span> <span class="col-yellow">(</span><span class="col-head">HEAD </span><span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">,</span> <span class="col-branch-remote">origin/main</span><span class="col-yellow">,</span> <span class="col-branch-remote">origin/HEAD</span><span class="col-yellow">)</span> Initial commit
+<span class="fmt-git-commit-id">9caef1d</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/HEAD</span><span class="fmt-git-ref-punctuation">)</span> Initial commit
 $ ls
 README.md
 $ git remote -v
 origin  https://github.com/your-user-name/init-on-github.git (fetch)
-origin  https://github.com/your-user-name/init-on-github.git (push)
-</pre>
+origin  https://github.com/your-user-name/init-on-github.git (push)</pre>
 <p>In the terminal commands above, replace <code>your-user-name</code> with your GitHub username.</p>
 </section>
 <section id="upload-an-existing-local-repository" class="level3">
@@ -380,29 +374,25 @@ $ cd ~/init-local-repo
 $ git init
 $ touch README.txt
 $ git add README.txt
-$ git commit -m "Initial commit"
-</pre>
+$ git commit -m "Initial commit"</pre>
 <p>To upload the repository to GitHub, we use <code>gh repo create</code> with the <code>--source</code> option to specify the local repository. We can use <code>--push</code> to push the local commits to GitHub and <code>--remote</code> to specify the name for the remote:</p>
 <pre class="terminal">$ gh repo create init-local-repo --public --source=. --remote=origin --push
 $ git log --oneline
-<span class="col-hash">f662630</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">,</span> <span class="col-branch-remote">origin/main</span><span class="col-yellow">)</span> Initial commit
+<span class="fmt-git-commit-id">f662630</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/main</span><span class="fmt-git-ref-punctuation">)</span> Initial commit
 $ git remote -v
 origin  https://github.com/your-user-name/init-local-repo (fetch)
-origin  https://github.com/your-user-name/init-local-repo (push)
-</pre>
+origin  https://github.com/your-user-name/init-local-repo (push)</pre>
 </section>
 </section>
 <section id="deleting-a-repository-on-github" class="level2" data-number="8.4">
 <h2 data-number="8.4" class="anchored" data-anchor-id="deleting-a-repository-on-github"><span class="header-section-number">8.4</span> Deleting a repository on GitHub</h2>
 <p>We can use <code>gh repo delete</code> to remove a repository from GitHub when it is no longer needed. For example, let’s delete the two repositories we created in the previous examples:</p>
 <pre class="terminal">$ gh repo delete init-on-github --yes
-$ gh repo delete init-local-repo --yes
-</pre>
+$ gh repo delete init-local-repo --yes</pre>
 <p>The <code>--yes</code> option skips the confirmation prompt. Use this command with care, as deleting a repository can permanently remove its contents and associated data.</p>
 <p>Deleting a repository from GitHub does not delete any local clones. We can remove these separately:</p>
 <pre class="terminal">$ cd
-$ rm -rf init-on-github init-local-repo
-</pre>
+$ rm -rf init-on-github init-local-repo</pre>
 <p>If the GitHub CLI reports insufficient permissions to delete the repositories, you may need to run <code>gh auth refresh -s delete_repo</code> and try again.</p>
 </section>
 <section id="collaborating-on-github" class="level2" data-number="8.5">
@@ -417,32 +407,24 @@ $ rm -rf init-on-github init-local-repo
 <p>Imagine that we are working on a project with several collaborators. To illustrate how issues can be used to coordinate work, we first create a repository on GitHub and clone it locally:</p>
 <pre class="terminal">$ cd ~
 $ gh repo create issues-example --public --add-readme --clone
-$ cd issues-example
-</pre>
+$ cd issues-example</pre>
 <p>Suppose we want a new feature implemented in the project. We can create an issue describing the proposed feature using <code>gh issue create</code>:</p>
-<pre class="terminal">$ gh issue create --title "Implement feature A" --body "Description of the feature to implement."
-</pre>
+<pre class="terminal">$ gh issue create --title "Implement feature A" --body "Description of the feature to implement."</pre>
 <p>GitHub assigns each issue a unique number within the repository. We can use <code>gh issue list</code> to list the issues in the repository:</p>
 <pre class="terminal">$ gh issue list
 
-<span style="color:grey"><u>ID</u>  <u>TITLE              </u>  <u>LABELS</u>  <u>UPDATED           </u></span>
-<span class="col-bright-green">#1</span>  <span class="col-white">Implement feature A</span>          <span style="color:grey">about 1 minute ago</span>
-
-</pre>
+<span class="fmt-gh-table-header">ID</span>  <span class="fmt-gh-table-header">TITLE              </span>  <span class="fmt-gh-table-header">LABELS</span>  <span class="fmt-gh-table-header">UPDATED           </span>
+<span class="fmt-gh-issue-id">#1</span>  <span class="fmt-gh-value">Implement feature A</span>          <span class="fmt-gh-muted">about 1 minute ago</span></pre>
 <p>The issue has been assigned the number 1. We can inspect its contents by passing this number to <code>gh issue view</code>:</p>
-<pre class="terminal">$ gh issue view 1
-</pre>
+<pre class="terminal">$ gh issue view 1</pre>
 <p>Other collaborators can now see the issue and discuss the proposed feature. For example, we can add a comment indicating that we will implement the feature:</p>
-<pre class="terminal">$ gh issue comment 1 --body "I'll implement this feature."
-</pre>
+<pre class="terminal">$ gh issue comment 1 --body "I'll implement this feature."</pre>
 <p>Once the requested feature has been implemented, we can close the issue using <code>gh issue close</code>:</p>
-<pre class="terminal">$ gh issue close 1
-</pre>
+<pre class="terminal">$ gh issue close 1</pre>
 <p>Finally, we clean up by deleting the example repository from GitHub and removing the clone:</p>
 <pre class="terminal">$ gh repo delete issues-example --yes
 $ cd
-$ rm -rf issues-example
-</pre>
+$ rm -rf issues-example</pre>
 </section>
 </section>
 <section id="pull-requests" class="level3">
@@ -461,44 +443,37 @@ $ rm -rf issues-example
 <p>First, we use <code>gh repo fork</code> to create a fork under our own GitHub account and clone it to our computer:</p>
 <pre class="terminal">$ cd
 $ gh repo fork thomas-rasmussen-alt/git-tutorial-fork-example --clone
-$ cd git-tutorial-fork-example
-</pre>
+$ cd git-tutorial-fork-example</pre>
 <p>Let’s inspect the remotes that have been configured in our local clone:</p>
 <pre class="terminal">$ git remote -v
 origin    https://github.com/your-user-name/git-tutorial-fork-example.git (fetch)
 origin    https://github.com/your-user-name/git-tutorial-fork-example.git (push)
 upstream  https://github.com/thomas-rasmussen-alt/git-tutorial-fork-example.git (fetch)
-upstream  https://github.com/thomas-rasmussen-alt/git-tutorial-fork-example.git (push)
-</pre>
+upstream  https://github.com/thomas-rasmussen-alt/git-tutorial-fork-example.git (push)</pre>
 <p>We can see that two remotes have been configured automatically: <code>origin</code>, which points to our fork, and <code>upstream</code>, which points to the original repository. We can push changes to our fork through <code>origin</code>, but we do not have permission to push changes directly to the upstream repository.</p>
 <p>Next, we create a feature branch, implement a change, and push the new branch to our fork:</p>
 <pre class="terminal">$ git switch -c implement-feature
 $ echo "Implementation of feature" &gt; feature.txt
 $ git add feature.txt
 $ git commit -m "Implement feature"
-$ git push -u origin implement-feature
-</pre>
+$ git push -u origin implement-feature</pre>
 <p>We can inspect the commit history to see how our feature branch differs from the <code>main</code> branches in our fork and the upstream repository:</p>
 <pre class="terminal">$ git log --oneline
-<span class="col-hash">d134f37</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">implement-feature</span><span class="col-yellow">,</span> <span class="col-branch-remote">origin/implement-feature</span><span class="col-yellow">)</span> Implement feature
-<span class="col-hash">dd7b9d9</span> <span class="col-yellow">(</span><span class="col-branch-remote">origin/main</span><span class="col-yellow">,</span> <span class="col-branch-remote">origin/HEAD</span><span class="col-yellow">,</span> <span class="col-branch-remote">upstream/main</span><span class="col-yellow">,</span> <span class="col-branch-remote">upstream/HEAD</span><span class="col-yellow">)</span> Initial commit
-</pre>
+<span class="fmt-git-commit-id">d134f37</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">implement-feature</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/implement-feature</span><span class="fmt-git-ref-punctuation">)</span> Implement feature
+<span class="fmt-git-commit-id">dd7b9d9</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-remote">origin/main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/HEAD</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">upstream/main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">upstream/HEAD</span><span class="fmt-git-ref-punctuation">)</span> Initial commit</pre>
 <p>The new commit is now present in our feature branch and has been pushed to our fork on GitHub. However, the upstream repository remains unchanged. We have not added any commits or branches to the upstream repository, and its <code>main</code> branch still points to the original commit. Our changes exist only in our local clone and our fork.</p>
 <p>We can now create a pull request proposing that our changes be merged into the <code>main</code> branch of the upstream repository:</p>
-<pre class="terminal">$ gh pr create --base main --title "Implement feature" --body "Implementation of a new feature"
-</pre>
+<pre class="terminal">$ gh pr create --base main --title "Implement feature" --body "Implementation of a new feature"</pre>
 <p>Here, <code>--base main</code> specifies that we want to merge our changes into the <code>main</code> branch of the upstream repository. Since we are currently on the <code>implement-feature</code> branch, the GitHub CLI automatically uses this branch from our fork as the source of the proposed changes. The pull request is created in the upstream repository, which was configured as the default repository when we created the fork.</p>
 <p>The command creates the pull request on GitHub and displays its URL. We can inspect the pull request using <code>gh pr view</code>:</p>
-<pre class="terminal">$ gh pr view
-</pre>
+<pre class="terminal">$ gh pr view</pre>
 <p><code>gh pr view</code> displays the pull request associated with our current branch in the upstream repository.</p>
 <p>The maintainers of the upstream repository can now review and discuss the proposed changes before deciding whether to merge them. We will not illustrate the review and merging process here.</p>
 <p>Finally, we can clean up by closing the pull request, deleting our fork, and removing the local clone. Replace <code>&lt;number&gt;</code> with the pull request number. Although we do not have write access to the upstream repository, we are allowed to close the pull request because we created it:</p>
 <pre class="terminal">$ gh pr close &lt;number&gt; --repo thomas-rasmussen-alt/git-tutorial-fork-example
 $ gh repo delete your-user-name/git-tutorial-fork-example --yes
 $ cd
-$ rm -rf git-tutorial-fork-example
-</pre>
+$ rm -rf git-tutorial-fork-example</pre>
 </section>
 </section>
 </section>
@@ -564,8 +539,7 @@ $ rm -rf git-tutorial-fork-example
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal">$ gh repo create my-repo --public --add-readme --license=mit
-</pre>
+<pre class="terminal">$ gh repo create my-repo --public --add-readme --license=mit</pre>
 </div>
 </div>
 </div>
@@ -599,8 +573,7 @@ $ rm -rf git-tutorial-fork-example
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal">$ gh repo view my-repo --web
-</pre>
+<pre class="terminal">$ gh repo view my-repo --web</pre>
 </div>
 </div>
 </div>
@@ -622,10 +595,9 @@ $ rm -rf git-tutorial-fork-example
 $ git clone https://github.com/your-user-name/my-repo.git
 $ cd my-repo
 $ git log --oneline
-<span class="col-hash">a4b8f65</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">,</span> <span class="col-branch-remote">origin/main</span><span class="col-yellow">,</span> <span class="col-branch-remote">origin/HEAD</span><span class="col-yellow">)</span> Initial commit
+<span class="fmt-git-commit-id">a4b8f65</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/HEAD</span><span class="fmt-git-ref-punctuation">)</span> Initial commit
 $ ls
-LICENSE  README.md
-</pre>
+LICENSE  README.md</pre>
 <p>Replace <code>your-user-name</code> with your GitHub username.</p>
 </div>
 </div>
@@ -660,8 +632,7 @@ LICENSE  README.md
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal">$ gh issue create --title "Implement feature A" --body "Add a file named feature_A.txt describing feature A." --assignee "@me" --label "enhancement"
-</pre>
+<pre class="terminal">$ gh issue create --title "Implement feature A" --body "Add a file named feature_A.txt describing feature A." --assignee "@me" --label "enhancement"</pre>
 </div>
 </div>
 </div>
@@ -670,8 +641,7 @@ LICENSE  README.md
 <pre class="terminal">$ git switch -c implement-feature-A
 $ echo "Implementation of feature A" &gt; feature_A.txt
 $ git add feature_A.txt
-$ git commit -m "Implement feature A"
-</pre>
+$ git commit -m "Implement feature A"</pre>
 <p>Now push the new branch to the GitHub repository.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
@@ -685,8 +655,7 @@ $ git commit -m "Implement feature A"
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal">$ git push -u origin implement-feature-A
-</pre>
+<pre class="terminal">$ git push -u origin implement-feature-A</pre>
 </div>
 </div>
 </div>
@@ -720,8 +689,7 @@ $ git commit -m "Implement feature A"
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal">$ gh pr create --base main --title "Implement feature A" --body "Implements the change requested in issue #1."
-</pre>
+<pre class="terminal">$ gh pr create --base main --title "Implement feature A" --body "Implements the change requested in issue #1."</pre>
 </div>
 </div>
 </div>
@@ -757,8 +725,7 @@ $ git commit -m "Implement feature A"
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ gh pr view
 $ gh pr merge --merge --delete-branch
-$ gh issue close 1 --reason completed
-</pre>
+$ gh issue close 1 --reason completed</pre>
 </div>
 </div>
 </div>
@@ -776,8 +743,7 @@ $ gh issue close 1 --reason completed
 </div>
 <div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal">$ gh issue list --state closed
-</pre>
+<pre class="terminal">$ gh issue list --state closed</pre>
 </div>
 </div>
 </div>
@@ -797,8 +763,7 @@ $ gh issue close 1 --reason completed
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ gh repo delete my-repo --yes
 $ cd
-$ rm -rf my-repo
-</pre>
+$ rm -rf my-repo</pre>
 <p>If the GitHub CLI reports insufficient permissions to delete the repository, run <code>gh auth refresh -s delete_repo</code> and try again.</p>
 </div>
 </div>
@@ -823,8 +788,7 @@ $ rm -rf my-repo
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ cd
 $ gh repo fork thomas-rasmussen-alt/git-tutorial-fork-example --clone
-$ cd git-tutorial-fork-example
-</pre>
+$ cd git-tutorial-fork-example</pre>
 </div>
 </div>
 </div>
@@ -845,8 +809,7 @@ $ cd git-tutorial-fork-example
 <pre class="terminal">$ git switch -c exercise-change
 $ echo "A contribution to the project" &gt; exercise.txt
 $ git add exercise.txt
-$ git commit -m "Add exercise contribution"
-</pre>
+$ git commit -m "Add exercise contribution"</pre>
 </div>
 </div>
 </div>
@@ -864,8 +827,7 @@ $ git commit -m "Add exercise contribution"
 </div>
 <div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal">$ git push -u origin exercise-change
-</pre>
+<pre class="terminal">$ git push -u origin exercise-change</pre>
 </div>
 </div>
 </div>
@@ -883,8 +845,7 @@ $ git commit -m "Add exercise contribution"
 </div>
 <div id="callout-18" class="callout-18-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal">$ gh pr create --base main --title "Add exercise contribution" --body "A contribution made as part of the Git tutorial exercise."
-</pre>
+<pre class="terminal">$ gh pr create --base main --title "Add exercise contribution" --body "A contribution made as part of the Git tutorial exercise."</pre>
 </div>
 </div>
 </div>
@@ -902,8 +863,7 @@ $ git commit -m "Add exercise contribution"
 </div>
 <div id="callout-19" class="callout-19-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal">$ gh pr view
-</pre>
+<pre class="terminal">$ gh pr view</pre>
 </div>
 </div>
 </div>
@@ -924,8 +884,7 @@ $ git commit -m "Add exercise contribution"
 <pre class="terminal">$ gh pr close &lt;number&gt;
 $ cd
 $ gh repo delete your-user-name/git-tutorial-fork-example --yes
-$ rm -rf git-tutorial-fork-example
-</pre>
+$ rm -rf git-tutorial-fork-example</pre>
 <p>Replace <code>&lt;number&gt;</code> with the number of the pull request, and replace <code>your-user-name</code> with your GitHub username when deleting the fork.</p>
 </div>
 </div>

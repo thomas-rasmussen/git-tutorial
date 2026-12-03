@@ -326,8 +326,7 @@ The branch reference <code>main</code> points to commit C3
 <p>An important distinction between objects and references is that a reference can be changed to point to a different object without modifying either object. Furthermore, several references can point to the same object.</p>
 <p>Git can store references as individual files in the <code>.git/refs/</code> directory. For example, the branch reference <code>main</code> may be stored in a file named <code>.git/refs/heads/main</code>. We can examine the contents of this file using <code>cat</code>:</p>
 <pre class="terminal">$ cat .git/refs/heads/main
-af340cf8c95f55df3ab4cce9c102e01393631634
-</pre>
+af340cf8c95f55df3ab4cce9c102e01393631634</pre>
 <p>As we can see, the file simply contains the ID of the commit that the branch reference points to.</p>
 <p>However, Git does not necessarily store references as individual files. We can instead use <code>git show-ref</code> to display references whose full names begin with <code>refs/</code>, along with their associated object IDs, regardless of how the references are stored. Note that the output of <code>git show-ref</code> does not include <code>HEAD</code> by default. We will examine the <code>HEAD</code> reference separately later in this appendix.</p>
 <p>Consider the commit history shown below:</p>
@@ -342,8 +341,7 @@ Two branch references pointing to different commits
 <p>If we examined the references in this repository using <code>git show-ref</code>, we would get the following output:</p>
 <pre class="terminal">$ git show-ref
 11bdc34a7e8c4b3b3467f3d982607cf1f6420498 refs/heads/dev
-af340cf8c95f55df3ab4cce9c102e01393631634 refs/heads/main
-</pre>
+af340cf8c95f55df3ab4cce9c102e01393631634 refs/heads/main</pre>
 <p>Each line of the output contains an object ID followed by the full name of the corresponding reference. In this example, the branch references <code>dev</code> and <code>main</code> point to two different commits. Note that the output contains the full names of the references, <code>refs/heads/dev</code> and <code>refs/heads/main</code>, rather than the shorter names <code>dev</code> and <code>main</code> that we normally use when working with branches. The commit ID associated with <code>refs/heads/main</code> is the same as the one that we previously obtained by examining the contents of the <code>.git/refs/heads/main</code> file.</p>
 <p>As we will see in the following sections, the prefixes in the full names of many references indicate the type of reference.</p>
 </section>
@@ -399,15 +397,13 @@ Deleting the <code>dev</code> branch
 </div>
 <p>We can inspect the <code>HEAD</code> reference by displaying the contents of the <code>.git/HEAD</code> file. For example, if we are currently on the <code>main</code> branch, the contents of this file will typically be as follows:</p>
 <pre class="terminal">$ cat .git/HEAD
-ref: refs/heads/main
-</pre>
+ref: refs/heads/main</pre>
 <p>The prefix <code>ref:</code> indicates that <code>HEAD</code> is a symbolic reference, and <code>refs/heads/main</code> is the full name of the reference that it points to.</p>
 <p>We can also include <code>HEAD</code> in the output of <code>git show-ref</code> by using the <code>--head</code> option. However, unlike the contents of the <code>.git/HEAD</code> file, the output of <code>git show-ref --head</code> does not reveal whether <code>HEAD</code> identifies the current commit directly or indirectly. For <code>HEAD</code>, it only shows the ID of the current commit.</p>
 <pre class="terminal">$ git show-ref --head
 af340cf8c95f55df3ab4cce9c102e01393631634 HEAD
 11bdc34a7e8c4b3b3467f3d982607cf1f6420498 refs/heads/dev
-af340cf8c95f55df3ab4cce9c102e01393631634 refs/heads/main
-</pre>
+af340cf8c95f55df3ab4cce9c102e01393631634 refs/heads/main</pre>
 <p>The output shows that <code>HEAD</code> and <code>refs/heads/main</code> identify the same commit, but it does not reveal the relationship between the two references.</p>
 <p>Understanding this relationship between <code>HEAD</code> and branch references helps explain what happens when we switch branches and create commits.</p>
 <p>When we switch to another branch, Git updates <code>HEAD</code> to point to the reference for that branch and updates the contents of the staging area and the working tree as needed. The branch references themselves remain unchanged.</p>
@@ -443,8 +439,7 @@ Attached and detached <code>HEAD</code>
 </div>
 <p>In a detached HEAD state, the <code>.git/HEAD</code> file contains a commit ID rather than the name of a branch reference, as shown below:</p>
 <pre class="terminal">$ cat .git/HEAD
-d8a31c27bf04e95a619d36c852fd0ab7e1439c65
-</pre>
+d8a31c27bf04e95a619d36c852fd0ab7e1439c65</pre>
 <p>In a detached HEAD state, there is no current branch, but there is still a current commit. If we create a new commit, Git updates <code>HEAD</code> to point directly to the newly created commit rather than updating a branch reference.</p>
 <div style="display:flex;justify-content:center;">
 <figure class="figure">
@@ -627,8 +622,7 @@ $ cd ~/ex01-git-references
 $ git init
 $ echo "Line 1" &gt; file1.txt
 $ git add file1.txt
-$ git commit -m "Add file1.txt"
-</pre>
+$ git commit -m "Add file1.txt"</pre>
 <p>Use <code>git show-ref</code> and <code>cat .git/HEAD</code> to examine the references in the repository.</p>
 <ul>
 <li><p>Which references can we learn about from the output of the two commands?</p></li>
@@ -649,8 +643,7 @@ $ git commit -m "Add file1.txt"
 <pre class="terminal">$ git show-ref
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
 $ cat .git/HEAD
-ref: refs/heads/main
-</pre>
+ref: refs/heads/main</pre>
 <p>After we have created the first commit, the repository contains the branch reference <code>refs/heads/main</code>, which points to the newly created commit. Furthermore, <code>HEAD</code> is a symbolic reference that points to <code>refs/heads/main</code> and thereby identifies the current commit indirectly.</p>
 </div>
 </div>
@@ -679,8 +672,7 @@ $ git show-ref
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/dev
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
 $ cat .git/HEAD
-ref: refs/heads/main
-</pre>
+ref: refs/heads/main</pre>
 <p>Git has created a new branch reference named <code>refs/heads/dev</code>. Both <code>refs/heads/main</code> and <code>refs/heads/dev</code> point to the same commit. <code>HEAD</code> remains unchanged and continues to point to <code>refs/heads/main</code>.</p>
 </div>
 </div>
@@ -708,8 +700,7 @@ $ git show-ref
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/dev
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
 $ cat .git/HEAD
-ref: refs/heads/dev
-</pre>
+ref: refs/heads/dev</pre>
 <p>Neither of the branch references has changed, but <code>HEAD</code> now points to <code>refs/heads/dev</code> rather than <code>refs/heads/main</code>.</p>
 <p>Although <code>HEAD</code> has changed, the current commit has not changed because both branch references point to the same commit.</p>
 </div>
@@ -742,8 +733,7 @@ $ git show-ref
 39dba37a7107bae24cfe8fb0c301219f3e344697 refs/heads/dev
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
 $ cat .git/HEAD
-ref: refs/heads/dev
-</pre>
+ref: refs/heads/dev</pre>
 <p>Git has updated the <code>refs/heads/dev</code> reference to point to the newly created commit. The <code>refs/heads/main</code> reference remains unchanged.</p>
 <p><code>HEAD</code> continues to point to <code>refs/heads/dev</code>. Consequently, although <code>HEAD</code> itself has not changed, the current commit has changed because <code>refs/heads/dev</code> now points to a different commit.</p>
 </div>
@@ -771,20 +761,18 @@ ref: refs/heads/dev
 <pre class="terminal">$ git tag v1.0
 $ echo "Line 3" &gt;&gt; file1.txt
 $ git add file1.txt
-$ git commit -m "Add third line to file1.txt"
-</pre>
+$ git commit -m "Add third line to file1.txt"</pre>
 <p>We can then show the commit history and examine the references:</p>
 <pre class="terminal">$ git log --oneline
-<span class="col-hash">9a47ffd</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">dev</span><span class="col-yellow">)</span> Add third line to file1.txt
-<span class="col-hash">39dba37</span> <span class="col-yellow">(</span><span class="col-tag">tag: v1.0</span><span class="col-yellow">)</span> Add second line to file1.txt
-<span class="col-hash">00f39e8</span> <span class="col-yellow">(</span><span class="col-branch-local">main</span><span class="col-yellow">)</span> Add file1.txt
+<span class="fmt-git-commit-id">9a47ffd</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">dev</span><span class="fmt-git-ref-punctuation">)</span> Add third line to file1.txt
+<span class="fmt-git-commit-id">39dba37</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-tag">tag: v1.0</span><span class="fmt-git-ref-punctuation">)</span> Add second line to file1.txt
+<span class="fmt-git-commit-id">00f39e8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt
 $ git show-ref
 9a47ffdd6cfa4e668aeb67a01e5d8b321a250a0f refs/heads/dev
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
 39dba37a7107bae24cfe8fb0c301219f3e344697 refs/tags/v1.0
 $ cat .git/HEAD
-ref: refs/heads/dev
-</pre>
+ref: refs/heads/dev</pre>
 <p>The <code>refs/tags/v1.0</code> reference points to the commit that we created in step 4, whereas the <code>refs/heads/dev</code> reference points to the commit that we created in this step.</p>
 <p>Unlike the branch reference, the tag reference has not been updated as a result of creating the new commit.</p>
 </div>
@@ -814,15 +802,14 @@ $ git show-ref
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
 39dba37a7107bae24cfe8fb0c301219f3e344697 refs/tags/v1.0
 $ cat .git/HEAD
-39dba37a7107bae24cfe8fb0c301219f3e344697
-</pre>
+39dba37a7107bae24cfe8fb0c301219f3e344697</pre>
 <p><code>HEAD</code> now points directly to the commit that we created in step 4 rather than to a branch reference. Consequently, the <code>.git/HEAD</code> file contains a commit ID rather than the name of a branch reference.</p>
 <p>None of the branch or tag references has changed.</p>
 </div>
 </div>
 </div>
 <p><b>Step 7.</b></p>
-<p>Add another line of text to <code>file1.txt</code>, stage the changes, and create a commit. Show the commit history using <code>git log --oneline --graph --all</code> and examine the references in the repository again.</p>
+<p>Add another line of text to <code>file1.txt</code>, stage the changes, and create a commit. Show the commit history using <code>git log --oneline --all --graph</code> and examine the references in the repository again.</p>
 <ul>
 <li><p>Which references have changed as a result of creating the commit?</p></li>
 <li><p>How does this differ from what happened when we created a commit in step 4?</p></li>
@@ -842,19 +829,18 @@ $ cat .git/HEAD
 <pre class="terminal">$ echo "Another line" &gt;&gt; file1.txt
 $ git add file1.txt
 $ git commit -m "Add another line to file1.txt"
-$ git log --oneline --graph --all
-* <span class="col-hash">5e6c63b</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span><span class="col-yellow">)</span> Add another line to file1.txt
-<span class="col-log-graphline1">|</span> * <span class="col-hash">9a47ffd</span> <span class="col-yellow">(</span><span class="col-branch-local">dev</span><span class="col-yellow">)</span> Add third line to file1.txt
-<span class="col-log-graphline1">|/</span>
-* <span class="col-hash">39dba37</span> <span class="col-yellow">(</span><span class="col-tag">tag: v1.0</span><span class="col-yellow">)</span> Add second line to file1.txt
-* <span class="col-hash">00f39e8</span> <span class="col-yellow">(</span><span class="col-branch-local">main</span><span class="col-yellow">)</span> Add file1.txt
+$ git log --oneline --all --graph
+* <span class="fmt-git-commit-id">5e6c63b</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span><span class="fmt-git-ref-punctuation">)</span> Add another line to file1.txt
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">9a47ffd</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">dev</span><span class="fmt-git-ref-punctuation">)</span> Add third line to file1.txt
+<span class="fmt-git-graph-line-1">|/</span>
+* <span class="fmt-git-commit-id">39dba37</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-tag">tag: v1.0</span><span class="fmt-git-ref-punctuation">)</span> Add second line to file1.txt
+* <span class="fmt-git-commit-id">00f39e8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt
 $ git show-ref
 9a47ffdd6cfa4e668aeb67a01e5d8b321a250a0f refs/heads/dev
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
 39dba37a7107bae24cfe8fb0c301219f3e344697 refs/tags/v1.0
 $ cat .git/HEAD
-5e6c63b3d95e644dd1077027e11a9a626cf5e6d3
-</pre>
+5e6c63b3d95e644dd1077027e11a9a626cf5e6d3</pre>
 <p>Because the repository is in a detached HEAD state, Git has updated <code>HEAD</code> to point directly to the newly created commit. None of the branch or tag references has changed.</p>
 <p>This differs from what happened in step 4, when Git updated the reference for the current branch while <code>HEAD</code> itself remained unchanged.</p>
 </div>
@@ -885,8 +871,7 @@ $ git show-ref
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
 39dba37a7107bae24cfe8fb0c301219f3e344697 refs/tags/v1.0
 $ cat .git/HEAD
-ref: refs/heads/feature
-</pre>
+ref: refs/heads/feature</pre>
 <p>Git has created a new branch reference named <code>refs/heads/feature</code>, which points to the commit that we created in step 7.</p>
 <p>Furthermore, <code>HEAD</code> is once again a symbolic reference and points to the newly created branch reference.</p>
 <p>The current commit has not changed because the newly created branch reference points to the same commit that <code>HEAD</code> previously pointed to directly.</p>
