@@ -24,7 +24,7 @@ The generated HTML is discarded through shell redirection; test results are writ
 
 ## Interpreting the results
 
-A successful run reports each test as `PASS` and ends with a summary (initially `36/36 tests passed.`). It exits with status zero. On failure, the runner stops at the first discrepancy, identifies the test and the property that failed, and reports the expected and actual values where applicable. Pandoc exits with a nonzero status. Use `echo $?` immediately after the test command to inspect its exit status in Git Bash.
+A successful run reports each test as `PASS` and ends with a summary of the number of tests passed. It exits with status zero. On failure, the runner stops at the first discrepancy, identifies the test and the property that failed, and reports the expected and actual values where applicable. Pandoc exits with a nonzero status. Use `echo $?` immediately after the test command to inspect its exit status in Git Bash.
 
 Expected and actual strings are quoted in failure messages to help expose differences in whitespace and special characters. The representation of a tab, for example, may appear as `\9` rather than as visible indentation.
 
@@ -33,7 +33,9 @@ Expected and actual strings are quoted in failure messages to help expose differ
 - [`test-cases.md`](test-cases.md) contains the input Markdown, including ordinary terminal blocks, explicit command context, disabled automatic formatting, manual HTML and ordinary code blocks.
 - [`run-tests.lua`](run-tests.lua) contains the corresponding independently specified expected results and the assertion runner.
 
-The runner compares the resulting block type, relevant classes and wrapper attributes, and complete raw HTML or code text. The initial suite includes six focused cases, 22 constructed examples and eight transcripts taken from the tutorial. It checks both long and short Git status output, command boundaries, semantic formatting, whitespace, special-character escaping and source-level controls.
+The runner compares the resulting block type, relevant classes and wrapper attributes, and complete raw HTML or code text. The suite covers long and short Git status, commit information and reference decorations, unified diffs and diff statistics, branch listings, full Git Bash prompts, interactive patch staging, GitHub CLI authentication status and issue listings, command boundaries, whitespace, escaping and source-level controls. It includes both tutorial transcripts and constructed positive and negative cases.
+
+The filter entry point loads internal modules from `filters/terminal-output/`. The command above tests the entire implementation through that entry point, so no additional filter arguments or dependencies are required. See the filter organisation section of the style guide for the module responsibilities.
 
 These tests exercise Pandoc's parsing and filter pipeline, not the complete Quarto book rendering process or the appearance of the final HTML. They do not compare colour values. Render the tutorial separately with `quarto render` when checking project integration, visual appearance or changes to the stylesheet.
 

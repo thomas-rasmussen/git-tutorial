@@ -604,6 +604,27 @@ Apply these implementation principles:
 - Apply the same rules consistently on repeated renders. Do not add duplicate formatting or overwrite existing deliberate manual formatting.
 - Keep colour values and text attributes in `styles.css`; the formatter selects semantic classes rather than specifying their visual appearance directly.
 
+### Filter organisation
+
+The registered filter remains `filters/format-terminal-output.lua`. Its entry point handles the Pandoc code block, dispatches command-specific formatting, and constructs the final terminal HTML. The internal implementation is divided into modules under `filters/terminal-output/`:
+
+| Module | Responsibility |
+| --- | --- |
+| `common.lua` | HTML escaping, semantic spans, line splitting, and shared reference and commit ID recognition |
+| `transcript.lua` | Command boundaries and full Git Bash prompts |
+| `status.lua` | Long and short Git status |
+| `diff.lua` | Unified diffs and diff statistics |
+| `commit.lua` | Commit information, reference decorations, and reflog entries |
+| `branch.lua` | Branch listings |
+| `patch-staging.lua` | Interactive patch staging |
+| `github-cli.lua` | Authentication status and issue listings |
+
+The entry point loads these modules relative to its own file path using Pandoc's `PANDOC_SCRIPT_FILE` and Lua's `loadfile`. No changes to the working directory, global module search path, Quarto configuration, or external dependencies are required. The modules receive their dependencies explicitly. Commit and patch-staging formatting reuse the shared diff parser. State associated with an individual command or transcript remains local to that invocation.
+
+Each command-specific module exposes `format(text, command, excerpt)` (unused arguments may be omitted in its declaration). Return `nil` for an unsupported command; return the formatted, HTML-escaped text for a recognised command, even if it is empty or receives no semantic spans. The dispatcher tries each registered formatter in order and falls back to escaping the original text. Do not have a command-specific module process unrelated commands, write global filter handlers, or execute the displayed commands. Keep helper functions local unless they are needed by another module. Add or extend a module only when its responsibility warrants the separation.
+
+The Stage 9.9 refactoring intentionally retains the existing formatting rules. The full regression suite and byte-for-byte comparison of its generated HTML verify behavioural equivalence. Continue to run the same regression command after modifying any module.
+
 ### Tab preservation
 
 Enable `preserve-tabs: true` in the HTML format configuration in `_quarto.yml`. Pandoc otherwise expands tabs within literal code blocks before the Lua filter receives their text, using a default tab stop of four spaces. This can change alignment and prevent recognition of tab-indented Git status entries. Preserve literal tabs so that `styles.css` controls their displayed width (currently eight spaces). The requirement was verified with representative tutorial transcripts using Quarto 1.11.9 and Pandoc 3.10. Apply the same option when rendering isolated test documents, and include tab-indented entries in regression tests. This setting applies to literal code generally, not just terminal blocks.
