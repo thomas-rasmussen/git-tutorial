@@ -4,10 +4,10 @@ Git Bash is a Bash emulation that allows you to use Git from the command line. I
 
 When you run Git Bash, a terminal window will open that looks something like this:
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+```{.terminal}
+username@computer-id MINGW64 ~
 $
-</pre>
+```
 
 Let's break down what we see in the terminal:
 
@@ -57,13 +57,13 @@ This means that shells are programs that:
 
 Imagine we have the following session in the terminal:
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+```{.terminal}
+username@computer-id MINGW64 ~
 $ echo hello
 hello
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+username@computer-id MINGW64 ~
 $
-</pre>
+```
 
 The *prompt* is `username@computer-id MINGW64 ~ $`. The prompt indicates that the shell is ready to accept a new command. The command entered was `echo hello`, and the *output* is `hello`.
 
@@ -129,10 +129,10 @@ The terminal also has many useful shortcut keys. An extensive list can be found 
 
 Lines starting with `#` are comments and will not be executed by the shell.
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+```{.terminal}
+username@computer-id MINGW64 ~
 $ # This is a comment that is not executed by the shell
-</pre>
+```
 
 
 ### The current working directory and paths
@@ -166,27 +166,27 @@ Documentation for some commands can be accessed by typing `command-name --help` 
 
 You can use the `pwd` command to print the path of the current working directory, as illustrated below:
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+```{.terminal}
+username@computer-id MINGW64 ~
 $ pwd
 /c/Users/username
-</pre>
+```
 
 To change the current working directory, use the `cd` command. If no path is provided, `cd` changes the current working directory to the user's home directory:
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+```{.terminal}
+username@computer-id MINGW64 ~
 $ # Use absolute path to change working directory
 $ cd /c/test/some-folder
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">/c/test/some-folder</span>
+username@computer-id MINGW64 /c/test/some-folder
 $ # Use `cd` to change the working directory back to the home directory
 $ cd
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+username@computer-id MINGW64 ~
 $ # Use relative path to change working directory to an existing subdirectory of the home directory
 $ cd subdir
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/subdir</span>
+username@computer-id MINGW64 ~/subdir
 $
-</pre>
+```
 
 Git for Windows also integrates Git Bash with File Explorer. Instead of opening a terminal window and using `cd` to change the working directory, you can also navigate to the directory using File Explorer, right-click the directory ({{< kbd Shift+right-click >}} on Windows 11), and select "Open Git Bash here". This opens a terminal window with that directory as the current working directory.
 
@@ -195,27 +195,25 @@ Git for Windows also integrates Git Bash with File Explorer. Instead of opening 
 
 To list files and directories in a directory, use the `ls` command. If you do not specify a path, `ls` lists the files and directories in the current working directory:
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
 $ # If we have two files, `file1.txt` and `file2.txt`, and a subdirectory
 $ # named `sub-dir` in the current working directory, running `ls` would
 $ # produce the following output:
 $ ls
-file1.txt  file2.txt  <span class="col-dir">sub-dir</span>/
-</pre>
+file1.txt  file2.txt  <span class="fmt-bash-ls-directory">sub-dir</span>/</pre>
 
 
 ### Create a directory
 
 You can create a new directory using the `mkdir` command:
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+```{.terminal}
+username@computer-id MINGW64 ~
 $ # Create a directory named `new-dir` in the current working directory using a relative path
 $ mkdir new-dir
 $ # Create a subdirectory named `sub-dir` in `new-dir` using an absolute path
 $ mkdir /c/Users/username/new-dir/sub-dir
-</pre>
+```
 
 If you attempt to create a directory that already exists, you will receive an error, and the existing directory will remain unchanged.
 
@@ -224,8 +222,8 @@ If you attempt to create a directory that already exists, you will receive an er
 
 The `touch` command can be used to create an empty file:
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+```{.terminal}
+username@computer-id MINGW64 ~
 $ # Create a subdirectory in the current working directory and use `ls` to show that it is empty
 $ mkdir new-dir
 $ ls ~/new-dir
@@ -234,19 +232,19 @@ $ # Use the `touch` command to create an empty file in the `new-dir` directory
 $ touch ~/new-dir/file.txt
 $ ls ~/new-dir
 file.txt
-</pre>
+```
 
 
 ### Append to or overwrite a file
 
 To append a line of text to a file, you can use the `echo` command together with the `>>` redirection operator, as shown below:
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+```{.terminal}
+username@computer-id MINGW64 ~
 $ # Create an empty file, then append a string as a new line to the file
 $ touch file.txt
 $ echo "New line" >> file.txt
-</pre>
+```
 
 If you append a string of text to a file that does not exist, the file will be created and the string will be the first and only line of the file. So, in the above example, we do not actually need to use the `touch` command first.
 
@@ -257,8 +255,8 @@ If you want to overwrite the contents of a file, use the `>` redirection operato
 
 In the previous sections, we showed how to create files and modify their contents, but we did not inspect the contents of the files during the examples. You can print the contents of a file in the terminal using the `cat` command:
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+```{.terminal}
+username@computer-id MINGW64 ~
 $ # Create file with two lines
 $ echo "First line" >> file.txt
 $ echo "Second line" >> file.txt
@@ -270,19 +268,19 @@ $ # Overwrite the contents of the file and print them again
 $ echo "New content" > file.txt
 $ cat file.txt
 New content
-</pre>
+```
 
 
 ### Move or rename a file
 
 Moving and renaming files are both performed with the `mv` command in Bash. The basic syntax of the command is `mv source destination`, where `source` is the file or directory to move or rename, and `destination` is the destination to which `source` should be moved, or the new name to assign to it. How, then, does `mv` know whether we want to rename or move a file or directory? `mv` checks whether `destination` is an existing directory. If it is, then `source` is moved to `destination`. If it is not, then `source` is renamed to `destination`. Let's illustrate this with some examples:
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+```{.terminal}
+username@computer-id MINGW64 ~
 $ # Create subdirectory, `cd` into it, and create a file named `file1.txt`
 $ mkdir mv-test
 $ cd mv-test
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">mv-test</span>
+username@computer-id MINGW64 mv-test
 $ touch file1.txt
 $ # Rename `file1.txt` to `file2.txt`. Since `file2.txt` is not an existing
 $ # directory, `mv` will rename `file1.txt` to `file2.txt`
@@ -299,21 +297,21 @@ $ mkdir subdir
 $ mv file2.txt subdir
 $ ls subdir
 file2.txt
-</pre>
+```
 
 
 ### Delete a file or directory
 
 The previous commands have left several files and directories in the home directory. The `rm` command can be used to delete files and directories. By default, `rm` does not delete directories, but you can do so by using the `-r` option, which allows `rm` to delete directories and their contents recursively. The `-f` option forces deletion without prompting for confirmation and suppresses errors for nonexistent files and directories. The two options can be used together, as demonstrated in the following example:
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+```{.terminal}
+username@computer-id MINGW64 ~
 $ # Create subdirectory named `rm-test` with a file named `file1.txt`
 $ mkdir rm-test
 $ touch rm-test/file1.txt
 $ # Delete the `rm-test` directory and its contents
-$ rm -r -f rm-test
-</pre>
+$ rm -rf rm-test
+```
 
 **Warning:** Be careful when using `rm`, especially with the `-r` and `-f` options. Deleted files and directories are not moved to the Recycle Bin and generally cannot be recovered. 
 
@@ -338,14 +336,14 @@ You are looking for a command that can be used to **c**hange **d**irectory.
 
 You can change the current working directory using the `cd` command. If you have just opened your terminal window, the current working directory is typically already set to your home directory, represented by the character `~`.
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">/your/current/working/directory</span>
+```{.terminal}
+username@computer-id MINGW64 /your/current/working/directory
 $ # If no path is specified, cd sets the current working directory to
 $ # the home directory.
 $ cd
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+username@computer-id MINGW64 ~
 $
-</pre>
+```
 
 :::
 
@@ -365,11 +363,11 @@ The current working directory is the home directory. You are looking for a comma
 
 You can use the `pwd` command to print the full path of the current working directory to the terminal:
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+```{.terminal}
+username@computer-id MINGW64 ~
 $ pwd
 /c/Users/username
-</pre>
+```
 
 The form of the path shown above assumes you are using Windows.
 
@@ -390,15 +388,15 @@ You are looking for a command that can **m**a**k**e a **dir**ectory.
 
 You can use the `mkdir` command to create a directory:
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+```{.terminal}
+username@computer-id MINGW64 ~
 $ # Create a directory in the current working directory using a relative path.
 $ # This is equivalent to using the absolute path /c/Users/username/ex01-git-bash
 $ mkdir ex01-git-bash
 $ cd ex01-git-bash
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/ex01-git-bash</span>
+username@computer-id MINGW64 ~/ex01-git-bash
 $
-</pre>
+```
 
 :::
 
@@ -417,8 +415,8 @@ Maybe try to **touch** the files to create them? To list files in the current wo
 
 You can create files using `touch` and list them using `ls`:
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/ex01-git-bash</span>
+```{.terminal}
+username@computer-id MINGW64 ~/ex01-git-bash
 $ # You can create a file in the current working directory by simply writing
 $ # the name of the file (relative path).
 $ touch file1.txt
@@ -426,7 +424,7 @@ $ touch file2.txt
 $ # Using `ls` with no path lists files and directories in the current working directory.
 $ ls
 file1.txt file2.txt
-</pre>
+```
 :::
 
 
@@ -444,8 +442,8 @@ To add a line to a file, you need some way to **echo** a string and redirect it 
 
 You can add a line to a file using `echo` together with the `>>` redirection operator, and you can print the contents of the file using the `cat` command:
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/ex01-git-bash</span>
+```{.terminal}
+username@computer-id MINGW64 ~/ex01-git-bash
 $ # Print the contents of the empty files `file1.txt` and `file2.txt` before
 $ # adding lines to them
 $ cat file1.txt
@@ -460,7 +458,7 @@ $ cat file1.txt
 This is file1.txt
 $ cat file2.txt
 This is file2.txt
-</pre>
+```
 
 :::
 
@@ -484,8 +482,7 @@ Use `ls --help` and look for an option in the documentation that can be used to 
 
 The `mv` command can be used to both rename and move files. The option that you need to use with the `ls` command is `-R`, which will list subdirectories recursively.
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/ex01-git-bash</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/ex01-git-bash</span>
 $ # Rename `file1.txt` to `file1-new.txt`. The command below will rename,
 $ # not move the file, since `file1-new.txt` is not an existing directory.
 $ mv file1.txt file1-new.txt
@@ -498,11 +495,10 @@ $ # Recursively list all files and directories in the current
 $ # working directory using the `-R` option
 $ ls -R
 .:
-file1-new.txt <span class="col-dir">subdir</span>/
+file1-new.txt <span class="fmt-bash-ls-directory">subdir</span>/
 
 ./subdir:
-file2.txt
-</pre>
+file2.txt</pre>
 
 We will address the character `.` in the output in the next exercise. Like `~`, `.` has a special meaning when used in a path: it represents the path to the current working directory.
 
@@ -528,18 +524,18 @@ You are trying to delete a directory, so you need to use an option with the `rm`
 
 The `rm` command can be used to delete files and directories. Since we want to delete a directory and its contents, we need to use the `-r` option. Furthermore, we use the `-f` option to suppress confirmation prompts:
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/ex01-git-bash</span>
+```{.terminal}
+username@computer-id MINGW64 ~/ex01-git-bash
 $ # `cd` back to the home directory
 $ cd
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+username@computer-id MINGW64 ~
 $ # Recursively delete the `ex01-git-bash` directory and its contents without prompting for confirmation
-$ rm -r -f ex01-git-bash
+$ rm -rf ex01-git-bash
 $ # Use the `ls` command to check that the directory has been deleted.
 $ # Output not shown here, since your home directory contains a long list
 $ # of files and directories that differs for each user.
 $ ls
-</pre>
+```
 
 :::
 
@@ -564,16 +560,16 @@ After using `cd` to change your current working directory to your home directory
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ cd
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+username@computer-id MINGW64 ~
 $ # Use `pwd` to find the absolute path of your home directory
 $ pwd
 /c/Users/username
 $ # Use an absolute path to create a directory named `ex02-git-bash` in your
 $ # home directory
 $ mkdir /c/Users/username/ex02-git-bash
-</pre>
+```
 
 :::
 
@@ -587,8 +583,8 @@ You can do this using a relative path or an absolute path, potentially using `~`
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~</span>
+```{.terminal}
+username@computer-id MINGW64 ~
 $ # This can be done in different ways, some more convenient than others:
 $ # 1. Using an absolute path:
 $ mkdir /c/Users/username/ex02-git-bash/subdir
@@ -598,7 +594,7 @@ $ # 3. Using the special character `~`:
 $ mkdir ~/ex02-git-bash/subdir
 $ # 4. Using the path component `.`:
 $ mkdir ./ex02-git-bash/subdir
-</pre>
+```
 
 Note that the paths specified in the last three solutions all refer to the same absolute path as the first solution:
 
@@ -619,16 +615,16 @@ There are multiple convenient ways of specifying the path when creating the file
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ # `cd` to the `subdir` directory
 $ cd ex02-git-bash/subdir
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/ex02-git-bash/subdir</span>
+username@computer-id MINGW64 ~/ex02-git-bash/subdir
 $ # Create `file1.txt` in the parent directory `ex02-git-bash`
 $ # Approach using the path component `..`:
 $ touch ../file1.txt
 $ # Approach using the special character `~`:
 $ touch ~/ex02-git-bash/file1.txt
-</pre>
+```
 
 :::
 
@@ -636,7 +632,7 @@ $ touch ~/ex02-git-bash/file1.txt
 
 ::: {.callout-tip title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ # There are several ways we could change the working directory to
 $ # the home directory:
 $ # 1. The most obvious one:
@@ -646,7 +642,7 @@ $ cd ~
 $ # Delete the `ex02-git-bash` directory. We need to use the `-r` option
 $ # since we want to delete a directory and its contents.
 $ rm -r ex02-git-bash
-</pre>
+```
 
 :::
 
@@ -671,10 +667,10 @@ You are looking for an option that creates **p**arent directories as needed.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
-<span># Use the `-p` option to create non-existent parent directories</span>
+```{.terminal}
+$ # Use the `-p` option to create non-existent parent directories
 $ mkdir -p ~/dir1/dir2/dir3/dir4
-</pre>
+```
 
 :::
 
@@ -688,21 +684,18 @@ Use `ls --help` to look at the documentation and find an option to list subdirec
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
-<span># Use the `-R` option to list subdirectories recursively</span>
+<pre class="terminal">$ # Use the `-R` option to list subdirectories recursively
 $ ls -R ~/dir1
 /c/Users/username/dir1:
-<span class="col-dir">dir2</span>/
+<span class="fmt-bash-ls-directory">dir2</span>/
 
 /c/Users/username/dir1/dir2:
-<span class="col-dir">dir3</span>/
+<span class="fmt-bash-ls-directory">dir3</span>/
 
 /c/Users/username/dir1/dir2/dir3:
-<span class="col-dir">dir4</span>/
+<span class="fmt-bash-ls-directory">dir4</span>/
 
-/c/Users/username/dir1/dir2/dir3/dir4:
-
-</pre>
+/c/Users/username/dir1/dir2/dir3/dir4:</pre>
 
 :::
 
@@ -711,9 +704,9 @@ $ ls -R ~/dir1
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ rm -r ~/dir1
-</pre>
+```
 
 :::
 
@@ -730,10 +723,10 @@ Try to solve this exercise without using `cd` to change your working directory t
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ # We can create multiple files at the same time with one `touch` command:
 $ touch ~/file1.txt ~/file2.txt
-</pre>
+```
 
 :::
 
@@ -741,10 +734,10 @@ $ touch ~/file1.txt ~/file2.txt
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ ls ~/file*
 /c/Users/username/file1.txt  /c/Users/username/file2.txt
-</pre>
+```
 
 :::
 
@@ -752,10 +745,10 @@ $ ls ~/file*
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ # We can delete multiple files at the same time with one `rm` command:
 $ rm ~/file1.txt ~/file2.txt
-</pre>
+```
 
 :::
 
@@ -768,10 +761,10 @@ When using a command with two or more options, for example `command-name -a -b`,
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/ex05-git-bash
 $ cd ~/ex05-git-bash
-</pre>
+```
 
 :::
 
@@ -779,11 +772,11 @@ $ cd ~/ex05-git-bash
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/ex05-git-bash</span>
+```{.terminal}
+username@computer-id MINGW64 ~/ex05-git-bash
 $ touch .gitignore
 $ mkdir .git
-</pre>
+```
 :::
 
 <b>3. List directories and files in `ex05-git-bash`.</b>
@@ -814,12 +807,10 @@ You are looking for an option to include almost all files, including hidden file
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
-<span class="col-user-id">username@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/ex05-git-bash</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/ex05-git-bash</span>
 $ ls -1A
-.git/
-.gitignore
-</pre>
+<span class="fmt-bash-ls-directory">.git</span>/
+.gitignore</pre>
 
 When learning about Git, you will see that the Git object database is located in a `.git` directory. You will also see that `.gitignore` files can be used to tell Git which files to ignore. Understanding how `ls` handles these files therefore helps explain why they do not appear when using `ls` with no options, and how to include them in the `ls` output.
 
