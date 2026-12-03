@@ -1434,6 +1434,169 @@ local cases = {
       "@@ -1 +1 @@\n" ..
       "-old &amp; &lt;content&gt;\n" ..
       "+new</pre>"
+  },
+  {
+    name = "Branch listing: Ordinary tutorial listing",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git branch\n" ..
+      "  feature\n" ..
+      "* <span class=\"fmt-git-branch-current\">main</span>\n" ..
+      "$ git switch feature\n" ..
+      "Switched to branch 'feature'\n" ..
+      "$ git branch\n" ..
+      "* <span class=\"fmt-git-branch-current\">feature</span>\n" ..
+      "  main</pre>"
+  },
+  {
+    name = "Branch listing: All branches and symbolic remote reference",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git branch -a\n" ..
+      "  feature/topic\n" ..
+      "* <span class=\"fmt-git-branch-current\">main</span>\n" ..
+      "  origin/local\n" ..
+      "  <span class=\"fmt-git-branch-remote\">remotes/origin/HEAD</span> -&gt; origin/main\n" ..
+      "  <span class=\"fmt-git-branch-remote\">remotes/origin/main</span>\n" ..
+      "  <span class=\"fmt-git-branch-remote\">remotes/other/topic</span></pre>"
+  },
+  {
+    name = "Branch listing: Remote-only listing and custom remote name",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git branch -r\n" ..
+      "  <span class=\"fmt-git-branch-remote\">origin/HEAD</span> -&gt; origin/main\n" ..
+      "  <span class=\"fmt-git-branch-remote\">origin/main</span>\n" ..
+      "  <span class=\"fmt-git-branch-remote\">company/topic</span></pre>"
+  },
+  {
+    name = "Branch listing: Local names with slashes and escaped characters",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git branch\n" ..
+      "* <span class=\"fmt-git-branch-current\">origin/feature/a&amp;b</span>\n" ..
+      "  remotes/origin/local\n" ..
+      "  feature/&lt;test&gt;</pre>"
+  },
+  {
+    name = "Branch listing: Detached HEAD variants",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git branch\n" ..
+      "* <span class=\"fmt-git-branch-current\">(HEAD detached at 7901d5e)</span>\n" ..
+      "  main\n" ..
+      "$ git branch --list\n" ..
+      "* <span class=\"fmt-git-branch-current\">(HEAD detached from v1.0)</span>\n" ..
+      "  main\n" ..
+      "$ git branch\n" ..
+      "* <span class=\"fmt-git-branch-current\">(no branch)</span>\n" ..
+      "  main</pre>"
+  },
+  {
+    name = "Branch listing: Verbose listing without upstream names",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git branch -v\n" ..
+      "  feature/topic 1234567 [gone] Initial commit\n" ..
+      "* <span class=\"fmt-git-branch-current\">main</span>          2345678 [ahead 2] Update &lt;file&gt;\n" ..
+      "  topic         1234567 [origin/main] Subject begins with brackets</pre>"
+  },
+  {
+    name = "Branch listing: Double verbose upstream and tracking state",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git branch -avv\n" ..
+      "  feature/topic       1234567 [<span class=\"fmt-git-branch-upstream\">origin/feature</span>] Initial commit\n" ..
+      "  gone                1234567 [<span class=\"fmt-git-branch-upstream\">origin/missing</span>: gone] Initial commit\n" ..
+      "* <span class=\"fmt-git-branch-current\">main</span>                2345678 [<span class=\"fmt-git-branch-upstream\">origin/main</span>: ahead 2, behind 3] Update file\n" ..
+      "  other               1234567 [<span class=\"fmt-git-branch-upstream\">company/topic</span>: behind 1] Add file\n" ..
+      "  local               1234567 [<span class=\"fmt-git-branch-upstream\">main</span>: ahead 1] Add file\n" ..
+      "  <span class=\"fmt-git-branch-remote\">remotes/origin/HEAD</span> -&gt; origin/main\n" ..
+      "  <span class=\"fmt-git-branch-remote\">remotes/origin/main</span> 1234567 [origin/main] Subject begins with brackets</pre>"
+  },
+  {
+    name = "Branch listing: Verbose option variants and symbolic reference padding",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git branch --remotes --verbose --verbose\n" ..
+      "  <span class=\"fmt-git-branch-remote\">origin/HEAD</span>  -&gt; origin/main\n" ..
+      "  <span class=\"fmt-git-branch-remote\">origin/main</span>  1234567 Initial commit\n" ..
+      "$ git branch --all -v -v\n" ..
+      "* <span class=\"fmt-git-branch-current\">main</span>  1234567 [<span class=\"fmt-git-branch-upstream\">upstream/main</span>] Initial commit\n" ..
+      "  <span class=\"fmt-git-branch-remote\">remotes/upstream/main</span> 1234567 Initial commit</pre>"
+  },
+  {
+    name = "Branch listing: Detached verbose entry and worktree exclusion",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git branch -vv\n" ..
+      "* <span class=\"fmt-git-branch-current\">(HEAD detached at v1.0)</span> 1234567 Initial commit\n" ..
+      "+ linked                  1234567 (/tmp/worktree) Linked worktree\n" ..
+      "  main                    1234567 [<span class=\"fmt-git-branch-upstream\">origin/main</span>] Initial commit</pre>"
+  },
+  {
+    name = "Branch listing: Ambiguous or malformed verbose annotations",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git branch -vv\n" ..
+      "* <span class=\"fmt-git-branch-current\">main</span>   1234567 [fix] Correct calculation\n" ..
+      "  topic  1234567 [company/topic] Ambiguous annotation\n" ..
+      "  other  1234567 [origin/main: unknown] Message\n" ..
+      "  bogus  not-a-hash [origin/main] Message\n" ..
+      "  bad    1234567x Subject\n" ..
+      "  branch 1234567 [origin/main]extra\n" ..
+      "  topic2 1234567 [<span class=\"fmt-git-branch-upstream\">origin/a&amp;b</span>: ahead 1] Subject</pre>"
+  },
+  {
+    name = "Branch listing: Malformed ordinary listing rows",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git branch -a\n" ..
+      "* (unfamiliar detached message)\n" ..
+      "* name with spaces\n" ..
+      "  remotes/origin/main -&gt; target with spaces\n" ..
+      "  remotes/origin/main junk\n" ..
+      "  .bad\n" ..
+      "  remotes/origin//main\n" ..
+      "+ linked\n" ..
+      "  <span class=\"fmt-git-branch-remote\">remotes/origin/main</span></pre>"
+  },
+  {
+    name = "Branch listing: Listing options and explicit literal filter",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git branch --list main\n" ..
+      "* <span class=\"fmt-git-branch-current\">main</span>\n" ..
+      "$ git branch --all --list --no-color\n" ..
+      "* <span class=\"fmt-git-branch-current\">main</span>\n" ..
+      "  <span class=\"fmt-git-branch-remote\">remotes/origin/main</span>\n" ..
+      "$ git branch --remotes --color=never\n" ..
+      "  <span class=\"fmt-git-branch-remote\">origin/main</span></pre>"
+  },
+  {
+    name = "Branch listing: Unsupported commands and branch operations",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git branch feature\n" ..
+      "* main\n" ..
+      "$ git branch -d feature\n" ..
+      "Deleted branch feature (was a2afba0).\n" ..
+      "$ git branch -m main new\n" ..
+      "* main\n" ..
+      "$ git branch --show-current\n" ..
+      "main\n" ..
+      "$ git branch --format=%(refname)\n" ..
+      "* main\n" ..
+      "$ git branch -a -r\n" ..
+      "  remotes/origin/main\n" ..
+      "$ git branch --list | cat\n" ..
+      "* main\n" ..
+      "$ git branch --list 'feature/*'\n" ..
+      "* main\n" ..
+      "$ git branch --contains HEAD\n" ..
+      "* main\n" ..
+      "$ cat file.txt\n" ..
+      "* main</pre>"
+  },
+  {
+    name = "Branch listing: Explicit command context",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">* <span class=\"fmt-git-branch-current\">main</span>\n" ..
+      "  <span class=\"fmt-git-branch-remote\">remotes/origin/main</span></pre>"
+  },
+  {
+    name = "Branch listing: Disabled formatting",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git branch -avv\n" ..
+      "* main 1234567 [origin/a&amp;b: ahead 2] Subject\n" ..
+      "  remotes/origin/main 1234567 Subject</pre>"
   }
 }
 

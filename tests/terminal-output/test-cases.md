@@ -1545,3 +1545,181 @@ $ git diff
 -old & <content>
 +new
 ```
+
+## Branch listing: Ordinary tutorial listing
+
+```{.terminal}
+$ git branch
+  feature
+* main
+$ git switch feature
+Switched to branch 'feature'
+$ git branch
+* feature
+  main
+```
+
+## Branch listing: All branches and symbolic remote reference
+
+```{.terminal}
+$ git branch -a
+  feature/topic
+* main
+  origin/local
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+  remotes/other/topic
+```
+
+## Branch listing: Remote-only listing and custom remote name
+
+```{.terminal}
+$ git branch -r
+  origin/HEAD -> origin/main
+  origin/main
+  company/topic
+```
+
+## Branch listing: Local names with slashes and escaped characters
+
+```{.terminal}
+$ git branch
+* origin/feature/a&b
+  remotes/origin/local
+  feature/<test>
+```
+
+## Branch listing: Detached HEAD variants
+
+```{.terminal}
+$ git branch
+* (HEAD detached at 7901d5e)
+  main
+$ git branch --list
+* (HEAD detached from v1.0)
+  main
+$ git branch
+* (no branch)
+  main
+```
+
+## Branch listing: Verbose listing without upstream names
+
+```{.terminal}
+$ git branch -v
+  feature/topic 1234567 [gone] Initial commit
+* main          2345678 [ahead 2] Update <file>
+  topic         1234567 [origin/main] Subject begins with brackets
+```
+
+## Branch listing: Double verbose upstream and tracking state
+
+```{.terminal}
+$ git branch -avv
+  feature/topic       1234567 [origin/feature] Initial commit
+  gone                1234567 [origin/missing: gone] Initial commit
+* main                2345678 [origin/main: ahead 2, behind 3] Update file
+  other               1234567 [company/topic: behind 1] Add file
+  local               1234567 [main: ahead 1] Add file
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main 1234567 [origin/main] Subject begins with brackets
+```
+
+## Branch listing: Verbose option variants and symbolic reference padding
+
+```{.terminal}
+$ git branch --remotes --verbose --verbose
+  origin/HEAD  -> origin/main
+  origin/main  1234567 Initial commit
+$ git branch --all -v -v
+* main  1234567 [upstream/main] Initial commit
+  remotes/upstream/main 1234567 Initial commit
+```
+
+## Branch listing: Detached verbose entry and worktree exclusion
+
+```{.terminal}
+$ git branch -vv
+* (HEAD detached at v1.0) 1234567 Initial commit
++ linked                  1234567 (/tmp/worktree) Linked worktree
+  main                    1234567 [origin/main] Initial commit
+```
+
+## Branch listing: Ambiguous or malformed verbose annotations
+
+```{.terminal}
+$ git branch -vv
+* main   1234567 [fix] Correct calculation
+  topic  1234567 [company/topic] Ambiguous annotation
+  other  1234567 [origin/main: unknown] Message
+  bogus  not-a-hash [origin/main] Message
+  bad    1234567x Subject
+  branch 1234567 [origin/main]extra
+  topic2 1234567 [origin/a&b: ahead 1] Subject
+```
+
+## Branch listing: Malformed ordinary listing rows
+
+```{.terminal}
+$ git branch -a
+* (unfamiliar detached message)
+* name with spaces
+  remotes/origin/main -> target with spaces
+  remotes/origin/main junk
+  .bad
+  remotes/origin//main
++ linked
+  remotes/origin/main
+```
+
+## Branch listing: Listing options and explicit literal filter
+
+```{.terminal}
+$ git branch --list main
+* main
+$ git branch --all --list --no-color
+* main
+  remotes/origin/main
+$ git branch --remotes --color=never
+  origin/main
+```
+
+## Branch listing: Unsupported commands and branch operations
+
+```{.terminal}
+$ git branch feature
+* main
+$ git branch -d feature
+Deleted branch feature (was a2afba0).
+$ git branch -m main new
+* main
+$ git branch --show-current
+main
+$ git branch --format=%(refname)
+* main
+$ git branch -a -r
+  remotes/origin/main
+$ git branch --list | cat
+* main
+$ git branch --list 'feature/*'
+* main
+$ git branch --contains HEAD
+* main
+$ cat file.txt
+* main
+```
+
+## Branch listing: Explicit command context
+
+```{.terminal command="git branch -a"}
+* main
+  remotes/origin/main
+```
+
+## Branch listing: Disabled formatting
+
+```{.terminal .no-format}
+$ git branch -avv
+* main 1234567 [origin/a&b: ahead 2] Subject
+  remotes/origin/main 1234567 Subject
+```

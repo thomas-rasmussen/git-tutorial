@@ -264,7 +264,7 @@ Apply these conventions to branch listings produced by `git branch`, including l
 | Remote-tracking branch entry | `fmt-git-branch-remote` | Red |
 | Upstream branch information in a verbose listing | `fmt-git-branch-upstream` | Blue (directory-specific shade) |
 
-All three classes use normal font weight. The upstream class is provided for future examples; verify the precise boundaries of the highlighted text before implementing its automatic formatting.
+All three classes use normal font weight. The rules below are based on representative English-language output from Git 2.47.3 with default branch colours enabled. Leave alignment padding outside formatting spans.
 
 ```text
 $ git branch -a
@@ -279,6 +279,16 @@ Format `main` in green, the remote-tracking branch names in red, and leave the i
 Do not use the reference decoration classes from Section 3.1 for branch listings. A local branch name in a commit history decoration is bold green, whereas an inactive local branch in an ordinary branch listing is unformatted.
 
 Leave branch creation, switching, and deletion messages unformatted. Do not colour branch names in arbitrary Git output just because they match the name of a branch.
+
+#### Automatic recognition and verbose listings
+
+Support ordinary `git branch`, `--list`, `-a`/`--all`, `-r`/`--remotes`, and `-v`/`--verbose` (including double verbose and combinations of listing options). In a remote-only listing, remote-tracking branch names lack the `remotes/` prefix. In an all-branches listing, use that prefix to identify remote-tracking entries; a current-branch marker takes precedence. An inactive local branch with an identical prefix is ambiguous in plain text and may require manual formatting. In a local-only listing, a slash in a name is not evidence that the branch is remote-tracking.
+
+The current detached HEAD entry, for example `(HEAD detached at v1.0)` or `(HEAD detached from v1.0)`, uses the current-branch class for the entire parenthesised expression. In verbose listings, leave the alignment padding, commit IDs, tracking counts and commit subjects unformatted. Git's `-vv` output can include an upstream name within square brackets: for example `[origin/main: ahead 2, behind 1]`. Use `fmt-git-branch-upstream` for the upstream name only, leaving brackets, colon, separating space and tracking information in the default style. The remote symbolic-reference target also remains unformatted.
+
+A bracketed commit subject can resemble an upstream annotation. In double-verbose local entries, recognise the verified tracking suffixes (`ahead`, `behind`, both counts, or `gone`) or a known remote prefix (`origin/`, `upstream/`, or `refs/remotes/`). Without these cues, leave bracketed text unformatted. These are conservative heuristics, not proof of the underlying branch relationships. Do not interpret bracketed subjects in remote entries or single-verbose listings as upstream information.
+
+Linked-worktree entries (marked `+`) and worktree paths, custom formats, unfamiliar options, and shell patterns are outside the current automatic formatting scope. Literal branch filters after `--list` are supported. Use manual formatting if the intended result cannot be obtained from these rules.
 
 ### 3.5 Commit history graphs
 
