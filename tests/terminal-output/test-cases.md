@@ -1097,3 +1097,192 @@ $ git status -s
 ## main
  M file.txt
 ```
+
+## Commit display: One-line log with decorations
+
+```{.terminal}
+$ git log --oneline --all
+3a91b24 (HEAD -> main, origin/main) Update file.txt
+7c82d13 (tag: v1.0, feature) Add file.txt
+9a18b0c Earlier commit
+```
+
+## Commit display: Full headers and untouched commit metadata
+
+```{.terminal}
+$ git log
+commit bd1a5e136e4acd10d16fe0e4a6199dc42b7abbed (HEAD -> main)
+Author: Your Name <your@email.com>
+Date:   <Date and time of commit>
+
+    Update deadbeef (feature)
+
+commit ad3facc8ab413488c4195b6c39b6bd8ce89d1a40 (feature)
+Author: Your Name <your@email.com>
+Date:   <Date and time of commit>
+
+    First commit
+```
+
+## Commit display: Detached HEAD and remote symbolic reference
+
+```{.terminal}
+$ git log --oneline --all
+3a91b24 (HEAD, origin/HEAD -> origin/main, upstream/main) Message
+7c82d13 (HEAD) Detached commit
+```
+
+## Commit display: Fully qualified and escaped reference names
+
+```{.terminal}
+$ git log --oneline --decorate=full
+3a91b24 (HEAD -> refs/heads/feature/a&b, refs/remotes/company/main, tag: refs/tags/v1.0) a < b
+```
+
+## Commit display: Ambiguous short reference names and subjects
+
+```{.terminal}
+$ git log --oneline --all
+3a91b24 (fix) Subject begins with parentheses
+7c82d13 (feature) Add feature
+9a18b0c (feature/topic) Add topic
+9b18b0c (main, feature) Ambiguous list
+8c18b0c Update (HEAD -> main) and deadbeef
+6e18b0c (HEAD -> feature/topic) (fix) Subject
+5f18b0c (HEAD -> main, other/topic) Unknown namespace
+```
+
+## Commit display: Explicitly disabled decorations
+
+```{.terminal}
+$ git log --oneline --no-decorate
+3a91b24 (HEAD -> main) Literal message
+$ git log --oneline --decorate=no
+7c82d13 (tag: v1.0) Literal message
+```
+
+## Commit display: Reflog entries and selectors
+
+```{.terminal}
+$ git reflog
+6891983 (HEAD -> main) HEAD@{0}: checkout: moving from feature to main
+b2d535d (feature) HEAD@{1}: commit: (fix) C3
+6891983 HEAD@{2}: checkout: moving from main to feature
+a961cba HEAD@{3}: commit (initial): C1
+```
+
+## Commit display: Show commit header and defer diff formatting
+
+```{.terminal}
+$ git show ad3facc
+commit ad3facc8ab413488c4195b6c39b6bd8ce89d1a40 (tag: v1.0)
+Author: Your Name <your@email.com>
+Date:   <Date and time of commit>
+
+    Message
+
+diff --git a/file.txt b/file.txt
+index 0000000..b25e6e1
+--- /dev/null
++++ b/file.txt
+@@ -0,0 +1 @@
++commit deadbeef (HEAD -> main)
+```
+
+## Commit display: Show blob text and unsupported displays
+
+```{.terminal}
+$ git show HEAD:file.txt
+commit deadbeef (HEAD -> main)
+$ git show aabbccd
+commit deadbeef (HEAD -> main)
+Not a commit header
+$ git log --format=%h
+3a91b24 (HEAD -> main)
+$ git log --oneline -p
+3a91b24 (HEAD -> main) Subject
+$ git log --oneline | cat
+3a91b24 (HEAD -> main) Subject
+$ git show-ref
+3a91b24 refs/heads/main
+$ git rev-parse HEAD
+3a91b24
+```
+
+## Commit display: Graph metadata with unchanged graph lines
+
+```{.terminal}
+$ git log --oneline --all --graph
+* 8a13562 (HEAD -> main) Add file2.txt
+| * ef1e6d1 (origin/main, origin/HEAD) Update file.txt
+|/
+* 08b2d54 Initial commit
+```
+
+## Commit display: Commit counts and literal revision operands
+
+```{.terminal}
+$ git log --oneline -1
+3a91b24 Subject
+$ git log --oneline -n 2 HEAD~1
+7c82d13 Subject
+$ git log --oneline --max-count=1 main
+3a91b24 Subject
+```
+
+## Commit display: Malformed entries and non-commit output
+
+```{.terminal}
+$ git log --oneline
+abc short
+not-a-hash
+1234567x message
+1234567 (HEAD -> main, ) Malformed group
+abcdef0 (HEAD -> main)extra
+$ git reflog
+abcdef0 arbitrary text
+$ git log
+commit abcdef0 invalid header
+    commit abcdef0 (HEAD -> main)
+```
+
+## Commit display: Command context and disabled formatting
+
+```{.terminal command="git log --oneline"}
+3a91b24 (HEAD -> main) Message
+```
+
+## Commit display: No-format override
+
+```{.terminal .no-format}
+$ git log --oneline
+3a91b24 (HEAD -> main) a&b
+```
+
+## Commit display: Commit and other command boundaries
+
+```{.terminal}
+$ git log --oneline
+3a91b24 (HEAD -> main) Message
+$ cat file.txt
+3a91b24 (HEAD -> main) Literal
+$ git reflog
+3a91b24 HEAD@{0}: commit: message
+$ git status -s
+ M file.txt
+```
+
+## Commit display: Full log with patch and merge header
+
+```{.terminal}
+$ git log -p
+commit 1234567 (HEAD -> main)
+Merge: 1111111 2222222
+Author: Your Name <your@email.com>
+Date:   <Date>
+
+    Merge topic
+
+diff --git a/file.txt b/file.txt
++deadbeef (HEAD -> main)
+```

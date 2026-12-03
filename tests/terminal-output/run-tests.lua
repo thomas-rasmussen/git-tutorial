@@ -368,7 +368,7 @@ local cases = {
     name = "Example T8: Multiple commands and two status outputs",
     kind = "RawBlock",
     expected = "<pre class=\"terminal\">$ git log --oneline\n" ..
-      "4827a13 (HEAD -&gt; main) Add file1.txt\n" ..
+      "<span class=\"fmt-git-commit-id\">4827a13</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-head\">HEAD</span> <span class=\"fmt-git-ref-punctuation\">-&gt;</span> <span class=\"fmt-git-ref-local\">main</span><span class=\"fmt-git-ref-punctuation\">)</span> Add file1.txt\n" ..
       "$ git status\n" ..
       "On branch main\n" ..
       "nothing to commit, working tree clean\n" ..
@@ -1019,6 +1019,179 @@ local cases = {
     expected = "<pre class=\"terminal\">$ git status -s\n" ..
       "## <span class=\"fmt-git-status-local-branch\">main</span>\n" ..
       " <span class=\"fmt-git-status-unstaged\">M</span> file.txt</pre>"
+  },
+  {
+    name = "Commit display: One-line log with decorations",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git log --oneline --all\n" ..
+      "<span class=\"fmt-git-commit-id\">3a91b24</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-head\">HEAD</span> <span class=\"fmt-git-ref-punctuation\">-&gt;</span> <span class=\"fmt-git-ref-local\">main</span><span class=\"fmt-git-ref-punctuation\">,</span> <span class=\"fmt-git-ref-remote\">origin/main</span><span class=\"fmt-git-ref-punctuation\">)</span> Update file.txt\n" ..
+      "<span class=\"fmt-git-commit-id\">7c82d13</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-tag\">tag: v1.0</span><span class=\"fmt-git-ref-punctuation\">,</span> <span class=\"fmt-git-ref-local\">feature</span><span class=\"fmt-git-ref-punctuation\">)</span> Add file.txt\n" ..
+      "<span class=\"fmt-git-commit-id\">9a18b0c</span> Earlier commit</pre>"
+  },
+  {
+    name = "Commit display: Full headers and untouched commit metadata",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git log\n" ..
+      "<span class=\"fmt-git-commit-id\">commit bd1a5e136e4acd10d16fe0e4a6199dc42b7abbed</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-head\">HEAD</span> <span class=\"fmt-git-ref-punctuation\">-&gt;</span> <span class=\"fmt-git-ref-local\">main</span><span class=\"fmt-git-ref-punctuation\">)</span>\n" ..
+      "Author: Your Name &lt;your@email.com&gt;\n" ..
+      "Date:   &lt;Date and time of commit&gt;\n" ..
+      "\n" ..
+      "    Update deadbeef (feature)\n" ..
+      "\n" ..
+      "<span class=\"fmt-git-commit-id\">commit ad3facc8ab413488c4195b6c39b6bd8ce89d1a40</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-local\">feature</span><span class=\"fmt-git-ref-punctuation\">)</span>\n" ..
+      "Author: Your Name &lt;your@email.com&gt;\n" ..
+      "Date:   &lt;Date and time of commit&gt;\n" ..
+      "\n" ..
+      "    First commit</pre>"
+  },
+  {
+    name = "Commit display: Detached HEAD and remote symbolic reference",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git log --oneline --all\n" ..
+      "<span class=\"fmt-git-commit-id\">3a91b24</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-head\">HEAD</span><span class=\"fmt-git-ref-punctuation\">,</span> <span class=\"fmt-git-ref-remote\">origin/HEAD</span> <span class=\"fmt-git-ref-punctuation\">-&gt;</span> <span class=\"fmt-git-ref-remote\">origin/main</span><span class=\"fmt-git-ref-punctuation\">,</span> <span class=\"fmt-git-ref-remote\">upstream/main</span><span class=\"fmt-git-ref-punctuation\">)</span> Message\n" ..
+      "<span class=\"fmt-git-commit-id\">7c82d13</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-head\">HEAD</span><span class=\"fmt-git-ref-punctuation\">)</span> Detached commit</pre>"
+  },
+  {
+    name = "Commit display: Fully qualified and escaped reference names",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git log --oneline --decorate=full\n" ..
+      "<span class=\"fmt-git-commit-id\">3a91b24</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-head\">HEAD</span> <span class=\"fmt-git-ref-punctuation\">-&gt;</span> <span class=\"fmt-git-ref-local\">refs/heads/feature/a&amp;b</span><span class=\"fmt-git-ref-punctuation\">,</span> <span class=\"fmt-git-ref-remote\">refs/remotes/company/main</span><span class=\"fmt-git-ref-punctuation\">,</span> <span class=\"fmt-git-ref-tag\">tag: refs/tags/v1.0</span><span class=\"fmt-git-ref-punctuation\">)</span> a &lt; b</pre>"
+  },
+  {
+    name = "Commit display: Ambiguous short reference names and subjects",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git log --oneline --all\n" ..
+      "<span class=\"fmt-git-commit-id\">3a91b24</span> (fix) Subject begins with parentheses\n" ..
+      "<span class=\"fmt-git-commit-id\">7c82d13</span> (feature) Add feature\n" ..
+      "<span class=\"fmt-git-commit-id\">9a18b0c</span> (feature/topic) Add topic\n" ..
+      "<span class=\"fmt-git-commit-id\">9b18b0c</span> (main, feature) Ambiguous list\n" ..
+      "<span class=\"fmt-git-commit-id\">8c18b0c</span> Update (HEAD -&gt; main) and deadbeef\n" ..
+      "<span class=\"fmt-git-commit-id\">6e18b0c</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-head\">HEAD</span> <span class=\"fmt-git-ref-punctuation\">-&gt;</span> <span class=\"fmt-git-ref-local\">feature/topic</span><span class=\"fmt-git-ref-punctuation\">)</span> (fix) Subject\n" ..
+      "<span class=\"fmt-git-commit-id\">5f18b0c</span> (HEAD -&gt; main, other/topic) Unknown namespace</pre>"
+  },
+  {
+    name = "Commit display: Explicitly disabled decorations",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git log --oneline --no-decorate\n" ..
+      "<span class=\"fmt-git-commit-id\">3a91b24</span> (HEAD -&gt; main) Literal message\n" ..
+      "$ git log --oneline --decorate=no\n" ..
+      "<span class=\"fmt-git-commit-id\">7c82d13</span> (tag: v1.0) Literal message</pre>"
+  },
+  {
+    name = "Commit display: Reflog entries and selectors",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git reflog\n" ..
+      "<span class=\"fmt-git-commit-id\">6891983</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-head\">HEAD</span> <span class=\"fmt-git-ref-punctuation\">-&gt;</span> <span class=\"fmt-git-ref-local\">main</span><span class=\"fmt-git-ref-punctuation\">)</span> HEAD@{0}: checkout: moving from feature to main\n" ..
+      "<span class=\"fmt-git-commit-id\">b2d535d</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-local\">feature</span><span class=\"fmt-git-ref-punctuation\">)</span> HEAD@{1}: commit: (fix) C3\n" ..
+      "<span class=\"fmt-git-commit-id\">6891983</span> HEAD@{2}: checkout: moving from main to feature\n" ..
+      "<span class=\"fmt-git-commit-id\">a961cba</span> HEAD@{3}: commit (initial): C1</pre>"
+  },
+  {
+    name = "Commit display: Show commit header and defer diff formatting",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git show ad3facc\n" ..
+      "<span class=\"fmt-git-commit-id\">commit ad3facc8ab413488c4195b6c39b6bd8ce89d1a40</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-tag\">tag: v1.0</span><span class=\"fmt-git-ref-punctuation\">)</span>\n" ..
+      "Author: Your Name &lt;your@email.com&gt;\n" ..
+      "Date:   &lt;Date and time of commit&gt;\n" ..
+      "\n" ..
+      "    Message\n" ..
+      "\n" ..
+      "diff --git a/file.txt b/file.txt\n" ..
+      "index 0000000..b25e6e1\n" ..
+      "--- /dev/null\n" ..
+      "+++ b/file.txt\n" ..
+      "@@ -0,0 +1 @@\n" ..
+      "+commit deadbeef (HEAD -&gt; main)</pre>"
+  },
+  {
+    name = "Commit display: Show blob text and unsupported displays",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git show HEAD:file.txt\n" ..
+      "commit deadbeef (HEAD -&gt; main)\n" ..
+      "$ git show aabbccd\n" ..
+      "commit deadbeef (HEAD -&gt; main)\n" ..
+      "Not a commit header\n" ..
+      "$ git log --format=%h\n" ..
+      "3a91b24 (HEAD -&gt; main)\n" ..
+      "$ git log --oneline -p\n" ..
+      "3a91b24 (HEAD -&gt; main) Subject\n" ..
+      "$ git log --oneline | cat\n" ..
+      "3a91b24 (HEAD -&gt; main) Subject\n" ..
+      "$ git show-ref\n" ..
+      "3a91b24 refs/heads/main\n" ..
+      "$ git rev-parse HEAD\n" ..
+      "3a91b24</pre>"
+  },
+  {
+    name = "Commit display: Graph metadata with unchanged graph lines",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git log --oneline --all --graph\n" ..
+      "* <span class=\"fmt-git-commit-id\">8a13562</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-head\">HEAD</span> <span class=\"fmt-git-ref-punctuation\">-&gt;</span> <span class=\"fmt-git-ref-local\">main</span><span class=\"fmt-git-ref-punctuation\">)</span> Add file2.txt\n" ..
+      "| * <span class=\"fmt-git-commit-id\">ef1e6d1</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-remote\">origin/main</span><span class=\"fmt-git-ref-punctuation\">,</span> <span class=\"fmt-git-ref-remote\">origin/HEAD</span><span class=\"fmt-git-ref-punctuation\">)</span> Update file.txt\n" ..
+      "|/\n" ..
+      "* <span class=\"fmt-git-commit-id\">08b2d54</span> Initial commit</pre>"
+  },
+  {
+    name = "Commit display: Commit counts and literal revision operands",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git log --oneline -1\n" ..
+      "<span class=\"fmt-git-commit-id\">3a91b24</span> Subject\n" ..
+      "$ git log --oneline -n 2 HEAD~1\n" ..
+      "<span class=\"fmt-git-commit-id\">7c82d13</span> Subject\n" ..
+      "$ git log --oneline --max-count=1 main\n" ..
+      "<span class=\"fmt-git-commit-id\">3a91b24</span> Subject</pre>"
+  },
+  {
+    name = "Commit display: Malformed entries and non-commit output",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git log --oneline\n" ..
+      "abc short\n" ..
+      "not-a-hash\n" ..
+      "1234567x message\n" ..
+      "<span class=\"fmt-git-commit-id\">1234567</span> (HEAD -&gt; main, ) Malformed group\n" ..
+      "<span class=\"fmt-git-commit-id\">abcdef0</span> (HEAD -&gt; main)extra\n" ..
+      "$ git reflog\n" ..
+      "abcdef0 arbitrary text\n" ..
+      "$ git log\n" ..
+      "commit abcdef0 invalid header\n" ..
+      "    commit abcdef0 (HEAD -&gt; main)</pre>"
+  },
+  {
+    name = "Commit display: Command context and disabled formatting",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\"><span class=\"fmt-git-commit-id\">3a91b24</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-head\">HEAD</span> <span class=\"fmt-git-ref-punctuation\">-&gt;</span> <span class=\"fmt-git-ref-local\">main</span><span class=\"fmt-git-ref-punctuation\">)</span> Message</pre>"
+  },
+  {
+    name = "Commit display: No-format override",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git log --oneline\n" ..
+      "3a91b24 (HEAD -&gt; main) a&amp;b</pre>"
+  },
+  {
+    name = "Commit display: Commit and other command boundaries",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git log --oneline\n" ..
+      "<span class=\"fmt-git-commit-id\">3a91b24</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-head\">HEAD</span> <span class=\"fmt-git-ref-punctuation\">-&gt;</span> <span class=\"fmt-git-ref-local\">main</span><span class=\"fmt-git-ref-punctuation\">)</span> Message\n" ..
+      "$ cat file.txt\n" ..
+      "3a91b24 (HEAD -&gt; main) Literal\n" ..
+      "$ git reflog\n" ..
+      "<span class=\"fmt-git-commit-id\">3a91b24</span> HEAD@{0}: commit: message\n" ..
+      "$ git status -s\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt</pre>"
+  },
+  {
+    name = "Commit display: Full log with patch and merge header",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git log -p\n" ..
+      "<span class=\"fmt-git-commit-id\">commit 1234567</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-head\">HEAD</span> <span class=\"fmt-git-ref-punctuation\">-&gt;</span> <span class=\"fmt-git-ref-local\">main</span><span class=\"fmt-git-ref-punctuation\">)</span>\n" ..
+      "Merge: 1111111 2222222\n" ..
+      "Author: Your Name &lt;your@email.com&gt;\n" ..
+      "Date:   &lt;Date&gt;\n" ..
+      "\n" ..
+      "    Merge topic\n" ..
+      "\n" ..
+      "diff --git a/file.txt b/file.txt\n" ..
+      "+deadbeef (HEAD -&gt; main)</pre>"
   }
 }
 

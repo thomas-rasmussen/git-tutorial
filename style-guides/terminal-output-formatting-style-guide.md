@@ -91,7 +91,15 @@ Additional conventions:
 - Do not interpret parentheses in commit messages as reference decorations, or colour hexadecimal strings in commit messages or other arbitrary text.
 - Leave commit IDs unformatted when the command does not use this type of commit display, for example in `git show-ref`, `git rev-parse`, ordinary command summaries, and file contents.
 
-When `git show` or `git log -p` includes a diff, apply the diff formatting conventions to the diff portion of the output.
+#### Automatic recognition and ambiguous reference decorations
+
+Plain text does not retain Git's reference namespace information or the boundary between a decoration and a commit subject. A group such as `(feature)` immediately after a commit ID in one-line output may be a branch decoration or part of the subject itself. Do not infer the meaning solely from its position.
+
+For standard multi-line commit headers and numeric reflog entries, the surrounding structure identifies the decoration group. In one-line logs, automatically format a complete recognised decoration group only if it includes a stronger reference cue (such as `HEAD`, a tag prefix, a qualified reference, or a recognised remote-tracking reference). Leave a group consisting only of ordinary short branch names unformatted. These cues are still heuristics, not proof: a subject can contain identical text. Respect explicit decoration-disabling options. Use manual HTML when the intended formatting is ambiguous or these recognition rules do not reproduce the intended output.
+
+Fully qualified `refs/heads/` and `refs/remotes/` names identify their respective namespaces. For shortened decorations, the formatter recognises `origin/` and `upstream/` as remote prefixes in the tutorial's examples, and treats the target of an ordinary `HEAD ->` decoration as a local branch. Do not classify all names containing a slash as remote-tracking branches. Other ambiguous shortened names, unfamiliar decoration syntax, and names containing ambiguous delimiters require manual formatting if their intended semantics cannot be determined.
+
+The initial implementation supports standard `git log` (including `--oneline`), standard multi-line commit displays from `git show`, and ordinary numeric `git reflog` entries. Custom formats, unfamiliar options, and object-path expressions remain unformatted. Commit IDs and recognisable decorations can be formatted in one-line graph output, but graph line colouring remains manual. When `git show` or `git log -p` includes a diff, apply the diff formatting conventions to the diff portion of the output once diff formatting is supported.
 
 ### 3.2 Status output
 
