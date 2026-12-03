@@ -108,8 +108,10 @@ Apply the following conventions to `git status` output. The same semantic classe
 | Highlighted operation-in-progress information | `fmt-git-status-operation` | Red |
 | Local branch in short status branch information | `fmt-git-status-local-branch` | Green |
 | Upstream branch in short status branch information | `fmt-git-status-remote-branch` | Red |
+| Number of commits ahead in short status branch information | `fmt-git-status-ahead` | Green |
+| Number of commits behind in short status branch information | `fmt-git-status-behind` | Red |
 
-All these classes use normal font weight. The last five classes extend the conventions for less commonly illustrated forms of status output. Their precise application should be verified against representative Git output before expanding automatic formatting to these cases.
+All these classes use normal font weight. The conventions below are based on representative English-language output from Git 2.47.3 with default status colours enabled. Verify additional variants before extending these rules.
 
 #### Long status format
 
@@ -134,9 +136,23 @@ Format the file entries in `Changes to be committed` using `fmt-git-status-stage
 
 For each file entry, format the status description (if present) and the associated path or paths, including internal separating spaces. Leave leading indentation outside the formatted span. Determine the class from the section in which the entry occurs, not from the type of change (e.g. `new file`, `modified`, `deleted`, or `renamed`).
 
-Use `fmt-git-status-unmerged` for entries in the `Unmerged paths` section and `fmt-git-status-ignored` for entries in the `Ignored files` section. Keep section headings, instructions, the ordinary `On branch` line, and summary messages unformatted.
+Use `fmt-git-status-unmerged` for entries in the `Unmerged paths` section and `fmt-git-status-ignored` for entries in the `Ignored files` section. Recognise the following descriptions specifically within the `Unmerged paths` section:
 
-For detached HEAD or operation-in-progress messages, format only the status text intended to receive emphasis, not the entire surrounding message. For example, the existing interactive rebase illustration highlights `interactive rebase in progress; onto` but not the following commit ID. Verify additional variants before establishing a more general rule.
+| Short status pair | Long status description |
+| --- | --- |
+| `DD` | `both deleted` |
+| `AU` | `added by us` |
+| `UD` | `deleted by them` |
+| `UA` | `added by them` |
+| `DU` | `deleted by us` |
+| `AA` | `both added` |
+| `UU` | `both modified` |
+
+Keep section headings, instructions, the ordinary `On branch` line, upstream tracking information, and summary messages unformatted.
+
+For detached HEAD messages, use `fmt-git-status-detached` for the prefix `HEAD detached at` or `HEAD detached from`, including the following separating space, but not the subsequent commit ID, tag or branch name.
+
+For operation-in-progress messages, use `fmt-git-status-operation` for the prefix `interactive rebase in progress; onto` or `rebase in progress; onto`, including the following separating space, but not the subsequent commit ID. Leave other operation-related messages unformatted, including merge conflict notices, messages about a merge awaiting its final commit, and cherry-pick or revert status messages. Verify additional variants before extending these rules.
 
 #### Short status format
 
@@ -154,8 +170,26 @@ For ordinary tracked-file entries, colour a non-space character in the first sta
 - Format both characters of `!!` using `fmt-git-status-ignored`.
 - For an unmerged status pair (`DD`, `AU`, `UD`, `UA`, `DU`, `AA`, or `UU`), use `fmt-git-status-unmerged` for both characters. Do not interpret these as ordinary staged and unstaged status indicators.
 - Leave all spaces and filenames unformatted, including the old and new names in rename entries and the arrow between them.
-- In short status output that includes branch information, such as `git status -sb`, format the local and upstream branch names with the respective status branch classes. Leave the leading `##`, separators, and ahead/behind information unformatted. Treat detached HEAD and other exceptional branch headers according to their verified output structure.
 - Do not apply these conventions to porcelain output merely because it resembles the short status format. Such output is intended for machine consumption and should be left unformatted unless specifically illustrated otherwise.
+
+#### Short status branch information
+
+When short status output includes branch information (e.g. `git status -sb`), recognise the following header forms:
+
+| Example header | Formatting |
+| --- | --- |
+| `## main` | Local branch name only |
+| `## main...origin/main` | Local and upstream branch names |
+| `## main...origin/main [ahead 2]` | Branch names and ahead count |
+| `## main...origin/main [behind 3]` | Branch names and behind count |
+| `## main...origin/main [ahead 2, behind 3]` | Branch names and both counts |
+| `## main...origin/main [gone]` | Branch names only |
+| `## No commits yet on main` | Local branch name only |
+| `## HEAD (no branch)` | Entire `HEAD (no branch)` expression |
+
+Use `fmt-git-status-local-branch` for the local branch name and `fmt-git-status-remote-branch` for the upstream branch name. Use `fmt-git-status-ahead` and `fmt-git-status-behind` for the respective numeric commit counts, not the words `ahead` and `behind`. Use `fmt-git-status-detached` for `HEAD (no branch)`.
+
+Leave the leading `##`, spaces, separators, brackets, tracking labels, `gone`, and the introductory text `No commits yet on` unformatted. Leave unrecognised branch header forms unformatted. These rules do not apply to porcelain output.
 
 ### 3.3 Diff output
 

@@ -185,6 +185,14 @@
   color: var(--terminal-red);
 }
 
+.fmt-git-status-ahead {
+  color: var(--terminal-green);
+}
+
+.fmt-git-status-behind {
+  color: var(--terminal-red);
+}
+
 /* Git: diff output (also used for diff statistics) */
 .fmt-git-diff-file-header {
   color: var(--terminal-bright-white);
