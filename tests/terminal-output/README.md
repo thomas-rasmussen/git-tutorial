@@ -37,7 +37,9 @@ The runner compares the resulting block type, relevant classes and wrapper attri
 
 The filter entry point loads internal modules from `filters/terminal-output/`. The command above tests the entire implementation through that entry point, so no additional filter arguments or dependencies are required. See the filter organisation section of the style guide for the module responsibilities.
 
-These tests exercise Pandoc's parsing and filter pipeline, not the complete Quarto book rendering process or the appearance of the final HTML. They do not compare colour values. Render the tutorial separately with `quarto render` when checking project integration, visual appearance or changes to the stylesheet.
+These tests exercise Pandoc's parsing and filter pipeline, not the complete Quarto book rendering process or the appearance of the final HTML. They do not compare colour values or execute the commands in the transcripts. Render the tutorial separately with `quarto render` when checking project integration, visual appearance or changes to the stylesheet. For palette changes, also verify foreground/background contrast as specified in the style guide.
+
+The development baseline was 173 tests, verified using Quarto 1.11.9 with its bundled Pandoc 3.10 and Lua 5.4. This records a tested environment, not a minimum-version requirement or a fixed target for the number of cases. Run the suite in the environment used to render the tutorial, particularly after upgrading Quarto or Pandoc.
 
 ## Adding and updating tests
 
