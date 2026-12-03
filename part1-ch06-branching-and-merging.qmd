@@ -43,30 +43,30 @@ There is nothing technically special about a branch named `main`. However, it is
 
 Let's create a new repository with two commits on the `main` branch. In the first commit, we will add a file named `file1.txt`, and in the second commit, we will add another line of text to the file.
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/example-branching
 $ cd ~/example-branching
 $ git init
-$ echo "Line 1" &gt; file1.txt
+$ echo "Line 1" > file1.txt
 $ git add file1.txt
 $ git commit -m "Add file1.txt"
-$ echo "Line 2" &gt;&gt; file1.txt
+$ echo "Line 2" >> file1.txt
 $ git add file1.txt
 $ git commit -m "Update file1.txt"
 $ git branch
-* <span class="col-green">main</span>
-</pre>
+* main
+```
 
 When we use `git branch` without any arguments, Git lists the local branches in the repository. The asterisk indicates which branch we are currently on. At this point, there is only one branch, `main`.
 
 Suppose we want to make changes to `file1.txt` without affecting the version of the file recorded on the `main` branch. We can create a new branch named `feature` using `git branch feature`:
 
-<pre class="terminal">
+```{.terminal}
 $ git branch feature
 $ git branch
   feature
-* <span class="col-green">main</span>
-</pre>
+* main
+```
 
 When we create a branch using `git branch <branch>`, Git creates a branch reference pointing to the current commit. In our example, both `main` and `feature` therefore point to the second commit in the repository.
 
@@ -90,13 +90,13 @@ Throughout the preceding chapters, we have used `HEAD` to identify the current c
 
 We can switch to another branch using `git switch <branch>`. Let's switch to the `feature` branch and list the branches again:
 
-<pre class="terminal">
+```{.terminal}
 $ git switch feature
 Switched to branch 'feature'
 $ git branch
-* <span class="col-green">feature</span>
+* feature
   main
-</pre>
+```
 
 Git has updated `HEAD` to point to the reference for the `feature` branch. Neither of the branch references has changed.
 
@@ -116,11 +116,11 @@ We often want to switch to a branch immediately after creating it. Rather than u
 
 Let's make a change to `file1.txt` and create a commit while we are on the `feature` branch:
 
-<pre class="terminal">
-$ echo "Feature content" &gt;&gt; file1.txt
+```{.terminal}
+$ echo "Feature content" >> file1.txt
 $ git add file1.txt
 $ git commit -m "Add feature content"
-</pre>
+```
 
 When we create a commit while working on a branch, Git updates the reference for that branch to point to the newly created commit. In this case, Git updates the `feature` reference. The `main` reference remains unchanged and continues to point to the second commit in the repository. `HEAD` still points to the `feature` reference and therefore identifies the newly created commit.
 
@@ -133,7 +133,7 @@ When we create a commit while working on a branch, Git updates the reference for
 
 Let's examine the contents of `file1.txt` before and after switching back to the `main` branch:
 
-<pre class="terminal">
+```{.terminal}
 $ cat file1.txt
 Line 1
 Line 2
@@ -143,7 +143,7 @@ Switched to branch 'main'
 $ cat file1.txt
 Line 1
 Line 2
-</pre>
+```
 
 As we can see, the contents of `file1.txt` change when we switch branches. While we are on the `feature` branch, the working tree contains the updated version of the file. When we switch back to `main`, Git restores the version of the file recorded in the commit that `main` points to. The commit containing the updated version of the file still exists in the repository, and we can restore this version to the working tree by switching back to `feature`.
 
@@ -158,26 +158,26 @@ If Git can switch branches without overwriting our uncommitted changes, it will 
 
 To illustrate this, let's append a line to `file1.txt` while we are on `main`, without staging or committing the change. Let's then try to switch to `feature`:
 
-<pre class="terminal">
-$ echo "Uncommitted content" &gt;&gt; file1.txt
+```{.terminal}
+$ echo "Uncommitted content" >> file1.txt
 $ git switch feature
 error: Your local changes to the following files would be overwritten by checkout:
 	file1.txt
 Please commit your changes or stash them before you switch branches.
 Aborting
-</pre>
+```
 
 Git refuses to switch branches because updating `file1.txt` to the version on the `feature` branch would interfere with our uncommitted change. We are still on `main`, and our uncommitted change remains in the working tree.
 
 Since we only made this change to illustrate what happens when we try to switch branches, we can discard it using `git restore file1.txt`, as introduced in @sec-undoing-changes. We can then switch to `feature` and back to `main`:
 
-<pre class="terminal">
+```{.terminal}
 $ git restore file1.txt
 $ git switch feature
 Switched to branch 'feature'
 $ git switch main
 Switched to branch 'main'
-</pre>
+```
 
 In practice, it is often easier to work with branches if we commit our changes or otherwise deal with them before switching branches. Use `git status` to check the state of the working tree and staging area if you are unsure. Git also provides the `git stash` command for temporarily setting aside uncommitted changes, but we will not cover this command in the tutorial.
 
@@ -188,17 +188,17 @@ Since a branch reference points to a commit, we can use a branch name instead of
 
 Similarly, we can use the `git diff` command introduced in @sec-git-diff to compare the snapshots recorded in the commits that two branches point to. In our example, we can compare these snapshots using the following command:
 
-<pre class="terminal">
+```{.terminal}
 $ git diff main feature
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">index c82de6a..c8c098d 100644</span>
-<span class="col-diff-markers">--- a/file1.txt</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-<span class="col-diff-hunk-header">@@ -1,2 +1,3 @@</span>
+diff --git a/file1.txt b/file1.txt
+index c82de6a..c8c098d 100644
+--- a/file1.txt
++++ b/file1.txt
+@@ -1,2 +1,3 @@
  Line 1
  Line 2
-<span class="col-diff-addition">+Feature content</span>
-</pre>
++Feature content
+```
 
 The output shows the changes that would be required to transform the snapshot in the commit that `main` points to into the snapshot in the commit that `feature` points to. Notice that we can inspect the history of a branch or compare the snapshot in the commit that it points to with another snapshot without switching to that branch.
 
@@ -213,33 +213,29 @@ In @sec-inspecting-the-commit-history, we learned how to use `git log` to displa
 
 Let's examine the commit history in our example repository while we are on the `main` branch:
 
-<pre class="terminal">
+```{.terminal}
 $ git log --oneline
-<span class="col-hash">9033b65</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Update file1.txt
-<span class="col-hash">7a908b6</span> Add file1.txt
-</pre>
+9033b65 (HEAD -> main) Update file1.txt
+7a908b6 Add file1.txt
+```
 
 Notice that the output does not show the commit that we created on `feature`. This commit is not part of the history of `main`.
 
 We can use the `--all` option to include the histories of all branches in the output, rather than just the history of the current branch. If we use this option in our example, we get the following output:
 
-<pre class="terminal">
-$ git log --oneline --all
-<span class="col-hash">e0fcdc2</span> <span class="col-yellow">(</span><span class="col-branch-local">feature</span><span class="col-yellow">)</span> Add feature content
-<span class="col-hash">9033b65</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Update file1.txt
-<span class="col-hash">7a908b6</span> Add file1.txt
-</pre>
+<pre class="terminal">$ git log --oneline --all
+<span class="fmt-git-commit-id">e0fcdc2</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> Add feature content
+<span class="fmt-git-commit-id">9033b65</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
+<span class="fmt-git-commit-id">7a908b6</span> Add file1.txt</pre>
 
 The output now also includes the commit that we created on `feature`. The branch names in parentheses indicate which commits the branch references point to. Furthermore, `HEAD -> main` indicates that `HEAD` points to the `main` reference, so we are currently on the `main` branch.
 
 When working with multiple branches, the commit history may no longer be linear. We can use the `--graph` option to show a graphical representation of the relationships between commits in the terminal. It is often useful to combine this option with `--oneline` and `--all`:
 
-<pre class="terminal">
-$ git log --oneline --all --graph
-* <span class="col-hash">e0fcdc2</span> <span class="col-yellow">(</span><span class="col-branch-local">feature</span><span class="col-yellow">)</span> Add feature content
-* <span class="col-hash">9033b65</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Update file1.txt
-* <span class="col-hash">7a908b6</span> Add file1.txt
-</pre>
+<pre class="terminal">$ git log --oneline --all --graph
+* <span class="fmt-git-commit-id">e0fcdc2</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> Add feature content
+* <span class="fmt-git-commit-id">9033b65</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
+* <span class="fmt-git-commit-id">7a908b6</span> Add file1.txt</pre>
 
 In the graphical representation, each asterisk represents a commit, and the arrangement of the asterisks and the lines connecting them illustrate the parent relationships between commits. In our example, the history is still linear, so the asterisks are displayed in a single column without connecting lines. Later in this chapter, we will see how the graphical representation helps us interpret non-linear commit histories.
 
@@ -263,21 +259,21 @@ Let's continue with the `example-branching` repository we created earlier. Recal
 
 Since we are already on `main`, we can simply use `git merge feature`:
 
-<pre class="terminal">
+```{.terminal}
 $ git merge feature
 Updating 9033b65..e0fcdc2
 Fast-forward
- file1.txt | 1 <span class="col-diff-addition">+</span>
+ file1.txt | 1 +
  1 file changed, 1 insertion(+)
 $ git log --oneline --all --graph
-* <span class="col-hash">e0fcdc2</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">, </span><span class="col-branch-local">feature</span><span class="col-yellow">)</span> Add feature content
-* <span class="col-hash">9033b65</span> Update file1.txt
-* <span class="col-hash">7a908b6</span> Add file1.txt
+* e0fcdc2 (HEAD -> main, feature) Add feature content
+* 9033b65 Update file1.txt
+* 7a908b6 Add file1.txt
 $ cat file1.txt
 Line 1
 Line 2
 Feature content
-</pre>
+```
 
 The output from `git merge` includes the phrase `Fast-forward`. This type of merge is possible because the commit that `main` pointed to before the merge is an ancestor of the commit that `feature` points to. In other words, we can reach the former commit by following the parent relationships from the latter.
 
@@ -294,10 +290,10 @@ Notice that a fast-forward merge does not create a new commit. The two branches 
 
 If we try to merge `feature` into `main` again, Git informs us that `main` is already up to date:
 
-<pre class="terminal">
+```{.terminal}
 $ git merge feature
 Already up to date.
-</pre>
+```
 
 This is also the outcome if all the commits in the history of the branch being merged are already part of the history of the current branch, even if the two branches point to different commits.
 
@@ -306,33 +302,31 @@ This is also the outcome if all the commits in the history of the branch being m
 
 A fast-forward merge is not possible if the histories of the two branches have diverged. To illustrate what happens in this situation, let's create a new repository containing two files, `file1.txt` and `file2.txt`. We will then create and switch to a branch named `update-file2`, add another line of text to `file2.txt`, and commit the change on this branch:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/example-merge-commit
 $ cd ~/example-merge-commit
 $ git init
-$ echo "Original content" &gt; file1.txt
-$ echo "Original content" &gt; file2.txt
+$ echo "Original content" > file1.txt
+$ echo "Original content" > file2.txt
 $ git add .
 $ git commit -m "Add two files"
 $ git switch -c update-file2
-$ echo "More content" &gt;&gt; file2.txt
+$ echo "More content" >> file2.txt
 $ git add file2.txt
 $ git commit -m "Update file2.txt"
-</pre>
+```
 
 While working on `update-file2`, suppose we discover a bug in `file1.txt`. We want to fix this bug on `main` independently of the changes we are developing on `update-file2`. We can switch back to `main`, make the change, and create a commit:
 
-<pre class="terminal">
-$ git switch main
+<pre class="terminal">$ git switch main
 $ echo "Bug fix" &gt;&gt; file1.txt
 $ git add file1.txt
 $ git commit -m "Fix bug in file1.txt"
 $ git log --oneline --all --graph
-* <span class="col-hash">5cea921</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Fix bug in file1.txt
-<span class="col-log-graphline1">|</span> * <span class="col-hash">f1efd73</span> <span class="col-yellow">(</span><span class="col-branch-local">update-file2</span><span class="col-yellow">)</span> Update file2.txt
-<span class="col-log-graphline1">|/</span>  
-* <span class="col-hash">61fb409</span> Add two files
-</pre>
+* <span class="fmt-git-commit-id">5cea921</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Fix bug in file1.txt
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">f1efd73</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">update-file2</span><span class="fmt-git-ref-punctuation">)</span> Update file2.txt
+<span class="fmt-git-graph-line-1">|/</span>  
+* <span class="fmt-git-commit-id">61fb409</span> Add two files</pre>
 
 The histories of the two branches have now diverged. The history of each branch contains a commit that is not part of the history of the other branch. In the graphical representation of the commit history, we can see that the two most recent commits share the same parent commit.
 
@@ -345,25 +339,23 @@ The histories of the two branches have now diverged. The history of each branch 
 
 Suppose we are now satisfied with the change to `file2.txt` and want to integrate it into `main`. As we are already on `main`, we can use `git merge update-file2`:
 
-<pre class="terminal">
-$ git merge update-file2
+<pre class="terminal">$ git merge update-file2
 Merge made by the 'ort' strategy.
- file2.txt | 1 <span class="col-diff-addition">+</span>
+ file2.txt | 1 <span class="fmt-git-diff-addition">+</span>
  1 file changed, 1 insertion(+)
 $ git log --oneline --all --graph
-*   <span class="col-hash">29ecaa1</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Merge branch 'update-file2'
-<span class="col-log-graphline1">|</span><span class="col-log-graphline2">\</span>  
-<span class="col-log-graphline1">|</span> * <span class="col-hash">f1efd73</span> <span class="col-yellow">(</span><span class="col-branch-local">update-file2</span><span class="col-yellow">)</span> Update file2.txt
-* <span class="col-log-graphline2">|</span> <span class="col-hash">5cea921</span> Fix bug in file1.txt
-<span class="col-log-graphline2">|/</span>  
-* <span class="col-hash">61fb409</span> Add two files
+*   <span class="fmt-git-commit-id">29ecaa1</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'update-file2'
+<span class="fmt-git-graph-line-1">|</span><span class="fmt-git-graph-line-2">\</span>  
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">f1efd73</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">update-file2</span><span class="fmt-git-ref-punctuation">)</span> Update file2.txt
+* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">5cea921</span> Fix bug in file1.txt
+<span class="fmt-git-graph-line-2">|/</span>  
+* <span class="fmt-git-commit-id">61fb409</span> Add two files
 $ cat file1.txt
 Original content
 Bug fix
 $ cat file2.txt
 Original content
-More content
-</pre>
+More content</pre>
 
 When Git needs to create a merge commit and can combine the changes automatically, it normally opens the configured text editor and prompts us to enter a commit message. In this example, we accept the suggested commit message, `Merge branch 'update-file2'`, by leaving the message unchanged and closing the editor.
 
@@ -393,8 +385,7 @@ Other types of merge conflicts can also arise, for example, when a file is modif
 
 Let's create another example repository, this time containing a single file. We will append a different line of text to `file.txt` on each of the two branches and then try to merge the branches:
 
-<pre class="terminal">
-$ mkdir ~/example-merge-conflict
+<pre class="terminal">$ mkdir ~/example-merge-conflict
 $ cd ~/example-merge-conflict
 $ git init
 $ echo "Original content" &gt; file.txt
@@ -409,26 +400,25 @@ $ echo "Main content" &gt;&gt; file.txt
 $ git add file.txt
 $ git commit -m "Add main content"
 $ git log --oneline --all --graph
-* <span class="col-hash">1c96926</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Add main content
-<span class="col-log-graphline1">|</span> * <span class="col-hash">a2afba0</span> <span class="col-yellow">(</span><span class="col-branch-local">feature</span><span class="col-yellow">)</span> Add feature content
-<span class="col-log-graphline1">|/</span>  
-* <span class="col-hash">2c808b1</span> Add file.txt
-</pre>
+* <span class="fmt-git-commit-id">1c96926</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add main content
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">a2afba0</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> Add feature content
+<span class="fmt-git-graph-line-1">|/</span>  
+* <span class="fmt-git-commit-id">2c808b1</span> Add file.txt</pre>
 
 The two branches have diverged, as in the previous example. However, this time we have made changes at the same location in the same file on both branches. Let's try to merge `feature` into `main`:
 
-<pre class="terminal">
+```{.terminal}
 $ git merge feature
 Auto-merging file.txt
 CONFLICT (content): Merge conflict in file.txt
 Automatic merge failed; fix conflicts and then commit the result.
-</pre>
+```
 
 Git informs us that there is a merge conflict in `file.txt`. If we want to proceed with the merge, we must resolve the conflict before creating the merge commit. Although Git reports that the automatic merge failed, the repository is not in the same state as before we ran `git merge`. A merge is now in progress, but no merge commit has been created yet. The `main` and `feature` branch references still point to the same commits as before we attempted the merge.
 
 Let's examine the state of the repository using `git status`:
 
-<pre class="terminal">
+```{.terminal}
 $ git status
 On branch main
 You have unmerged paths.
@@ -436,11 +426,11 @@ You have unmerged paths.
   (use "git merge --abort" to abort the merge)
 
 Unmerged paths:
-  (use "git add &lt;file&gt;..." to mark resolution)
-<span class="col-status-not-staged">	both modified:   file.txt</span>
+  (use "git add <file>..." to mark resolution)
+	both modified:   file.txt
 
 no changes added to commit (use "git add" and/or "git commit -a")
-</pre>
+```
 
 The section headed `Unmerged paths` lists the files with unresolved merge conflicts. Git tells us how to mark the conflicts as resolved and how to conclude the merge. It also tells us that we can abort the merge if we decide not to proceed with it. We will first examine how to abort the merge and then resolve the conflict.
 
@@ -449,7 +439,7 @@ The section headed `Unmerged paths` lists the files with unresolved merge confli
 
 We can abort a merge that is in progress using `git merge --abort`. Let's abort the merge in our example and examine the state of the repository and the contents of `file.txt`:
 
-<pre class="terminal">
+```{.terminal}
 $ git merge --abort
 $ git status
 On branch main
@@ -457,33 +447,33 @@ nothing to commit, working tree clean
 $ cat file.txt
 Original content
 Main content
-</pre>
+```
 
 Since we had no uncommitted changes before starting the merge, Git has restored the working tree and staging area to the state they were in before we attempted the merge. We are still on `main`, and the histories of the two branches have not changed.
 
 Aborting the merge does not prevent us from merging the branches later. Let's attempt the merge again so that we can examine and resolve the conflict:
 
-<pre class="terminal">
+```{.terminal}
 $ git merge feature
 Auto-merging file.txt
 CONFLICT (content): Merge conflict in file.txt
 Automatic merge failed; fix conflicts and then commit the result.
-</pre>
+```
 
 
 #### Resolving a merge conflict
 
 To understand the conflict that Git has reported, let's examine the contents of `file.txt`:
 
-<pre class="terminal">
+```{.terminal}
 $ cat file.txt
 Original content
-&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+<<<<<<< HEAD
 Main content
-<span>=======</span>
+=======
 Feature content
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature
-</pre>
+>>>>>>> feature
+```
 
 By default, Git inserts lines referred to as *conflict markers* into the file to help us identify the conflicting changes. The line `Original content` is unchanged. Between the conflict markers, we can see the lines of text that were added on the two branches:
 
@@ -523,9 +513,9 @@ To resolve the conflict, we need to decide what the contents of the file should 
 
 We can open the file in Notepad using the following command:
 
-<pre class="terminal">
+```{.terminal}
 $ notepad file.txt
-</pre>
+```
 
 Remove the conflict markers from the file while retaining both lines of additional text. The contents of the file should now be as follows:
 
@@ -544,7 +534,7 @@ Feature content
 
 Save the file and close Notepad. We can check the contents of the file using `cat` and then use `git add file.txt` to stage the resolved version of the file and thereby mark the conflict as resolved:
 
-<pre class="terminal">
+```{.terminal}
 $ cat file.txt
 Original content
 Main content
@@ -556,28 +546,26 @@ All conflicts fixed but you are still merging.
   (use "git commit" to conclude merge)
 
 Changes to be committed:
-<span class="col-status-staged">	modified:   file.txt</span>
-</pre>
+	modified:   file.txt
+```
 
 Notice that `git status` now reports that all conflicts have been fixed but that we are still merging. If there had been conflicts in multiple files, we would have needed to resolve the conflicts in each file and stage the resolved versions before concluding the merge. Git does not check whether we have resolved the conflict correctly. It is our responsibility to examine the result and, when working with code, test whether the merged version works as intended.
 
 Once we have resolved all conflicts and staged the resolved versions of the files, we can use `git commit` to conclude the merge. Git opens the configured text editor with a suggested merge commit message. As in the previous example, we will accept the suggested commit message. Let's examine the resulting commit history and the contents of the file:
 
-<pre class="terminal">
-$ git commit
+<pre class="terminal">$ git commit
 [main 62fa29f] Merge branch 'feature'
 $ git log --oneline --all --graph
-*   <span class="col-hash">62fa29f</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Merge branch 'feature'
-<span class="col-log-graphline1">|</span><span class="col-log-graphline2">\</span>  
-<span class="col-log-graphline1">|</span> * <span class="col-hash">a2afba0</span> <span class="col-yellow">(</span><span class="col-branch-local">feature</span><span class="col-yellow">)</span> Add feature content
-* <span class="col-log-graphline2">|</span> <span class="col-hash">1c96926</span> Add main content
-<span class="col-log-graphline2">|/</span>  
-* <span class="col-hash">2c808b1</span> Add file.txt
+*   <span class="fmt-git-commit-id">62fa29f</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'feature'
+<span class="fmt-git-graph-line-1">|</span><span class="fmt-git-graph-line-2">\</span>  
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">a2afba0</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> Add feature content
+* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">1c96926</span> Add main content
+<span class="fmt-git-graph-line-2">|/</span>  
+* <span class="fmt-git-commit-id">2c808b1</span> Add file.txt
 $ cat file.txt
 Original content
 Main content
-Feature content
-</pre>
+Feature content</pre>
 
 As in the previous example of merging diverging branches, we have created a merge commit with two parent commits. The difference is that we had to resolve a conflict manually before we could create the merge commit. The snapshot in the merge commit contains the version of `file.txt` that we staged after resolving the conflict.
 
@@ -590,19 +578,17 @@ Once we have finished developing changes on a branch and merged it into another 
 
 Let's continue with the `example-merge-conflict` repository. We have merged `feature` into `main` and no longer need the `feature` branch. While on `main`, we can delete `feature` and examine the remaining branches and the commit history:
 
-<pre class="terminal">
-$ git branch -d feature
+<pre class="terminal">$ git branch -d feature
 Deleted branch feature (was a2afba0).
 $ git branch
-* <span class="col-green">main</span>
+* <span class="fmt-git-branch-current">main</span>
 $ git log --oneline --all --graph
-*   <span class="col-hash">62fa29f</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Merge branch 'feature'
-<span class="col-log-graphline1">|</span><span class="col-log-graphline2">\</span>  
-<span class="col-log-graphline1">|</span> * <span class="col-hash">a2afba0</span> Add feature content
-* <span class="col-log-graphline2">|</span> <span class="col-hash">1c96926</span> Add main content
-<span class="col-log-graphline2">|/</span>  
-* <span class="col-hash">2c808b1</span> Add file.txt
-</pre>
+*   <span class="fmt-git-commit-id">62fa29f</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'feature'
+<span class="fmt-git-graph-line-1">|</span><span class="fmt-git-graph-line-2">\</span>  
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">a2afba0</span> Add feature content
+* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">1c96926</span> Add main content
+<span class="fmt-git-graph-line-2">|/</span>  
+* <span class="fmt-git-commit-id">2c808b1</span> Add file.txt</pre>
 
 Notice that deleting `feature` has not removed any commits from the history of `main`. Git has simply removed the `feature` reference. All the commits that were part of the history of `feature` remain reachable through the parent relationships of the merge commit and therefore remain part of the history of `main`.
 
@@ -619,26 +605,26 @@ To help prevent us from accidentally losing access to commits, Git checks whethe
 
 Let's now examine what happens when we try to delete a branch that has not been merged into any other branch. Create and switch to a new branch named `experiment`, create a file named `experiment.txt`, and commit it. Suppose we then decide that we no longer want to pursue the experiment. We switch back to `main` and try to delete `experiment`:
 
-<pre class="terminal">
+```{.terminal}
 $ git switch -c experiment
-$ echo "Experimental content" &gt; experiment.txt
+$ echo "Experimental content" > experiment.txt
 $ git add experiment.txt
 $ git commit -m "Add experimental file"
 $ git switch main
 $ git branch -d experiment
 error: the branch 'experiment' is not fully merged
-<span class="col-yellow">hint: If you are sure you want to delete it, run 'git branch -D experiment'</span>
-<span class="col-yellow">hint: Disable this message with "git config advice.forceDeleteBranch false"</span>
-</pre>
+hint: If you are sure you want to delete it, run 'git branch -D experiment'
+hint: Disable this message with "git config advice.forceDeleteBranch false"
+```
 
 Git refuses to delete the branch because the commit we created on `experiment` has not been merged into `main`. If we are certain that we no longer need the branch or the unmerged commits in its history, we can use `git branch -D <branch>` to forcibly delete it:
 
-<pre class="terminal">
+```{.terminal}
 $ git branch -D experiment
 Deleted branch experiment (was eb251b0).
 $ git branch
-* <span class="col-green">main</span>
-</pre>
+* main
+```
 
 Be careful when using the `-D` option. If the commit that the deleted branch pointed to cannot be reached from any remaining reference, it may become difficult to find again. In @sec-git-reflog, we will see how we can often recover such commits.
 
@@ -741,18 +727,18 @@ Create a repository named `ex01-branching` in your home directory. Create a file
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/ex01-branching
 $ cd ~/ex01-branching
 $ git init
-$ echo "Line 1" &gt; file1.txt
+$ echo "Line 1" > file1.txt
 $ git add file1.txt
 $ git commit -m "Add file1.txt"
 $ git branch draft
 $ git branch
   draft
-* <span class="col-green">main</span>
-</pre>
+* main
+```
 
 We are still on `main`, as indicated by the asterisk. Both branch references point to the commit with the message "Add file1.txt". Creating the branch has neither created a new commit nor changed `HEAD`.
 
@@ -768,8 +754,7 @@ Switch to `draft`, append the line `Line 2` to `file1.txt`, stage the change, an
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
-$ git switch draft
+<pre class="terminal">$ git switch draft
 $ echo "Line 2" &gt;&gt; file1.txt
 $ git add file1.txt
 $ git commit -m "Add second line"
@@ -777,11 +762,10 @@ $ git switch main
 $ cat file1.txt
 Line 1
 $ git log --oneline
-<span class="col-hash">9df8d80</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Add file1.txt
+<span class="fmt-git-commit-id">9df8d80</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt
 $ git log --oneline --all --graph
-* <span class="col-hash">ba34c99</span> <span class="col-yellow">(</span><span class="col-branch-local">draft</span><span class="col-yellow">)</span> Add second line
-* <span class="col-hash">9df8d80</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Add file1.txt
-</pre>
+* <span class="fmt-git-commit-id">ba34c99</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">draft</span><span class="fmt-git-ref-punctuation">)</span> Add second line
+* <span class="fmt-git-commit-id">9df8d80</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt</pre>
 
 The `draft` reference was updated when we created the commit, while the `main` reference remained unchanged. After switching back to `main`, `file1.txt` contains only the line `Line 1`. The first `git log` command displays the history of the current branch, while the second command also includes the commit that is unique to the history of `draft`.
 
@@ -797,31 +781,29 @@ While on `main`, create a file named `file2.txt` containing the line `Separate c
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
-$ echo "Separate content" &gt; file2.txt
+<pre class="terminal">$ echo "Separate content" &gt; file2.txt
 $ git add file2.txt
 $ git commit -m "Add file2.txt"
 $ git log --oneline --all --graph
-* <span class="col-hash">4fe8a1a</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Add file2.txt
-<span class="col-log-graphline1">|</span> * <span class="col-hash">ba34c99</span> <span class="col-yellow">(</span><span class="col-branch-local">draft</span><span class="col-yellow">)</span> Add second line
-<span class="col-log-graphline1">|/</span>  
-* <span class="col-hash">9df8d80</span> Add file1.txt
+* <span class="fmt-git-commit-id">4fe8a1a</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file2.txt
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">ba34c99</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">draft</span><span class="fmt-git-ref-punctuation">)</span> Add second line
+<span class="fmt-git-graph-line-1">|/</span>  
+* <span class="fmt-git-commit-id">9df8d80</span> Add file1.txt
 $ git diff main draft
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">index 3be9c81..c82de6a 100644</span>
-<span class="col-diff-markers">--- a/file1.txt</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-<span class="col-diff-hunk-header">@@ -1 +1,2 @@</span>
+<span class="fmt-git-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
+<span class="fmt-git-diff-metadata">index 3be9c81..c82de6a 100644</span>
+<span class="fmt-git-diff-markers">--- a/file1.txt</span>
+<span class="fmt-git-diff-markers">+++ b/file1.txt</span>
+<span class="fmt-git-diff-hunk-header">@@ -1 +1,2 @@</span>
  Line 1
-<span class="col-diff-addition">+Line 2</span>
-<span class="col-diff-file-header">diff --git a/file2.txt b/file2.txt</span>
-<span class="col-diff-metadata">deleted file mode 100644</span>
-<span class="col-diff-metadata">index 5ee0062..0000000</span>
-<span class="col-diff-markers">--- a/file2.txt</span>
-<span class="col-diff-markers">+++ /dev/null</span>
-<span class="col-diff-hunk-header">@@ -1 +0,0 @@</span>
-<span class="col-diff-deletion">-Separate content</span>
-</pre>
+<span class="fmt-git-diff-addition">+Line 2</span>
+<span class="fmt-git-diff-file-header">diff --git a/file2.txt b/file2.txt</span>
+<span class="fmt-git-diff-metadata">deleted file mode 100644</span>
+<span class="fmt-git-diff-metadata">index 5ee0062..0000000</span>
+<span class="fmt-git-diff-markers">--- a/file2.txt</span>
+<span class="fmt-git-diff-markers">+++ /dev/null</span>
+<span class="fmt-git-diff-hunk-header">@@ -1 +0,0 @@</span>
+<span class="fmt-git-diff-deletion">-Separate content</span></pre>
 
 The commit with the message "Add file2.txt" is unique to the history of `main`, while the commit with the message "Add second line" is unique to the history of `draft`. The initial commit is common to the histories of the two branches.
 
@@ -840,18 +822,16 @@ Without switching branches, create a branch named `old-version` pointing to the 
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
-$ git branch old-version main^
+<pre class="terminal">$ git branch old-version main^
 $ git branch
   draft
-* <span class="col-green">main</span>
+* <span class="fmt-git-branch-current">main</span>
   old-version
 $ git log --oneline --all --graph
-* <span class="col-hash">4fe8a1a</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Add file2.txt
-<span class="col-log-graphline1">|</span> * <span class="col-hash">ba34c99</span> <span class="col-yellow">(</span><span class="col-branch-local">draft</span><span class="col-yellow">)</span> Add second line
-<span class="col-log-graphline1">|/</span>  
-* <span class="col-hash">9df8d80</span> <span class="col-yellow">(</span><span class="col-branch-local">old-version</span><span class="col-yellow">)</span> Add file1.txt
-</pre>
+* <span class="fmt-git-commit-id">4fe8a1a</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file2.txt
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">ba34c99</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">draft</span><span class="fmt-git-ref-punctuation">)</span> Add second line
+<span class="fmt-git-graph-line-1">|/</span>  
+* <span class="fmt-git-commit-id">9df8d80</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">old-version</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt</pre>
 
 The initial commit is the parent of the commit that `main` points to, so we can identify it using `main^`. Only `old-version` points directly to the initial commit, although that commit is part of the history of all three branches. Neither `HEAD` nor the current commit has changed.
 
@@ -871,15 +851,15 @@ Create a repository named `ex02-branching` in your home directory. Create a file
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/ex02-branching
 $ cd ~/ex02-branching
 $ git init
-$ echo "Original content" &gt; file1.txt
+$ echo "Original content" > file1.txt
 $ git add file1.txt
 $ git commit -m "Add file1.txt"
 $ git switch -c topic
-$ echo "Topic content" &gt;&gt; file1.txt
+$ echo "Topic content" >> file1.txt
 $ git add file1.txt
 $ git commit -m "Update file1.txt"
 $ git switch main
@@ -887,17 +867,17 @@ Switched to branch 'main'
 $ git merge topic
 Updating aa2dd63..0782780
 Fast-forward
- file1.txt | 1 <span class="col-diff-addition">+</span>
+ file1.txt | 1 +
  1 file changed, 1 insertion(+)
 $ git log --oneline --all --graph
-* <span class="col-hash">0782780</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">, </span><span class="col-branch-local">topic</span><span class="col-yellow">)</span> Update file1.txt
-* <span class="col-hash">aa2dd63</span> Add file1.txt
+* 0782780 (HEAD -> main, topic) Update file1.txt
+* aa2dd63 Add file1.txt
 $ git branch -d topic
 Deleted branch topic (was 0782780).
 $ git log --oneline --all --graph
-* <span class="col-hash">0782780</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Update file1.txt
-* <span class="col-hash">aa2dd63</span> Add file1.txt
-</pre>
+* 0782780 (HEAD -> main) Update file1.txt
+* aa2dd63 Add file1.txt
+```
 
 Git performs a fast-forward merge because the commit that `main` pointed to before the merge is the parent of the commit that we created on `topic`. Git does not need to create a new commit; the `main` reference is simply advanced to the commit that `topic` pointed to. The history of `main` contains two commits, both of which remain part of its history after deleting `topic`.
 
@@ -912,8 +892,7 @@ Create and switch to a branch named `task-a`. Create a file named `file2.txt` co
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
-$ git switch -c task-a
+<pre class="terminal">$ git switch -c task-a
 $ echo "Content A" &gt; file2.txt
 $ git add file2.txt
 $ git commit -m "Add file2.txt"
@@ -922,12 +901,11 @@ $ echo "Content B" &gt; file3.txt
 $ git add file3.txt
 $ git commit -m "Add file3.txt"
 $ git log --oneline --all --graph
-* <span class="col-hash">1e08be7</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Add file3.txt
-<span class="col-log-graphline1">|</span> * <span class="col-hash">4ed01ed</span> <span class="col-yellow">(</span><span class="col-branch-local">task-a</span><span class="col-yellow">)</span> Add file2.txt
-<span class="col-log-graphline1">|/</span>  
-* <span class="col-hash">0782780</span> Update file1.txt
-* <span class="col-hash">aa2dd63</span> Add file1.txt
-</pre>
+* <span class="fmt-git-commit-id">1e08be7</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file3.txt
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">4ed01ed</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">task-a</span><span class="fmt-git-ref-punctuation">)</span> Add file2.txt
+<span class="fmt-git-graph-line-1">|/</span>  
+* <span class="fmt-git-commit-id">0782780</span> Update file1.txt
+* <span class="fmt-git-commit-id">aa2dd63</span> Add file1.txt</pre>
 
 The histories of the branches have diverged because each contains a commit that is not part of the history of the other branch. They diverged from the commit with the message "Update file1.txt".
 
@@ -951,60 +929,56 @@ Next, switch back to `main` and merge `task-a` into `main`. Examine the graphica
 
 Switch to `task-a` and merge `main` into it. Accept the suggested commit message when Git opens the configured text editor.
 
-<pre class="terminal">
-$ git switch task-a
+<pre class="terminal">$ git switch task-a
 Switched to branch 'task-a'
 $ git merge main
 Merge made by the 'ort' strategy.
- file3.txt | 1 <span class="col-diff-addition">+</span>
+ file3.txt | 1 <span class="fmt-git-diff-addition">+</span>
  1 file changed, 1 insertion(+)
  create mode 100644 file3.txt
 $ git log --oneline --all --graph
-*   <span class="col-hash">47685c2</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">task-a</span><span class="col-yellow">)</span> Merge branch 'main' into task-a
-<span class="col-log-graphline1">|</span><span class="col-log-graphline2">\</span>  
-<span class="col-log-graphline1">|</span> * <span class="col-hash">1e08be7</span> <span class="col-yellow">(</span><span class="col-branch-local">main</span><span class="col-yellow">)</span> Add file3.txt
-* <span class="col-log-graphline2">|</span> <span class="col-hash">4ed01ed</span> Add file2.txt
-<span class="col-log-graphline2">|/</span>  
-* <span class="col-hash">0782780</span> Update file1.txt
-* <span class="col-hash">aa2dd63</span> Add file1.txt
+*   <span class="fmt-git-commit-id">47685c2</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">task-a</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'main' into task-a
+<span class="fmt-git-graph-line-1">|</span><span class="fmt-git-graph-line-2">\</span>  
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">1e08be7</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file3.txt
+* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">4ed01ed</span> Add file2.txt
+<span class="fmt-git-graph-line-2">|/</span>  
+* <span class="fmt-git-commit-id">0782780</span> Update file1.txt
+* <span class="fmt-git-commit-id">aa2dd63</span> Add file1.txt
 $ cat file2.txt
 Content A
 $ cat file3.txt
-Content B
-</pre>
+Content B</pre>
 
 Since neither of the commits that the two branches pointed to before the merge is an ancestor of the other, a fast-forward merge is not possible. Git therefore performs a three-way merge and creates a merge commit with two parent commits. Because we are on `task-a` when performing the merge, Git updates the `task-a` reference to point to the merge commit. The `main` reference remains unchanged. The working tree now contains both `file2.txt` and `file3.txt`.
 
 Switch back to `main`, merge `task-a` into `main`, and delete `task-a`:
 
-<pre class="terminal">
-$ git switch main
+<pre class="terminal">$ git switch main
 Switched to branch 'main'
 $ git merge task-a
 Updating 1e08be7..47685c2
 Fast-forward
- file2.txt | 1 <span class="col-diff-addition">+</span>
+ file2.txt | 1 <span class="fmt-git-diff-addition">+</span>
  1 file changed, 1 insertion(+)
  create mode 100644 file2.txt
 $ git log --oneline --all --graph
-*   <span class="col-hash">47685c2</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">, </span><span class="col-branch-local">task-a</span><span class="col-yellow">)</span> Merge branch 'main' into task-a
-<span class="col-log-graphline1">|</span><span class="col-log-graphline2">\</span>  
-<span class="col-log-graphline1">|</span> * <span class="col-hash">1e08be7</span> Add file3.txt
-* <span class="col-log-graphline2">|</span> <span class="col-hash">4ed01ed</span> Add file2.txt
-<span class="col-log-graphline2">|/</span>  
-* <span class="col-hash">0782780</span> Update file1.txt
-* <span class="col-hash">aa2dd63</span> Add file1.txt
+*   <span class="fmt-git-commit-id">47685c2</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-local">task-a</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'main' into task-a
+<span class="fmt-git-graph-line-1">|</span><span class="fmt-git-graph-line-2">\</span>  
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">1e08be7</span> Add file3.txt
+* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">4ed01ed</span> Add file2.txt
+<span class="fmt-git-graph-line-2">|/</span>  
+* <span class="fmt-git-commit-id">0782780</span> Update file1.txt
+* <span class="fmt-git-commit-id">aa2dd63</span> Add file1.txt
 $ git branch -d task-a
 Deleted branch task-a (was 47685c2).
 $ git log --oneline --all --graph
-*   <span class="col-hash">47685c2</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Merge branch 'main' into task-a
-<span class="col-log-graphline1">|</span><span class="col-log-graphline2">\</span>  
-<span class="col-log-graphline1">|</span> * <span class="col-hash">1e08be7</span> Add file3.txt
-* <span class="col-log-graphline2">|</span> <span class="col-hash">4ed01ed</span> Add file2.txt
-<span class="col-log-graphline2">|/</span>  
-* <span class="col-hash">0782780</span> Update file1.txt
-* <span class="col-hash">aa2dd63</span> Add file1.txt
-</pre>
+*   <span class="fmt-git-commit-id">47685c2</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'main' into task-a
+<span class="fmt-git-graph-line-1">|</span><span class="fmt-git-graph-line-2">\</span>  
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">1e08be7</span> Add file3.txt
+* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">4ed01ed</span> Add file2.txt
+<span class="fmt-git-graph-line-2">|/</span>  
+* <span class="fmt-git-commit-id">0782780</span> Update file1.txt
+* <span class="fmt-git-commit-id">aa2dd63</span> Add file1.txt</pre>
 
 Git performs a fast-forward merge because the commit that `main` pointed to before the merge is a parent of the merge commit that we created on `task-a`. Git can therefore simply advance the `main` reference to this merge commit without creating another commit. Notice that a fast-forward merge does not require the commit history to be linear.
 
@@ -1021,26 +995,26 @@ Create and switch to a branch named `alternative`. Create a file named `file4.tx
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git switch -c alternative
-$ echo "Alternative content" &gt; file4.txt
+$ echo "Alternative content" > file4.txt
 $ git add file4.txt
 $ git commit -m "Add file4.txt"
 $ git switch main
 $ git branch -d alternative
 error: the branch 'alternative' is not fully merged
-<span class="col-yellow">hint: If you are sure you want to delete it, run 'git branch -D alternative'</span>
-<span class="col-yellow">hint: Disable this message with "git config advice.forceDeleteBranch false"</span>
-</pre>
+hint: If you are sure you want to delete it, run 'git branch -D alternative'
+hint: Disable this message with "git config advice.forceDeleteBranch false"
+```
 
 Git refuses to delete the branch because the commit we created on `alternative` is not part of the history of `main`. Since we do not need this commit, we can forcibly delete the branch:
 
-<pre class="terminal">
+```{.terminal}
 $ git branch -D alternative
 Deleted branch alternative (was 28d95f0).
 $ git branch
-* <span class="col-green">main</span>
-</pre>
+* main
+```
 
 :::
 
@@ -1057,26 +1031,26 @@ Create and switch to a branch named `edit-title`. Replace the contents of `file.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/ex03-branching
 $ cd ~/ex03-branching
 $ git init
-$ echo "Title: Original" &gt; file.txt
+$ echo "Title: Original" > file.txt
 $ git add file.txt
 $ git commit -m "Add title"
 $ git switch -c edit-title
-$ echo "Title: Git" &gt; file.txt
+$ echo "Title: Git" > file.txt
 $ git add file.txt
 $ git commit -m "Revise title on edit-title"
 $ git switch main
-$ echo "Title: Tutorial" &gt; file.txt
+$ echo "Title: Tutorial" > file.txt
 $ git add file.txt
 $ git commit -m "Revise title on main"
 $ git merge edit-title
 Auto-merging file.txt
 CONFLICT (content): Merge conflict in file.txt
 Automatic merge failed; fix conflicts and then commit the result.
-</pre>
+```
 
 Git reports a merge conflict because we have replaced the same line with different content on the two branches. The merge is in progress, but no merge commit has been created.
 
@@ -1091,7 +1065,7 @@ Use `git status` to examine the state of the repository. Then display the conten
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git status
 On branch main
 You have unmerged paths.
@@ -1099,23 +1073,23 @@ You have unmerged paths.
   (use "git merge --abort" to abort the merge)
 
 Unmerged paths:
-  (use "git add &lt;file&gt;..." to mark resolution)
-<span class="col-status-not-staged">	both modified:   file.txt</span>
+  (use "git add <file>..." to mark resolution)
+	both modified:   file.txt
 
 no changes added to commit (use "git add" and/or "git commit -a")
 $ cat file.txt
-&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+<<<<<<< HEAD
 Title: Tutorial
-<span>=======</span>
+=======
 Title: Git
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; edit-title
+>>>>>>> edit-title
 $ git merge --abort
 $ git status
 On branch main
 nothing to commit, working tree clean
 $ cat file.txt
 Title: Tutorial
-</pre>
+```
 
 The content between the first and second conflict markers comes from `main`, while the content between the second and third markers comes from `edit-title`. After aborting the merge, the working tree again contains the version of the file recorded in the commit that `main` points to. The commit history has not changed.
 
@@ -1130,17 +1104,16 @@ Attempt to merge the branches again. This time, resolve the conflict so that `fi
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git merge edit-title
 Auto-merging file.txt
 CONFLICT (content): Merge conflict in file.txt
 Automatic merge failed; fix conflicts and then commit the result.
-</pre>
+```
 
 Open `file.txt` using `notepad file.txt` and replace its contents with the single line `Title: Git tutorial`. Save the file and close Notepad. Alternatively, overwrite the contents of the file using `echo "Title: Git tutorial" > file.txt`. Then use the following commands to verify the contents of the file, mark the conflict as resolved, conclude the merge, and delete the branch. When the text editor opens as a result of running `git commit`, accept the suggested commit message:
 
-<pre class="terminal">
-$ cat file.txt
+<pre class="terminal">$ cat file.txt
 Title: Git tutorial
 $ git add file.txt
 $ git status
@@ -1149,19 +1122,18 @@ All conflicts fixed but you are still merging.
   (use "git commit" to conclude merge)
 
 Changes to be committed:
-<span class="col-status-staged">	modified:   file.txt</span>
+	<span class="fmt-git-status-staged">modified:   file.txt</span>
 $ git commit
 [main 2c00468] Merge branch 'edit-title'
 $ git log --oneline --all --graph
-*   <span class="col-hash">2c00468</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Merge branch 'edit-title'
-<span class="col-log-graphline1">|</span><span class="col-log-graphline2">\</span>  
-<span class="col-log-graphline1">|</span> * <span class="col-hash">a384e3c</span> <span class="col-yellow">(</span><span class="col-branch-local">edit-title</span><span class="col-yellow">)</span> Revise title on edit-title
-* <span class="col-log-graphline2">|</span> <span class="col-hash">babce28</span> Revise title on main
-<span class="col-log-graphline2">|/</span>  
-* <span class="col-hash">12e1e43</span> Add title
+*   <span class="fmt-git-commit-id">2c00468</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'edit-title'
+<span class="fmt-git-graph-line-1">|</span><span class="fmt-git-graph-line-2">\</span>  
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">a384e3c</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">edit-title</span><span class="fmt-git-ref-punctuation">)</span> Revise title on edit-title
+* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">babce28</span> Revise title on main
+<span class="fmt-git-graph-line-2">|/</span>  
+* <span class="fmt-git-commit-id">12e1e43</span> Add title
 $ git branch -d edit-title
-Deleted branch edit-title (was a384e3c).
-</pre>
+Deleted branch edit-title (was a384e3c).</pre>
 
 The resolved version is different from both versions shown between the conflict markers. When resolving a conflict, we are not restricted to choosing between the versions shown by Git. The merge commit has two parents, just as when we merge diverging branches without encountering conflicts.
 
@@ -1185,8 +1157,7 @@ Once you are satisfied with the changes on both branches, integrate them into `m
 
 One possible solution is shown below. Accept the suggested commit message if Git opens the configured text editor during a merge.
 
-<pre class="terminal">
-$ mkdir ~/ex04-branching
+<pre class="terminal">$ mkdir ~/ex04-branching
 $ cd ~/ex04-branching
 $ git init
 $ echo "Project notes" &gt; notes.txt
@@ -1203,47 +1174,46 @@ $ git add task-b.txt
 $ git commit -m "Add second task"
 $ git switch main
 $ git log --oneline --all --graph
-* <span class="col-hash">8dfe988</span> <span class="col-yellow">(</span><span class="col-branch-local">task-b</span><span class="col-yellow">)</span> Add second task
-<span class="col-log-graphline1">|</span> * <span class="col-hash">f587748</span> <span class="col-yellow">(</span><span class="col-branch-local">task-a</span><span class="col-yellow">)</span> Add first task
-<span class="col-log-graphline1">|/</span>  
-* <span class="col-hash">74d9583</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Add notes
+* <span class="fmt-git-commit-id">8dfe988</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">task-b</span><span class="fmt-git-ref-punctuation">)</span> Add second task
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">f587748</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">task-a</span><span class="fmt-git-ref-punctuation">)</span> Add first task
+<span class="fmt-git-graph-line-1">|/</span>  
+* <span class="fmt-git-commit-id">74d9583</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add notes
 $ git merge task-a
 Updating 74d9583..f587748
 Fast-forward
- task-a.txt | 1 <span class="col-diff-addition">+</span>
+ task-a.txt | 1 <span class="fmt-git-diff-addition">+</span>
  1 file changed, 1 insertion(+)
  create mode 100644 task-a.txt
 $ git merge task-b
 Merge made by the 'ort' strategy.
- task-b.txt | 1 <span class="col-diff-addition">+</span>
+ task-b.txt | 1 <span class="fmt-git-diff-addition">+</span>
  1 file changed, 1 insertion(+)
  create mode 100644 task-b.txt
 $ git log --oneline --all --graph
-*   <span class="col-hash">b1210fc</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Merge branch 'task-b'
-<span class="col-log-graphline1">|</span><span class="col-log-graphline2">\</span>  
-<span class="col-log-graphline1">|</span> * <span class="col-hash">8dfe988</span> <span class="col-yellow">(</span><span class="col-branch-local">task-b</span><span class="col-yellow">)</span> Add second task
-* <span class="col-log-graphline2">|</span> <span class="col-hash">f587748</span> <span class="col-yellow">(</span><span class="col-branch-local">task-a</span><span class="col-yellow">)</span> Add first task
-<span class="col-log-graphline2">|/</span>  
-* <span class="col-hash">74d9583</span> Add notes
+*   <span class="fmt-git-commit-id">b1210fc</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'task-b'
+<span class="fmt-git-graph-line-1">|</span><span class="fmt-git-graph-line-2">\</span>  
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">8dfe988</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">task-b</span><span class="fmt-git-ref-punctuation">)</span> Add second task
+* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">f587748</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">task-a</span><span class="fmt-git-ref-punctuation">)</span> Add first task
+<span class="fmt-git-graph-line-2">|/</span>  
+* <span class="fmt-git-commit-id">74d9583</span> Add notes
 $ git branch -d task-a
 Deleted branch task-a (was f587748).
 $ git branch -d task-b
 Deleted branch task-b (was 8dfe988).
 $ git log --oneline --all --graph
-*   <span class="col-hash">b1210fc</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Merge branch 'task-b'
-<span class="col-log-graphline1">|</span><span class="col-log-graphline2">\</span>  
-<span class="col-log-graphline1">|</span> * <span class="col-hash">8dfe988</span> Add second task
-* <span class="col-log-graphline2">|</span> <span class="col-hash">f587748</span> Add first task
-<span class="col-log-graphline2">|/</span>  
-* <span class="col-hash">74d9583</span> Add notes
+*   <span class="fmt-git-commit-id">b1210fc</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'task-b'
+<span class="fmt-git-graph-line-1">|</span><span class="fmt-git-graph-line-2">\</span>  
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">8dfe988</span> Add second task
+* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">f587748</span> Add first task
+<span class="fmt-git-graph-line-2">|/</span>  
+* <span class="fmt-git-commit-id">74d9583</span> Add notes
 $ cat task-a.txt
 First task
 $ cat task-b.txt
 Second task
 $ git status
 On branch main
-nothing to commit, working tree clean
-</pre>
+nothing to commit, working tree clean</pre>
 
 The first merge is a fast-forward merge because `main` still points to the initial commit when we perform the merge. The second merge creates a merge commit because, after the first merge, the histories of `main` and `task-b` have diverged. Both task files are present in the working tree, and the graphical representation of the commit history shows that the commits that introduced them remain part of the history of `main` after deleting the branches. The repository has no uncommitted changes.
 
