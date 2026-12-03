@@ -197,8 +197,83 @@ local unmerged_statuses = {
   ["UU"] = true
 }
 
+-- Recognise branch names conservatively without executing Git.
+local function is_status_branch_name(name)
+  if not name or name == "" or name == "@" or name:match("^[%-/]")
+      or name:match("[./]$") or name:find("[%c%s~%^:%?%*%[\\]")
+      or name:find("..", 1, true) or name:find("@{", 1, true)
+      or name:find("//", 1, true) then
+    return false
+  end
+
+  for part in name:gmatch("[^/]+") do
+    if part:match("^%.") or part:match("%.lock$") then
+      return false
+    end
+  end
+
+  return true
+end
+
+-- Format the verified tracking suffixes, or reject an unfamiliar suffix.
+local function format_status_tracking(suffix)
+  if suffix == "" or suffix == " [gone]" then
+    return suffix
+  end
+
+  local ahead, behind = suffix:match("^ %[ahead (%d+), behind (%d+)%]$")
+
+  if ahead then
+    return " [ahead " .. format_span(ahead, "fmt-git-status-ahead") ..
+      ", behind " .. format_span(behind, "fmt-git-status-behind") .. "]"
+  end
+
+  ahead = suffix:match("^ %[ahead (%d+)%]$")
+  behind = suffix:match("^ %[behind (%d+)%]$")
+
+  if ahead then
+    return " [ahead " .. format_span(ahead, "fmt-git-status-ahead") .. "]"
+  elseif behind then
+    return " [behind " .. format_span(behind, "fmt-git-status-behind") .. "]"
+  end
+
+  return nil
+end
+
+-- Format short status branch information only when the full header matches.
+local function format_short_status_header(line)
+  local body = line:sub(4)
+
+  if body == "HEAD (no branch)" then
+    return "## " .. format_span(body, "fmt-git-status-detached")
+  end
+
+  local unborn = body:match("^No commits yet on (.+)$")
+  if unborn and is_status_branch_name(unborn) then
+    return "## No commits yet on " ..
+      format_span(unborn, "fmt-git-status-local-branch")
+  end
+
+  local branch, upstream, suffix = body:match("^(.-)%.%.%.([^ \t]+)(.*)$")
+  if is_status_branch_name(branch) and is_status_branch_name(upstream) then
+    local tracking = format_status_tracking(suffix)
+    if tracking then
+      return "## " .. format_span(branch, "fmt-git-status-local-branch") ..
+        "..." .. format_span(upstream, "fmt-git-status-remote-branch") .. tracking
+    end
+  elseif is_status_branch_name(body) then
+    return "## " .. format_span(body, "fmt-git-status-local-branch")
+  end
+
+  return escape_html(line)
+end
+
 -- Format an individual line of short status output.
 local function format_short_status_line(line)
+  if line:sub(1, 3) == "## " then
+    return format_short_status_header(line)
+  end
+
   local x, y, path = line:match("^(.)(.) (.+)$")
 
   if not x or not path:find("%S") then
@@ -212,6 +287,12 @@ local function format_short_status_line(line)
     html = format_span(
       status,
       "fmt-git-status-untracked"
+    )
+
+  elseif status == "!!" then
+    html = format_span(
+      status,
+      "fmt-git-status-ignored"
     )
 
   elseif unmerged_statuses[status] then

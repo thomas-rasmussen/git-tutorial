@@ -971,3 +971,129 @@ rebase in progress; onto 06b1273
 Ignored files:
         <cache>.tmp
 ```
+
+## Short status: Branch without upstream
+
+```{.terminal}
+$ git status -sb
+## main
+$ git status --short --branch
+## feature/a&b
+```
+
+## Short status: Upstream tracking
+
+```{.terminal}
+$ git status -sb
+## topic...origin/topic
+$ git status -sb
+## feature/a&b...remote/<topic>
+```
+
+## Short status: Ahead and behind counts
+
+```{.terminal}
+$ git status -sb
+## main...origin/main [ahead 12]
+$ git status -sb
+## main...origin/main [behind 34]
+$ git status -sb
+## main...origin/main [ahead 12, behind 34]
+```
+
+## Short status: Gone upstream
+
+```{.terminal}
+$ git status -sb
+## main...origin/main [gone]
+```
+
+## Short status: Unborn and detached HEAD
+
+```{.terminal}
+$ git status -sb
+## No commits yet on main
+?? file.txt
+$ git status -sb
+## HEAD (no branch)
+ M file.txt
+```
+
+## Short status: Ignored indicators and escaped filenames
+
+```{.terminal}
+$ git status -sb --ignored
+## main
+ M file.txt
+?? notes.txt
+!! "<cache>&.tmp"
+!! cache/
+```
+
+## Short status: Unrecognised headers
+
+```{.terminal}
+$ git status -sb
+## main [ahead 2]
+## main...origin/main [ahead x]
+## main...origin/main [behind 2, ahead 1]
+## main...origin/main [gone] extra
+## main...
+## main...origin/main...extra
+## HEAD (unknown)
+## No commits yet on
+## .hidden
+## feature//topic
+## main.lock
+## main\topic
+## bad:ref
+## <bad name>
+## main...origin/main [ahead 1] & extra
+```
+
+## Short status: Incomplete ignored indicators
+
+```{.terminal}
+$ git status -s --ignored
+!!
+!!	file.txt
+!  file.txt
+!! a&b.tmp
+```
+
+## Short status: Explicit command context
+
+```{.terminal command="git status -sb --ignored"}
+## main...origin/main [ahead 2]
+!! a.tmp
+```
+
+## Short status: Disabled formatting
+
+```{.terminal .no-format}
+$ git status -sb --ignored
+## main...origin/main [ahead 2, behind 1]
+!! a&b.tmp
+```
+
+## Short status: Porcelain and command boundaries
+
+```{.terminal}
+$ git status -sb --ignored
+## main...origin/main [behind 3]
+!! a.tmp
+$ git status --porcelain -b --ignored
+## main...origin/main [behind 3]
+!! a.tmp
+$ cat file.txt
+## HEAD (no branch)
+!! a.tmp
+```
+
+## Short status: Header without explicit branch option
+
+```{.terminal}
+$ git status -s
+## main
+ M file.txt
+```

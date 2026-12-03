@@ -477,19 +477,19 @@ local cases = {
     name = "Status recognition: Short format and branch options",
     kind = "RawBlock",
     expected = "<pre class=\"terminal\">$ git status -s -b\n" ..
-      "## main\n" ..
+      "## <span class=\"fmt-git-status-local-branch\">main</span>\n" ..
       " <span class=\"fmt-git-status-unstaged\">M</span> file.txt\n" ..
       "$ git status -sb\n" ..
-      "## main\n" ..
+      "## <span class=\"fmt-git-status-local-branch\">main</span>\n" ..
       " <span class=\"fmt-git-status-unstaged\">M</span> file.txt\n" ..
       "$ git status -bs\n" ..
-      "## main\n" ..
+      "## <span class=\"fmt-git-status-local-branch\">main</span>\n" ..
       " <span class=\"fmt-git-status-unstaged\">M</span> file.txt\n" ..
       "$ git status --short --branch\n" ..
-      "## main\n" ..
+      "## <span class=\"fmt-git-status-local-branch\">main</span>\n" ..
       " <span class=\"fmt-git-status-unstaged\">M</span> file.txt\n" ..
       "$ git status --branch -s\n" ..
-      "## main\n" ..
+      "## <span class=\"fmt-git-status-local-branch\">main</span>\n" ..
       " <span class=\"fmt-git-status-unstaged\">M</span> file.txt</pre>"
   },
   {
@@ -508,10 +508,10 @@ local cases = {
     name = "Status recognition: Combined branch and untracked options",
     kind = "RawBlock",
     expected = "<pre class=\"terminal\">$ git status -sbu\n" ..
-      "## main\n" ..
+      "## <span class=\"fmt-git-status-local-branch\">main</span>\n" ..
       " <span class=\"fmt-git-status-unstaged\">M</span> file.txt\n" ..
       "$ git status -bsuall\n" ..
-      "## main\n" ..
+      "## <span class=\"fmt-git-status-local-branch\">main</span>\n" ..
       " <span class=\"fmt-git-status-unstaged\">M</span> file.txt</pre>"
   },
   {
@@ -519,10 +519,10 @@ local cases = {
     kind = "RawBlock",
     expected = "<pre class=\"terminal\">$ git status -s --ignored\n" ..
       "<span class=\"fmt-git-status-untracked\">??</span> file.txt\n" ..
-      "!! ignored.tmp\n" ..
+      "<span class=\"fmt-git-status-ignored\">!!</span> ignored.tmp\n" ..
       "$ git status --ignored=traditional --short\n" ..
       "<span class=\"fmt-git-status-untracked\">??</span> file.txt\n" ..
-      "!! ignored.tmp</pre>"
+      "<span class=\"fmt-git-status-ignored\">!!</span> ignored.tmp</pre>"
   },
   {
     name = "Status recognition: Multiple long options",
@@ -541,7 +541,7 @@ local cases = {
   {
     name = "Status recognition: Explicit command context with options",
     kind = "RawBlock",
-    expected = "<pre class=\"terminal\">## main\n" ..
+    expected = "<pre class=\"terminal\">## <span class=\"fmt-git-status-local-branch\">main</span>\n" ..
       " <span class=\"fmt-git-status-unstaged\">M</span> file.txt</pre>"
   },
   {
@@ -905,6 +905,120 @@ local cases = {
       "rebase in progress; onto 06b1273\n" ..
       "Ignored files:\n" ..
       "        &lt;cache&gt;.tmp</pre>"
+  },
+  {
+    name = "Short status: Branch without upstream",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -sb\n" ..
+      "## <span class=\"fmt-git-status-local-branch\">main</span>\n" ..
+      "$ git status --short --branch\n" ..
+      "## <span class=\"fmt-git-status-local-branch\">feature/a&amp;b</span></pre>"
+  },
+  {
+    name = "Short status: Upstream tracking",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -sb\n" ..
+      "## <span class=\"fmt-git-status-local-branch\">topic</span>...<span class=\"fmt-git-status-remote-branch\">origin/topic</span>\n" ..
+      "$ git status -sb\n" ..
+      "## <span class=\"fmt-git-status-local-branch\">feature/a&amp;b</span>...<span class=\"fmt-git-status-remote-branch\">remote/&lt;topic&gt;</span></pre>"
+  },
+  {
+    name = "Short status: Ahead and behind counts",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -sb\n" ..
+      "## <span class=\"fmt-git-status-local-branch\">main</span>...<span class=\"fmt-git-status-remote-branch\">origin/main</span> [ahead <span class=\"fmt-git-status-ahead\">12</span>]\n" ..
+      "$ git status -sb\n" ..
+      "## <span class=\"fmt-git-status-local-branch\">main</span>...<span class=\"fmt-git-status-remote-branch\">origin/main</span> [behind <span class=\"fmt-git-status-behind\">34</span>]\n" ..
+      "$ git status -sb\n" ..
+      "## <span class=\"fmt-git-status-local-branch\">main</span>...<span class=\"fmt-git-status-remote-branch\">origin/main</span> [ahead <span class=\"fmt-git-status-ahead\">12</span>, behind <span class=\"fmt-git-status-behind\">34</span>]</pre>"
+  },
+  {
+    name = "Short status: Gone upstream",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -sb\n" ..
+      "## <span class=\"fmt-git-status-local-branch\">main</span>...<span class=\"fmt-git-status-remote-branch\">origin/main</span> [gone]</pre>"
+  },
+  {
+    name = "Short status: Unborn and detached HEAD",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -sb\n" ..
+      "## No commits yet on <span class=\"fmt-git-status-local-branch\">main</span>\n" ..
+      "<span class=\"fmt-git-status-untracked\">??</span> file.txt\n" ..
+      "$ git status -sb\n" ..
+      "## <span class=\"fmt-git-status-detached\">HEAD (no branch)</span>\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt</pre>"
+  },
+  {
+    name = "Short status: Ignored indicators and escaped filenames",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -sb --ignored\n" ..
+      "## <span class=\"fmt-git-status-local-branch\">main</span>\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt\n" ..
+      "<span class=\"fmt-git-status-untracked\">??</span> notes.txt\n" ..
+      "<span class=\"fmt-git-status-ignored\">!!</span> \"&lt;cache&gt;&amp;.tmp\"\n" ..
+      "<span class=\"fmt-git-status-ignored\">!!</span> cache/</pre>"
+  },
+  {
+    name = "Short status: Unrecognised headers",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -sb\n" ..
+      "## main [ahead 2]\n" ..
+      "## main...origin/main [ahead x]\n" ..
+      "## main...origin/main [behind 2, ahead 1]\n" ..
+      "## main...origin/main [gone] extra\n" ..
+      "## main...\n" ..
+      "## main...origin/main...extra\n" ..
+      "## HEAD (unknown)\n" ..
+      "## No commits yet on\n" ..
+      "## .hidden\n" ..
+      "## feature//topic\n" ..
+      "## main.lock\n" ..
+      "## main\\topic\n" ..
+      "## bad:ref\n" ..
+      "## &lt;bad name&gt;\n" ..
+      "## main...origin/main [ahead 1] &amp; extra</pre>"
+  },
+  {
+    name = "Short status: Incomplete ignored indicators",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -s --ignored\n" ..
+      "!!\n" ..
+      "!!\tfile.txt\n" ..
+      "!  file.txt\n" ..
+      "<span class=\"fmt-git-status-ignored\">!!</span> a&amp;b.tmp</pre>"
+  },
+  {
+    name = "Short status: Explicit command context",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">## <span class=\"fmt-git-status-local-branch\">main</span>...<span class=\"fmt-git-status-remote-branch\">origin/main</span> [ahead <span class=\"fmt-git-status-ahead\">2</span>]\n" ..
+      "<span class=\"fmt-git-status-ignored\">!!</span> a.tmp</pre>"
+  },
+  {
+    name = "Short status: Disabled formatting",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -sb --ignored\n" ..
+      "## main...origin/main [ahead 2, behind 1]\n" ..
+      "!! a&amp;b.tmp</pre>"
+  },
+  {
+    name = "Short status: Porcelain and command boundaries",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -sb --ignored\n" ..
+      "## <span class=\"fmt-git-status-local-branch\">main</span>...<span class=\"fmt-git-status-remote-branch\">origin/main</span> [behind <span class=\"fmt-git-status-behind\">3</span>]\n" ..
+      "<span class=\"fmt-git-status-ignored\">!!</span> a.tmp\n" ..
+      "$ git status --porcelain -b --ignored\n" ..
+      "## main...origin/main [behind 3]\n" ..
+      "!! a.tmp\n" ..
+      "$ cat file.txt\n" ..
+      "## HEAD (no branch)\n" ..
+      "!! a.tmp</pre>"
+  },
+  {
+    name = "Short status: Header without explicit branch option",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -s\n" ..
+      "## <span class=\"fmt-git-status-local-branch\">main</span>\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt</pre>"
   }
 }
 
