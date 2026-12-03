@@ -1087,7 +1087,7 @@ local cases = {
       "<span class=\"fmt-git-commit-id\">a961cba</span> HEAD@{3}: commit (initial): C1</pre>"
   },
   {
-    name = "Commit display: Show commit header and defer diff formatting",
+    name = "Commit display: Show commit header and patch",
     kind = "RawBlock",
     expected = "<pre class=\"terminal\">$ git show ad3facc\n" ..
       "<span class=\"fmt-git-commit-id\">commit ad3facc8ab413488c4195b6c39b6bd8ce89d1a40</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-tag\">tag: v1.0</span><span class=\"fmt-git-ref-punctuation\">)</span>\n" ..
@@ -1096,12 +1096,12 @@ local cases = {
       "\n" ..
       "    Message\n" ..
       "\n" ..
-      "diff --git a/file.txt b/file.txt\n" ..
-      "index 0000000..b25e6e1\n" ..
-      "--- /dev/null\n" ..
-      "+++ b/file.txt\n" ..
-      "@@ -0,0 +1 @@\n" ..
-      "+commit deadbeef (HEAD -&gt; main)</pre>"
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/file.txt b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 0000000..b25e6e1</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- /dev/null</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -0,0 +1 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+commit deadbeef (HEAD -&gt; main)</span></pre>"
   },
   {
     name = "Commit display: Show blob text and unsupported displays",
@@ -1190,8 +1190,250 @@ local cases = {
       "\n" ..
       "    Merge topic\n" ..
       "\n" ..
-      "diff --git a/file.txt b/file.txt\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/file.txt b/file.txt</span>\n" ..
       "+deadbeef (HEAD -&gt; main)</pre>"
+  },
+  {
+    name = "Diff: Multiple files and hunks",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git diff HEAD^ HEAD -- file1.txt file2.txt\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/file1.txt b/file1.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 0ff3bbb..b5ad34d 100644</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- a/file1.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/file1.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1,2 +1,2 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old content</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New content</span>\n" ..
+      " Context\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -17 +17 @@</span> function &lt;example&gt;\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-20</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+Modified last line</span>\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/file2.txt b/file2.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">new file mode 100644</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 0000000..92e49c3</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- /dev/null</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/file2.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -0,0 +1 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+Contents of file2.txt</span></pre>"
+  },
+  {
+    name = "Diff: Header-like content and escaping",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git diff --staged\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/a&amp;b.txt b/a&amp;b.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 85e8799..ebfc449 100644</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- a/a&amp;b.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/a&amp;b.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1,3 +1,3 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">--- old</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+++ new</span>\n" ..
+      " diff --git a/fake b/fake\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-&lt;old&gt;&amp;</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+&lt;new&gt;&amp;</span>\n" ..
+      "+outside hunk</pre>"
+  },
+  {
+    name = "Diff: Zero ranges and newline annotations",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git diff --cached\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/file.txt b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">deleted file mode 100644</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 1234567..0000000</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- a/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ /dev/null</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1 +0,0 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Last line</span>\n" ..
+      "\\ No newline at end of file\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/new.txt b/new.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">new file mode 100644</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 0000000..1234567</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- /dev/null</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/new.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -0,0 +1 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+Last line</span>\n" ..
+      "\\ No newline at end of file</pre>"
+  },
+  {
+    name = "Diff: Rename copy and mode metadata",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git diff HEAD\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/old.txt b/new.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">similarity index 100%</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">rename from old.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">rename to new.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/a.txt b/b.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">similarity index 100%</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">copy from a.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">copy to b.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/script.sh b/script.sh</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">old mode 100644</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">new mode 100755</span></pre>"
+  },
+  {
+    name = "Diff: Explicit metadata excerpt",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\"><span class=\"fmt-git-diff-metadata\">index 85e8799..ebfc449 100644</span></pre>"
+  },
+  {
+    name = "Diff: Explicit marker excerpt",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\"><span class=\"fmt-git-diff-markers\">--- a/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/file.txt</span></pre>"
+  },
+  {
+    name = "Diff: Explicit hunk header excerpt",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\"><span class=\"fmt-git-diff-hunk-header\">@@ -1 +1,2 @@</span> trailing context</pre>"
+  },
+  {
+    name = "Diff: Explicit content excerpt",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\"> Contents of file1.txt\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New content in working tree</span></pre>"
+  },
+  {
+    name = "Diff: Ambiguous content without hunk context",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">+literal addition\n" ..
+      "-literal deletion</pre>"
+  },
+  {
+    name = "Diff: Diff statistics",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git diff --stat\n" ..
+      " a&amp;b.txt | 5 <span class=\"fmt-git-diff-addition\">+++</span><span class=\"fmt-git-diff-deletion\">--</span>\n" ..
+      " added.txt | 2 <span class=\"fmt-git-diff-addition\">++</span>\n" ..
+      " removed.txt | 1 <span class=\"fmt-git-diff-deletion\">-</span>\n" ..
+      " image.png | Bin 100 -&gt; 200 bytes\n" ..
+      " 4 files changed, 5 insertions(+), 3 deletions(-)\n" ..
+      " arbitrary +-- text</pre>"
+  },
+  {
+    name = "Diff: Merge and pull statistics",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git merge feature\n" ..
+      "Updating 1234567..7654321\n" ..
+      "Fast-forward\n" ..
+      " file1.txt | 1 <span class=\"fmt-git-diff-addition\">+</span>\n" ..
+      " 1 file changed, 1 insertion(+)\n" ..
+      "$ git pull --ff-only\n" ..
+      "Updating 7654321..abcdef0\n" ..
+      "Fast-forward\n" ..
+      " file2.txt | 2 <span class=\"fmt-git-diff-deletion\">--</span>\n" ..
+      " 1 file changed, 2 deletions(-)\n" ..
+      "$ cat file.txt\n" ..
+      " file2.txt | 2 --</pre>"
+  },
+  {
+    name = "Diff: Patch and stat together",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git diff --patch-with-stat\n" ..
+      " file.txt | 2 <span class=\"fmt-git-diff-addition\">+</span><span class=\"fmt-git-diff-deletion\">-</span>\n" ..
+      " 1 file changed, 1 insertion(+), 1 deletion(-)\n" ..
+      "\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/file.txt b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 1111111..2222222 100644</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- a/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1 +1 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-old</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+new</span></pre>"
+  },
+  {
+    name = "Diff: Show and log statistics",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git show --stat\n" ..
+      "<span class=\"fmt-git-commit-id\">commit 1234567</span>\n" ..
+      "Author: Your Name &lt;your@email.com&gt;\n" ..
+      "Date:   &lt;Date&gt;\n" ..
+      "\n" ..
+      "    Update file.txt\n" ..
+      "\n" ..
+      " file.txt | 2 <span class=\"fmt-git-diff-addition\">+</span><span class=\"fmt-git-diff-deletion\">-</span>\n" ..
+      " 1 file changed, 1 insertion(+), 1 deletion(-)\n" ..
+      "$ git log --stat\n" ..
+      "<span class=\"fmt-git-commit-id\">commit 1234567</span>\n" ..
+      "Author: Your Name &lt;your@email.com&gt;\n" ..
+      "Date:   &lt;Date&gt;\n" ..
+      "\n" ..
+      "    Update file.txt\n" ..
+      "\n" ..
+      " file.txt | 2 <span class=\"fmt-git-diff-addition\">+</span><span class=\"fmt-git-diff-deletion\">-</span></pre>"
+  },
+  {
+    name = "Diff: Combined and binary patch boundaries",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git diff\n" ..
+      "diff --cc file.txt\n" ..
+      "index 1111111,2222222..0000000\n" ..
+      "--- a/file.txt\n" ..
+      "+++ b/file.txt\n" ..
+      "@@@ -1,1 -1,1 +1,1 @@@\n" ..
+      "++combined content\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/image.png b/image.png</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 1111111..2222222 100644</span>\n" ..
+      "GIT binary patch\n" ..
+      "literal 5\n" ..
+      "+binary data\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/file.txt b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- a/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1 +1 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-old</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+new</span></pre>"
+  },
+  {
+    name = "Diff: Unsupported commands and output",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git diff --word-diff\n" ..
+      "@@ -1 +1 @@\n" ..
+      "-old\n" ..
+      "+new\n" ..
+      "$ git diff --name-only\n" ..
+      "+file.txt\n" ..
+      "$ git diff --custom\n" ..
+      " diff | 2 +-\n" ..
+      "$ git diff | cat\n" ..
+      "diff --git a/file.txt b/file.txt\n" ..
+      "$ git show HEAD:file.txt\n" ..
+      "diff --git a/file.txt b/file.txt\n" ..
+      "@@ -1 +1 @@\n" ..
+      "-old\n" ..
+      "+new\n" ..
+      "$ git diff\n" ..
+      "fatal: not a git repository</pre>"
+  },
+  {
+    name = "Diff: Malformed hunk and command boundaries",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git diff\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/file.txt b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- a/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1,2 +1,2 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-old</span>\n" ..
+      "Unexpected text\n" ..
+      "+not a change\n" ..
+      "$ git diff\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/new.txt b/new.txt</span>\n" ..
+      "@@ -1, +1 @@\n" ..
+      "+not a change\n" ..
+      "$ cat file.txt\n" ..
+      "--- a/file.txt\n" ..
+      "+++ b/file.txt\n" ..
+      "@@ -1 +1 @@\n" ..
+      "-old\n" ..
+      "+new</pre>"
+  },
+  {
+    name = "Diff: Disabled diff formatting",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git diff\n" ..
+      "--- a/file.txt\n" ..
+      "+++ b/file.txt\n" ..
+      "@@ -1 +1 @@\n" ..
+      "-old &amp; &lt;content&gt;\n" ..
+      "+new</pre>"
   }
 }
 

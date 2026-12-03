@@ -1171,7 +1171,7 @@ b2d535d (feature) HEAD@{1}: commit: (fix) C3
 a961cba HEAD@{3}: commit (initial): C1
 ```
 
-## Commit display: Show commit header and defer diff formatting
+## Commit display: Show commit header and patch
 
 ```{.terminal}
 $ git show ad3facc
@@ -1285,4 +1285,263 @@ Date:   <Date>
 
 diff --git a/file.txt b/file.txt
 +deadbeef (HEAD -> main)
+```
+
+## Diff: Multiple files and hunks
+
+```{.terminal}
+$ git diff HEAD^ HEAD -- file1.txt file2.txt
+diff --git a/file1.txt b/file1.txt
+index 0ff3bbb..b5ad34d 100644
+--- a/file1.txt
++++ b/file1.txt
+@@ -1,2 +1,2 @@
+-Old content
++New content
+ Context
+@@ -17 +17 @@ function <example>
+-20
++Modified last line
+diff --git a/file2.txt b/file2.txt
+new file mode 100644
+index 0000000..92e49c3
+--- /dev/null
++++ b/file2.txt
+@@ -0,0 +1 @@
++Contents of file2.txt
+```
+
+## Diff: Header-like content and escaping
+
+```{.terminal}
+$ git diff --staged
+diff --git a/a&b.txt b/a&b.txt
+index 85e8799..ebfc449 100644
+--- a/a&b.txt
++++ b/a&b.txt
+@@ -1,3 +1,3 @@
+--- old
++++ new
+ diff --git a/fake b/fake
+-<old>&
++<new>&
++outside hunk
+```
+
+## Diff: Zero ranges and newline annotations
+
+```{.terminal}
+$ git diff --cached
+diff --git a/file.txt b/file.txt
+deleted file mode 100644
+index 1234567..0000000
+--- a/file.txt
++++ /dev/null
+@@ -1 +0,0 @@
+-Last line
+\ No newline at end of file
+diff --git a/new.txt b/new.txt
+new file mode 100644
+index 0000000..1234567
+--- /dev/null
++++ b/new.txt
+@@ -0,0 +1 @@
++Last line
+\ No newline at end of file
+```
+
+## Diff: Rename copy and mode metadata
+
+```{.terminal}
+$ git diff HEAD
+diff --git a/old.txt b/new.txt
+similarity index 100%
+rename from old.txt
+rename to new.txt
+diff --git a/a.txt b/b.txt
+similarity index 100%
+copy from a.txt
+copy to b.txt
+diff --git a/script.sh b/script.sh
+old mode 100644
+new mode 100755
+```
+
+## Diff: Explicit metadata excerpt
+
+```{.terminal command="git diff"}
+index 85e8799..ebfc449 100644
+```
+
+## Diff: Explicit marker excerpt
+
+```{.terminal command="git diff"}
+--- a/file.txt
++++ b/file.txt
+```
+
+## Diff: Explicit hunk header excerpt
+
+```{.terminal command="git diff"}
+@@ -1 +1,2 @@ trailing context
+```
+
+## Diff: Explicit content excerpt
+
+```{.terminal command="git diff"}
+ Contents of file1.txt
++New content in working tree
+```
+
+## Diff: Ambiguous content without hunk context
+
+```{.terminal command="git diff"}
++literal addition
+-literal deletion
+```
+
+## Diff: Diff statistics
+
+```{.terminal}
+$ git diff --stat
+ a&b.txt | 5 +++--
+ added.txt | 2 ++
+ removed.txt | 1 -
+ image.png | Bin 100 -> 200 bytes
+ 4 files changed, 5 insertions(+), 3 deletions(-)
+ arbitrary +-- text
+```
+
+## Diff: Merge and pull statistics
+
+```{.terminal}
+$ git merge feature
+Updating 1234567..7654321
+Fast-forward
+ file1.txt | 1 +
+ 1 file changed, 1 insertion(+)
+$ git pull --ff-only
+Updating 7654321..abcdef0
+Fast-forward
+ file2.txt | 2 --
+ 1 file changed, 2 deletions(-)
+$ cat file.txt
+ file2.txt | 2 --
+```
+
+## Diff: Patch and stat together
+
+```{.terminal}
+$ git diff --patch-with-stat
+ file.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/file.txt b/file.txt
+index 1111111..2222222 100644
+--- a/file.txt
++++ b/file.txt
+@@ -1 +1 @@
+-old
++new
+```
+
+## Diff: Show and log statistics
+
+```{.terminal}
+$ git show --stat
+commit 1234567
+Author: Your Name <your@email.com>
+Date:   <Date>
+
+    Update file.txt
+
+ file.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git log --stat
+commit 1234567
+Author: Your Name <your@email.com>
+Date:   <Date>
+
+    Update file.txt
+
+ file.txt | 2 +-
+```
+
+## Diff: Combined and binary patch boundaries
+
+```{.terminal}
+$ git diff
+diff --cc file.txt
+index 1111111,2222222..0000000
+--- a/file.txt
++++ b/file.txt
+@@@ -1,1 -1,1 +1,1 @@@
+++combined content
+diff --git a/image.png b/image.png
+index 1111111..2222222 100644
+GIT binary patch
+literal 5
++binary data
+diff --git a/file.txt b/file.txt
+--- a/file.txt
++++ b/file.txt
+@@ -1 +1 @@
+-old
++new
+```
+
+## Diff: Unsupported commands and output
+
+```{.terminal}
+$ git diff --word-diff
+@@ -1 +1 @@
+-old
++new
+$ git diff --name-only
++file.txt
+$ git diff --custom
+ diff | 2 +-
+$ git diff | cat
+diff --git a/file.txt b/file.txt
+$ git show HEAD:file.txt
+diff --git a/file.txt b/file.txt
+@@ -1 +1 @@
+-old
++new
+$ git diff
+fatal: not a git repository
+```
+
+## Diff: Malformed hunk and command boundaries
+
+```{.terminal}
+$ git diff
+diff --git a/file.txt b/file.txt
+--- a/file.txt
++++ b/file.txt
+@@ -1,2 +1,2 @@
+-old
+Unexpected text
++not a change
+$ git diff
+diff --git a/new.txt b/new.txt
+@@ -1, +1 @@
++not a change
+$ cat file.txt
+--- a/file.txt
++++ b/file.txt
+@@ -1 +1 @@
+-old
++new
+```
+
+## Diff: Disabled diff formatting
+
+```{.terminal .no-format}
+$ git diff
+--- a/file.txt
++++ b/file.txt
+@@ -1 +1 @@
+-old & <content>
++new
 ```

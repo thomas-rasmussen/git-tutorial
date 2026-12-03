@@ -99,7 +99,7 @@ For standard multi-line commit headers and numeric reflog entries, the surroundi
 
 Fully qualified `refs/heads/` and `refs/remotes/` names identify their respective namespaces. For shortened decorations, the formatter recognises `origin/` and `upstream/` as remote prefixes in the tutorial's examples, and treats the target of an ordinary `HEAD ->` decoration as a local branch. Do not classify all names containing a slash as remote-tracking branches. Other ambiguous shortened names, unfamiliar decoration syntax, and names containing ambiguous delimiters require manual formatting if their intended semantics cannot be determined.
 
-The initial implementation supports standard `git log` (including `--oneline`), standard multi-line commit displays from `git show`, and ordinary numeric `git reflog` entries. Custom formats, unfamiliar options, and object-path expressions remain unformatted. Commit IDs and recognisable decorations can be formatted in one-line graph output, but graph line colouring remains manual. When `git show` or `git log -p` includes a diff, apply the diff formatting conventions to the diff portion of the output once diff formatting is supported.
+The initial implementation supports standard `git log` (including `--oneline`), standard multi-line commit displays from `git show`, and ordinary numeric `git reflog` entries. Custom formats, unfamiliar options, and object-path expressions remain unformatted. Commit IDs and recognisable decorations can be formatted in one-line graph output, but graph line colouring remains manual. When `git show` or `git log -p` includes a diff, apply the shared diff formatting conventions to the diff portion of the output.
 
 ### 3.2 Status output
 
@@ -235,6 +235,14 @@ Treat `\ No newline at end of file` as a diff annotation, not an added or delete
 
 The same rules apply to isolated diff excerpts used to explain the structure of a diff, even when the command or surrounding lines are omitted. An excerpt must have enough context to identify its elements reliably; otherwise retain manual formatting.
 
+#### Automatic recognition
+
+The formatter tracks the old and new line counts from each unified hunk header. Within the hunk, a leading space consumes one line from each version, a leading `-` consumes one old line, and a leading `+` consumes one new line. Newline annotations consume neither. Do not interpret `---` and `+++` as file version markers within a hunk. After the counts are exhausted, recognise only subsequent structural elements, not arbitrary lines beginning with `+` or `-`. Stop interpreting hunk content if its structure is inconsistent.
+
+Ordinary `git diff` invocations, including `--staged`, `--cached`, simple revision and path operands, and supported unified-diff options, use the same parser as standard commit patches in `git show` and `git log -p`. In commit output, require a recognised commit header before interpreting patch content. Unfamiliar options, custom formats, combined diffs and binary patch payloads remain unformatted. Recognised ordinary file headers and metadata preceding a binary payload may still receive formatting. Interactive patch prompts are handled separately.
+
+For an output-only excerpt, supply explicit command context (for example, `command="git diff"`). Standalone metadata, a paired set of version markers, or a hunk header can then be recognised. A content-only excerpt requires at least one context line and one changed line; an isolated set of changed lines without structural context is ambiguous. Use manual formatting for ambiguous excerpts, particularly where a pair of lines could represent either markers or file content.
+
 #### Diff statistics
 
 In diff statistics displayed by commands such as `git diff --stat`, `git merge`, and `git pull`, format the addition and deletion indicators using the corresponding diff classes.
@@ -244,7 +252,7 @@ In diff statistics displayed by commands such as `git diff --stat`, `git merge`,
  1 file changed, 3 insertions(+), 2 deletions(-)
 ```
 
-In this example, colour `+++` green and `--` red on the first line. Leave filenames, counts, separators, and the summary line unformatted. Do not format `+` or `-` characters merely because they occur elsewhere in the output.
+In this example, colour `+++` green and `--` red on the first line. Leave filenames, counts, separators, and the summary line unformatted. Do not format `+` or `-` characters merely because they occur elsewhere in the output. Recognise ordinary numeric diffstat rows in supported `git diff --stat`, `git show --stat`, `git log --stat`, `git merge`, and `git pull` output. Preserve binary-size information and summary lines. The numbers of visible signs need not equal the displayed change count, because Git may scale the graph to fit the terminal width.
 
 ### 3.4 Branch listings
 
