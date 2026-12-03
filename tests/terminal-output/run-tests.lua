@@ -335,9 +335,9 @@ local cases = {
       "On branch main\n" ..
       "Untracked files:\n" ..
       "  (use \"git add &lt;file&gt;...\" to include in what will be committed)\n" ..
-      "        data/clean-data.rds\n" ..
-      "        scripts/analyses.R\n" ..
-      "        scripts/clean-data.R\n" ..
+      "        <span class=\"fmt-git-status-untracked\">data/clean-data.rds</span>\n" ..
+      "        <span class=\"fmt-git-status-untracked\">scripts/analyses.R</span>\n" ..
+      "        <span class=\"fmt-git-status-untracked\">scripts/clean-data.R</span>\n" ..
       "\n" ..
       "nothing added to commit but untracked files present (use \"git add\" to track)\n" ..
       "\n" ..
@@ -379,6 +379,312 @@ local cases = {
       "Changes to be committed:\n" ..
       "  (use \"git restore --staged &lt;file&gt;...\" to unstage)\n" ..
       "        <span class=\"fmt-git-status-staged\">modified:   file1.txt</span></pre>"
+  },
+  {
+    name = "Status recognition: Explicit long format",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status --long\n" ..
+      "On branch main\n" ..
+      "Changes not staged for commit:\n" ..
+      "        <span class=\"fmt-git-status-unstaged\">modified:   file.txt</span></pre>"
+  },
+  {
+    name = "Status recognition: Branch option alone",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -b\n" ..
+      "On branch main\n" ..
+      "Changes not staged for commit:\n" ..
+      "        <span class=\"fmt-git-status-unstaged\">modified:   file.txt</span>\n" ..
+      "$ git status --branch\n" ..
+      "On branch main\n" ..
+      "Changes not staged for commit:\n" ..
+      "        <span class=\"fmt-git-status-unstaged\">modified:   file.txt</span></pre>"
+  },
+  {
+    name = "Status recognition: Untracked files options",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -u\n" ..
+      "On branch main\n" ..
+      "Untracked files:\n" ..
+      "        <span class=\"fmt-git-status-untracked\">data/a.txt</span>\n" ..
+      "$ git status -uall\n" ..
+      "On branch main\n" ..
+      "Untracked files:\n" ..
+      "        <span class=\"fmt-git-status-untracked\">data/a.txt</span>\n" ..
+      "$ git status -unormal\n" ..
+      "On branch main\n" ..
+      "Untracked files:\n" ..
+      "        <span class=\"fmt-git-status-untracked\">data/a.txt</span>\n" ..
+      "$ git status --untracked-files\n" ..
+      "On branch main\n" ..
+      "Untracked files:\n" ..
+      "        <span class=\"fmt-git-status-untracked\">data/a.txt</span>\n" ..
+      "$ git status --untracked-files=all\n" ..
+      "On branch main\n" ..
+      "Untracked files:\n" ..
+      "        <span class=\"fmt-git-status-untracked\">data/a.txt</span>\n" ..
+      "$ git status --untracked-files=normal\n" ..
+      "On branch main\n" ..
+      "Untracked files:\n" ..
+      "        <span class=\"fmt-git-status-untracked\">data/a.txt</span></pre>"
+  },
+  {
+    name = "Status recognition: No untracked files",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -uno\n" ..
+      "On branch main\n" ..
+      "Changes not staged for commit:\n" ..
+      "        <span class=\"fmt-git-status-unstaged\">modified:   file.txt</span>\n" ..
+      "$ git status --untracked-files=no\n" ..
+      "On branch main\n" ..
+      "Changes not staged for commit:\n" ..
+      "        <span class=\"fmt-git-status-unstaged\">modified:   file.txt</span></pre>"
+  },
+  {
+    name = "Status recognition: Ignored files in long format",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status --ignored\n" ..
+      "On branch main\n" ..
+      "Untracked files:\n" ..
+      "        <span class=\"fmt-git-status-untracked\">file.txt</span>\n" ..
+      "\n" ..
+      "Ignored files:\n" ..
+      "        ignored.tmp\n" ..
+      "$ git status --ignored=traditional\n" ..
+      "On branch main\n" ..
+      "Untracked files:\n" ..
+      "        <span class=\"fmt-git-status-untracked\">file.txt</span>\n" ..
+      "\n" ..
+      "Ignored files:\n" ..
+      "        ignored.tmp\n" ..
+      "$ git status --ignored=matching\n" ..
+      "On branch main\n" ..
+      "Untracked files:\n" ..
+      "        <span class=\"fmt-git-status-untracked\">file.txt</span>\n" ..
+      "\n" ..
+      "Ignored files:\n" ..
+      "        ignored.tmp</pre>"
+  },
+  {
+    name = "Status recognition: Ignored mode no",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status --ignored=no\n" ..
+      "On branch main\n" ..
+      "Untracked files:\n" ..
+      "        <span class=\"fmt-git-status-untracked\">data/a.txt</span></pre>"
+  },
+  {
+    name = "Status recognition: Short format and branch options",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -s -b\n" ..
+      "## main\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt\n" ..
+      "$ git status -sb\n" ..
+      "## main\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt\n" ..
+      "$ git status -bs\n" ..
+      "## main\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt\n" ..
+      "$ git status --short --branch\n" ..
+      "## main\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt\n" ..
+      "$ git status --branch -s\n" ..
+      "## main\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt</pre>"
+  },
+  {
+    name = "Status recognition: Combined short options with untracked mode",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -suall\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt\n" ..
+      "$ git status -su\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt\n" ..
+      "$ git status -s -uall\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt\n" ..
+      "$ git status --short --untracked-files=all\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt</pre>"
+  },
+  {
+    name = "Status recognition: Combined branch and untracked options",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -sbu\n" ..
+      "## main\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt\n" ..
+      "$ git status -bsuall\n" ..
+      "## main\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt</pre>"
+  },
+  {
+    name = "Status recognition: Short format with ignored files",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -s --ignored\n" ..
+      "<span class=\"fmt-git-status-untracked\">??</span> file.txt\n" ..
+      "!! ignored.tmp\n" ..
+      "$ git status --ignored=traditional --short\n" ..
+      "<span class=\"fmt-git-status-untracked\">??</span> file.txt\n" ..
+      "!! ignored.tmp</pre>"
+  },
+  {
+    name = "Status recognition: Multiple long options",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status --long --branch --untracked-files=normal\n" ..
+      "On branch main\n" ..
+      "Untracked files:\n" ..
+      "        <span class=\"fmt-git-status-untracked\">data/a.txt</span></pre>"
+  },
+  {
+    name = "Status recognition: Command spacing",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git  status\t-s\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt</pre>"
+  },
+  {
+    name = "Status recognition: Explicit command context with options",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">## main\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt</pre>"
+  },
+  {
+    name = "Status recognition: No-format overrides new option support",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">## main\n" ..
+      " M file.txt</pre>"
+  },
+  {
+    -- Negative routing tests use synthetic status-like excerpts, not literal
+    -- command output for invalid invocations or NUL-delimited streams.
+    name = "Status recognition: Porcelain versions and mixed options",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status --porcelain\n" ..
+      "## main\n" ..
+      " M file.txt\n" ..
+      "$ git status --porcelain=v1\n" ..
+      "## main\n" ..
+      " M file.txt\n" ..
+      "$ git status -sb --porcelain=v2\n" ..
+      "## main\n" ..
+      " M file.txt\n" ..
+      "$ git status --porcelain -s\n" ..
+      "## main\n" ..
+      " M file.txt\n" ..
+      "$ git status -s --porcelain\n" ..
+      "## main\n" ..
+      " M file.txt</pre>"
+  },
+  {
+    name = "Status recognition: NUL-delimited variants",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -z\n" ..
+      " M file.txt\n" ..
+      "$ git status -sz\n" ..
+      " M file.txt\n" ..
+      "$ git status -zs\n" ..
+      " M file.txt\n" ..
+      "$ git status --short --null\n" ..
+      " M file.txt</pre>"
+  },
+  {
+    name = "Status recognition: Verbose and unknown options",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -sv\n" ..
+      " M file.txt\n" ..
+      "$ git status --short --verbose\n" ..
+      " M file.txt\n" ..
+      "$ git status -sx\n" ..
+      " M file.txt\n" ..
+      "$ git status --short --unknown\n" ..
+      " M file.txt\n" ..
+      "$ git status --short --column\n" ..
+      " M file.txt</pre>"
+  },
+  {
+    name = "Status recognition: Invalid option arguments",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -sux\n" ..
+      " M file.txt\n" ..
+      "$ git status -usb\n" ..
+      " M file.txt\n" ..
+      "$ git status -s --untracked-files=\n" ..
+      " M file.txt\n" ..
+      "$ git status --short --untracked-files=invalid\n" ..
+      " M file.txt\n" ..
+      "$ git status -s --ignored=invalid\n" ..
+      " M file.txt</pre>"
+  },
+  {
+    name = "Status recognition: Conflicting explicit formats",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status --long -s\n" ..
+      " M file.txt\n" ..
+      "$ git status -s --long\n" ..
+      " M file.txt</pre>"
+  },
+  {
+    name = "Status recognition: Pathspecs and shell expressions",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -s file.txt\n" ..
+      " M file.txt\n" ..
+      "$ git status -s -- file.txt\n" ..
+      " M file.txt\n" ..
+      "$ git status -s | cat\n" ..
+      " M file.txt\n" ..
+      "$ git status -s &amp;&amp; echo done\n" ..
+      " M file.txt\n" ..
+      "$ git status -s &gt; output.txt\n" ..
+      " M file.txt</pre>"
+  },
+  {
+    name = "Status recognition: Exact command name",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status-other -s\n" ..
+      " M file.txt\n" ..
+      "$ git -C . status -s\n" ..
+      " M file.txt\n" ..
+      "$ git statusfoo -s\n" ..
+      " M file.txt</pre>"
+  },
+  {
+    name = "Status recognition: Independent option selection",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -s\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt\n" ..
+      "$ git status --long\n" ..
+      "On branch main\n" ..
+      "Changes not staged for commit:\n" ..
+      "        <span class=\"fmt-git-status-unstaged\">modified:   file.txt</span>\n" ..
+      "$ git status --porcelain\n" ..
+      " M file.txt</pre>"
+  },
+  {
+    name = "Status recognition: Verbose long format",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status -v\n" ..
+      "On branch main\n" ..
+      "Changes to be committed:\n" ..
+      "        modified:   file.txt\n" ..
+      "\n" ..
+      "diff --git a/file.txt b/file.txt\n" ..
+      "--- a/file.txt\n" ..
+      "+++ b/file.txt\n" ..
+      "@@ -1 +1 @@\n" ..
+      "-Old content\n" ..
+      "+New content</pre>"
+  },
+  {
+    name = "Status recognition: Unsupported long format invocations",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status --unknown\n" ..
+      "On branch main\n" ..
+      "Untracked files:\n" ..
+      "        file.txt\n" ..
+      "$ git status --column\n" ..
+      "On branch main\n" ..
+      "Untracked files:\n" ..
+      "        file.txt\n" ..
+      "$ git status file.txt\n" ..
+      "On branch main\n" ..
+      "Changes to be committed:\n" ..
+      "        modified:   file.txt</pre>"
   }
 }
 

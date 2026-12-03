@@ -409,3 +409,331 @@ Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
         modified:   file1.txt
 ```
+
+## Status recognition: Explicit long format
+
+```{.terminal}
+$ git status --long
+On branch main
+Changes not staged for commit:
+        modified:   file.txt
+```
+
+## Status recognition: Branch option alone
+
+```{.terminal}
+$ git status -b
+On branch main
+Changes not staged for commit:
+        modified:   file.txt
+$ git status --branch
+On branch main
+Changes not staged for commit:
+        modified:   file.txt
+```
+
+## Status recognition: Untracked files options
+
+```{.terminal}
+$ git status -u
+On branch main
+Untracked files:
+        data/a.txt
+$ git status -uall
+On branch main
+Untracked files:
+        data/a.txt
+$ git status -unormal
+On branch main
+Untracked files:
+        data/a.txt
+$ git status --untracked-files
+On branch main
+Untracked files:
+        data/a.txt
+$ git status --untracked-files=all
+On branch main
+Untracked files:
+        data/a.txt
+$ git status --untracked-files=normal
+On branch main
+Untracked files:
+        data/a.txt
+```
+
+## Status recognition: No untracked files
+
+```{.terminal}
+$ git status -uno
+On branch main
+Changes not staged for commit:
+        modified:   file.txt
+$ git status --untracked-files=no
+On branch main
+Changes not staged for commit:
+        modified:   file.txt
+```
+
+## Status recognition: Ignored files in long format
+
+```{.terminal}
+$ git status --ignored
+On branch main
+Untracked files:
+        file.txt
+
+Ignored files:
+        ignored.tmp
+$ git status --ignored=traditional
+On branch main
+Untracked files:
+        file.txt
+
+Ignored files:
+        ignored.tmp
+$ git status --ignored=matching
+On branch main
+Untracked files:
+        file.txt
+
+Ignored files:
+        ignored.tmp
+```
+
+## Status recognition: Ignored mode no
+
+```{.terminal}
+$ git status --ignored=no
+On branch main
+Untracked files:
+        data/a.txt
+```
+
+## Status recognition: Short format and branch options
+
+```{.terminal}
+$ git status -s -b
+## main
+ M file.txt
+$ git status -sb
+## main
+ M file.txt
+$ git status -bs
+## main
+ M file.txt
+$ git status --short --branch
+## main
+ M file.txt
+$ git status --branch -s
+## main
+ M file.txt
+```
+
+## Status recognition: Combined short options with untracked mode
+
+```{.terminal}
+$ git status -suall
+ M file.txt
+$ git status -su
+ M file.txt
+$ git status -s -uall
+ M file.txt
+$ git status --short --untracked-files=all
+ M file.txt
+```
+
+## Status recognition: Combined branch and untracked options
+
+```{.terminal}
+$ git status -sbu
+## main
+ M file.txt
+$ git status -bsuall
+## main
+ M file.txt
+```
+
+## Status recognition: Short format with ignored files
+
+```{.terminal}
+$ git status -s --ignored
+?? file.txt
+!! ignored.tmp
+$ git status --ignored=traditional --short
+?? file.txt
+!! ignored.tmp
+```
+
+## Status recognition: Multiple long options
+
+```{.terminal}
+$ git status --long --branch --untracked-files=normal
+On branch main
+Untracked files:
+        data/a.txt
+```
+
+## Status recognition: Command spacing
+
+```{.terminal}
+$ git  status	-s
+ M file.txt
+```
+
+## Status recognition: Explicit command context with options
+
+```{.terminal command="git status -sb"}
+## main
+ M file.txt
+```
+
+## Status recognition: No-format overrides new option support
+
+```{.terminal .no-format command="git status -sb"}
+## main
+ M file.txt
+```
+
+## Status recognition: Porcelain versions and mixed options
+
+```{.terminal}
+$ git status --porcelain
+## main
+ M file.txt
+$ git status --porcelain=v1
+## main
+ M file.txt
+$ git status -sb --porcelain=v2
+## main
+ M file.txt
+$ git status --porcelain -s
+## main
+ M file.txt
+$ git status -s --porcelain
+## main
+ M file.txt
+```
+
+## Status recognition: NUL-delimited variants
+
+```{.terminal}
+$ git status -z
+ M file.txt
+$ git status -sz
+ M file.txt
+$ git status -zs
+ M file.txt
+$ git status --short --null
+ M file.txt
+```
+
+## Status recognition: Verbose and unknown options
+
+```{.terminal}
+$ git status -sv
+ M file.txt
+$ git status --short --verbose
+ M file.txt
+$ git status -sx
+ M file.txt
+$ git status --short --unknown
+ M file.txt
+$ git status --short --column
+ M file.txt
+```
+
+## Status recognition: Invalid option arguments
+
+```{.terminal}
+$ git status -sux
+ M file.txt
+$ git status -usb
+ M file.txt
+$ git status -s --untracked-files=
+ M file.txt
+$ git status --short --untracked-files=invalid
+ M file.txt
+$ git status -s --ignored=invalid
+ M file.txt
+```
+
+## Status recognition: Conflicting explicit formats
+
+```{.terminal}
+$ git status --long -s
+ M file.txt
+$ git status -s --long
+ M file.txt
+```
+
+## Status recognition: Pathspecs and shell expressions
+
+```{.terminal}
+$ git status -s file.txt
+ M file.txt
+$ git status -s -- file.txt
+ M file.txt
+$ git status -s | cat
+ M file.txt
+$ git status -s && echo done
+ M file.txt
+$ git status -s > output.txt
+ M file.txt
+```
+
+## Status recognition: Exact command name
+
+```{.terminal}
+$ git status-other -s
+ M file.txt
+$ git -C . status -s
+ M file.txt
+$ git statusfoo -s
+ M file.txt
+```
+
+## Status recognition: Independent option selection
+
+```{.terminal}
+$ git status -s
+ M file.txt
+$ git status --long
+On branch main
+Changes not staged for commit:
+        modified:   file.txt
+$ git status --porcelain
+ M file.txt
+```
+
+## Status recognition: Verbose long format
+
+```{.terminal}
+$ git status -v
+On branch main
+Changes to be committed:
+        modified:   file.txt
+
+diff --git a/file.txt b/file.txt
+--- a/file.txt
++++ b/file.txt
+@@ -1 +1 @@
+-Old content
++New content
+```
+
+## Status recognition: Unsupported long format invocations
+
+```{.terminal}
+$ git status --unknown
+On branch main
+Untracked files:
+        file.txt
+$ git status --column
+On branch main
+Untracked files:
+        file.txt
+$ git status file.txt
+On branch main
+Changes to be committed:
+        modified:   file.txt
+```

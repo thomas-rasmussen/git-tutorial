@@ -207,21 +207,88 @@ local function format_short_status(text)
   return table.concat(html, "\n")
 end
 
+-- Recognised values of optional status option arguments.
+local untracked_modes = {
+  ["no"] = true,
+  ["normal"] = true,
+  ["all"] = true
+}
+
+local ignored_modes = {
+  ["traditional"] = true,
+  ["matching"] = true,
+  ["no"] = true
+}
+
+-- Determine the status format for a supported command invocation.
+-- Reject unknown options, pathspecs and ambiguous format selections.
+local function status_format(command)
+  if not command then
+    return nil
+  end
+
+  local options = command:match("^git[ \t]+status(.*)$")
+
+  if not options or (options ~= "" and not options:match("^[ \t]")) then
+    return nil
+  end
+
+  local short = false
+  local long = false
+
+  for option in options:gmatch("[^ \t]+") do
+    if option == "--short" then
+      short = true
+    elseif option == "--long" then
+      long = true
+    elseif option == "--branch" or option == "--untracked-files"
+        or option == "--ignored" then
+      -- These options do not change the selected output format.
+    elseif untracked_modes[option:match("^%-%-untracked%-files=(.+)$")]
+        or ignored_modes[option:match("^%-%-ignored=(.+)$")] then
+      -- Supported optional arguments to long options.
+    elseif option:match("^%-[^%-]") then
+      -- Process combined short options from left to right.
+      local remaining = option:sub(2)
+
+      while remaining ~= "" do
+        local flag = remaining:sub(1, 1)
+        remaining = remaining:sub(2)
+
+        if flag == "s" then
+          short = true
+        elseif flag == "b" then
+          -- Branch information alone does not select short format.
+        elseif flag == "u" then
+          -- -u consumes the rest of the token as its optional mode.
+          if remaining ~= "" and not untracked_modes[remaining] then
+            return nil
+          end
+          remaining = ""
+        else
+          return nil
+        end
+      end
+    else
+      -- Includes porcelain, NUL-delimited and verbose output.
+      return nil
+    end
+  end
+
+  if short and long then
+    return nil
+  end
+
+  return short and "short" or "long"
+end
+
 -- Format the output associated with an individual command.
 local function format_output(text, command)
-  if not command then
-    return escape_html(text)
-  end
+  local format = status_format(command)
 
-  if command:match("^git[ \t]+status[ \t]*$") then
+  if format == "long" then
     return format_long_status(text)
-  end
-
-  local option = command:match(
-    "^git[ \t]+status[ \t]+([^ \t]+)[ \t]*$"
-  )
-
-  if option == "-s" or option == "--short" then
+  elseif format == "short" then
     return format_short_status(text)
   end
 
