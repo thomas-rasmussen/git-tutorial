@@ -304,7 +304,7 @@ local cases = {
       "\n" ..
       "Unmerged paths:\n" ..
       "  (use \"git add &lt;file&gt;...\" to mark resolution)\n" ..
-      "\tboth modified:   file.txt\n" ..
+      "\t<span class=\"fmt-git-status-unmerged\">both modified:   file.txt</span>\n" ..
       "\n" ..
       "no changes added to commit (use \"git add\" and/or \"git commit -a\")</pre>"
   },
@@ -350,7 +350,7 @@ local cases = {
     kind = "RawBlock",
     expected = "<pre class=\"terminal\">$ git reset HEAD^\n" ..
       "$ git status\n" ..
-      "interactive rebase in progress; onto 06b1273\n" ..
+      "<span class=\"fmt-git-status-operation\">interactive rebase in progress; onto </span>06b1273\n" ..
       "Last command done (1 command done):\n" ..
       "   edit d7c6a64 # Add feature1 and feature2\n" ..
       "No commands remaining.\n" ..
@@ -449,21 +449,21 @@ local cases = {
       "        <span class=\"fmt-git-status-untracked\">file.txt</span>\n" ..
       "\n" ..
       "Ignored files:\n" ..
-      "        ignored.tmp\n" ..
+      "        <span class=\"fmt-git-status-ignored\">ignored.tmp</span>\n" ..
       "$ git status --ignored=traditional\n" ..
       "On branch main\n" ..
       "Untracked files:\n" ..
       "        <span class=\"fmt-git-status-untracked\">file.txt</span>\n" ..
       "\n" ..
       "Ignored files:\n" ..
-      "        ignored.tmp\n" ..
+      "        <span class=\"fmt-git-status-ignored\">ignored.tmp</span>\n" ..
       "$ git status --ignored=matching\n" ..
       "On branch main\n" ..
       "Untracked files:\n" ..
       "        <span class=\"fmt-git-status-untracked\">file.txt</span>\n" ..
       "\n" ..
       "Ignored files:\n" ..
-      "        ignored.tmp</pre>"
+      "        <span class=\"fmt-git-status-ignored\">ignored.tmp</span></pre>"
   },
   {
     name = "Status recognition: Ignored mode no",
@@ -685,6 +685,226 @@ local cases = {
       "On branch main\n" ..
       "Changes to be committed:\n" ..
       "        modified:   file.txt</pre>"
+  },
+  {
+    name = "Long status: All seven unmerged descriptions",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status\n" ..
+      "On branch main\n" ..
+      "You have unmerged paths.\n" ..
+      "  (fix conflicts and run \"git commit\")\n" ..
+      "  (use \"git merge --abort\" to abort the merge)\n" ..
+      "\n" ..
+      "Unmerged paths:\n" ..
+      "  (use \"git add &lt;file&gt;...\" to mark resolution)\n" ..
+      "\t<span class=\"fmt-git-status-unmerged\">both deleted:    DD.txt</span>\n" ..
+      "\t<span class=\"fmt-git-status-unmerged\">added by us:     AU.txt</span>\n" ..
+      "\t<span class=\"fmt-git-status-unmerged\">deleted by them: UD.txt</span>\n" ..
+      "\t<span class=\"fmt-git-status-unmerged\">added by them:   UA.txt</span>\n" ..
+      "\t<span class=\"fmt-git-status-unmerged\">deleted by us:   DU.txt</span>\n" ..
+      "\t<span class=\"fmt-git-status-unmerged\">both added:      AA.txt</span>\n" ..
+      "\t<span class=\"fmt-git-status-unmerged\">both modified:   UU.txt</span>\n" ..
+      "\n" ..
+      "no changes added to commit (use \"git add\" and/or \"git commit -a\")</pre>"
+  },
+  {
+    name = "Long status: Mixed status sections and escaped paths",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status --ignored\n" ..
+      "On branch main\n" ..
+      "You have unmerged paths.\n" ..
+      "\n" ..
+      "Changes to be committed:\n" ..
+      "\t<span class=\"fmt-git-status-staged\">new file:   staged.txt</span>\n" ..
+      "\n" ..
+      "Unmerged paths:\n" ..
+      "        <span class=\"fmt-git-status-unmerged\">both added:      \"a&amp;b.txt\"</span>\n" ..
+      "\n" ..
+      "Changes not staged for commit:\n" ..
+      "        <span class=\"fmt-git-status-unstaged\">modified:   work.txt</span>\n" ..
+      "\n" ..
+      "Untracked files:\n" ..
+      "\t<span class=\"fmt-git-status-untracked\">notes.txt</span>\n" ..
+      "\n" ..
+      "Ignored files:\n" ..
+      "\t<span class=\"fmt-git-status-ignored\">\"&lt;cache&gt;&amp;.tmp\"</span>\n" ..
+      "        <span class=\"fmt-git-status-ignored\">cache/</span></pre>"
+  },
+  {
+    name = "Long status: Ignored paths resembling status descriptions",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status --ignored\n" ..
+      "On branch main\n" ..
+      "\n" ..
+      "Ignored files:\n" ..
+      "  (use \"git add -f &lt;file&gt;...\" to include in what will be committed)\n" ..
+      "        <span class=\"fmt-git-status-ignored\">modified:   notes.tmp</span>\n" ..
+      "        <span class=\"fmt-git-status-ignored\">both added:   cache.tmp</span>\n" ..
+      "        <span class=\"fmt-git-status-ignored\">HEAD detached at tag.tmp</span>\n" ..
+      "        <span class=\"fmt-git-status-ignored\">rebase in progress; onto 123.tmp</span></pre>"
+  },
+  {
+    name = "Long status: Detached at a commit tag or branch",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status\n" ..
+      "<span class=\"fmt-git-status-detached\">HEAD detached at </span>7901d5e\n" ..
+      "nothing to commit, working tree clean\n" ..
+      "$ git status --long\n" ..
+      "<span class=\"fmt-git-status-detached\">HEAD detached at </span>v1.0\n" ..
+      "nothing to commit, working tree clean\n" ..
+      "$ git status -u\n" ..
+      "<span class=\"fmt-git-status-detached\">HEAD detached at </span>feature/topic\n" ..
+      "\n" ..
+      "Untracked files:\n" ..
+      "        <span class=\"fmt-git-status-untracked\">notes.txt</span>\n" ..
+      "\n" ..
+      "nothing added to commit but untracked files present (use \"git add\" to track)</pre>"
+  },
+  {
+    name = "Long status: Detached from a reference",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status\n" ..
+      "<span class=\"fmt-git-status-detached\">HEAD detached from </span>7901d5e\n" ..
+      "nothing to commit, working tree clean\n" ..
+      "$ git status\n" ..
+      "<span class=\"fmt-git-status-detached\">HEAD detached from </span>v1.0\n" ..
+      "nothing to commit, working tree clean</pre>"
+  },
+  {
+    name = "Long status: Non-interactive rebase prefix",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status\n" ..
+      "<span class=\"fmt-git-status-operation\">rebase in progress; onto </span>06b1273\n" ..
+      "You are currently rebasing branch 'topic' on '06b1273'.\n" ..
+      "  (fix conflicts and then run \"git rebase --continue\")\n" ..
+      "  (use \"git rebase --skip\" to skip this patch)\n" ..
+      "  (use \"git rebase --abort\" to check out the original branch)\n" ..
+      "\n" ..
+      "Unmerged paths:\n" ..
+      "\t<span class=\"fmt-git-status-unmerged\">both modified:   file.txt</span></pre>"
+  },
+  {
+    name = "Long status: Ordinary branch and operation notices",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status\n" ..
+      "On branch main\n" ..
+      "Your branch is ahead of 'origin/main' by 2 commits.\n" ..
+      "  (use \"git push\" to publish your local commits)\n" ..
+      "\n" ..
+      "nothing to commit, working tree clean\n" ..
+      "$ git status\n" ..
+      "On branch main\n" ..
+      "You are currently cherry-picking commit 06b1273.\n" ..
+      "  (fix conflicts and run \"git cherry-pick --continue\")\n" ..
+      "\n" ..
+      "Unmerged paths:\n" ..
+      "        <span class=\"fmt-git-status-unmerged\">both modified:   file.txt</span>\n" ..
+      "$ git status\n" ..
+      "On branch main\n" ..
+      "You are currently reverting commit 06b1273.\n" ..
+      "  (fix conflicts and run \"git revert --continue\")\n" ..
+      "\n" ..
+      "Unmerged paths:\n" ..
+      "        <span class=\"fmt-git-status-unmerged\">both modified:   file.txt</span></pre>"
+  },
+  {
+    name = "Long status: Unmerged labels outside their section",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status\n" ..
+      "Changes to be committed:\n" ..
+      "        both modified:   file.txt\n" ..
+      "        modified:   after-unknown.txt\n" ..
+      "\n" ..
+      "Changes not staged for commit:\n" ..
+      "        both added:      other.txt\n" ..
+      "        modified:   after-unknown.txt\n" ..
+      "\n" ..
+      "Untracked files:\n" ..
+      "        <span class=\"fmt-git-status-untracked\">both added:      notes.txt</span></pre>"
+  },
+  {
+    name = "Long status: Ordinary labels inside unmerged section",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status\n" ..
+      "Unmerged paths:\n" ..
+      "        modified:   file.txt\n" ..
+      "        both modified:   after-unknown.txt\n" ..
+      "\n" ..
+      "Unmerged paths:\n" ..
+      "        <span class=\"fmt-git-status-unmerged\">both modified:   recognised.txt</span>\n" ..
+      "        unknown description:   file.txt\n" ..
+      "        both added:   after-unknown.txt</pre>"
+  },
+  {
+    name = "Long status: Section boundaries",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status --ignored\n" ..
+      "Ignored files:\n" ..
+      "        <span class=\"fmt-git-status-ignored\">first.tmp</span>\n" ..
+      "\n" ..
+      "        after-blank.tmp\n" ..
+      "Ignored files:\n" ..
+      "        <span class=\"fmt-git-status-ignored\">second.tmp</span>\n" ..
+      "Unexpected heading:\n" ..
+      "        after-heading.tmp\n" ..
+      "Unmerged paths:\n" ..
+      "        <span class=\"fmt-git-status-unmerged\">both added:   first.txt</span>\n" ..
+      "\n" ..
+      "        both modified:   after-blank.txt\n" ..
+      "Unmerged paths:\n" ..
+      "        <span class=\"fmt-git-status-unmerged\">both modified:   second.txt</span>\n" ..
+      "$ cat file.txt\n" ..
+      "Unmerged paths:\n" ..
+      "        both modified:   literal.txt\n" ..
+      "Ignored files:\n" ..
+      "        literal.tmp\n" ..
+      "HEAD detached at v1.0\n" ..
+      "rebase in progress; onto 06b1273</pre>"
+  },
+  {
+    name = "Long status: Unrecognised message variants",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status\n" ..
+      "HEAD detached at\n" ..
+      "HEAD detached from\n" ..
+      "HEAD detached atx v1.0\n" ..
+      "A message containing HEAD detached at v1.0\n" ..
+      "interactive rebase in progress; onto\n" ..
+      "rebase in progress; onto\n" ..
+      "rebase in progress; onto-other 06b1273\n" ..
+      "  HEAD detached at v1.0</pre>"
+  },
+  {
+    name = "Long status: Explicit context",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\"><span class=\"fmt-git-status-detached\">HEAD detached at </span>v1.0\n" ..
+      "\n" ..
+      "Ignored files:\n" ..
+      "        <span class=\"fmt-git-status-ignored\">cache.tmp</span></pre>"
+  },
+  {
+    name = "Long status: Disabled formatting",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status --ignored\n" ..
+      "HEAD detached at v1.0\n" ..
+      "\n" ..
+      "Unmerged paths:\n" ..
+      "        both modified:   a&amp;b.txt\n" ..
+      "\n" ..
+      "Ignored files:\n" ..
+      "        &lt;cache&gt;.tmp</pre>"
+  },
+  {
+    name = "Long status: Unsupported commands",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git status --unknown\n" ..
+      "HEAD detached at v1.0\n" ..
+      "Unmerged paths:\n" ..
+      "        both modified:   a&amp;b.txt\n" ..
+      "$ git status -v\n" ..
+      "rebase in progress; onto 06b1273\n" ..
+      "Ignored files:\n" ..
+      "        &lt;cache&gt;.tmp</pre>"
   }
 }
 

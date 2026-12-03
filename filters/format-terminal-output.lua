@@ -71,7 +71,9 @@ end
 local status_sections = {
   ["Changes to be committed:"] = "fmt-git-status-staged",
   ["Changes not staged for commit:"] = "fmt-git-status-unstaged",
-  ["Untracked files:"] = "fmt-git-status-untracked"
+  ["Untracked files:"] = "fmt-git-status-untracked",
+  ["Unmerged paths:"] = "fmt-git-status-unmerged",
+  ["Ignored files:"] = "fmt-git-status-ignored"
 }
 
 -- Recognised descriptions of tracked-file changes.
@@ -84,7 +86,58 @@ local status_labels = {
   ["typechange"] = true
 }
 
--- Format ordinary long git status output.
+-- Recognised descriptions of unmerged file changes.
+local unmerged_labels = {
+  ["both deleted"] = true,
+  ["added by us"] = true,
+  ["deleted by them"] = true,
+  ["added by them"] = true,
+  ["deleted by us"] = true,
+  ["both added"] = true,
+  ["both modified"] = true
+}
+
+-- Recognise file entries according to their current section.
+local function is_status_entry(entry, class)
+  if class == "fmt-git-status-untracked"
+      or class == "fmt-git-status-ignored" then
+    -- These sections contain paths rather than change descriptions.
+    return entry:find("%S") ~= nil
+  end
+
+  local label = entry:match("^([a-z ]+):[ \t]+%S")
+
+  if class == "fmt-git-status-unmerged" then
+    return unmerged_labels[label]
+  end
+
+  return status_labels[label]
+end
+
+-- Only these verified message prefixes receive status formatting.
+-- The separating space is part of each prefix.
+local status_message_prefixes = {
+  ["HEAD detached at "] = "fmt-git-status-detached",
+  ["HEAD detached from "] = "fmt-git-status-detached",
+  ["interactive rebase in progress; onto "] = "fmt-git-status-operation",
+  ["rebase in progress; onto "] = "fmt-git-status-operation"
+}
+
+local function format_status_message(line)
+  for prefix, class in pairs(status_message_prefixes) do
+    if line:sub(1, #prefix) == prefix then
+      local remainder = line:sub(#prefix + 1)
+
+      if remainder:match("^%S") then
+        return format_span(prefix, class) .. escape_html(remainder)
+      end
+    end
+  end
+
+  return escape_html(line)
+end
+
+-- Format long git status output.
 local function format_long_status(text)
   local lines = split_lines(text)
   local html = {}
@@ -110,10 +163,7 @@ local function format_long_status(text)
       end
 
       if entry then
-        local label = entry:match("^([a-z ]+):[ \t]+%S")
-
-        if current_class == "fmt-git-status-untracked"
-            or status_labels[label] then
+        if is_status_entry(entry, current_class) then
           formatted = escape_html(indent) ..
             format_span(entry, current_class)
         else
@@ -124,6 +174,10 @@ local function format_long_status(text)
         -- Unrecognised non-entry lines end the section.
         current_class = nil
       end
+
+    else
+      -- Status message prefixes occur outside file-entry sections.
+      formatted = format_status_message(line)
     end
 
     html[#html + 1] = formatted

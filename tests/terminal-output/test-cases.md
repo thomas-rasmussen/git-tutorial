@@ -737,3 +737,237 @@ On branch main
 Changes to be committed:
         modified:   file.txt
 ```
+
+## Long status: All seven unmerged descriptions
+
+```{.terminal}
+$ git status
+On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both deleted:    DD.txt
+	added by us:     AU.txt
+	deleted by them: UD.txt
+	added by them:   UA.txt
+	deleted by us:   DU.txt
+	both added:      AA.txt
+	both modified:   UU.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+## Long status: Mixed status sections and escaped paths
+
+```{.terminal}
+$ git status --ignored
+On branch main
+You have unmerged paths.
+
+Changes to be committed:
+	new file:   staged.txt
+
+Unmerged paths:
+        both added:      "a&b.txt"
+
+Changes not staged for commit:
+        modified:   work.txt
+
+Untracked files:
+	notes.txt
+
+Ignored files:
+	"<cache>&.tmp"
+        cache/
+```
+
+## Long status: Ignored paths resembling status descriptions
+
+```{.terminal}
+$ git status --ignored
+On branch main
+
+Ignored files:
+  (use "git add -f <file>..." to include in what will be committed)
+        modified:   notes.tmp
+        both added:   cache.tmp
+        HEAD detached at tag.tmp
+        rebase in progress; onto 123.tmp
+```
+
+## Long status: Detached at a commit tag or branch
+
+```{.terminal}
+$ git status
+HEAD detached at 7901d5e
+nothing to commit, working tree clean
+$ git status --long
+HEAD detached at v1.0
+nothing to commit, working tree clean
+$ git status -u
+HEAD detached at feature/topic
+
+Untracked files:
+        notes.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+## Long status: Detached from a reference
+
+```{.terminal}
+$ git status
+HEAD detached from 7901d5e
+nothing to commit, working tree clean
+$ git status
+HEAD detached from v1.0
+nothing to commit, working tree clean
+```
+
+## Long status: Non-interactive rebase prefix
+
+```{.terminal}
+$ git status
+rebase in progress; onto 06b1273
+You are currently rebasing branch 'topic' on '06b1273'.
+  (fix conflicts and then run "git rebase --continue")
+  (use "git rebase --skip" to skip this patch)
+  (use "git rebase --abort" to check out the original branch)
+
+Unmerged paths:
+	both modified:   file.txt
+```
+
+## Long status: Ordinary branch and operation notices
+
+```{.terminal}
+$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+$ git status
+On branch main
+You are currently cherry-picking commit 06b1273.
+  (fix conflicts and run "git cherry-pick --continue")
+
+Unmerged paths:
+        both modified:   file.txt
+$ git status
+On branch main
+You are currently reverting commit 06b1273.
+  (fix conflicts and run "git revert --continue")
+
+Unmerged paths:
+        both modified:   file.txt
+```
+
+## Long status: Unmerged labels outside their section
+
+```{.terminal}
+$ git status
+Changes to be committed:
+        both modified:   file.txt
+        modified:   after-unknown.txt
+
+Changes not staged for commit:
+        both added:      other.txt
+        modified:   after-unknown.txt
+
+Untracked files:
+        both added:      notes.txt
+```
+
+## Long status: Ordinary labels inside unmerged section
+
+```{.terminal}
+$ git status
+Unmerged paths:
+        modified:   file.txt
+        both modified:   after-unknown.txt
+
+Unmerged paths:
+        both modified:   recognised.txt
+        unknown description:   file.txt
+        both added:   after-unknown.txt
+```
+
+## Long status: Section boundaries
+
+```{.terminal}
+$ git status --ignored
+Ignored files:
+        first.tmp
+
+        after-blank.tmp
+Ignored files:
+        second.tmp
+Unexpected heading:
+        after-heading.tmp
+Unmerged paths:
+        both added:   first.txt
+
+        both modified:   after-blank.txt
+Unmerged paths:
+        both modified:   second.txt
+$ cat file.txt
+Unmerged paths:
+        both modified:   literal.txt
+Ignored files:
+        literal.tmp
+HEAD detached at v1.0
+rebase in progress; onto 06b1273
+```
+
+## Long status: Unrecognised message variants
+
+```{.terminal}
+$ git status
+HEAD detached at
+HEAD detached from
+HEAD detached atx v1.0
+A message containing HEAD detached at v1.0
+interactive rebase in progress; onto
+rebase in progress; onto
+rebase in progress; onto-other 06b1273
+  HEAD detached at v1.0
+```
+
+## Long status: Explicit context
+
+```{.terminal command="git status --ignored"}
+HEAD detached at v1.0
+
+Ignored files:
+        cache.tmp
+```
+
+## Long status: Disabled formatting
+
+```{.terminal .no-format}
+$ git status --ignored
+HEAD detached at v1.0
+
+Unmerged paths:
+        both modified:   a&b.txt
+
+Ignored files:
+        <cache>.tmp
+```
+
+## Long status: Unsupported commands
+
+```{.terminal}
+$ git status --unknown
+HEAD detached at v1.0
+Unmerged paths:
+        both modified:   a&b.txt
+$ git status -v
+rebase in progress; onto 06b1273
+Ignored files:
+        <cache>.tmp
+```
