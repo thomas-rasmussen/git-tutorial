@@ -135,83 +135,11 @@ Together, these lines show how the file differs between two versions. When an ex
 The following schematic summarizes how Git organizes diff output into file sections and hunks. When differences are found, the output consists of one or more file sections, each beginning with a file header and associated metadata. Within each file section, changes are grouped into one or more hunks, each beginning with a hunk header followed by the lines showing the changes. The number of file sections and hunks depends on the files being compared and the changes made to them.
 
 ```{=html}
-<div class="diff-structure">
-
-  <!-- First file section -->
-  <div class="diff-file">
-    <div class="diff-file-title">
-      File section 1
-    </div>
-
-    <div class="diff-file-content">
-
-      <div class="diff-component">
-        <div class="diff-component-title">
-          File header and metadata
-        </div>
-        <div class="diff-component-description">
-          diff --git, index, ---, +++
-        </div>
-      </div>
-
-      <div class="diff-component">
-        <div class="diff-component-title">Hunk 1</div>
-        <div class="diff-component-description">
-          @@ ... @@ followed by diff lines
-        </div>
-      </div>
-
-      <div class="diff-ellipsis">...</div>
-
-      <div class="diff-component">
-        <div class="diff-component-title">Hunk m</div>
-        <div class="diff-component-description">
-          @@ ... @@ followed by diff lines
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Additional file sections -->
-  <div class="diff-ellipsis">...</div>
-
-  <!-- Last file section -->
-  <div class="diff-file">
-    <div class="diff-file-title">
-      File section n
-    </div>
-
-    <div class="diff-file-content">
-
-      <div class="diff-component">
-        <div class="diff-component-title">
-          File header and metadata
-        </div>
-        <div class="diff-component-description">
-          diff --git, index, ---, +++
-        </div>
-      </div>
-
-      <div class="diff-component">
-        <div class="diff-component-title">Hunk 1</div>
-        <div class="diff-component-description">
-          @@ ... @@ followed by diff lines
-        </div>
-      </div>
-
-      <div class="diff-ellipsis">...</div>
-
-      <div class="diff-component">
-        <div class="diff-component-title">Hunk m</div>
-        <div class="diff-component-description">
-          @@ ... @@ followed by diff lines
-        </div>
-      </div>
-
-    </div>
-  </div>
-
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/part1-ch04-01.drawio.svg" alt="The diff consists of successive file sections. Each begins with a file header, metadata and markers, followed by one or more hunks. Each hunk has a hunk header followed by diff lines." style="width:464px;max-width:100%;height:auto;">
+    <figcaption>General structure of diff output.</figcaption>
+  </figure>
 </div>
 ```
 
