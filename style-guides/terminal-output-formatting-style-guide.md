@@ -91,7 +91,15 @@ Additional conventions:
 - Do not interpret parentheses in commit messages as reference decorations, or colour hexadecimal strings in commit messages or other arbitrary text.
 - Leave commit IDs unformatted when the command does not use this type of commit display, for example in `git show-ref`, `git rev-parse`, ordinary command summaries, and file contents.
 
-When `git show` or `git log -p` includes a diff, apply the diff formatting conventions to the diff portion of the output.
+#### Automatic recognition and ambiguous reference decorations
+
+Plain text does not retain Git's reference namespace information or the boundary between a decoration and a commit subject. A group such as `(feature)` immediately after a commit ID in one-line output may be a branch decoration or part of the subject itself. Do not infer the meaning solely from its position.
+
+For standard multi-line commit headers and numeric reflog entries, the surrounding structure identifies the decoration group. In one-line logs, automatically format a complete recognised decoration group only if it includes a stronger reference cue (such as `HEAD`, a tag prefix, a qualified reference, or a recognised remote-tracking reference). Leave a group consisting only of ordinary short branch names unformatted. These cues are still heuristics, not proof: a subject can contain identical text. Respect explicit decoration-disabling options. Use manual HTML when the intended formatting is ambiguous or these recognition rules do not reproduce the intended output.
+
+Fully qualified `refs/heads/` and `refs/remotes/` names identify their respective namespaces. For shortened decorations, the formatter recognises `origin/` and `upstream/` as remote prefixes in the tutorial's examples, and treats the target of an ordinary `HEAD ->` decoration as a local branch. Do not classify all names containing a slash as remote-tracking branches. Other ambiguous shortened names, unfamiliar decoration syntax, and names containing ambiguous delimiters require manual formatting if their intended semantics cannot be determined.
+
+The initial implementation supports standard `git log` (including `--oneline`), standard multi-line commit displays from `git show`, and ordinary numeric `git reflog` entries. Custom formats, unfamiliar options, and object-path expressions remain unformatted. Commit IDs and recognisable decorations can be formatted in one-line graph output, but graph line colouring remains manual. When `git show` or `git log -p` includes a diff, apply the shared diff formatting conventions to the diff portion of the output.
 
 ### 3.2 Status output
 
@@ -108,8 +116,10 @@ Apply the following conventions to `git status` output. The same semantic classe
 | Highlighted operation-in-progress information | `fmt-git-status-operation` | Red |
 | Local branch in short status branch information | `fmt-git-status-local-branch` | Green |
 | Upstream branch in short status branch information | `fmt-git-status-remote-branch` | Red |
+| Number of commits ahead in short status branch information | `fmt-git-status-ahead` | Green |
+| Number of commits behind in short status branch information | `fmt-git-status-behind` | Red |
 
-All these classes use normal font weight. The last five classes extend the conventions for less commonly illustrated forms of status output. Their precise application should be verified against representative Git output before expanding automatic formatting to these cases.
+All these classes use normal font weight. The conventions below are based on representative English-language output from Git 2.47.3 with default status colours enabled. Verify additional variants before extending these rules.
 
 #### Long status format
 
@@ -134,9 +144,23 @@ Format the file entries in `Changes to be committed` using `fmt-git-status-stage
 
 For each file entry, format the status description (if present) and the associated path or paths, including internal separating spaces. Leave leading indentation outside the formatted span. Determine the class from the section in which the entry occurs, not from the type of change (e.g. `new file`, `modified`, `deleted`, or `renamed`).
 
-Use `fmt-git-status-unmerged` for entries in the `Unmerged paths` section and `fmt-git-status-ignored` for entries in the `Ignored files` section. Keep section headings, instructions, the ordinary `On branch` line, and summary messages unformatted.
+Use `fmt-git-status-unmerged` for entries in the `Unmerged paths` section and `fmt-git-status-ignored` for entries in the `Ignored files` section. Recognise the following descriptions specifically within the `Unmerged paths` section:
 
-For detached HEAD or operation-in-progress messages, format only the status text intended to receive emphasis, not the entire surrounding message. For example, the existing interactive rebase illustration highlights `interactive rebase in progress; onto` but not the following commit ID. Verify additional variants before establishing a more general rule.
+| Short status pair | Long status description |
+| --- | --- |
+| `DD` | `both deleted` |
+| `AU` | `added by us` |
+| `UD` | `deleted by them` |
+| `UA` | `added by them` |
+| `DU` | `deleted by us` |
+| `AA` | `both added` |
+| `UU` | `both modified` |
+
+Keep section headings, instructions, the ordinary `On branch` line, upstream tracking information, and summary messages unformatted.
+
+For detached HEAD messages, use `fmt-git-status-detached` for the prefix `HEAD detached at` or `HEAD detached from`, including the following separating space, but not the subsequent commit ID, tag or branch name.
+
+For operation-in-progress messages, use `fmt-git-status-operation` for the prefix `interactive rebase in progress; onto` or `rebase in progress; onto`, including the following separating space, but not the subsequent commit ID. Leave other operation-related messages unformatted, including merge conflict notices, messages about a merge awaiting its final commit, and cherry-pick or revert status messages. Verify additional variants before extending these rules.
 
 #### Short status format
 
@@ -154,8 +178,26 @@ For ordinary tracked-file entries, colour a non-space character in the first sta
 - Format both characters of `!!` using `fmt-git-status-ignored`.
 - For an unmerged status pair (`DD`, `AU`, `UD`, `UA`, `DU`, `AA`, or `UU`), use `fmt-git-status-unmerged` for both characters. Do not interpret these as ordinary staged and unstaged status indicators.
 - Leave all spaces and filenames unformatted, including the old and new names in rename entries and the arrow between them.
-- In short status output that includes branch information, such as `git status -sb`, format the local and upstream branch names with the respective status branch classes. Leave the leading `##`, separators, and ahead/behind information unformatted. Treat detached HEAD and other exceptional branch headers according to their verified output structure.
 - Do not apply these conventions to porcelain output merely because it resembles the short status format. Such output is intended for machine consumption and should be left unformatted unless specifically illustrated otherwise.
+
+#### Short status branch information
+
+When short status output includes branch information (e.g. `git status -sb`), recognise the following header forms:
+
+| Example header | Formatting |
+| --- | --- |
+| `## main` | Local branch name only |
+| `## main...origin/main` | Local and upstream branch names |
+| `## main...origin/main [ahead 2]` | Branch names and ahead count |
+| `## main...origin/main [behind 3]` | Branch names and behind count |
+| `## main...origin/main [ahead 2, behind 3]` | Branch names and both counts |
+| `## main...origin/main [gone]` | Branch names only |
+| `## No commits yet on main` | Local branch name only |
+| `## HEAD (no branch)` | Entire `HEAD (no branch)` expression |
+
+Use `fmt-git-status-local-branch` for the local branch name and `fmt-git-status-remote-branch` for the upstream branch name. Use `fmt-git-status-ahead` and `fmt-git-status-behind` for the respective numeric commit counts, not the words `ahead` and `behind`. Use `fmt-git-status-detached` for `HEAD (no branch)`.
+
+Leave the leading `##`, spaces, separators, brackets, tracking labels, `gone`, and the introductory text `No commits yet on` unformatted. Leave unrecognised branch header forms unformatted. These rules do not apply to porcelain output.
 
 ### 3.3 Diff output
 
@@ -193,6 +235,14 @@ Treat `\ No newline at end of file` as a diff annotation, not an added or delete
 
 The same rules apply to isolated diff excerpts used to explain the structure of a diff, even when the command or surrounding lines are omitted. An excerpt must have enough context to identify its elements reliably; otherwise retain manual formatting.
 
+#### Automatic recognition
+
+The formatter tracks the old and new line counts from each unified hunk header. Within the hunk, a leading space consumes one line from each version, a leading `-` consumes one old line, and a leading `+` consumes one new line. Newline annotations consume neither. Do not interpret `---` and `+++` as file version markers within a hunk. After the counts are exhausted, recognise only subsequent structural elements, not arbitrary lines beginning with `+` or `-`. Stop interpreting hunk content if its structure is inconsistent.
+
+Ordinary `git diff` invocations, including `--staged`, `--cached`, simple revision and path operands, and supported unified-diff options, use the same parser as standard commit patches in `git show` and `git log -p`. In commit output, require a recognised commit header before interpreting patch content. Unfamiliar options, custom formats, combined diffs and binary patch payloads remain unformatted. Recognised ordinary file headers and metadata preceding a binary payload may still receive formatting. Interactive patch prompts are handled separately.
+
+For an output-only excerpt, supply explicit command context (for example, `command="git diff"`). Standalone metadata, a paired set of version markers, or a hunk header can then be recognised. A content-only excerpt requires at least one context line and one changed line; an isolated set of changed lines without structural context is ambiguous. Use manual formatting for ambiguous excerpts, particularly where a pair of lines could represent either markers or file content.
+
 #### Diff statistics
 
 In diff statistics displayed by commands such as `git diff --stat`, `git merge`, and `git pull`, format the addition and deletion indicators using the corresponding diff classes.
@@ -202,7 +252,7 @@ In diff statistics displayed by commands such as `git diff --stat`, `git merge`,
  1 file changed, 3 insertions(+), 2 deletions(-)
 ```
 
-In this example, colour `+++` green and `--` red on the first line. Leave filenames, counts, separators, and the summary line unformatted. Do not format `+` or `-` characters merely because they occur elsewhere in the output.
+In this example, colour `+++` green and `--` red on the first line. Leave filenames, counts, separators, and the summary line unformatted. Do not format `+` or `-` characters merely because they occur elsewhere in the output. Recognise ordinary numeric diffstat rows in supported `git diff --stat`, `git show --stat`, `git log --stat`, `git merge`, and `git pull` output. Preserve binary-size information and summary lines. The numbers of visible signs need not equal the displayed change count, because Git may scale the graph to fit the terminal width.
 
 ### 3.4 Branch listings
 
@@ -214,7 +264,7 @@ Apply these conventions to branch listings produced by `git branch`, including l
 | Remote-tracking branch entry | `fmt-git-branch-remote` | Red |
 | Upstream branch information in a verbose listing | `fmt-git-branch-upstream` | Blue (directory-specific shade) |
 
-All three classes use normal font weight. The upstream class is provided for future examples; verify the precise boundaries of the highlighted text before implementing its automatic formatting.
+All three classes use normal font weight. The rules below are based on representative English-language output from Git 2.47.3 with default branch colours enabled. Leave alignment padding outside formatting spans.
 
 ```text
 $ git branch -a
@@ -229,6 +279,16 @@ Format `main` in green, the remote-tracking branch names in red, and leave the i
 Do not use the reference decoration classes from Section 3.1 for branch listings. A local branch name in a commit history decoration is bold green, whereas an inactive local branch in an ordinary branch listing is unformatted.
 
 Leave branch creation, switching, and deletion messages unformatted. Do not colour branch names in arbitrary Git output just because they match the name of a branch.
+
+#### Automatic recognition and verbose listings
+
+Support ordinary `git branch`, `--list`, `-a`/`--all`, `-r`/`--remotes`, and `-v`/`--verbose` (including double verbose and combinations of listing options). In a remote-only listing, remote-tracking branch names lack the `remotes/` prefix. In an all-branches listing, use that prefix to identify remote-tracking entries; a current-branch marker takes precedence. An inactive local branch with an identical prefix is ambiguous in plain text and may require manual formatting. In a local-only listing, a slash in a name is not evidence that the branch is remote-tracking.
+
+The current detached HEAD entry, for example `(HEAD detached at v1.0)` or `(HEAD detached from v1.0)`, uses the current-branch class for the entire parenthesised expression. In verbose listings, leave the alignment padding, commit IDs, tracking counts and commit subjects unformatted. Git's `-vv` output can include an upstream name within square brackets: for example `[origin/main: ahead 2, behind 1]`. Use `fmt-git-branch-upstream` for the upstream name only, leaving brackets, colon, separating space and tracking information in the default style. The remote symbolic-reference target also remains unformatted.
+
+A bracketed commit subject can resemble an upstream annotation. In double-verbose local entries, recognise the verified tracking suffixes (`ahead`, `behind`, both counts, or `gone`) or a known remote prefix (`origin/`, `upstream/`, or `refs/remotes/`). Without these cues, leave bracketed text unformatted. These are conservative heuristics, not proof of the underlying branch relationships. Do not interpret bracketed subjects in remote entries or single-verbose listings as upstream information.
+
+Linked-worktree entries (marked `+`) and worktree paths, custom formats, unfamiliar options, and shell patterns are outside the current automatic formatting scope. Literal branch filters after `--list` are supported. Use manual formatting if the intended result cannot be obtained from these rules.
 
 ### 3.5 Commit history graphs
 
@@ -275,9 +335,15 @@ Interactive Git commands, particularly `git add -p`, use the ordinary diff class
 Split into 2 hunks.
 ```
 
-Format the prompt up to and including the final question mark using `fmt-git-interactive-prompt`. Leave the separating space and the response `s` unformatted. Leave ordinary feedback such as `Split into 2 hunks.` in the default style.
+Format the prompt up to and including the final question mark using `fmt-git-interactive-prompt`. Leave the separating space and the response `s` unformatted. Format `Split into 2 hunks.` (and the equivalent message with another numeric count) using `fmt-git-interactive-header`. Git 2.47.3 highlights this message in bold by default. Leave other unrecognised feedback in the default style.
 
 Apply the diff rules to subsequent hunks even when their file headers are not repeated. The formatting of interactive headers, help, and errors applies only to portions of the output intended to receive emphasis, not to all headings, help text, or error messages in Git output. Verify the exact forms of such output as they are introduced into the tutorial.
+
+#### Automatic recognition
+
+Support `git add -p` and `git add --patch` with simple literal path arguments, including an optional `--` separator. Reuse the unified diff parser and its hunk line counts. A recognised staging prompt after a patch establishes a dialogue boundary: subsequent split or reprinted hunks may begin with a hunk header rather than a new file header. Mode-change metadata may appear after the file version markers in patch staging. The four verified question forms are `Stage this hunk`, `Stage addition`, `Stage deletion`, and `Stage mode change`. Require a valid numeric hunk index and recognised option list. An isolated prompt excerpt requires explicit command context.
+
+Use the interactive-help class for verified help lines following a help request, and the interactive-error class for verified dialogue errors (unknown command, invalid multiple-letter response, no other hunks, invalid hunk number, or no matching hunk). Preserve the responses, secondary selection and search prompts, and hunk selection lists without formatting. The general `git add -i` menu, external editor interaction, unrecognised dialogue variants and unfamiliar options are not automatically formatted. These rules are based on representative English-language output from Git 2.47.3. Use manual formatting for other variants when needed.
 
 Interactive rebase instructions displayed in a text editor are not terminal output and are not covered by these rules.
 
@@ -304,6 +370,14 @@ $ git status
 Format the user and hostname as a single element, the environment as a single element, the entire current working directory, and the branch information including its parentheses. Leave separating spaces and the `$` prompt unformatted. Apply the same rules when a full prompt is displayed without an accompanying command, or when several full prompts appear in the same transcript.
 
 Most examples use an abbreviated `$` prompt without the preceding information. Do not add the full prompt merely to make use of these formatting conventions. Do not colour a path, username, or branch name appearing elsewhere as though it were part of the prompt.
+
+#### Automatic recognition
+
+Recognise the standard `user@host MINGW64 directory (branch)` information line (also accepting `MINGW32`), with or without the branch suffix. In a transcript, require that the next line be a `$` shell prompt, with or without an entered command. A standalone information line is also supported when it is the only nonblank line in the block and no explicit command context is supplied. Treat a recognised information line as a new prompt boundary, independent of the preceding command's output. Preserve the separators and the original command line without formatting them. Directory paths may contain spaces.
+
+The simple parenthesised branch suffix is interpreted according to the tutorial's prompt convention. A directory name ending in a space and a parenthesised word can be indistinguishable from a branch suffix in plain text. Use manual formatting for such ambiguous directory names and for custom prompts, unfamiliar environment identifiers or more elaborate branch and operation indicators. The command should be placed on its own `$` line, not appended to the information line. Correct the existing same-line prompt example in the Getting Started chapter during source migration.
+
+Output containing a prompt-like information line without a following `$` line is not normally treated as a new prompt. Literal file contents can nevertheless imitate a complete two-line prompt, and the formatter cannot reliably distinguish that text from a genuine command boundary. Use `.no-format` or manual HTML for such transcripts, as described in Section 7.
 
 ### 4.2 Directory listings
 
@@ -333,7 +407,7 @@ The GitHub CLI has its own formatting conventions. Use the following classes whe
 | Success indicator | `fmt-gh-success` | Green | None |
 | Error indicator | `fmt-gh-error` | Red | None |
 | Highlighted value or title | `fmt-gh-value` | Bright white | None |
-| Issue identifier in an issue listing | `fmt-gh-issue-id` | Bright green | None |
+| Open issue identifier in an issue listing | `fmt-gh-issue-id` | Bright green | None |
 | Table column heading | `fmt-gh-table-header` | Grey (muted) | Underline |
 | Secondary information | `fmt-gh-muted` | Grey (muted) | None |
 
@@ -353,7 +427,7 @@ github.com
   - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
 ```
 
-For `gh issue list`, format the column headings with `fmt-gh-table-header`, issue identifiers with `fmt-gh-issue-id`, issue titles with `fmt-gh-value`, and relative update times with `fmt-gh-muted`.
+For `gh issue list`, format the column headings with `fmt-gh-table-header`, open issue identifiers with `fmt-gh-issue-id`, issue titles with `fmt-gh-value`, and relative update times with `fmt-gh-muted`.
 
 ```text
 $ gh issue list
@@ -363,7 +437,15 @@ ID  TITLE                LABELS  UPDATED
 
 Preserve column alignment. Do not apply these classes to arbitrary tables or to every number preceded by `#`. Authentication credentials must be redacted before including output in the tutorial; the formatting process is not responsible for redaction.
 
-These conventions are based on the output currently illustrated in the GitHub chapter. Do not assume that all GitHub CLI commands, versions, or configurations use identical formatting. Leave other output in the default style unless a specific convention is established or manual formatting is justified.
+#### Automatic recognition
+
+The authentication formatter recognises ordinary `gh auth status`, including `--active` and simple hostname filters. Recognise host headings only when followed by a matching account-status line. Apply the success or error class to the indicator alone (`✓` or `X`); the verified failure and timeout forms can identify either an account or a token source. Apply the value class to recognised account names and fields, including boolean active-account values, HTTPS or SSH protocols, masked token strings, and scope lists. Leave unfamiliar messages and fields in the default style. The bright-white value class is a deliberate approximation of the emphasis in the CLI's output. A token must already be redacted: unmasked values are not automatically formatted, but remain in the output as literal text. Never rely on the formatter to remove secrets.
+
+The issue-list formatter recognises the terminal table with the four columns `ID`, `TITLE`, `LABELS`, and `UPDATED`. Derive the column boundaries from the header and preserve all spaces, including padding. Format only recognised rows with a numeric issue identifier and a recognised relative update time. The current column parser requires ASCII rows because byte positions do not reliably represent display widths for Unicode text. Leave other rows, alternate column layouts, and non-terminal tab-separated output unformatted. Labels can carry arbitrary repository-defined colours that cannot be reconstructed from their names; leave labels unformatted.
+
+GitHub CLI colours issue identifiers according to issue state and, for closed issues, the state reason. Its terminal issue list does not expose that reason. Use the existing green identifier class only for the default open-issue listing or an explicit open-state filter. Leave identifiers unformatted for `--state closed` and `--state all`; retain other supported table formatting. Support simple state, limit, and repository options. Do not infer state from issue titles.
+
+These conventions are based on the output currently illustrated in the GitHub chapter and checked against the GitHub CLI v2.80.0 [authentication status implementation](https://github.com/cli/cli/blob/v2.80.0/pkg/cmd/auth/status/status.go), [issue display implementation](https://github.com/cli/cli/blob/v2.80.0/pkg/cmd/issue/shared/display.go), and [issue state colours](https://github.com/cli/cli/blob/v2.80.0/pkg/cmd/pr/shared/display.go). They do not imply identical formatting across versions and configurations. JSON, templates, search queries, token exposure options, other GitHub CLI commands, and unrecognised options are outside the current automatic scope. Use manual formatting for other illustrated output when necessary.
 
 ## 6. General-purpose formatting and manual exceptions
 
@@ -490,7 +572,7 @@ file1.txt  <span class="fmt-bash-ls-directory">data</span>/</pre>
 
 Use semantic classes according to the conventions in this guide. Escape literal HTML-sensitive characters in the transcript (in particular `&` and `<`) as necessary, without escaping the actual formatting markup. Avoid incidental leading or trailing blank lines.
 
-The Lua filter leaves raw HTML blocks untouched. Initially, use either automatic formatting or manual formatting for the whole block; do not introduce hybrid markup. In particular, graphs or directory listings that require manual formatting may be represented as raw HTML. Reconsider mixed formatting only when a concrete need justifies it.
+The Lua filter leaves raw HTML blocks untouched. Use either automatic formatting or manual formatting for the whole block; do not introduce hybrid markup. Retain raw HTML when preserving intended graph-line colours, directory colours, or ambiguous reference decorations requires information that is absent from the plain transcript. If a block needs no semantic formatting, use the ordinary fenced representation instead. Keep all semantic classes in a manual block consistent with this guide, including elements that the filter could otherwise format automatically. Do not retain obsolete classes or reproduce incidental inconsistencies in earlier manual formatting. The review below records the rationale and migration candidates.
 
 ### Generated HTML
 
@@ -522,6 +604,35 @@ Apply these implementation principles:
 - Apply the same rules consistently on repeated renders. Do not add duplicate formatting or overwrite existing deliberate manual formatting.
 - Keep colour values and text attributes in `styles.css`; the formatter selects semantic classes rather than specifying their visual appearance directly.
 
+### Filter organisation
+
+The registered filter remains `filters/format-terminal-output.lua`. Its entry point handles the Pandoc code block, dispatches command-specific formatting, and constructs the final terminal HTML. The internal implementation is divided into modules under `filters/terminal-output/`:
+
+| Module | Responsibility |
+| --- | --- |
+| `common.lua` | HTML escaping, semantic spans, line splitting, and shared reference and commit ID recognition |
+| `transcript.lua` | Command boundaries and full Git Bash prompts |
+| `status.lua` | Long and short Git status |
+| `diff.lua` | Unified diffs and diff statistics |
+| `commit.lua` | Commit information, reference decorations, and reflog entries |
+| `branch.lua` | Branch listings |
+| `patch-staging.lua` | Interactive patch staging |
+| `github-cli.lua` | Authentication status and issue listings |
+
+The entry point loads these modules relative to its own file path using Pandoc's `PANDOC_SCRIPT_FILE` and Lua's `loadfile`. No changes to the working directory, global module search path, Quarto configuration, or external dependencies are required. The modules receive their dependencies explicitly. Commit and patch-staging formatting reuse the shared diff parser. State associated with an individual command or transcript remains local to that invocation.
+
+Each command-specific module exposes `format(text, command, excerpt)` (unused arguments may be omitted in its declaration). Return `nil` for an unsupported command; return the formatted, HTML-escaped text for a recognised command, even if it is empty or receives no semantic spans. The dispatcher tries each registered formatter in order and falls back to escaping the original text. Do not have a command-specific module process unrelated commands, write global filter handlers, or execute the displayed commands. Keep helper functions local unless they are needed by another module. Add or extend a module only when its responsibility warrants the separation.
+
+The Stage 9.9 refactoring intentionally retains the existing formatting rules. The full regression suite and byte-for-byte comparison of its generated HTML verify behavioural equivalence. Continue to run the same regression command after modifying any module.
+
+### Tab preservation
+
+Enable `preserve-tabs: true` in the HTML format configuration in `_quarto.yml`. Pandoc otherwise expands tabs within literal code blocks before the Lua filter receives their text, using a default tab stop of four spaces. This can change alignment and prevent recognition of tab-indented Git status entries. Preserve literal tabs so that `styles.css` controls their displayed width (currently eight spaces). The requirement was verified with representative tutorial transcripts using Quarto 1.11.9 and Pandoc 3.10. Apply the same option when rendering isolated test documents, and include tab-indented entries in regression tests. This setting applies to literal code generally, not just terminal blocks.
+
+### Regression tests
+
+The regression tests in [`tests/terminal-output/`](../tests/terminal-output/) compare the output of the production filter against independently specified expected results. Run the suite before and after modifying automatic formatting. Add cases for new rules and relevant edge cases, including output that should remain unformatted. Update existing expectations only for intentional changes in behavior. See the [regression test instructions](../tests/terminal-output/README.md) for the command and maintenance procedure. These tests complement, rather than replace, Quarto rendering and visual review.
+
 ### Initial automation scope
 
 | Output type | Intended approach |
@@ -537,7 +648,30 @@ Apply these implementation principles:
 | `ls` directory listings | Initially manual |
 | Unusual output and pedagogical exceptions | Manual or unformatted |
 
-Develop and test automatic formatting incrementally. The first implementation should focus on a small, well-defined output format, such as ordinary `git status` output. The existence of a class in `styles.css` or a rule in this guide does not mean that the first implementation must support it.
+Develop and test automatic formatting incrementally. The existence of a class in `styles.css` or a rule in this guide does not mean that the implementation must support it automatically.
+
+### Review of unsupported output and manual exceptions
+
+The Stage 9.8 review inspected the existing terminal transcripts at commit [`a933a6f`](https://github.com/thomas-rasmussen/git-tutorial/commit/a933a6f2b1b815130d0b0aa9740b391e57635105), before source migration. Of the 385 raw terminal blocks matched in the 19 `.qmd` files, 31 contain existing markup for at least one of the following categories. This is a static inventory of migration candidates, not a rendered comparison or a guarantee that every other block can be migrated without review.
+
+| Category | Blocks | Decision |
+| --- | ---: | --- |
+| Existing coloured graph segments | 16 | Retain manual graph formatting where required. Preserve known segment colours; do not guess missing assignments. |
+| Existing directory colour markup | 5 | Retain manual directory formatting. A trailing slash can provide evidence of a directory, but plain listings need not include type indicators. |
+| Local-only reference decorations without a stronger reference cue | 24 | Preserve genuine decorations manually where the existing parser cannot distinguish them from subjects. |
+| Distinct blocks across these categories | 31 | About 8% of the matched raw terminal blocks; 14 blocks overlap the graph and reference categories. |
+
+Do not extend the parser to guess graph colours, branch namespaces, directory types, or arbitrary label colours. Do not add a hybrid markup or reference-context attribute merely to eliminate the remaining manual blocks. The relatively small inventory does not currently justify a second source syntax, positional annotations, or additional parsing and regression-test maintenance. Revisit this decision if migration or future examples demonstrate a substantial recurring burden.
+
+Use the following order when migrating a block:
+
+1. Correct source-level command boundaries and other demonstrable transcript errors, checking the surrounding example. These are not reasons to extend the formatter.
+2. Use `.terminal` for supported output and for ordinary output that does not require colour. Supply `command` for justified output-only excerpts.
+3. If automatic formatting omits an intended colour that cannot be reliably recovered, retain raw HTML and use the new semantic classes for the entire block. Do not rewrite an accurate command or output just to trigger the parser.
+4. Use `.no-format` for intentionally uncoloured examples or misleading literal output that would otherwise be interpreted as a transcript. It is not a substitute for manual formatting when colours are required.
+5. Check the displayed text, spacing, and semantic formatting during migration. The existing markup is evidence of intended formatting, not proof that every original colour is correct.
+
+Uncoloured graph segments in existing transcripts are not evidence of their original ANSI colours. They may remain plain unless verified coloured output is available. Linear graphs without coloured connecting segments can be migrated automatically when their reference decorations are supported. Output such as `git show-ref`, `git rev-parse`, ordinary command summaries, and file contents is intentionally unformatted. Unsupported machine-readable formats, custom options, unusual interactive messages, ambiguous references, and Unicode issue-list rows should remain plain or use justified manual formatting. No additional automation is planned for these cases before source migration.
 
 ## 9. Review checklist
 
@@ -581,3 +715,31 @@ The following findings from the audit of commit [`ccf36a1`](https://github.com/t
 | [`part2-git-rebase.qmd`](../part2-git-rebase.qmd) | 1035 | Include the `git reflog` command in the solution. |
 
 Review the surrounding examples when making these changes and confirm that the commands reproduce the intended output. Also review existing HTML entities, literal angle brackets, manual formatting, and incidental blank lines as part of the migration. Remove or mark these notes as resolved when the migration is complete.
+
+### Stage 9.8 migration inventory
+
+Line numbers below refer to commit [`a933a6f`](https://github.com/thomas-rasmussen/git-tutorial/commit/a933a6f2b1b815130d0b0aa9740b391e57635105) and identify the opening `pre` tag. The categories overlap. Inspect each block before deciding whether it must remain manual.
+
+| File | Graph colour candidates | Directory colour candidates | Ambiguous local-reference candidates |
+| --- | --- | --- | --- |
+| `app-git-bash.qmd` | — | 198, 487, 691 | — |
+| `app-git-references.qmd` | 577 | — | 522, 577 |
+| `part1-ch02-getting-started.qmd` | — | 48 | — |
+| `part1-ch06-branching-and-merging.qmd` | 325, 348, 396, 566, 593, 800, 843, 915, 954, 980, 1142, 1188 | — | 226, 237, 325, 348, 396, 566, 771, 800, 843, 915, 954, 1142, 1188 |
+| `part1-ch07-remotes.qmd` | — | 37 | — |
+| `part2-git-rebase.qmd` | 42, 263, 585 | — | 42, 78, 99, 242, 263, 328, 585, 743 |
+| `part2-git-reflog.qmd` | — | — | 64 |
+
+The review also identified the following additional source issues and candidates that are not included in the 31-block count solely on the basis of existing markup:
+
+| File | Line(s) | Migration action |
+| --- | --- | --- |
+| `app-git-bash.qmd` | 817–822 | Review the uncoloured `.git/` entry in the `ls -1A` example. The slash is evidence of a directory; apply the directory class if consistent with the surrounding examples. |
+| `part1-ch02-getting-started.qmd` | 279 | Put the `$ git log` command on its own line after the full prompt information. |
+| `part1-ch07-remotes.qmd` | 285–316 | Check the stray `git log --oneline` text appended to a commit subject against the surrounding example. |
+| `part1-ch07-remotes.qmd` | 373–378 | The output is a commit listing, not merge output. Verify and restore the missing command boundary rather than treating `git merge` as a commit display command. |
+| `part1-ch07-remotes.qmd` | 435–460 | Graph lines lack recorded colours; verify before adding manual graph colours. The `git show origin/main` output lacks the standard commit header. Verify the original output before restoring the header or retaining an explicitly justified excerpt; do not invent a full commit ID. |
+| `part1-ch07-remotes.qmd` | 465–482 | Correct `$git` to `$ git` and add missing prompts. |
+| `part2-git-rebase.qmd` | 328–335 | Correct the missing prompt and repeated `--oneline` option using the terminal command style guide. |
+
+These are migration notes, not changes to the tutorial's examples. Recheck the relevant source and rendered output in Step 10.

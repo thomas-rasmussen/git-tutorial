@@ -101,6 +101,12 @@ The intended export settings are SVG format, a transparent background, Light app
 
 The export script is run manually and is independent of Quarto rendering. When diagrams are modified, review the regenerated SVGs and commit them together with their editable sources. See the [diagram style guide](style-guides/diagram-style-guide.md) for the naming conventions, visual conventions and detailed export procedure.
 
+## Terminal output formatting
+
+Terminal transcripts can be formatted automatically during HTML rendering by the Lua filter in [`filters/format-terminal-output.lua`](filters/format-terminal-output.lua). The filter uses Pandoc and Lua bundled with Quarto, so no additional dependencies are required. The source conventions and semantic formatting rules are documented in the [terminal output formatting style guide](style-guides/terminal-output-formatting-style-guide.md).
+
+Run the regression tests after changing the formatter. See [the terminal output regression test instructions](tests/terminal-output/README.md) for the command, coverage and guidance on maintaining the tests. The tests are independent of normal book rendering.
+
 ## Repository structure
 
 | File or directory | Purpose |
@@ -114,6 +120,8 @@ The export script is run manually and is independent of Quarto rendering. When d
 | `styles.css` | Custom CSS for the rendered tutorial |
 | `diagrams/` | Editable diagrams and generated SVG files |
 | `scripts/` | Maintenance scripts |
+| `filters/` | Lua filters used during rendering |
+| `tests/` | Regression tests for automatic terminal output formatting |
 | `style-guides/` | Authoring and maintenance conventions |
 | `docs/` | Rendered HTML tutorial published on GitHub Pages |
 | `slides.qmd` / `slides.html` | Seminar slide source and rendered presentation |
@@ -125,6 +133,8 @@ The repository contains style guides intended for authors and maintainers. Refer
 
 - [Diagram style guide](style-guides/diagram-style-guide.md): visual conventions, source file organization and SVG export procedures.
 - [Exercise style guide](style-guides/exercise-style-guide.md): principles for designing and reviewing exercises and their progression throughout the tutorial.
+
+- [Terminal output formatting style guide](style-guides/terminal-output-formatting-style-guide.md): source conventions, semantic formatting rules and automatic formatting.
 
 When revising the tutorial, edit the source files rather than the generated HTML files in `docs/`. Regenerate any affected diagrams, render the tutorial, review the resulting changes, and commit the updated sources and rendered files as appropriate.
 
