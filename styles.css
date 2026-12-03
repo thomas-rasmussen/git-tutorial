@@ -14,7 +14,7 @@
 
   /* Standard ANSI colours: normal and bright */
   --terminal-black: #000000;
-  --terminal-red: #BF0000;
+  --terminal-red: #E04545;
   --terminal-green: #00BF00;
   --terminal-yellow: #C0A000;
   --terminal-blue: #0000BF;
@@ -25,7 +25,7 @@
   --terminal-bright-red: #FF4040;
   --terminal-bright-green: #40FF40;
   --terminal-bright-yellow: #FFFF40;
-  --terminal-bright-blue: #6060FF;
+  --terminal-bright-blue: #6F6FFF;
   --terminal-bright-magenta: #FF40FF;
   --terminal-bright-cyan: #40FFFF;
   --terminal-bright-white: #FFFFFF;
@@ -38,7 +38,7 @@
   --terminal-ref-local: #00F200;
   --terminal-ref-tag: #F2F200;
   --terminal-prompt-user-host: #1CA800;
-  --terminal-prompt-environment: #B148B1;
+  --terminal-prompt-environment: #C05AC0;
   --terminal-directory: #7D97FF;
   --terminal-muted: #808080;
 }
