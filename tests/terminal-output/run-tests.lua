@@ -1708,6 +1708,271 @@ local cases = {
     expected = "<pre class=\"terminal\">user@host MINGW64 ~/repo&amp;test (main)\n" ..
       "$ git status -s\n" ..
       " M file.txt</pre>"
+  },
+  {
+    name = "Patch staging: Tutorial split-hunk example",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git add -p file.txt\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/file.txt b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 16f9364..2ad3bbd 100644</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- a/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1,3 +1,3 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old title</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New title</span>\n" ..
+      " Main text\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old footer</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New footer</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?</span> s\n" ..
+      "<span class=\"fmt-git-interactive-header\">Split into 2 hunks.</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1,2 +1,2 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old title</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New title</span>\n" ..
+      " Main text\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/2) Stage this hunk [y,n,q,a,d,j,J,g,/,e,p,?]?</span> y\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -2,2 +2,2 @@</span>\n" ..
+      " Main text\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old footer</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New footer</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(2/2) Stage this hunk [y,n,q,a,d,K,g,/,e,p,?]?</span> n</pre>"
+  },
+  {
+    name = "Patch staging: Help and repeated prompt",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git add --patch -- file.txt\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/file.txt b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 16f9364..2ad3bbd 100644</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- a/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1,3 +1,3 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old title</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New title</span>\n" ..
+      " Main text\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old footer</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New footer</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?</span> ?\n" ..
+      "<span class=\"fmt-git-interactive-help\">y - stage this hunk</span>\n" ..
+      "<span class=\"fmt-git-interactive-help\">n - do not stage this hunk</span>\n" ..
+      "<span class=\"fmt-git-interactive-help\">q - quit; do not stage this hunk or any of the remaining ones</span>\n" ..
+      "<span class=\"fmt-git-interactive-help\">a - stage this hunk and all later hunks in the file</span>\n" ..
+      "<span class=\"fmt-git-interactive-help\">d - do not stage this hunk or any of the later hunks in the file</span>\n" ..
+      "<span class=\"fmt-git-interactive-help\">s - split the current hunk into smaller hunks</span>\n" ..
+      "<span class=\"fmt-git-interactive-help\">e - manually edit the current hunk</span>\n" ..
+      "<span class=\"fmt-git-interactive-help\">p - print the current hunk, 'P' to use the pager</span>\n" ..
+      "<span class=\"fmt-git-interactive-help\">? - print help</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?</span> q</pre>"
+  },
+  {
+    name = "Patch staging: Errors and literal responses",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git add -p\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/file.txt b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 16f9364..2ad3bbd 100644</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- a/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1,3 +1,3 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old title</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New title</span>\n" ..
+      " Main text\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old footer</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New footer</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?</span> &lt;x&gt;&amp;\n" ..
+      "<span class=\"fmt-git-interactive-error\">Unknown command '&lt;x&gt;&amp;' (use '?' for help)</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?</span> 99\n" ..
+      "<span class=\"fmt-git-interactive-error\">Only one letter is expected, got '99'</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?</span> g\n" ..
+      "<span class=\"fmt-git-interactive-error\">No other hunks to goto</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?</span> q</pre>"
+  },
+  {
+    name = "Patch staging: Reprinted hunk",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git add -p\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/file.txt b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 16f9364..2ad3bbd 100644</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- a/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1,3 +1,3 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old title</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New title</span>\n" ..
+      " Main text\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old footer</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New footer</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?</span> p\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1,3 +1,3 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old title</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New title</span>\n" ..
+      " Main text\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old footer</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New footer</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?</span> y</pre>"
+  },
+  {
+    name = "Patch staging: Selection and search feedback",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git add -p\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/file.txt b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 16f9364..2ad3bbd 100644</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- a/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1,3 +1,3 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old title</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New title</span>\n" ..
+      " Main text\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old footer</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New footer</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?</span> s\n" ..
+      "<span class=\"fmt-git-interactive-header\">Split into 2 hunks.</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1,2 +1,2 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old title</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New title</span>\n" ..
+      " Main text\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/2) Stage this hunk [y,n,q,a,d,j,J,g,/,e,p,?]?</span> g\n" ..
+      "  1:  -1,2 +1,2          -Old title\n" ..
+      "  2:  -2,2 +2,2          -Old footer\n" ..
+      "go to which hunk? 99\n" ..
+      "<span class=\"fmt-git-interactive-error\">Sorry, only 2 hunks available.</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/2) Stage this hunk [y,n,q,a,d,j,J,g,/,e,p,?]?</span> /\n" ..
+      "search for regex? NO_MATCH\n" ..
+      "<span class=\"fmt-git-interactive-error\">No hunk matches the given pattern</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/2) Stage this hunk [y,n,q,a,d,j,J,g,/,e,p,?]?</span> q</pre>"
+  },
+  {
+    name = "Patch staging: Addition deletion and mode prompts",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git add -p\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/new.txt b/new.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">new file mode 100644</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 0000000..3e75765</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- /dev/null</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/new.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -0,0 +1 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+new</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/1) Stage addition [y,n,q,a,d,e,p,?]?</span> y\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/old.txt b/old.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">deleted file mode 100644</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 1234567..0000000</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- a/old.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ /dev/null</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1 +0,0 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-old</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/1) Stage deletion [y,n,q,a,d,p,?]?</span> n\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/script.sh b/script.sh</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 1111111..2222222</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- a/script.sh</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/script.sh</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">old mode 100644</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">new mode 100755</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/2) Stage mode change [y,n,q,a,d,j,J,g,/,p,?]?</span> y\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1 +1 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-old</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+new</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(2/2) Stage this hunk [y,n,q,a,d,K,g,/,e,p,?]?</span> n</pre>"
+  },
+  {
+    name = "Patch staging: Prompt-like and help-like patch contents",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git add -p\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/file.txt b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- a/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1,2 +1,2 @@</span>\n" ..
+      " (1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? y\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-y - stage this hunk</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+Split into 2 hunks.</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?</span> y\n" ..
+      "ordinary feedback</pre>"
+  },
+  {
+    name = "Patch staging: Explicit prompt excerpt",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\"><span class=\"fmt-git-interactive-prompt\">(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?</span> s\n" ..
+      "<span class=\"fmt-git-interactive-header\">Split into 2 hunks.</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1,2 +1,2 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old title</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New title</span>\n" ..
+      " Main text\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/2) Stage this hunk [y,n,q,a,d,j,J,g,/,e,p,?]?</span> y</pre>"
+  },
+  {
+    name = "Patch staging: Malformed prompt variants",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git add -p\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/file.txt b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 16f9364..2ad3bbd 100644</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- a/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1,3 +1,3 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old title</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New title</span>\n" ..
+      " Main text\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old footer</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New footer</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?</span> x\n" ..
+      "(0/1) Stage this hunk [y,n,q,a,d,p,?]? n\n" ..
+      "(3/2) Stage this hunk [y,n,q,a,d,p,?]? n\n" ..
+      "(1/1) Stage arbitrary [y,n,q,a,d,p,?]? n\n" ..
+      "(1/1) Stage this hunk [y,n,q,a,d,x,?]? n\n" ..
+      "(1/1) Stage this hunk [y,n,q,a,d,p,?]?n\n" ..
+      "unrecognised error &amp; message\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?</span> q</pre>"
+  },
+  {
+    name = "Patch staging: Command boundaries",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git add -p\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/file.txt b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 16f9364..2ad3bbd 100644</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- a/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1,3 +1,3 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old title</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New title</span>\n" ..
+      " Main text\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old footer</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New footer</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?</span> q\n" ..
+      "$ cat file.txt\n" ..
+      "(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? s\n" ..
+      "Split into 2 hunks.\n" ..
+      "$ git status -s\n" ..
+      " <span class=\"fmt-git-status-unstaged\">M</span> file.txt</pre>"
+  },
+  {
+    name = "Patch staging: Unsupported invocations",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git add -i\n" ..
+      "(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? s\n" ..
+      "Split into 2 hunks.\n" ..
+      "$ git add file.txt\n" ..
+      "(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? s\n" ..
+      "$ git add -p | cat\n" ..
+      "(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? s\n" ..
+      "$ git add -- -p\n" ..
+      "(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? s</pre>"
+  },
+  {
+    name = "Patch staging: Disabled formatting",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git add -p\n" ..
+      "(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? &lt;x&gt;&amp;\n" ..
+      "Split into 2 hunks.</pre>"
+  },
+  {
+    name = "Patch staging: Prompt without response",
+    kind = "RawBlock",
+    expected = "<pre class=\"terminal\">$ git add -p\n" ..
+      "<span class=\"fmt-git-diff-file-header\">diff --git a/file.txt b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-metadata\">index 16f9364..2ad3bbd 100644</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">--- a/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-markers\">+++ b/file.txt</span>\n" ..
+      "<span class=\"fmt-git-diff-hunk-header\">@@ -1,3 +1,3 @@</span>\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old title</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New title</span>\n" ..
+      " Main text\n" ..
+      "<span class=\"fmt-git-diff-deletion\">-Old footer</span>\n" ..
+      "<span class=\"fmt-git-diff-addition\">+New footer</span>\n" ..
+      "<span class=\"fmt-git-interactive-prompt\">(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?</span></pre>"
   }
 }
 

@@ -1847,3 +1847,281 @@ user@host MINGW64 ~/repo&test (main)
 $ git status -s
  M file.txt
 ```
+
+## Patch staging: Tutorial split-hunk example
+
+```{.terminal}
+$ git add -p file.txt
+diff --git a/file.txt b/file.txt
+index 16f9364..2ad3bbd 100644
+--- a/file.txt
++++ b/file.txt
+@@ -1,3 +1,3 @@
+-Old title
++New title
+ Main text
+-Old footer
++New footer
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? s
+Split into 2 hunks.
+@@ -1,2 +1,2 @@
+-Old title
++New title
+ Main text
+(1/2) Stage this hunk [y,n,q,a,d,j,J,g,/,e,p,?]? y
+@@ -2,2 +2,2 @@
+ Main text
+-Old footer
++New footer
+(2/2) Stage this hunk [y,n,q,a,d,K,g,/,e,p,?]? n
+```
+
+## Patch staging: Help and repeated prompt
+
+```{.terminal}
+$ git add --patch -- file.txt
+diff --git a/file.txt b/file.txt
+index 16f9364..2ad3bbd 100644
+--- a/file.txt
++++ b/file.txt
+@@ -1,3 +1,3 @@
+-Old title
++New title
+ Main text
+-Old footer
++New footer
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? ?
+y - stage this hunk
+n - do not stage this hunk
+q - quit; do not stage this hunk or any of the remaining ones
+a - stage this hunk and all later hunks in the file
+d - do not stage this hunk or any of the later hunks in the file
+s - split the current hunk into smaller hunks
+e - manually edit the current hunk
+p - print the current hunk, 'P' to use the pager
+? - print help
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? q
+```
+
+## Patch staging: Errors and literal responses
+
+```{.terminal}
+$ git add -p
+diff --git a/file.txt b/file.txt
+index 16f9364..2ad3bbd 100644
+--- a/file.txt
++++ b/file.txt
+@@ -1,3 +1,3 @@
+-Old title
++New title
+ Main text
+-Old footer
++New footer
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? <x>&
+Unknown command '<x>&' (use '?' for help)
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? 99
+Only one letter is expected, got '99'
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? g
+No other hunks to goto
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? q
+```
+
+## Patch staging: Reprinted hunk
+
+```{.terminal}
+$ git add -p
+diff --git a/file.txt b/file.txt
+index 16f9364..2ad3bbd 100644
+--- a/file.txt
++++ b/file.txt
+@@ -1,3 +1,3 @@
+-Old title
++New title
+ Main text
+-Old footer
++New footer
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? p
+@@ -1,3 +1,3 @@
+-Old title
++New title
+ Main text
+-Old footer
++New footer
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? y
+```
+
+## Patch staging: Selection and search feedback
+
+```{.terminal}
+$ git add -p
+diff --git a/file.txt b/file.txt
+index 16f9364..2ad3bbd 100644
+--- a/file.txt
++++ b/file.txt
+@@ -1,3 +1,3 @@
+-Old title
++New title
+ Main text
+-Old footer
++New footer
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? s
+Split into 2 hunks.
+@@ -1,2 +1,2 @@
+-Old title
++New title
+ Main text
+(1/2) Stage this hunk [y,n,q,a,d,j,J,g,/,e,p,?]? g
+  1:  -1,2 +1,2          -Old title
+  2:  -2,2 +2,2          -Old footer
+go to which hunk? 99
+Sorry, only 2 hunks available.
+(1/2) Stage this hunk [y,n,q,a,d,j,J,g,/,e,p,?]? /
+search for regex? NO_MATCH
+No hunk matches the given pattern
+(1/2) Stage this hunk [y,n,q,a,d,j,J,g,/,e,p,?]? q
+```
+
+## Patch staging: Addition deletion and mode prompts
+
+```{.terminal}
+$ git add -p
+diff --git a/new.txt b/new.txt
+new file mode 100644
+index 0000000..3e75765
+--- /dev/null
++++ b/new.txt
+@@ -0,0 +1 @@
++new
+(1/1) Stage addition [y,n,q,a,d,e,p,?]? y
+diff --git a/old.txt b/old.txt
+deleted file mode 100644
+index 1234567..0000000
+--- a/old.txt
++++ /dev/null
+@@ -1 +0,0 @@
+-old
+(1/1) Stage deletion [y,n,q,a,d,p,?]? n
+diff --git a/script.sh b/script.sh
+index 1111111..2222222
+--- a/script.sh
++++ b/script.sh
+old mode 100644
+new mode 100755
+(1/2) Stage mode change [y,n,q,a,d,j,J,g,/,p,?]? y
+@@ -1 +1 @@
+-old
++new
+(2/2) Stage this hunk [y,n,q,a,d,K,g,/,e,p,?]? n
+```
+
+## Patch staging: Prompt-like and help-like patch contents
+
+```{.terminal}
+$ git add -p
+diff --git a/file.txt b/file.txt
+--- a/file.txt
++++ b/file.txt
+@@ -1,2 +1,2 @@
+ (1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? y
+-y - stage this hunk
++Split into 2 hunks.
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? y
+ordinary feedback
+```
+
+## Patch staging: Explicit prompt excerpt
+
+```{.terminal command="git add -p"}
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? s
+Split into 2 hunks.
+@@ -1,2 +1,2 @@
+-Old title
++New title
+ Main text
+(1/2) Stage this hunk [y,n,q,a,d,j,J,g,/,e,p,?]? y
+```
+
+## Patch staging: Malformed prompt variants
+
+```{.terminal}
+$ git add -p
+diff --git a/file.txt b/file.txt
+index 16f9364..2ad3bbd 100644
+--- a/file.txt
++++ b/file.txt
+@@ -1,3 +1,3 @@
+-Old title
++New title
+ Main text
+-Old footer
++New footer
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? x
+(0/1) Stage this hunk [y,n,q,a,d,p,?]? n
+(3/2) Stage this hunk [y,n,q,a,d,p,?]? n
+(1/1) Stage arbitrary [y,n,q,a,d,p,?]? n
+(1/1) Stage this hunk [y,n,q,a,d,x,?]? n
+(1/1) Stage this hunk [y,n,q,a,d,p,?]?n
+unrecognised error & message
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? q
+```
+
+## Patch staging: Command boundaries
+
+```{.terminal}
+$ git add -p
+diff --git a/file.txt b/file.txt
+index 16f9364..2ad3bbd 100644
+--- a/file.txt
++++ b/file.txt
+@@ -1,3 +1,3 @@
+-Old title
++New title
+ Main text
+-Old footer
++New footer
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? q
+$ cat file.txt
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? s
+Split into 2 hunks.
+$ git status -s
+ M file.txt
+```
+
+## Patch staging: Unsupported invocations
+
+```{.terminal}
+$ git add -i
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? s
+Split into 2 hunks.
+$ git add file.txt
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? s
+$ git add -p | cat
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? s
+$ git add -- -p
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? s
+```
+
+## Patch staging: Disabled formatting
+
+```{.terminal .no-format}
+$ git add -p
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]? <x>&
+Split into 2 hunks.
+```
+
+## Patch staging: Prompt without response
+
+```{.terminal}
+$ git add -p
+diff --git a/file.txt b/file.txt
+index 16f9364..2ad3bbd 100644
+--- a/file.txt
++++ b/file.txt
+@@ -1,3 +1,3 @@
+-Old title
++New title
+ Main text
+-Old footer
++New footer
+(1/1) Stage this hunk [y,n,q,a,d,s,e,p,?]?
+```

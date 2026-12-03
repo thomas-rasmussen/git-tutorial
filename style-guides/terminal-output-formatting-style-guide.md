@@ -335,9 +335,15 @@ Interactive Git commands, particularly `git add -p`, use the ordinary diff class
 Split into 2 hunks.
 ```
 
-Format the prompt up to and including the final question mark using `fmt-git-interactive-prompt`. Leave the separating space and the response `s` unformatted. Leave ordinary feedback such as `Split into 2 hunks.` in the default style.
+Format the prompt up to and including the final question mark using `fmt-git-interactive-prompt`. Leave the separating space and the response `s` unformatted. Format `Split into 2 hunks.` (and the equivalent message with another numeric count) using `fmt-git-interactive-header`. Git 2.47.3 highlights this message in bold by default. Leave other unrecognised feedback in the default style.
 
 Apply the diff rules to subsequent hunks even when their file headers are not repeated. The formatting of interactive headers, help, and errors applies only to portions of the output intended to receive emphasis, not to all headings, help text, or error messages in Git output. Verify the exact forms of such output as they are introduced into the tutorial.
+
+#### Automatic recognition
+
+Support `git add -p` and `git add --patch` with simple literal path arguments, including an optional `--` separator. Reuse the unified diff parser and its hunk line counts. A recognised staging prompt after a patch establishes a dialogue boundary: subsequent split or reprinted hunks may begin with a hunk header rather than a new file header. Mode-change metadata may appear after the file version markers in patch staging. The four verified question forms are `Stage this hunk`, `Stage addition`, `Stage deletion`, and `Stage mode change`. Require a valid numeric hunk index and recognised option list. An isolated prompt excerpt requires explicit command context.
+
+Use the interactive-help class for verified help lines following a help request, and the interactive-error class for verified dialogue errors (unknown command, invalid multiple-letter response, no other hunks, invalid hunk number, or no matching hunk). Preserve the responses, secondary selection and search prompts, and hunk selection lists without formatting. The general `git add -i` menu, external editor interaction, unrecognised dialogue variants and unfamiliar options are not automatically formatted. These rules are based on representative English-language output from Git 2.47.3. Use manual formatting for other variants when needed.
 
 Interactive rebase instructions displayed in a text editor are not terminal output and are not covered by these rules.
 
