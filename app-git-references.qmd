@@ -24,10 +24,10 @@ An important distinction between objects and references is that a reference can 
 
 Git can store references as individual files in the `.git/refs/` directory. For example, the branch reference `main` may be stored in a file named `.git/refs/heads/main`. We can examine the contents of this file using `cat`:
 
-<pre class="terminal">
+```{.terminal}
 $ cat .git/refs/heads/main
 af340cf8c95f55df3ab4cce9c102e01393631634
-</pre>
+```
 
 As we can see, the file simply contains the ID of the commit that the branch reference points to.
 
@@ -44,11 +44,11 @@ Consider the commit history shown below:
 
 If we examined the references in this repository using `git show-ref`, we would get the following output:
 
-<pre class="terminal">
+```{.terminal}
 $ git show-ref
 11bdc34a7e8c4b3b3467f3d982607cf1f6420498 refs/heads/dev
 af340cf8c95f55df3ab4cce9c102e01393631634 refs/heads/main
-</pre>
+```
 
 Each line of the output contains an object ID followed by the full name of the corresponding reference. In this example, the branch references `dev` and `main` point to two different commits. Note that the output contains the full names of the references, `refs/heads/dev` and `refs/heads/main`, rather than the shorter names `dev` and `main` that we normally use when working with branches. The commit ID associated with `refs/heads/main` is the same as the one that we previously obtained by examining the contents of the `.git/refs/heads/main` file.
 
@@ -116,21 +116,21 @@ For example, if we are currently on the `main` branch, `HEAD` points to the bran
 
 We can inspect the `HEAD` reference by displaying the contents of the `.git/HEAD` file. For example, if we are currently on the `main` branch, the contents of this file will typically be as follows:
 
-<pre class="terminal">
+```{.terminal}
 $ cat .git/HEAD
 ref: refs/heads/main
-</pre>
+```
 
 The prefix `ref:` indicates that `HEAD` is a symbolic reference, and `refs/heads/main` is the full name of the reference that it points to.
 
 We can also include `HEAD` in the output of `git show-ref` by using the `--head` option. However, unlike the contents of the `.git/HEAD` file, the output of `git show-ref --head` does not reveal whether `HEAD` identifies the current commit directly or indirectly. For `HEAD`, it only shows the ID of the current commit.
 
-<pre class="terminal">
+```{.terminal}
 $ git show-ref --head
 af340cf8c95f55df3ab4cce9c102e01393631634 HEAD
 11bdc34a7e8c4b3b3467f3d982607cf1f6420498 refs/heads/dev
 af340cf8c95f55df3ab4cce9c102e01393631634 refs/heads/main
-</pre>
+```
 
 The output shows that `HEAD` and `refs/heads/main` identify the same commit, but it does not reveal the relationship between the two references.
 
@@ -172,10 +172,10 @@ We can enter a detached HEAD state by using `git switch --detach <commit>`, whic
 
 In a detached HEAD state, the `.git/HEAD` file contains a commit ID rather than the name of a branch reference, as shown below:
 
-<pre class="terminal">
+```{.terminal}
 $ cat .git/HEAD
 d8a31c27bf04e95a619d36c852fd0ab7e1439c65
-</pre>
+```
 
 In a detached HEAD state, there is no current branch, but there is still a current commit. If we create a new commit, Git updates `HEAD` to point directly to the newly created commit rather than updating a branch reference.
 
@@ -389,14 +389,14 @@ Throughout the exercise, try to predict how the references in the repository wil
 
 Use the following commands to create a new Git repository named `ex01-git-references`, create a file named `file1.txt` containing a single line of text, stage the file, and create a commit:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/ex01-git-references
 $ cd ~/ex01-git-references
 $ git init
 $ echo "Line 1" > file1.txt
 $ git add file1.txt
 $ git commit -m "Add file1.txt"
-</pre>
+```
 
 Use `git show-ref` and `cat .git/HEAD` to examine the references in the repository.
 
@@ -406,12 +406,12 @@ Use `git show-ref` and `cat .git/HEAD` to examine the references in the reposito
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git show-ref
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
 $ cat .git/HEAD
 ref: refs/heads/main
-</pre>
+```
 
 After we have created the first commit, the repository contains the branch reference `refs/heads/main`, which points to the newly created commit. Furthermore, `HEAD` is a symbolic reference that points to `refs/heads/main` and thereby identifies the current commit indirectly.
 
@@ -429,14 +429,14 @@ Create a new branch named `dev` without switching to it. Use the same commands a
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git branch dev
 $ git show-ref
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/dev
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
 $ cat .git/HEAD
 ref: refs/heads/main
-</pre>
+```
 
 Git has created a new branch reference named `refs/heads/dev`. Both `refs/heads/main` and `refs/heads/dev` point to the same commit. `HEAD` remains unchanged and continues to point to `refs/heads/main`.
 
@@ -452,14 +452,14 @@ Switch to the `dev` branch and examine the references in the repository again.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git switch dev
 $ git show-ref
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/dev
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
 $ cat .git/HEAD
 ref: refs/heads/dev
-</pre>
+```
 
 Neither of the branch references has changed, but `HEAD` now points to `refs/heads/dev` rather than `refs/heads/main`.
 
@@ -481,7 +481,7 @@ Add another line of text to `file1.txt`, stage the changes, and create a commit.
 
 We can create another commit and examine the references again using the following commands:
 
-<pre class="terminal">
+```{.terminal}
 $ echo "Line 2" >> file1.txt
 $ git add file1.txt
 $ git commit -m "Add second line to file1.txt"
@@ -490,7 +490,7 @@ $ git show-ref
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
 $ cat .git/HEAD
 ref: refs/heads/dev
-</pre>
+```
 
 Git has updated the `refs/heads/dev` reference to point to the newly created commit. The `refs/heads/main` reference remains unchanged.
 
@@ -510,27 +510,25 @@ Create a lightweight tag named `v1.0` that points to the current commit. Add ano
 
 We can create the tag and make another commit on the `dev` branch using the following commands:
 
-<pre class="terminal">
+```{.terminal}
 $ git tag v1.0
 $ echo "Line 3" >> file1.txt
 $ git add file1.txt
 $ git commit -m "Add third line to file1.txt"
-</pre>
+```
 
 We can then show the commit history and examine the references:
 
-<pre class="terminal">
-$ git log --oneline
-<span class="col-hash">9a47ffd</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-></span> <span class="col-branch-local">dev</span><span class="col-yellow">)</span> Add third line to file1.txt
-<span class="col-hash">39dba37</span> <span class="col-yellow">(</span><span class="col-tag">tag: v1.0</span><span class="col-yellow">)</span> Add second line to file1.txt
-<span class="col-hash">00f39e8</span> <span class="col-yellow">(</span><span class="col-branch-local">main</span><span class="col-yellow">)</span> Add file1.txt
+<pre class="terminal">$ git log --oneline
+<span class="fmt-git-commit-id">9a47ffd</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">dev</span><span class="fmt-git-ref-punctuation">)</span> Add third line to file1.txt
+<span class="fmt-git-commit-id">39dba37</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-tag">tag: v1.0</span><span class="fmt-git-ref-punctuation">)</span> Add second line to file1.txt
+<span class="fmt-git-commit-id">00f39e8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt
 $ git show-ref
 9a47ffdd6cfa4e668aeb67a01e5d8b321a250a0f refs/heads/dev
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
 39dba37a7107bae24cfe8fb0c301219f3e344697 refs/tags/v1.0
 $ cat .git/HEAD
-ref: refs/heads/dev
-</pre>
+ref: refs/heads/dev</pre>
 
 The `refs/tags/v1.0` reference points to the commit that we created in step 4, whereas the `refs/heads/dev` reference points to the commit that we created in this step.
 
@@ -548,7 +546,7 @@ Use `git switch --detach v1.0` to switch to the commit that the `v1.0` tag point
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git switch --detach v1.0
 $ git show-ref
 9a47ffdd6cfa4e668aeb67a01e5d8b321a250a0f refs/heads/dev
@@ -556,7 +554,7 @@ $ git show-ref
 39dba37a7107bae24cfe8fb0c301219f3e344697 refs/tags/v1.0
 $ cat .git/HEAD
 39dba37a7107bae24cfe8fb0c301219f3e344697
-</pre>
+```
 
 `HEAD` now points directly to the commit that we created in step 4 rather than to a branch reference. Consequently, the `.git/HEAD` file contains a commit ID rather than the name of a branch reference.
 
@@ -566,7 +564,7 @@ None of the branch or tag references has changed.
 
 <b>Step 7.</b>
 
-Add another line of text to `file1.txt`, stage the changes, and create a commit. Show the commit history using `git log --oneline --graph --all` and examine the references in the repository again.
+Add another line of text to `file1.txt`, stage the changes, and create a commit. Show the commit history using `git log --oneline --all --graph` and examine the references in the repository again.
 
 - Which references have changed as a result of creating the commit?
 
@@ -574,23 +572,21 @@ Add another line of text to `file1.txt`, stage the changes, and create a commit.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
-$ echo "Another line" >> file1.txt
+<pre class="terminal">$ echo "Another line" &gt;&gt; file1.txt
 $ git add file1.txt
 $ git commit -m "Add another line to file1.txt"
-$ git log --oneline --graph --all
-* <span class="col-hash">5e6c63b</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span><span class="col-yellow">)</span> Add another line to file1.txt
-<span class="col-log-graphline1">|</span> * <span class="col-hash">9a47ffd</span> <span class="col-yellow">(</span><span class="col-branch-local">dev</span><span class="col-yellow">)</span> Add third line to file1.txt
-<span class="col-log-graphline1">|/</span>
-* <span class="col-hash">39dba37</span> <span class="col-yellow">(</span><span class="col-tag">tag: v1.0</span><span class="col-yellow">)</span> Add second line to file1.txt
-* <span class="col-hash">00f39e8</span> <span class="col-yellow">(</span><span class="col-branch-local">main</span><span class="col-yellow">)</span> Add file1.txt
+$ git log --oneline --all --graph
+* <span class="fmt-git-commit-id">5e6c63b</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span><span class="fmt-git-ref-punctuation">)</span> Add another line to file1.txt
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">9a47ffd</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">dev</span><span class="fmt-git-ref-punctuation">)</span> Add third line to file1.txt
+<span class="fmt-git-graph-line-1">|/</span>
+* <span class="fmt-git-commit-id">39dba37</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-tag">tag: v1.0</span><span class="fmt-git-ref-punctuation">)</span> Add second line to file1.txt
+* <span class="fmt-git-commit-id">00f39e8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt
 $ git show-ref
 9a47ffdd6cfa4e668aeb67a01e5d8b321a250a0f refs/heads/dev
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
 39dba37a7107bae24cfe8fb0c301219f3e344697 refs/tags/v1.0
 $ cat .git/HEAD
-5e6c63b3d95e644dd1077027e11a9a626cf5e6d3
-</pre>
+5e6c63b3d95e644dd1077027e11a9a626cf5e6d3</pre>
 
 Because the repository is in a detached HEAD state, Git has updated `HEAD` to point directly to the newly created commit. None of the branch or tag references has changed.
 
@@ -609,7 +605,7 @@ Create a new branch named `feature` at the current commit and switch to it. Exam
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git switch -c feature
 $ git show-ref
 9a47ffdd6cfa4e668aeb67a01e5d8b321a250a0f refs/heads/dev
@@ -618,7 +614,7 @@ $ git show-ref
 39dba37a7107bae24cfe8fb0c301219f3e344697 refs/tags/v1.0
 $ cat .git/HEAD
 ref: refs/heads/feature
-</pre>
+```
 
 Git has created a new branch reference named `refs/heads/feature`, which points to the commit that we created in step 7.
 
