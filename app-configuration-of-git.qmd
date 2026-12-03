@@ -10,15 +10,15 @@ Understanding Git configuration can help you troubleshoot unexpected settings an
 Git stores configuration settings in plain-text files, such as `~/.gitconfig`. A simple Git configuration file might look like this:
 
 ```{=html}
-<div class="notepad-file">
-<div class="notepad-header">.gitconfig</div>
-<div class="notepad-body">
-[user]<br>
-&#160;&#160;&#160;&#160;name = Your Name<br>
-&#160;&#160;&#160;&#160;email = your@email.com<br>
-[core]<br>
-&#160;&#160;&#160;&#160;editor = notepad<br>
-</div>
+<div class="text-editor">
+  <div class="text-editor-header">.gitconfig</div>
+  <div class="text-editor-body">
+<pre>[user]
+    name = Your Name
+    email = your@email.com
+[core]
+    editor = notepad</pre>
+  </div>
 </div>
 ```
 
@@ -147,18 +147,16 @@ $ git config set --global core.editor "C:/Windows/System32/notepad.exe"
 The `commit.template` setting specifies a file whose contents Git uses as the initial text when Git opens a text editor for composing a commit message. For example, the following text could be used as a template containing reminders for writing a useful commit message. 
 
 ```{=html}
-<div class="notepad-file">
-<div class="notepad-header">.git-commit-template</div>
-<div class="notepad-body">
-<pre>
-# Subject: Brief summary in imperative mood (max. 50 characters)
+<div class="text-editor">
+  <div class="text-editor-header">.git-commit-template</div>
+  <div class="text-editor-body">
+<pre># Subject: Brief summary in imperative mood (max. 50 characters)
 # Capitalize the first word; do not end with a period
 # This line is 50 characters######################
 # Body: Explain what changed and why, not how
 # Separate from subject with a blank line; wrap at 72 characters
-# This line is 72 characters############################################
-</pre>
-</div>
+# This line is 72 characters############################################</pre>
+  </div>
 </div>
 ```
 

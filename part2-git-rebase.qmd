@@ -120,11 +120,10 @@ $ git rebase -i main
 This command opens a file in your file editor that looks like this:
 
 ```{=html}
-<div class="notepad-file">
-<div class="notepad-header">git-rebase-todo</div>
-<div class="notepad-body">
-<pre>
-pick 86adade # First draft of implementation
+<div class="text-editor">
+  <div class="text-editor-header">git-rebase-todo</div>
+  <div class="text-editor-body">
+<pre>pick 86adade # First draft of implementation
 pick 83f522f # Fix bug
 pick 321b893 # Refactor to make more efficient
 # Rebase dc71be8..321b893 onto dc71be8 (3 commands)
@@ -156,35 +155,31 @@ pick 321b893 # Refactor to make more efficient
 # If you remove a line here THAT COMMIT WILL BE LOST.
 #
 # However, if you remove everything, the rebase will be aborted.
-#
-</pre>
-</div>
+#</pre>
+  </div>
 </div>
 ```
 
 The file starts by listing the commits that are to be rebased and in what order they will be applied to the main branch. As stated near the bottom of the file, we can actually reorder the commits to replay them in a different order. Furthermore, we are informed of different actions we can do while applying each commit. By default, the "pick" option is chosen, which will simply apply the patch of changes in the commit. The option we are looking for here is the "squash" option, which will meld a commit into the previous commit. So to combine the three commits into a single commit we can edit the file to look like this:
 
 ```{=html}
-<div class="notepad-file">
-<div class="notepad-header">git-rebase-todo</div>
-<div class="notepad-body">
-<pre>
-pick 86adade # First draft of implementation
+<div class="text-editor">
+  <div class="text-editor-header">git-rebase-todo</div>
+  <div class="text-editor-body">
+<pre>pick 86adade # First draft of implementation
 squash 83f522f # Fix bug
-squash 321b893 # Refactor to make more efficient
-</pre>
-</div>
+squash 321b893 # Refactor to make more efficient</pre>
+  </div>
 </div>
 ```
 
 We have removed the comments here to reduce the size of the output, but you don't have to do that. We save and close the file, and another file will open, giving us a chance we alter the commit message:
 
 ```{=html}
-<div class="notepad-file">
-<div class="notepad-header">COMMIT_EDITMSG</div>
-<div class="notepad-body">
-<pre>
-# This is a combination of 3 commits.
+<div class="text-editor">
+  <div class="text-editor-header">COMMIT_EDITMSG</div>
+  <div class="text-editor-body">
+<pre># This is a combination of 3 commits.
 # This is the 1st commit message:
 
 First draft of implementation
@@ -211,22 +206,19 @@ Refactor to make more efficient
 #
 # Changes to be committed:
 #       new file:   file.txt
-#
-</pre>
-</div>
+#</pre>
+  </div>
 </div>
 ```
 
 By default the commit message is a concatenation of the individual commit messages, and we can use that as a starting point to draft a more appropriate commit message:
 
 ```{=html}
-<div class="notepad-file">
-<div class="notepad-header">COMMIT_EDITMSG</div>
-<div class="notepad-body">
-<pre>
-Implement feature
-</pre>
-</div>
+<div class="text-editor">
+  <div class="text-editor-header">COMMIT_EDITMSG</div>
+  <div class="text-editor-body">
+<pre>Implement feature</pre>
+  </div>
 </div>
 ```
 
@@ -380,15 +372,13 @@ $ git rebase -i 1c94325
 This will open the git-rebase-todo file which we edit to look like this:
 
 ```{=html}
-<div class="notepad-file">
-<div class="notepad-header">git-rebase-todo</div>
-<div class="notepad-body">
-<pre>
-pick fecaef5 # C2
+<div class="text-editor">
+  <div class="text-editor-header">git-rebase-todo</div>
+  <div class="text-editor-body">
+<pre>pick fecaef5 # C2
 squash a889fc6 # C3
-pick 553f5f8 # C4
-</pre>
-</div>
+pick 553f5f8 # C4</pre>
+  </div>
 </div>
 ```
 
@@ -493,15 +483,13 @@ $ git rebase -i --root
 Edit the git-rebase-todo file to meld the second and third commit into the first:
 
 ```{=html}
-<div class="notepad-file">
-<div class="notepad-header">git-rebase-todo</div>
-<div class="notepad-body">
-<pre>
-pick ad2c6c5 # First commit
+<div class="text-editor">
+  <div class="text-editor-header">git-rebase-todo</div>
+  <div class="text-editor-body">
+<pre>pick ad2c6c5 # First commit
 squash c06bb27 # Second commit
-squash 6882f38 # Third commit
-</pre>
-</div>
+squash 6882f38 # Third commit</pre>
+  </div>
 </div>
 ```
 
@@ -599,14 +587,12 @@ $ git rebase -i main
 Git will open a file in a file editor, prompting you how to handle each commit in the rebase. Edit the file to meld the second commit into the first:
 
 ```{=html}
-<div class="notepad-file">
-<div class="notepad-header">git-rebase-todo</div>
-<div class="notepad-body">
-<pre>
-pick 2cbc9bf # Implement feature
-squash 03baf98 # Add info on feature in README
-</pre>
-</div>
+<div class="text-editor">
+  <div class="text-editor-header">git-rebase-todo</div>
+  <div class="text-editor-body">
+<pre>pick 2cbc9bf # Implement feature
+squash 03baf98 # Add info on feature in README</pre>
+  </div>
 </div>
 ```
 
@@ -783,14 +769,12 @@ $ git rebase -i --root
 In the git-rebase-todo file that is opened, reorder the commits, to apply the second commit `b93c2a0` first:
 
 ```{=html}
-<div class="notepad-file">
-<div class="notepad-header">git-rebase-todo</div>
-<div class="notepad-body">
-<pre>
-pick b93c2a0 # Add README
-pick 5e8e19d # Add feature
-</pre>
-</div>
+<div class="text-editor">
+  <div class="text-editor-header">git-rebase-todo</div>
+  <div class="text-editor-body">
+<pre>pick b93c2a0 # Add README
+pick 5e8e19d # Add feature</pre>
+  </div>
 </div>
 ```
 
@@ -869,13 +853,11 @@ $ git rebase -i d7c6a64^
 We then modify the git-rebase-todo file to use the "edit" option on the commit:
 
 ```{=html}
-<div class="notepad-file">
-<div class="notepad-header">git-rebase-todo</div>
-<div class="notepad-body">
-<pre>
-edit d7c6a64 # Add feature1 and feature2
-</pre>
-</div>
+<div class="text-editor">
+  <div class="text-editor-header">git-rebase-todo</div>
+  <div class="text-editor-body">
+<pre>edit d7c6a64 # Add feature1 and feature2</pre>
+  </div>
 </div>
 ```
 Next, we run the following command to move HEAD to the previous commit and unstage feature1.txt feature2.txt:
@@ -975,27 +957,23 @@ In the file that opens in your file editor, edit the second line to squash the t
 
 
 ```{=html}
-<div class="notepad-file">
-<div class="notepad-header">git-rebase-todo</div>
-<div class="notepad-body">
-<pre>
-pick 1dd5e36 # Second commit
-squash 8993eb8 # Third commit
-</pre>
-</div>
+<div class="text-editor">
+  <div class="text-editor-header">git-rebase-todo</div>
+  <div class="text-editor-body">
+<pre>pick 1dd5e36 # Second commit
+squash 8993eb8 # Third commit</pre>
+  </div>
 </div>
 ```
 
 Finally, edit the commit message in the next file that is opened:
 
 ```{=html}
-<div class="notepad-file">
-<div class="notepad-header">COMMIT_EDITMSG</div>
-<div class="notepad-body">
-<pre>
-Second and third commit
-</pre>
-</div>
+<div class="text-editor">
+  <div class="text-editor-header">COMMIT_EDITMSG</div>
+  <div class="text-editor-body">
+<pre>Second and third commit</pre>
+  </div>
 </div>
 ```
 

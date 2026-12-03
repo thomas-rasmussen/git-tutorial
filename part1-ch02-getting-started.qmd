@@ -293,11 +293,10 @@ A repository will often contain files that you do not want Git to track. For exa
 You can create a file named `.gitignore` in your repository to specify which files Git should ignore. Each line specifies an ignore pattern, except for empty lines and comments. For example, a `.gitignore` file might look like this:
 
 ```{=html}
-<div class="notepad-file">
-<div class="notepad-header">.gitignore</div>
-<div class="notepad-body">
-<pre>
-# Lines starting with a "#" are comments.
+<div class="text-editor">
+  <div class="text-editor-header">.gitignore</div>
+  <div class="text-editor-body">
+<pre># Lines starting with a "#" are comments.
 
 # Ignore project description
 project-description.pdf
@@ -307,9 +306,8 @@ doc/*.pdf
 doc/*.docx
 
 # Ignore large dataset file in "data/" subdirectory.
-data/large-dataset.txt
-</pre>
-</div>
+data/large-dataset.txt</pre>
+  </div>
 </div>
 ```
 
