@@ -1,297 +1,347 @@
-TODO: 
-
-- add a section "Rewriting shared history". Introduce the distinction between rewriting private and shared history. Illustrate the consequences for collaborators, and explain why Git normally prevents non-fast-forward pushes.
-
-- Introduce "git revert" in this chapter.
-
 # Remote repositories {#sec-remotes}
 
-Remote repositories, also just called remotes, are versions of your repository that are hosted somewhere else. This could be on the internet somewhere, for example on a Git hosting website like GitHub, or somewhere else on your computer/network. 
+So far, we have primarily worked on projects in a single Git repository. One of the great advantages of Git is that we can also exchange commits between repositories. A *remote repository*, or simply a *remote*, is another repository that we have configured our repository to communicate with. A remote can be located on our own computer, on another computer on a network, or on a Git hosting service such as GitHub.
 
-Remotes are essential for collaboration on a Git project. When collaborating with others, a remote can be used as a central repository where the "true" code lives. Each collaborator has their own local clone of the project where they make changes. When a collaborator wants to share changes they have made with others, they can "push" the changes from their local clone of the project to the remote, and other collaborators can integrate these changes into their own local clones by "fetching"/"pulling" the changes from the remote. 
+Remotes are particularly useful when collaborating on a project. A common approach is to use a remote as a central repository for the project. Each collaborator works in their own local repository, shares their commits by *pushing* them to the central repository, and retrieves commits made by other collaborators by *fetching* them. The central repository is not inherently different from the other repositories: it is central because the collaborators have agreed to use it as such.
 
-Remotes are also useful outside of collaborating with others. When working alone on a project, using a Git hosting website makes it easy to share your code with others, or even with yourself if you are working on a project from different computers. Having a (local) remote as a backup can also be handy. It is possible to undo most commands in Git, but sometimes (especially if you are not an experienced Git user) it happens that you so thoroughly mess something up in a Git repository, that it is just easier to delete the whole thing and make a new clone from your backup instead of trying to undo your mistake^[This is of course only a viable solution if you update your remote regularly and have good workflow in Git. This is something we will talk more about in a later chapter.].
-
-
-
-## Bare repositories
-
-In this chapter we will primarily consider remotes intended to be used as "central" repositories or backups in the ways described above. This is the main way remotes are used. In these cases, remotes are not used for local development, ie you are not working directly in a remote, making changes to files, making commits etc. This means that the remote does not need a working tree where Git places files for you to work on. A Git remote is usually set-up as a *bare* repository. A bare repository works almost the same as a normal repository except it has no working tree, so you can't use Git commands that uses the working tree, eg `git status` and `git add`. By default, Git will also refuse to "push" changes to a non-bare remote, since "pushing" changes to a normal repository can lead to inconsistent working trees and conflicts between collaborators.
-
-To initialize a bare Git repository, we simply use the `--bare` flag with `git init`. A bare repository works almost the same as a normal Git repository, with the major difference that is has no working tree. Because of this, the folder structure of the repository becomes different. In a normal Git repository, the top-level directory contains all the files that are in the working tree, ie the files from the snapshot that is currently pointed to by HEAD. The actual repository is in a subdirectory called ".git". In a bare repository, there is no working tree, and the ".git" folder becomes the top-level directory. Lets create a bare repository to illustrate this:
-
-
-<div style="display: grid;gap: 10%">
-
-<div style="grid-column: 1">
-
-```{.terminal}
-$ mkdir ~/example-bare-repository
-$ cd ~/example-bare-repository
-$ git init --bare
-Initialized empty Git repository in ~/example-bare-repository/
-```
-
-First, lets look at the structure of the project directory:
-
-<pre class="terminal">$ ls
-HEAD  config  description  <span class="fmt-bash-ls-directory">hooks</span>/  <span class="fmt-bash-ls-directory">info</span>/ <span class="fmt-bash-ls-directory">objects</span>/  <span class="fmt-bash-ls-directory">refs</span>/</pre>
-
-Listing the files in the repository, we can indeed see that the content of the top-level directory is what would normally be in the ".git" subdirectory.
-Next lets try to use `git status`, a command that uses the worktree:
-
-```{.terminal}
-$ git status
-fatal: this operation must be run in a work tree
-```
-
-As expected Git informs us that we can't do this since there is no worktree.
-
-Finally, lets clean up by deleting the repository:
-
-```{.terminal}
-$ rm -rf ~/example-bare-repository
-```
-
-</div>
-
-<div style="grid-column: 2;">
+<div style="display:flex;justify-content:center;">
   <figure>
-    <img src="diagrams/dir-structure-bare-repository.drawio.svg">
-    <figcaption>Structure of an empty bare repository </figcaption>
+    <img src="diagrams/part1-ch07-01.drawio.svg" alt="Two collaborators exchange commits with a central repository by pushing and fetching.">
+    <figcaption>Collaboration using a central repository</figcaption>
   </figure>
 </div>
 
+Remotes are also useful when working alone, for example when working on a project from multiple computers or keeping a backup of our committed work. A remote is not necessarily a complete backup of our local repository, however. Uncommitted changes, commits and branches we have not pushed, and local configuration are not automatically transferred to the remote. A backup on the same computer will also not protect us against the loss of that computer.
+
+In this chapter, we will use repositories in different directories on our own computer to illustrate how remotes work. The same Git commands can be used when the repositories are located on different computers. We will learn how to work with repositories hosted on GitHub in Part II.
+
+The examples assume that new repositories use `main` as their initial branch, as described in the preface. We also assume the usual default push behaviour (`simple`), no automatic upstream configuration on an ordinary push, that merging allows fast-forward merges, and the default behaviour when fetching and switching branches. Use fresh directories for the examples and exercises. Your commit IDs, absolute paths and some details of the terminal output will differ from those shown here. The examples below use ordinary English-language Git output; progress messages may vary or be absent.
+
+## Bare repositories
+
+When using a repository as a central repository, we generally do not edit files or create commits directly in that repository. We create commits in local repositories and transfer them to the central repository instead. Consequently, the central repository does not need a working tree.
+
+A *bare repository* is a Git repository without a working tree. In a normal repository, the Git directory is usually a subdirectory called `.git`, whereas in a bare repository the top-level directory itself is the Git directory. We can initialize a bare repository using `git init --bare`.
+
+By default, Git refuses to update a branch that is currently checked out in a non-bare remote repository by pushing to it. Doing so could leave the working tree and staging area inconsistent with the current commit. Using a bare repository as a central repository avoids this problem.
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/part1-ch07-02.drawio.svg" alt="A normal repository contains a working tree and a .git directory; the bare repository contains Git administrative files directly.">
+    <figcaption>Directory structure of a normal and a bare repository</figcaption>
+  </figure>
 </div>
 
+Let us create a small project and a bare repository that we will initially use as a backup of the project. We will keep both repositories in a directory called `example-remotes`, so that it is easy to distinguish the repositories and repeat the example later.
 
+```{.terminal}
+$ mkdir ~/example-remotes
+$ cd ~/example-remotes
+$ mkdir project
+$ cd project
+$ git init
+Initialized empty Git repository in ~/example-remotes/project/.git/
+$ echo "Initial content" > file1.txt
+$ git add file1.txt
+$ git commit -m "Add file1.txt"
+[main (root-commit) 955ec66] Add file1.txt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 file1.txt
+$ echo "Additional content" >> file1.txt
+$ git commit -am "Update file1.txt"
+[main f5c66fa] Update file1.txt
+ 1 file changed, 1 insertion(+)
+$ cd ~/example-remotes
+$ mkdir central.git
+$ cd central.git
+$ git init --bare
+Initialized empty Git repository in ~/example-remotes/central.git/
+```
+
+The `.git` suffix in the name of the bare repository is a common naming convention, not a requirement. The `project` repository has two commits, whereas `central.git` is empty.
 
 ## Adding and showing remotes
 
-If you clone a repository, Git will automatically add the cloned repository as a remote. Remotes can also be added explicitly. Available remotes can be shown with the `git remote` command.
+We can configure another repository as a remote using `git remote add <name> <url>`. The name is a short name we choose to refer to the remote. The URL can be a URL for a repository hosted on another computer or a path to a repository on our own computer.
 
-### Automatic creation of remotes in cloned repositories
-
-Lets clone the repository for this tutorial and see what remotes are available:
+The conventional name for the primary remote is `origin`. Let us add our bare repository as a remote of the `project` repository.
 
 ```{.terminal}
-$ cd ~
-$ git clone https://github.com/thomas-rasmussen/git-tutorial.git
-$ cd git-tutorial
+$ cd ~/example-remotes/project
+$ git remote
+$ git remote add origin ~/example-remotes/central.git
 $ git remote
 origin
+$ git remote -v
+origin	~/example-remotes/central.git (fetch)
+origin	~/example-remotes/central.git (push)
 ```
 
-Since we cloned a repository, Git has automatically added the cloned repository as a remote called "origin". There is nothing special about the name "origin", it is just the default name given by Git. You could call a remote anything, it is just a shortname with which we can easily reference the remote without typing the full URL. Since "origin" is the default name given by Git, the convention is that unless you have reason to do otherwise (for example if you have multiple remotes), just let Git give the remote the name "origin". If we want more information on a particular remote, we can use the `git remote show <remote>` command:
+The `git remote` command lists the names of the configured remotes. Before adding `origin`, no remotes were configured. With the `-v` option, Git also displays the URLs used for fetching and pushing. In our example both URLs refer to the same repository, as is normally the case.
 
-```{.terminal}
-$ git remote show origin
-* remote origin
-  Fetch URL: https://github.com/thomas-rasmussen/git-tutorial.git
-  Push  URL: https://github.com/thomas-rasmussen/git-tutorial.git
-  HEAD branch: main
-  Remote branches:
-    dev                     tracked
-    main                    tracked
-  Local branch configured for 'git pull':
-    main merges with remote main
-  Local ref configured for 'git push':
-    main pushes to main (up to date)
-```
-
-The command gives us a lot of information which we will discuss in more detail later. For now we will just note that we can see that there is both a "fetch" and "pull" URL, and that the URL is the same; the URL of the cloned repository. Intuitively, this is a little confusing. Why is this specified in separate URL's, and what else could it be than the URL of the remote repository? The reason for this is, that it is possible to set up remotes so that you eg "fetch" information from it, but when you want to integrate your local changes, you "push" them to another remote. We won't explore this further in this tutorial, just know that this is how a remote is set up by default.
-
-Let wrap up by deleting the repository again:
-
-```{.terminal}
-$ rm -rf ~/git-tutorial
-```
-
-
-### Manually adding a remote
-
-We can also manually add a remote to a repository. Let's illustrate this by example. First let us make a simple project repository with a single commit:
-
-```{.terminal}
-$ mkdir ~/example-manual-remote1
-$ cd ~/example-manual-remote1
-$ git init
-$ touch file.txt
-$ git add .
-$ git commit -m "Add file.txt"
-```
-
-If we use `git remote` at this point, nothing is printed in the terminal, since this is a repository we have made ourselves, not one we have cloned, so no remotes have been automatically created:
-
-```{.terminal}
-$ git remote
-```
-
-Now lets create an empty bare repository we want to use as a remote:
-
-```{.terminal}
-$ mkdir ~/example-manual-remote2
-$ cd ~/example-manual-remote2
-$ git init --bare
-```
-
-To add the repository as a remote we can use the `git remote add <name> <url>` command, where `<name>` is the shortname we want to give the remote and with which we can easily reference it instead of using the full URL, and `<url>`, is the URL for the repository. As mentioned before, the convention is to name the remote "origin":
-
-```{.terminal}
-$ cd ~/example-manual-remote1
-$ git remote add origin ~/example-manual-remote2
-$ git remote
-origin
-```
-
-We can now see we have a remote called "origin". If we use the `git remote show <remote>` command on this remote we get a noticeably more sparse output than in our previous example with a remote automatically created by cloning a repository:
-
-```{.terminal}
-$ git remote show origin
-* remote origin
-  Fetch URL: ~/example-manual-remote2/
-  Push  URL: ~/example-manual-remote2/
-  HEAD branch: (unknown)
-```
-
-As before, we can see that both the "fetch" and "pull" URL has been set to the same URL, namely the URL of the remote, but other than that we only get the additional information that it is unknown what HEAD is pointing at. This is because the remote is currently just an empty bare repository. All the information on "remote-tracking branches" etc is not present here. We will get back to that later on.
-
-
-## Removing remotes
-
-If you want to remove a remote for some reason (maybe the remote has been moved to a new server), you can do so using the `git remote remove <remote>` command. Lets remove the remote we just added in the example in the previous example:
-
-```{.terminal}
-$ git remote remove origin
-$ git remote
-```
-
-At this point we won't be using these repositories any more, so lets delete them:
-
-```{.terminal}
-$ rm -rf ~/example-manual-remote1
-$ rm -rf ~/example-manual-remote2
-```
-
+Adding a remote merely configures the relationship between the repositories. It does not transfer any commits.
 
 ## Pushing to a remote
 
-If you want to integrate your local changes into a remote, you can *push* your local changes to the remote. You can do this using the `git push <remote> <branch>` command. This will take your local changes on the `<branch>` branch and integrate them into the remote `<branch>` branch, to make the remote reflect the current state of your local clone. Lets illustrate this with an example. Suppose we initialize a Git project and do some work in it:
+We can share commits on a local branch with a remote by using `git push <remote> <branch>`. Git transfers the necessary objects to the remote and attempts to update the branch in the remote to point to the same commit as the local branch. If the branch does not yet exist in the remote, Git creates it.
 
-```{.terminal}
-$ mkdir ~/example-push-fetch
-$ cd ~/example-push-fetch
-$ git init
-$ echo "Initial content" > file1.txt
-$ git add .
-$ git commit -m "Add file1.txt"
-$ echo "Some more content" >> file1.txt
-$ git add .
-$ git commit -m "Update file1.txt"
-```
-
-Next, lets create a bare repository in another folder that we want to use as a remote. In this example our plan could be to use the remote as a backup:
-
-```{.terminal}
-$ mkdir -p ~/git-remotes/example-push-fetch
-$ # The -p flag is used to make parent directories as needed,
-$ # In this case the "git-remotes" directory that does not
-$ # currently exists.
-$ cd ~/git-remotes/example-push-fetch
-$ git init --bare
-$ cd ~/example-push-fetch
-$ git remote add origin ~/git-remotes/example-push-fetch
-$ git remote show origin
-* remote origin
-  Fetch URL: ~/git-remotes/example-push-fetch/
-  Push  URL: ~/git-remotes/example-push-fetch/
-  HEAD branch: (unknown)
-```
-
-Note that we are placing the remote repository in another folder so we can give it the same name. You don't have to do this, but it is nice if you, or others, have to clone the repository later. This way the cloned repository will automatically have the name "example-push-fetch" and not something like "example-push-fetch-remote".
-
-At this point the remote is empty, and our repository has two commits:
+Let us inspect our commit history before pushing. In the diagrams, we will label the commits C1, C2, and so on, in the order in which they are created. To keep the diagrams simple, we will omit HEAD unless it is needed to illustrate a particular concept.
 
 ```{.terminal}
 $ git log --oneline
-f6ed1b8 (HEAD -> main) Update file1.txt
-4b201a5 Add file1.txt
+f5c66fa (HEAD -> main) Update file1.txt
+955ec66 Add file1.txt
 ```
 
-<div style="display:flex; justify-content:center; align-items: center;">
-<figure>
-  <img src="diagrams/remotes_pushing_1.drawio.svg" width="90%" height="90%">
-  <figcaption>State of repositories after set-up</figcaption>
-</figure>
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/part1-ch07-03.drawio.svg" alt="The local main branch points to C2, whose parent is C1; the remote has no commits or branches.">
+    <figcaption>State of the repositories before the first push</figcaption>
+  </figure>
 </div>
 
-
-We now decide that we are happy with our local commits, and that we want to push our local changes to the remote. We do this using the aforementioned `git push` command, pushing our local `main` branch to the remote:
+Now let us push our `main` branch to `origin`.
 
 ```{.terminal}
 $ git push origin main
-Enumerating objects: 6, done.
-Counting objects: 100% (6/6), done.
-Delta compression using up to 12 threads
-Compressing objects: 100% (2/2), done.
-Writing objects: 100% (6/6), 489 bytes | 163.00 KiB/s, done.
-Total 6 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
-To ~/git-remotes/example-push-fetch/
+To ~/example-remotes/central.git
  * [new branch]      main -> main
-```
-
-The remote does not currently have a main branch (it's completely empty), and we can see in the end of the output that Git has automatically created one and pushed the changes there. The rest of the output is a lot of technical details we will not worry about, but in short, Git is giving us information on the process of identifying and writing objects from our local object database to the remote's object database.
-
-If we run `git log` again, we see the following:
-
-```{.terminal}
 $ git log --oneline
-f6ed1b8 (HEAD -> main, origin/main) Update file1.txt
-4b201a5 Add file1.txt
+f5c66fa (HEAD -> main, origin/main) Update file1.txt
+955ec66 Add file1.txt
 ```
 
-<div style="display:flex; justify-content:center; align-items: center;">
-<figure>
-  <img src="diagrams/remotes_pushing_2.drawio.svg" width="90%" height="90%">
-  <figcaption>State of repositories after pushing to remote</figcaption>
-</figure>
+The output tells us that Git has created a branch called `main` in the remote. Both repositories now contain the two commits. Notice that an additional reference, `origin/main`, appears in the output of `git log`.
+
+Pushing does not transfer the current contents of the working tree or staging area. Only committed changes that are part of the history being pushed are shared in this example.
+
+## Remote-tracking branches
+
+The reference `origin/main` is a *remote-tracking branch*. Like a local branch, a remote-tracking branch is a reference to a commit. However, a remote-tracking branch records the last known state of a branch in a remote repository. Its name takes the form `<remote>/<branch>`.
+
+In our example, there are three distinct references: the local branch `main`, the local remote-tracking branch `origin/main`, and the branch `main` in the remote repository.
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/part1-ch07-04.drawio.svg" alt="Local main and origin/main both point to C2. In the remote repository, main also points to C2.">
+    <figcaption>State of the repositories after pushing main</figcaption>
+  </figure>
 </div>
 
-Git has added a "origin/main" pointer, tracking what commit the main branch in the remote was pointing at the last time we communicated with the remote. We can see that the state of the remote now matches our local repository. Lets run `git remote show` again at this point:
+Both `main` and `origin/main` exist in our local repository. `origin/main` is not a reference located in the remote repository, nor is it automatically updated when someone makes changes in the remote. Git typically updates remote-tracking branches when we fetch changes from or successfully push changes to the corresponding branches in a remote repository.
+
+If we create another commit locally, `main` will advance but `origin/main` will remain unchanged until we communicate with the remote in a way that updates it.
 
 ```{.terminal}
-$ git remote show origin
-* remote origin
-  Fetch URL: ~/git-remotes/example-push-fetch
-  Push  URL: ~/git-remotes/example-push-fetch
-  HEAD branch: main
-  Remote branch:
-    main tracked
-  Local ref configured for 'git push':
-    main pushes to main (up to date)
+$ echo "Local notes" > notes.txt
+$ git add notes.txt
+$ git commit -m "Add notes"
+[main a0ec8fc] Add notes
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt
+$ git log --oneline
+a0ec8fc (HEAD -> main) Add notes
+f5c66fa (origin/main) Update file1.txt
+955ec66 Add file1.txt
 ```
 
-Git informs us that HEAD is now on the main branch in the remote. Furthermore, we can see that Git has automatically set up remote-branch tracking for the main branch. We will go more into what this means later.
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/part1-ch07-05.drawio.svg" alt="Local main points to C3; origin/main and remote main still point to C2.">
+    <figcaption>State of the repositories after creating another local commit</figcaption>
+  </figure>
+</div>
 
-
-## Fetching
-
-If the state of the remote changes, ie if someone else pushes changes to it, you won't know about it until you communicate with the remote again. We can *fecth* information from the remote with the `git fetch <remote>` command to make Git connect to the remote, download all the data in the remote that is not in your local repository, and update the remote-branch tracking pointers, so they reflect the current state of the remote.
-
-To illustrate how this works in practice, lets expand the previous example. Lets imagine that a collaborator is added to the project to help out. We have already set up a remote that we intended to use as a backup, but now we can use it as as central repository for the project instead. Our new collaborator can get started by simply cloning the remote to set up their own local clone of the current state of the project:
+We can now push the new commit to the remote.
 
 ```{.terminal}
-$ mkdir ~/collaborator
-$ cd ~/collaborator
-$ git clone ~/git-remotes/example-push-fetch
-$ cd example-push-fetch
+$ git push origin main
+To ~/example-remotes/central.git
+   f5c66fa..a0ec8fc  main -> main
 $ git log --oneline
-f6ed1b8 (HEAD -> main, origin/main) Update file1.txt
-4b201a5 Add file1.txt
+a0ec8fc (HEAD -> main, origin/main) Add notes
+f5c66fa Update file1.txt
+955ec66 Add file1.txt
+```
+
+The references again point to the same commit. For more information on remote-tracking references, see the appendix @sec-git-references.
+
+## Cloning a repository
+
+Suppose that a collaborator joins the project. We can use our existing bare repository as the central repository and let the collaborator obtain a local copy of the project using `git clone <url>`.
+
+We will simulate working with a collaborator by creating a second local repository in a different directory. Throughout the example, we will switch between our own repository (`project`) and the collaborator's repository (`collaborator`). Pay attention to which repository the commands are executed in.
+
+```{.terminal}
+$ cd ~/example-remotes
+$ git clone ~/example-remotes/central.git collaborator
+Cloning into 'collaborator'...
+done.
+$ cd collaborator
+$ git remote -v
+origin	~/example-remotes/central.git (fetch)
+origin	~/example-remotes/central.git (push)
+$ git log --oneline
+a0ec8fc (HEAD -> main, origin/main, origin/HEAD) Add notes
+f5c66fa Update file1.txt
+955ec66 Add file1.txt
+```
+
+When we clone a repository, Git automatically configures it as a remote called `origin` and normally creates a local branch corresponding to the default branch of the remote, in this case `main`. Git also creates remote-tracking branches for the branches it retrieves. The additional reference `origin/HEAD` normally indicates which remote-tracking branch corresponds to the default branch of the remote. We will not be concerned with this reference in the rest of the chapter.
+
+Our collaborator now has a local repository with the same commit history as ours.
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/part1-ch07-06.drawio.svg" alt="Our repository, the collaborator repository and the central repository contain C1, C2 and C3. Their main branches point to C3, and both local origin/main references point to C3.">
+    <figcaption>State of the three repositories after cloning</figcaption>
+  </figure>
+</div>
+
+## Fetching and merging
+
+Let us imagine that our collaborator creates a new file and pushes the change to the central repository.
+
+```{.terminal}
+$ echo "New file added by collaborator" > file2.txt
+$ git add file2.txt
+$ git commit -m "Add file2.txt"
+[main e613743] Add file2.txt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 file2.txt
+$ git push origin main
+To ~/example-remotes/central.git
+   a0ec8fc..e613743  main -> main
+```
+
+Now let us return to our own repository and inspect its commit history.
+
+```{.terminal}
+$ cd ~/example-remotes/project
+$ git log --oneline --all
+a0ec8fc (HEAD -> main, origin/main) Add notes
+f5c66fa Update file1.txt
+955ec66 Add file1.txt
+```
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/part1-ch07-07.drawio.svg" alt="The collaborator and central main branches point to C4. Our repository still has only C1 through C3 and both main and origin/main point to C3.">
+    <figcaption>State of the repositories after the collaborator pushes</figcaption>
+  </figure>
+</div>
+
+Our local repository has not received any information about the new commit. We can use `git fetch <remote>` to retrieve the necessary objects and update the corresponding remote-tracking branches in our local repository.
+
+```{.terminal}
+$ git fetch origin
+From ~/example-remotes/central
+   a0ec8fc..e613743  main       -> origin/main
+$ git log --oneline --all
+e613743 (origin/main) Add file2.txt
+a0ec8fc (HEAD -> main) Add notes
+f5c66fa Update file1.txt
+955ec66 Add file1.txt
+```
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/part1-ch07-08.drawio.svg" alt="Our origin/main now points to C4, but our main branch still points to C3. The other repositories are unchanged.">
+    <figcaption>State of the repositories after fetching</figcaption>
+  </figure>
+</div>
+
+Git has retrieved the new commit and updated `origin/main`, but has not updated our local `main` branch or changed the contents of our working tree. We use `--all` with `git log` because the new commit is not yet reachable from the current commit.
+
+At this point, we can inspect the changes before deciding whether to integrate them. For example, we can compare the snapshots of the commits pointed to by `main` and `origin/main`.
+
+```{.terminal}
+$ git diff main origin/main
+diff --git a/file2.txt b/file2.txt
+new file mode 100644
+index 0000000..2db5260
+--- /dev/null
++++ b/file2.txt
+@@ -0,0 +1 @@
++New file added by collaborator
+$ ls
+file1.txt
+notes.txt
+```
+
+We are happy with the contribution and want to integrate it into our local branch. As we learned in @sec-branching-and-merging, we can merge the history of another commit into the history of the current commit using `git merge <commit>`. Since `origin/main` is a reference to a commit, we can use it with `git merge` just like a local branch name.
+
+```{.terminal}
+$ git merge origin/main
+Updating a0ec8fc..e613743
+Fast-forward
+ file2.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 file2.txt
+$ git log --oneline
+e613743 (HEAD -> main, origin/main) Add file2.txt
+a0ec8fc Add notes
+f5c66fa Update file1.txt
+955ec66 Add file1.txt
+$ ls
+file1.txt
+file2.txt
+notes.txt
+```
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/part1-ch07-09.drawio.svg" alt="Our main branch has advanced to C4 in a fast-forward merge. All three main branches and both origin/main references now point to C4.">
+    <figcaption>State of the repositories after merging</figcaption>
+  </figure>
+</div>
+
+Git was able to perform a fast-forward merge. Our working tree now contains the new file, and our local branch points to the same commit as the branch in the central repository.
+
+Notice the important distinction between fetching and merging: fetching updates our knowledge of the remote, while merging integrates the changes into our current branch.
+
+## Upstream branches
+
+A local branch can be configured to have an *upstream branch*. In the usual remote setup, the upstream is a remote-tracking branch. The configuration associates a local branch with a particular branch in a remote repository. Among other things, this allows Git to compare the histories of the two branches and determines the default source when pulling.
+
+Having a remote-tracking branch does not necessarily mean that a local branch has it configured as its upstream. We can inspect the upstreams of our local branches using `git branch -vv`.
+
+```{.terminal}
+$ git branch -vv
+* main e613743 Add file2.txt
+$ git status
+On branch main
+nothing to commit, working tree clean
+$ cd ~/example-remotes/collaborator
+$ git branch -vv
+* main e613743 [origin/main] Add file2.txt
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+```
+
+In our own repository, `main` has no upstream: we added the remote manually and pushed explicitly. In the collaborator's repository, Git configured an upstream for `main` when cloning, as indicated by `[origin/main]` in the output of `git branch -vv`.
+
+We can set the upstream when pushing by using the `-u` option with `git push`. Let us do this in our own repository. The remote already contains all our commits, but Git will still configure the upstream.
+
+```{.terminal}
+$ cd ~/example-remotes/project
+$ git push -u origin main
+Everything up-to-date
+branch 'main' set up to track 'origin/main'.
+$ git branch -vv
+* main e613743 [origin/main] Add file2.txt
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
 $ git remote show origin
 * remote origin
-  Fetch URL: ~/git-remotes/example-push-fetch
-  Push  URL: ~/git-remotes/example-push-fetch
+  Fetch URL: ~/example-remotes/central.git
+  Push  URL: ~/example-remotes/central.git
   HEAD branch: main
   Remote branch:
     main tracked
@@ -301,451 +351,1464 @@ $ git remote show origin
     main pushes to main (up to date)
 ```
 
-Our collaborator is now ready to contribute to the project. The state of our local repository, our collaborator's, and our central repository (the remote), is now identical, as shown below:
+Alternatively, if the remote-tracking branch already exists, we can configure the upstream using `git branch --set-upstream-to=<remote-tracking-branch> <branch>`, for example `git branch --set-upstream-to=origin/main main`.
 
-<div style="display:flex; justify-content:center; align-items: center;">
-<figure>
-  <img src="diagrams/remotes_fetching_1.drawio.svg">
-  <figcaption>State of repositories after collaborator set up</figcaption>
-</figure>
-</div>
+The output of `git remote show origin` gives us more information about the remote than `git remote -v`, including its default branch, the remote branches that are tracked and information about configured pull and push behaviour.
 
-Let's imagine our collaborator jumps right into the project by adding a new file and pushing the change to the remote:
+With the upstream configured and the usual default push behaviour, we can now use `git push` without specifying the remote and branch: Git knows that our local `main` branch is associated with `main` in `origin`, and the names match. We can also use `git fetch` without specifying a remote in this setup.
 
-```{.terminal}
-$ echo "New file added by collaborator" > file2.txt
-$ git add .
-$ git commit -m "Add file2.txt"
-$ git push origin main
-$ git log --oneline
-50c4e9e (HEAD -> main, origin/main, origin/HEAD) Add file2.txt
-f6ed1b8 Update file1.txt
-4b201a5 Add file1.txt
-```
-
-We can see that Git has suddenly added the pointer `origin/HEAD`, which is a little confusing based on what we know right now, but you don't have to worry about that. We can see that HEAD in the remote is pointing at the same commit as the main branch pointer in the remote which makes sense.
-
-At this point the state of the different repositories is as shown below:
-
-<div style="display:flex; justify-content:center; align-items: center;">
-<figure>
-  <img src="diagrams/remotes_fetching_2.drawio.svg">
-  <figcaption>State of repositories after collaborator pushes</figcaption>
-</figure>
-</div>
-
-Now let's go back to our own local clone of the remote, and use `git log`:
-
-```{.terminal}
-$ cd ~/example-push-fetch
-$ git log --oneline --all
-f6ed1b8 (HEAD -> main, origin/main) Update file1.txt
-4b201a5 Add file1.txt
-```
-
-We have not been communicating with the remote since our collaborator pushed changes to the remote, so the changes are not visible to us. To rectify this we fetch from the remote to update our information about the state of the remote:
-
-```{.terminal}
-$ git fetch origin
-remote: Enumerating objects: 4, done.
-remote: Counting objects: 100% (4/4), done.
-remote: Compressing objects: 100% (2/2), done.
-remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
-Unpacking objects: 100% (3/3), 290 bytes | 24.00 KiB/s, done.
-From ~/remotes/project_a
-   f6ed1b8..50c4e9e  main       -> origin/main
-```
-
-The last part of the output tells us we have fetched information on a series of commits on the main branch in the remote. If we look at our commit log again we see the following:
-
-```{.terminal}
-$ # Use --all to include commits reachable from remote-tracking branches
-$ # that are not reachable from the current commit.
-$ git log --oneline --all
-50c4e9e (origin/main, origin/HEAD) Add file2.txt
-f6ed1b8 (HEAD -> main) Update file1.txt
-4b201a5 Add file1.txt
-```
-
-We can now integrate the changes into our own local repository using `git merge`:
-
-```{.terminal}
-$ git merge origin/main
-$ git log --oneline
-50c4e9e (HEAD -> main, origin/main, origin/HEAD) Add file2.txt
-f6ed1b8 Update file1.txt
-4b201a5 Add file1.txt
-```
-
-Once again, the state of our local repository, our collaborator's, and the remote are the same.
-
-<div style="display:flex; justify-content:center; align-items: center;">
-<figure>
-  <img src="diagrams/remotes_fetching_3.drawio.svg">
-  <figcaption>State of repositories after fetching and merging</figcaption>
-</figure>
-</div>
-
+Git uses the upstream to report whether our local branch is ahead of or behind it. These comparisons are based on the information stored in our local repository; `git status` does not contact the remote.
 
 ## Pulling
 
-It is also possible to directly integrate changes from the remote into your local repository by *pulling* from the remote using the `git pull <remote>`. Instead of only fetching information from the remote, pulling fetches information and automatically integrates it into your local repository by performing a merge. While this is handy, the general advice is that it is better to fetch from the remote, and then integrate the changes yourself. This way you can inspect the changes in the remote before deciding if, when and how you want to integrate the changes. Let's illustrate pulling by continuing our previous example.
+We can use `git pull` to fetch changes and integrate them into the current branch in a single command. With a remote and branch specified, the general syntax is `git pull <remote> <branch>`. With an upstream configured, we can normally omit both arguments.
 
-Let's imagine that our collaborator makes a series of questionable commits and pushes them to the remote:
+How Git integrates changes when pulling depends on the options and configuration. It can integrate changes by merging or by rebasing (which we will learn about in Part II), or it can restrict integration to fast-forward merges. We will use the following explicit options so the intended behaviour is clear.
+
+| Command | Behaviour |
+|---|---|
+| `git pull --ff-only` | Fetches changes and only integrates them if a fast-forward is possible (or the branch is already up to date). |
+| `git pull --no-rebase` | Fetches changes and integrates them using merging. |
+
+Let us have our collaborator make another commit and push it to the central repository.
 
 ```{.terminal}
-$ cd ~/collaborator/example-push-fetch
-$ echo "
+$ cd ~/example-remotes/collaborator
+$ echo "Additional information" >> file2.txt
+$ git commit -am "Update file2.txt"
+[main 8346088] Update file2.txt
+ 1 file changed, 1 insertion(+)
+$ git push
+To ~/example-remotes/central.git
+   e613743..8346088  main -> main
+$ cd ~/example-remotes/project
+$ git pull --ff-only
+From ~/example-remotes/central
+   e613743..8346088  main       -> origin/main
+Updating e613743..8346088
+Fast-forward
+ file2.txt | 1 +
+ 1 file changed, 1 insertion(+)
+$ git log --oneline
+8346088 (HEAD -> main, origin/main) Update file2.txt
+e613743 Add file2.txt
+a0ec8fc Add notes
+f5c66fa Update file1.txt
+955ec66 Add file1.txt
 ```
 
+Git fetched the new commit and fast-forwarded our `main` branch. In this example, the outcome is the same as if we had used `git fetch origin` followed by `git merge origin/main`.
 
+Pulling is convenient when we simply want to update our local branch. Using `git fetch` separately is useful when we want to inspect the retrieved commits before deciding when and how to integrate them. Using `--ff-only` when pulling is a useful way to avoid unexpectedly creating a merge commit.
 
-TODO: Introduce pulling. Add more changes to example to illustrate. Make two commits as collaborator, pull from local repo. 
+## Integrating changes made by collaborators
 
-TODO: Add paragarph about how it is usually better to fetch + merge instead of pulling.
+So far, we have taken turns making changes: whenever we created a commit, we had already integrated all previously shared commits. In practice, collaborators often create commits independently, so the histories of their branches can diverge.
 
-
-TODO: go through old code below. Most/all can be deleted?
-
-TODO: Should this chapter include something on merge conflicts, or should this be done in a chapter on its own? Probably the latter, to break things up. In any case, this should include advice on always fetching before pushing when collaborating.
-
-
-
-
-
-
-
-
-
-## Remote branches
-
-TODO: There should probably be a section on this at this point to fill in the details that were ommited earlier in the chapter?
-
-Remotes also have branches, and remote-tracking branches are references to the state of the remote branches. They are local references that represents the state of the remote repository the last time you communicated with the remote. You can't move them, but they are automatically updated every time you communicate with a remote, to make sure that they accurately represents the state of the remote repository. You can think of them as bookmarks that reminds you where the branches in your remote were the last time you connected to them.
-
-Remote-tracking branch names takes the form `<remote>/<branch>`. So, for example, the `origin/main` remote tracking branch is a bookmark telling us where the `main` branch in our `origin` remote was  at, the last time we communicated with the remote. This concept of remote-tracking branches might be a bit confusing, so lets try to illustrate this concept with an example. 
-
-
-
-
-TODO: move below code to section/chapter on merge conflicts?
-
-Git, very helpfully, tells us that we can not do this, since the remote contains work that we do not have locally, and it tells us we can use `git pull` to integrate the remote changes. The last advice on using `git pull` is not necessarily a good idea. This command does multiple things, namely `git fetch` to fetch updated information on refs from the remote, and then using `git merge` to integrate the remote changes directly into our local repository. But we do not know what changes have been pushed to the remote at the time we do a `git pull`, which could be problematic for us. It is better to use `git fetch` ourselves to update our information on the state of the remote repository, and then use `git merge` ourselves if we want to update our local copy:
+Let us imagine that we and our collaborator start working on different files at the same time. Both repositories currently contain the same commit history. First, let us create a commit in our own repository.
 
 ```{.terminal}
-$ git fetch
-remote: Enumerating objects: 5, done.
-remote: Counting objects: 100% (5/5), done.
-remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
-Unpacking objects: 100% (3/3), 273 bytes | 91.00 KiB/s, done.
-From /home/tbr/example-remote-backup
-   08b2d54..ef1e6d1  main       -> origin/main
+$ echo "More project information" >> file1.txt
+$ git commit -am "Update project information"
+[main d087d3e] Update project information
+ 1 file changed, 1 insertion(+)
+$ cd ~/example-remotes/collaborator
+$ echo "Additional collaborator notes" >> notes.txt
+$ git commit -am "Update notes"
+[main de5cd48] Update notes
+ 1 file changed, 1 insertion(+)
+$ git push
+To ~/example-remotes/central.git
+   8346088..de5cd48  main -> main
+```
+
+Our collaborator has pushed their changes first. Let us return to our own repository and try to push our commit.
+
+```{.terminal}
+$ cd ~/example-remotes/project
+$ git push
+To ~/example-remotes/central.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to '~/example-remotes/central.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+```
+
+Git rejects the push because the branch in the remote contains a commit that is not part of the history of our local branch. A normal push updating a branch in a remote must be a fast-forward: the commit currently pointed to by the branch in the remote must be an ancestor of (or equal to) the commit we want that branch to point to. Otherwise, updating the branch could remove commits from its history.
+
+Rather than trying to override the restriction, we should fetch the changes and inspect the histories.
+
+```{.terminal}
+$ git fetch origin
+From ~/example-remotes/central
+   8346088..de5cd48  main       -> origin/main
 $ git log --oneline --all --graph
-* 8a13562 (HEAD -> main) Add file2.txt
-| * ef1e6d1 (origin/main, origin/HEAD) Update file.txt
-|/
-* 08b2d54 Initial commit of file.txt
+* de5cd48 (origin/main) Update notes
+| * d087d3e (HEAD -> main) Update project information
+|/  
+* 8346088 Update file2.txt
+* e613743 Add file2.txt
+* a0ec8fc Add notes
+* f5c66fa Update file1.txt
+* 955ec66 Add file1.txt
+$ git status
+On branch main
+Your branch and 'origin/main' have diverged,
+and have 1 and 1 different commits each, respectively.
+  (use "git pull" if you want to integrate the remote branch with yours)
+
+nothing to commit, working tree clean
+```
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/part1-ch07-10.drawio.svg" alt="Our main points to C6 and origin/main points to C7. Both have C5 as their parent. The central main points to C7.">
+    <figcaption>Diverging commit histories after fetching</figcaption>
+  </figure>
+</div>
+
+Our local `main` and `origin/main` have diverged. Git reports that our branch is both ahead of and behind its upstream. Since our collaborator has made just one new commit, we can inspect its details using `git show origin/main`.
+
+```{.terminal}
 $ git show origin/main
-Author: Thomas Bøjer Rasmussen <thomasboejer@gmail.com>
-Date:   Mon Feb 2 12:27:04 2026 +0100
+commit de5cd484b1fbcd4b2e828f4e62c5f778a1f7cd4d (origin/main)
+Author: Tutorial Author <author@example.com>
+Date:   Tue Dec 1 10:04:35 2026 +0000
 
-    Update file.txt
+    Update notes
 
-diff --git a/file.txt b/file.txt
-index e69de29..7e40661 100644
---- a/file.txt
-+++ b/file.txt
-@@ -0,0 +1 @@
-+Content add by collaborator
+diff --git a/notes.txt b/notes.txt
+index 1292f46..823ebb3 100644
+--- a/notes.txt
++++ b/notes.txt
+@@ -1 +1,2 @@
+ Local notes
++Additional collaborator notes
 ```
 
-We see that the commit histories have diverged, since changes have been pushed
-to the repository. We are happy with the contribution that our collaborator has added, but had we used `git pull` Git would have made a merge-commit to integrate the changes into our local repository, and we would instead prefer to rebase our changes onto the remote, to retain a linear commit history:
+We are happy with the collaborator's change, so let us integrate it into our branch.
 
 ```{.terminal}
-$ git rebase -i origin/main
+$ git merge --no-edit origin/main
+Merge made by the 'ort' strategy.
+ notes.txt | 1 +
+ 1 file changed, 1 insertion(+)
 $ git log --oneline --all --graph
-* 9258c5a (HEAD -> main) Add file2.txt
-* ef1e6d1 (origin/main, origin/HEAD) Update file.txt
-* 08b2d54 Initial commit of file.txt
-$ ls
-file.txt  file2.txt
+*   2b84b3e (HEAD -> main) Merge remote-tracking branch 'origin/main'
+|\  
+| * de5cd48 (origin/main) Update notes
+* | d087d3e Update project information
+|/  
+* 8346088 Update file2.txt
+* e613743 Add file2.txt
+* a0ec8fc Add notes
+* f5c66fa Update file1.txt
+* 955ec66 Add file1.txt
 ```
 
-The changes in the remote has now been integrated cleanly into our local copy, and we can now push our own changes:
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/part1-ch07-11.drawio.svg" alt="The local main points to C8, a merge commit with parents C6 and C7. Origin/main remains at C7.">
+    <figcaption>State of our repository after merging the diverging histories</figcaption>
+  </figure>
+</div>
+
+Git has created a merge commit. The `--no-edit` option accepts the automatically generated merge commit message. Since our collaborator's commit is now part of the history of `main`, we can push successfully.
 
 ```{.terminal}
+$ git push
+To ~/example-remotes/central.git
+   de5cd48..2b84b3e  main -> main
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+$ cd ~/example-remotes/collaborator
+$ git pull --ff-only
+From ~/example-remotes/central
+   de5cd48..2b84b3e  main       -> origin/main
+Updating de5cd48..2b84b3e
+Fast-forward
+ file1.txt | 1 +
+ 1 file changed, 1 insertion(+)
+$ git log --oneline --all --graph
+*   2b84b3e (HEAD -> main, origin/main, origin/HEAD) Merge remote-tracking branch 'origin/main'
+|\  
+| * de5cd48 Update notes
+* | d087d3e Update project information
+|/  
+* 8346088 Update file2.txt
+* e613743 Add file2.txt
+* a0ec8fc Add notes
+* f5c66fa Update file1.txt
+* 955ec66 Add file1.txt
+```
+
+The collaborator can fast-forward their local branch to the merge commit. Both collaborators have now integrated each other's work.
+
+If our changes had been incompatible, Git might have reported a merge conflict. We would resolve it in the same way as described in @sec-branching-and-merging, before completing the merge and pushing. The fact that the commits were created in different repositories does not change how merging works.
+
+When collaborating, it is useful to fetch regularly and integrate relevant changes before pushing. However, another collaborator might push between our fetch and push. A rejected push is therefore a normal situation that we should know how to handle, rather than a sign that something has necessarily gone wrong.
+
+## Working with branches in remote repositories
+
+So far, we have only been working on `main`. We can also use branches in remote repositories to share work that is being developed independently of `main`.
+
+### Publishing a branch
+
+Let us return to our own repository, create a branch called `update-readme` and make a commit on it.
+
+```{.terminal}
+$ cd ~/example-remotes/project
+$ git switch -c update-readme
+Switched to a new branch 'update-readme'
+$ echo "Project documentation" > README.txt
+$ git add README.txt
+$ git commit -m "Add project documentation"
+[update-readme c8f7554] Add project documentation
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.txt
+$ git push -u origin update-readme
+To ~/example-remotes/central.git
+ * [new branch]      update-readme -> update-readme
+branch 'update-readme' set up to track 'origin/update-readme'.
+$ git branch -vv
+  main          2b84b3e [origin/main] Merge remote-tracking branch 'origin/main'
+* update-readme c8f7554 [origin/update-readme] Add project documentation
+$ git branch -r
+  origin/main
+  origin/update-readme
+```
+
+Git created `update-readme` in the central repository and configured the upstream of our local branch. The `-r` option with `git branch` lists the remote-tracking branches in the local repository.
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/part1-ch07-12.drawio.svg" alt="Local update-readme and origin/update-readme point to C9, as does update-readme in the central repository. The main branches remain at C8.">
+    <figcaption>Publishing a development branch</figcaption>
+  </figure>
+</div>
+
+### Working on a branch created by a collaborator
+
+In the collaborator's repository, the branch is not yet known. Let us fetch from the remote and list all branches using `git branch -a`.
+
+```{.terminal}
+$ cd ~/example-remotes/collaborator
+$ git fetch origin
+From ~/example-remotes/central
+ * [new branch]      update-readme -> origin/update-readme
+$ git branch -a
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+  remotes/origin/update-readme
+```
+
+We have a remote-tracking branch called `origin/update-readme`, but no corresponding local branch. If we want to work on this branch, we can use `git switch update-readme`. When no local branch of that name exists, and Git can identify a matching remote-tracking branch unambiguously, it creates the local branch and configures its upstream. Alternatively, we can explicitly specify the remote-tracking branch using `git switch --track origin/update-readme`.
+
+```{.terminal}
+$ git switch update-readme
+Switched to a new branch 'update-readme'
+branch 'update-readme' set up to track 'origin/update-readme'.
+$ git branch -vv
+  main          2b84b3e [origin/main] Merge remote-tracking branch 'origin/main'
+* update-readme c8f7554 [origin/update-readme] Add project documentation
+$ echo "Instructions for using the project" >> README.txt
+$ git commit -am "Add usage instructions"
+[update-readme f640b38] Add usage instructions
+ 1 file changed, 1 insertion(+)
+$ git push
+To ~/example-remotes/central.git
+   c8f7554..f640b38  update-readme -> update-readme
+```
+
+Let us return to our own repository, fetch the collaborator's changes and integrate them into our local `update-readme` branch. We then switch to `main`, merge the completed development branch and push `main`.
+
+```{.terminal}
+$ cd ~/example-remotes/project
+$ git pull --ff-only
+From ~/example-remotes/central
+   c8f7554..f640b38  update-readme -> origin/update-readme
+Updating c8f7554..f640b38
+Fast-forward
+ README.txt | 1 +
+ 1 file changed, 1 insertion(+)
+$ git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+$ git merge update-readme
+Updating 2b84b3e..f640b38
+Fast-forward
+ README.txt | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 README.txt
+$ git push
+To ~/example-remotes/central.git
+   2b84b3e..f640b38  main -> main
+```
+
+### Deleting branches in remote repositories
+
+Once the changes have been integrated into `main`, we no longer need the development branch in the central repository. We can delete it using `git push --delete <remote> <branch>`. This does not delete the local branch, which we can remove using `git branch -d` as usual.
+
+```{.terminal}
+$ git push --delete origin update-readme
+To ~/example-remotes/central.git
+ - [deleted]         update-readme
+$ git branch -d update-readme
+Deleted branch update-readme (was f640b38).
+$ git branch -a
+* main
+  remotes/origin/main
+```
+
+In the collaborator's repository, however, the remote-tracking branch will still exist until Git removes the stale reference. The `--prune` option with `git fetch` removes remote-tracking branches whose corresponding branches no longer exist in the remote.
+
+```{.terminal}
+$ cd ~/example-remotes/collaborator
+$ git branch -r
+  origin/HEAD -> origin/main
+  origin/main
+  origin/update-readme
+$ git fetch --prune origin
+From ~/example-remotes/central
+ - [deleted]         (none)     -> origin/update-readme
+   2b84b3e..f640b38  main       -> origin/main
+$ git branch -vv
+  main          2b84b3e [origin/main: behind 2] Merge remote-tracking branch 'origin/main'
+* update-readme f640b38 [origin/update-readme: gone] Add usage instructions
+$ git switch main
+Switched to branch 'main'
+Your branch is behind 'origin/main' by 2 commits, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+$ git merge origin/main
+Updating 2b84b3e..f640b38
+Fast-forward
+ README.txt | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 README.txt
+$ git branch -d update-readme
+Deleted branch update-readme (was f640b38).
+$ git branch -a
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+```
+
+Pruning removes the remote-tracking branch, not the collaborator's local branch. The `[origin/update-readme: gone]` annotation indicates that the configured upstream no longer exists locally. The collaborator updated `main` before deleting the local development branch, so its commits remain reachable through `main`.
+
+## Rewriting shared history
+
+In @sec-undoing-changes, we learned how to amend a commit and how to reset a branch to an earlier commit. These operations can change the history of commits reachable from a branch. This is often useful when working on changes that have not yet been shared with others.
+
+However, if other people have based work on a commit, rewriting the shared history can cause problems. To illustrate the distinction, we will create a new set of disposable repositories so that the example is independent of the previous one.
+
+```{.terminal}
+$ mkdir -p ~/example-shared-history/central.git
+$ cd ~/example-shared-history/central.git
+$ git init --bare
+Initialized empty Git repository in ~/example-shared-history/central.git/
+$ cd ~/example-shared-history
+$ mkdir project
+$ cd project
+$ git init
+Initialized empty Git repository in ~/example-shared-history/project/.git/
+$ echo "Initial content" > file.txt
+$ git add file.txt
+$ git commit -m "Add file.txt"
+[main (root-commit) 9253098] Add file.txt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 file.txt
+$ git remote add origin ~/example-shared-history/central.git
+$ git push -u origin main
+To ~/example-shared-history/central.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+```
+
+### Rewriting private history
+
+Suppose we create a commit and then realize that its commit message is not descriptive. We can amend it before pushing.
+
+```{.terminal}
+$ echo "Incorrect instruction" >> file.txt
+$ git commit -am "Update file"
+[main 7046b75] Update file
+ 1 file changed, 1 insertion(+)
+$ git log --oneline --all
+7046b75 (HEAD -> main) Update file
+9253098 (origin/main) Add file.txt
+$ git commit --amend -m "Add instruction"
+[main 60b1dba] Add instruction
+ Date: Tue Dec 1 10:08:50 2026 +0000
+ 1 file changed, 1 insertion(+)
+$ git log --oneline --all
+60b1dba (HEAD -> main) Add instruction
+9253098 (origin/main) Add file.txt
+```
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/part1-ch07-13.drawio.svg" alt="Before and after amending: the remote remains at C1 and local main advances from C2 to replacement commit C2 prime. The replacement commit can be pushed normally.">
+    <figcaption>Amending a commit before sharing it</figcaption>
+  </figure>
+</div>
+
+Amending the commit creates a new commit with a different ID. In the diagram, C2′ denotes the replacement for C2. The branch in the remote still points to C1, so we can push the amended history normally.
+
+```{.terminal}
+$ git push
+To ~/example-shared-history/central.git
+   9253098..60b1dba  main -> main
+```
+
+Git accepted the push because it was a fast-forward.
+
+### Rewriting history that has been shared
+
+Now suppose a collaborator joins the project, clones the central repository and creates a commit based on our shared commit.
+
+```{.terminal}
+$ cd ~/example-shared-history
+$ git clone ~/example-shared-history/central.git collaborator
+Cloning into 'collaborator'...
+done.
+$ cd collaborator
+$ echo "Additional documentation" > notes.txt
+$ git add notes.txt
+$ git commit -m "Add documentation"
+[main bb485c8] Add documentation
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt
+$ cd ~/example-shared-history/project
+$ git commit --amend -m "Add project instruction"
+[main edc1539] Add project instruction
+ Date: Tue Dec 1 10:08:50 2026 +0000
+ 1 file changed, 1 insertion(+)
+$ git log --oneline --all --graph
+* edc1539 (HEAD -> main) Add project instruction
+| * 60b1dba (origin/main) Add instruction
+|/  
+* 9253098 Add file.txt
+$ git push
+To ~/example-shared-history/central.git
+ ! [rejected]        main -> main (non-fast-forward)
+error: failed to push some refs to '~/example-shared-history/central.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+```
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/part1-ch07-14.drawio.svg" alt="The central repository still points to the original C2 prime, on which the collaborator based C3. Our local main points to the replacement C2 double prime, which does not include C2 prime in its history.">
+    <figcaption>Amending a shared commit</figcaption>
+  </figure>
+</div>
+
+Git rejects the push because the commit that the branch in the remote points to is not an ancestor of the replacement commit. Although we only changed the commit message, the replacement commit has a different ID and a different relationship to the other commits in the shared history.
+
+It is possible to override this restriction and force the remote branch to point to the replacement commit. However, the collaborator would still have the original commit in the history of their local branch. If they fetched from the central repository, their local branch and its upstream would have diverged. The collaborators would then have to reconcile two versions of what was originally the same work. If other collaborators have pushed additional commits, overriding the restriction could also remove their contributions from the history of the remote branch.
+
+As a general rule, avoid rewriting the history of commits that other people may have based their work on. There are circumstances in which rewriting a branch in a remote repository is appropriate, for example when it is a personal development branch and we know nobody else has based work on it. We will not explore how to force updates to remote branches in this chapter.
+
+In our example, we only wanted to improve a commit message, so we decide to keep the original shared commit. Our working tree is clean, and we have not made any additional changes that we want to retain. We can therefore reset our local branch to the commit that `origin/main` points to.
+
+```{.terminal}
+$ git status
+On branch main
+Your branch and 'origin/main' have diverged,
+and have 1 and 1 different commits each, respectively.
+  (use "git pull" if you want to integrate the remote branch with yours)
+
+nothing to commit, working tree clean
+$ git reset --hard origin/main
+HEAD is now at 60b1dba Add instruction
+$ git log --oneline
+60b1dba (HEAD -> main, origin/main) Add instruction
+9253098 Add file.txt
+```
+
+## Reverting commits
+
+Suppose we discover that the instruction introduced in the shared commit is incorrect. We want to undo the changes introduced by the commit without rewriting the history of the branch. We can do so using `git revert <commit>`.
+
+Unlike `git reset`, which can change the current commit to an earlier commit, `git revert` creates a new commit that reverses the changes introduced by the specified commit. The original commit remains part of the history.
+
+Let us revert the current commit. We use `--no-edit` to accept the automatically generated commit message.
+
+```{.terminal}
+$ git revert --no-edit HEAD
+[main 10e2582] Revert "Add instruction"
+ Date: Tue Dec 1 10:10:05 2026 +0000
+ 1 file changed, 1 deletion(-)
+$ git log --oneline --all
+10e2582 (HEAD -> main) Revert "Add instruction"
+60b1dba (origin/main) Add instruction
+9253098 Add file.txt
+$ cat file.txt
+Initial content
+```
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/part1-ch07-15.drawio.svg" alt="C4 reverses the changes introduced by C2 prime, without removing C2 prime from the history. The upstream still points to C2 prime before the push.">
+    <figcaption>Reverting a shared commit</figcaption>
+  </figure>
+</div>
+
+The incorrect instruction is no longer in the file, but the original commit is still part of the history of `main`. The revert commit can be pushed normally.
+
+```{.terminal}
+$ git push
+To ~/example-shared-history/central.git
+   60b1dba..10e2582  main -> main
+$ cd ~/example-shared-history/collaborator
+$ git fetch origin
+From ~/example-shared-history/central
+   60b1dba..10e2582  main       -> origin/main
+$ git log --oneline --all --graph
+* 10e2582 (origin/main, origin/HEAD) Revert "Add instruction"
+| * bb485c8 (HEAD -> main) Add documentation
+|/  
+* 60b1dba Add instruction
+* 9253098 Add file.txt
+$ git merge --no-edit origin/main
+Merge made by the 'ort' strategy.
+ file.txt | 1 -
+ 1 file changed, 1 deletion(-)
+$ cat file.txt
+Initial content
+$ cat notes.txt
+Additional documentation
+$ git push
+To ~/example-shared-history/central.git
+   10e2582..af5d471  main -> main
+```
+
+Our collaborator can integrate the revert without having to reconcile different versions of the original shared commit. Their own contribution is also preserved. Reverting an older commit can result in conflicts if subsequent changes are incompatible with the changes being reversed. In this chapter we will only consider reverting ordinary commits in simple situations.
+
+## Working with multiple remotes
+
+A repository can have several remotes. For example, we might want to keep a separate backup of a project that we are working on with collaborators. Let us return to our original example and add a second remote called `backup`.
+
+```{.terminal}
+$ cd ~/example-remotes
+$ mkdir backup.git
+$ cd backup.git
+$ git init --bare
+Initialized empty Git repository in ~/example-remotes/backup.git/
+$ cd ~/example-remotes/project
+$ git remote add backup ~/example-remotes/backup.git
+$ git remote -v
+backup	~/example-remotes/backup.git (fetch)
+backup	~/example-remotes/backup.git (push)
+origin	~/example-remotes/central.git (fetch)
+origin	~/example-remotes/central.git (push)
+$ git push backup main
+To ~/example-remotes/backup.git
+ * [new branch]      main -> main
+$ git branch -r
+  backup/main
+  origin/main
+```
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/part1-ch07-16.drawio.svg" alt="The project repository communicates with the central repository via origin and with a separate backup via backup.">
+    <figcaption>A repository with two remotes</figcaption>
+  </figure>
+</div>
+
+Our local repository now has both `origin/main` and `backup/main`. The remote-tracking branches are distinct even though both correspond to branches called `main` in their respective remotes. Let us make another commit and push it only to `origin`.
+
+```{.terminal}
+$ echo "Further project notes" >> notes.txt
+$ git commit -am "Expand project notes"
+[main b96df73] Expand project notes
+ 1 file changed, 1 insertion(+)
 $ git push origin main
-$ git log --oneline --all --graph
-* 9258c5a (HEAD -> main, origin/main, origin/HEAD) Add file2.txt
-* ef1e6d1 Update file.txt
-* 08b2d54 Initial commit of file.txt
+To ~/example-remotes/central.git
+   f640b38..b96df73  main -> main
+$ git branch -rv
+  backup/main f640b38 Add usage instructions
+  origin/main b96df73 Expand project notes
 ```
 
+The remote-tracking branches now point to different commits. Pushing to one remote does not automatically update any of the other remotes. We can update the backup separately.
+
+```{.terminal}
+$ git push backup main
+To ~/example-remotes/backup.git
+   f640b38..b96df73  main -> main
+$ git branch -rv
+  backup/main b96df73 Expand project notes
+  origin/main b96df73 Expand project notes
+```
+
+If we want to fetch from all our configured remotes, we can use `git fetch --all`. An ordinary `git fetch` in this example fetches from `origin`, because it is the remote associated with the current branch's upstream.
+
+## Managing remotes
+
+We have already seen how to add and inspect remotes. Sometimes we also need to change the URL of a remote or remove a remote that we no longer use.
+
+If a repository is moved, we can change the URL associated with a remote using `git remote set-url <remote> <url>`. Let us imagine that we have moved our backup repository to another directory.
+
+```{.terminal}
+$ cd ~/example-remotes
+$ mv backup.git backup-new.git
+$ cd project
+$ git remote set-url backup ~/example-remotes/backup-new.git
+$ git remote -v
+backup	~/example-remotes/backup-new.git (fetch)
+backup	~/example-remotes/backup-new.git (push)
+origin	~/example-remotes/central.git (fetch)
+origin	~/example-remotes/central.git (push)
+```
+
+The name `backup` has not changed. Git will now use the new path when communicating with that remote.
+
+We can remove a remote using `git remote remove <remote>`. This removes the configuration for the remote and its remote-tracking branches from our local repository. It does not delete the remote repository itself.
+
+```{.terminal}
+$ git remote remove backup
+$ git remote -v
+origin	~/example-remotes/central.git (fetch)
+origin	~/example-remotes/central.git (push)
+$ git branch -r
+  origin/main
+```
+
+The backup repository still exists at `~/example-remotes/backup-new.git`. We can add it as a remote again if we want to communicate with it in the future.
+
+## Summary
+
+A remote is another Git repository that our repository is configured to communicate with. We commonly use bare repositories as central repositories because they do not have a working tree. Git is distributed: the commits we work with locally are stored in our own repository, and changes to other repositories are not automatically reflected in it.
+
+When working with remotes, distinguish between local branches, remote-tracking branches (which record the last known state of branches in a remote repository), and the actual branches in the remote repository. An upstream associates a local branch with another branch, typically a remote-tracking branch, and allows Git to determine the default source when pulling and report whether the local branch is ahead of or behind it.
+
+The following table summarizes the commands introduced in this chapter. The commands with omitted remote and branch arguments assume the usual configuration described in the chapter.
+
+| Command | Description |
+|---|---|
+| `git init --bare` | Initialize a bare repository. |
+| `git clone <url>` | Clone a repository and normally configure a remote called `origin`. |
+| `git remote` | List configured remotes. |
+| `git remote -v` | List configured remotes and their URLs. |
+| `git remote add <name> <url>` | Add a remote. |
+| `git remote show <remote>` | Display information about a remote. |
+| `git remote set-url <remote> <url>` | Change the URL of a remote. |
+| `git remote remove <remote>` | Remove the remote configuration and associated remote-tracking branches. |
+| `git push <remote> <branch>` | Push the local branch to the corresponding branch in the remote. |
+| `git push -u <remote> <branch>` | Push a branch and configure its upstream. |
+| `git push` | Push using the configured default behaviour. |
+| `git fetch <remote>` | Retrieve objects and update corresponding remote-tracking branches. |
+| `git fetch --all` | Fetch from all configured remotes (unless configured to be skipped). |
+| `git fetch --prune <remote>` | Fetch and remove stale remote-tracking branches. |
+| `git merge <remote>/<branch>` | Merge the history referenced by a remote-tracking branch into the current branch. |
+| `git pull --ff-only` | Fetch and integrate changes only if a fast-forward is possible or the branch is already up to date. |
+| `git pull --no-rebase` | Fetch and integrate changes using merging. |
+| `git branch -r` | List remote-tracking branches. |
+| `git branch -a` | List local and remote-tracking branches. |
+| `git branch -vv` | List local branches with additional information, including configured upstreams. |
+| `git branch --set-upstream-to=<remote-tracking-branch> <branch>` | Configure the upstream of a local branch. |
+| `git switch --track <remote>/<branch>` | Create and switch to a local branch that tracks the specified remote-tracking branch. |
+| `git push --delete <remote> <branch>` | Delete a branch in a remote repository. |
+| `git revert <commit>` | Create a commit that reverses changes introduced by another commit. |
+
+When collaborating, we typically fetch changes, inspect and integrate them, and push our own contributions. If Git rejects a push because of diverging histories, retrieve and integrate the shared changes before pushing again. Resolve any merge conflicts as described in the previous chapter. Avoid rewriting the history of commits that other people may have based their work on; use `git revert` when we want to undo the effects of a shared commit without rewriting history.
 
 ## Exercises
 
+Use fresh directories for each practical exercise. The exercises are independent unless stated otherwise. The solutions show one possible approach. Commit IDs and paths in your output will differ from those shown here.
+
 ### Exercise 1 - Use a remote as a backup
 
-In this exercise we will practice creating and using a local backup of a Git repository.
-
-Set-up the following repository:
+You are working on a small project and want to keep a local backup of your committed work. Set up the following repository.
 
 ```{.terminal}
-$ mkdir ~/ex1
-$ cd ~/ex1
+$ mkdir -p ~/ex01-remotes/project
+$ cd ~/ex01-remotes/project
 $ git init
-$ echo "Some content" > file1.txt
-$ git add .
-$ git commit -m "Add file1.txt"
+Initialized empty Git repository in ~/ex01-remotes/project/.git/
+$ echo "Project notes" > notes.txt
+$ git add notes.txt
+$ git commit -m "Add notes"
+[main (root-commit) 1db6e95] Add notes
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt
 ```
 
-1. Initialize a bare Git repository in `~/backups/ex1
+<b>1. Create a backup.</b>
+
+Initialize a bare repository at `~/ex01-remotes/backup.git`. Add it as a remote called `origin` in your project repository and push `main`, configuring its upstream in the process.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
 ```{.terminal}
-$ mkdir ~/backups/ex1
-$ cd ~/backups/ex1
+$ mkdir ~/ex01-remotes/backup.git
+$ cd ~/ex01-remotes/backup.git
 $ git init --bare
+Initialized empty Git repository in ~/ex01-remotes/backup.git/
+$ cd ~/ex01-remotes/project
+$ git remote add origin ~/ex01-remotes/backup.git
+$ git push -u origin main
+To ~/ex01-remotes/backup.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+$ git branch -vv
+* main 1db6e95 [origin/main] Add notes
 ```
 
 :::
 
-2. Add the bare repository as a remote. Remember to cd back to ~/ex1 first.
+<b>2. Update the backup.</b>
+
+Create a file called `README.txt` with some content, commit the change and update the backup. Inspect the commit history.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
 ```{.terminal}
-$ cd ~/ex1
-$ git remote add origin ~/backups/ex1
+$ echo "Project documentation" > README.txt
+$ git add README.txt
+$ git commit -m "Add documentation"
+[main 460b77c] Add documentation
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.txt
+$ git push
+To ~/ex01-remotes/backup.git
+   1db6e95..460b77c  main -> main
+$ git log --oneline --all
+460b77c (HEAD -> main, origin/main) Add documentation
+1db6e95 Add notes
 ```
 
 :::
 
-3. Push your repository to the remote.
+<b>3. Inspect the repository after an accidental reset.</b>
 
+Imagine that you accidentally reset the branch to the previous commit. The following command simulates this mistake in the disposable exercise repository. Ensure the working tree is clean before running it.
+
+```{.terminal}
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+$ git reset --hard HEAD~1
+HEAD is now at 1db6e95 Add notes
+```
+
+Predict where `main` and `origin/main` point, then inspect the history to check your prediction. Is the commit containing `README.txt` still reachable?
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
 ```{.terminal}
-$ git push origin main
-```
+$ git log --oneline --all
+460b77c (origin/main) Add documentation
+1db6e95 (HEAD -> main) Add notes
+$ git status
+On branch main
+Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
 
-:::
-
-We now have a backup of the history of the repository up until this point.
-
-4. Make some changes in your repository and push them to the remote.
-
-::: {.callout-note title="Solution" collapse="true" icon="false"}
-
-```{.terminal}
-$ touch file2.txt
-$ git add .
-$ git commit -m "Add file2.txt"
-$ git push origin main
-```
-
-:::
-
-At this point we decide we want to checkout an old commit. In our infinite wisdom we attempt to do so using `git reset --hard` instead of `git checkout`:
-
-```{.terminal}
-$ git reset --hard 08b2d5
+nothing to commit, working tree clean
 $ ls
-file.txt
+notes.txt
 ```
 
-Ta-da, we just permanently deleted file2.txt from our repository^[We actually didn't, the commit object is still in the object database and can be recovered, we just don't know anything about how to undo a mistake like this at this point]. Luckily, we kept a backup of our repository!
+The local `main` points to the first commit, while `origin/main` still points to the second commit. The file is absent from the working tree, but the second commit is still reachable through `origin/main`.
 
-5. Pull from the remote to restore the commits we just deleted.
+:::
+
+<b>4. Restore the branch.</b>
+
+Restore the branch to the state of the backup using a fast-forward integration, and verify that the file is present again.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
 ```{.terminal}
-$ git pull origin main
-$ git log --oneline --all --graph
-* 9258c5a (HEAD -> main, origin/main, origin/HEAD) Add file2.txt
-* ef1e6d1 Update file.txt
-* 08b2d54 Initial commit of file.txt
+$ git pull --ff-only
+Updating 1db6e95..460b77c
+Fast-forward
+ README.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.txt
+$ git log --oneline
+460b77c (HEAD -> main, origin/main) Add documentation
+1db6e95 Add notes
 $ ls
-file.txt  file2.txt
+README.txt
+notes.txt
 ```
 
-:::
+The local branch has fast-forwarded to the commit that was backed up. No new commit is required.
 
+:::
 
 ### Exercise 2 - Collaboration with yourself
 
-In this exercise we will practice collaboration with yourself. It sounds silly, but it can actually happen quite a lot depending on what you work with. For example, you could be developing some open-source software, and you are using GitHub to host your central version of the code. This project is both work-related and a hobby of yours, so you are working on the project both from your computer at work, and your personal computer at home. At the end of a work day you make sure to push the current state of your code to the central repository, and at home you can then pull from the remote to your personal computer to continue working from home, where again, you push changes to the repository, so that you can pull them from work the next day.
+Imagine that you maintain project documentation from two computers, one at work and one at home. You use a central repository to share your work between the computers. We will simulate this using three repositories on our own computer.
 
-In this exercise we are going to practice using three repositories on the same computer, but the central repository could just as easily have been on GitHub, and the two clones of the project on two different computers.
+<b>1. Set up the repositories.</b>
 
-Lets start by setting up a bare repository we are going to use as the central repository:
+Create the central repository and your work repository using the following commands.
 
 ```{.terminal}
-$ mkdir ~/github/ex2
-$ cd ~/github/ex2
+$ mkdir -p ~/ex02-remotes/central.git
+$ cd ~/ex02-remotes/central.git
 $ git init --bare
-```
-
-Now lets setup our "work computer" repository, and commit some code we developed during the day:
-
-```{.terminal}
-$ mkdir ~/work_computer/ex2
-$ cd ~/work_computer/ex2
+Initialized empty Git repository in ~/ex02-remotes/central.git/
+$ cd ~/ex02-remotes
+$ mkdir work
+$ cd work
 $ git init
-$ touch file1.txt
-$ touch file2.txt
+Initialized empty Git repository in ~/ex02-remotes/work/.git/
+$ echo "Project overview" > overview.txt
+$ echo "Basic instructions" > instructions.txt
 $ git add .
-$ git commit -m "Add file1.txt and file2.txt"
+$ git commit -m "Add project documentation"
+[main (root-commit) 29aac6c] Add project documentation
+ 2 files changed, 2 insertions(+)
+ create mode 100644 instructions.txt
+ create mode 100644 overview.txt
 ```
 
-1. Add ~/github/ex2 as a remote and push your code to the remote. Instead of using "origin" as the remote name, use "github"^[just to illustrate that you can].
+Configure the central repository as a remote called `origin`, push `main` and configure its upstream. Then create a clone called `home` in `~/ex02-remotes`.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
 ```{.terminal}
-$ git remote add github ~/github/ex2
-$ git push github main
+$ git remote add origin ~/ex02-remotes/central.git
+$ git push -u origin main
+To ~/ex02-remotes/central.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+$ cd ~/ex02-remotes
+$ git clone ~/ex02-remotes/central.git home
+Cloning into 'home'...
+done.
 ```
 
 :::
 
-At this point we imagine we go home, and later in the evening we want to continue working from home.
+<b>2. Synchronize changes.</b>
 
-2. Clone the "GitHub" repository to ~/personal_computer, and cd into the repository.
+At work, append `Project goals` to `overview.txt`, commit the change and push it. At home, retrieve the change and integrate it using a command that only allows a fast-forward. Verify that the file contains the new line.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
 ```{.terminal}
-$ mkdir ~/personal_computer
-$ cd ~/personal_computer
-$ git clone ~/github/ex2
-$ cd ~/personal_computer/ex2
+$ cd ~/ex02-remotes/work
+$ echo "Project goals" >> overview.txt
+$ git commit -am "Describe project goals"
+[main 12092ca] Describe project goals
+ 1 file changed, 1 insertion(+)
+$ git push
+To ~/ex02-remotes/central.git
+   29aac6c..12092ca  main -> main
+$ cd ~/ex02-remotes/home
+$ git pull --ff-only
+From ~/ex02-remotes/central
+   29aac6c..12092ca  main       -> origin/main
+Updating 29aac6c..12092ca
+Fast-forward
+ overview.txt | 1 +
+ 1 file changed, 1 insertion(+)
+$ cat overview.txt
+Project overview
+Project goals
 ```
 
 :::
 
-3. Commit some changes on your "work computer" and push them to the "GitHub" repository.
+<b>3. Develop changes independently.</b>
+
+At home, append `Obsolete instruction` to `instructions.txt`, commit the change and push it. The next morning, you forget to update your repository at work. Append `Project scope` to `overview.txt` at work and commit the change. Try to push the change. Explain why Git rejects the push.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
 ```{.terminal}
-$ echo "Add some content" >> file1.txt
-$ git add .
-$ git commit -m "Update file1.txt"
-$ git push github main
+$ cd ~/ex02-remotes/home
+$ echo "Obsolete instruction" >> instructions.txt
+$ git commit -am "Add instruction"
+[main e11b214] Add instruction
+ 1 file changed, 1 insertion(+)
+$ git push
+To ~/ex02-remotes/central.git
+   12092ca..e11b214  main -> main
+$ cd ~/ex02-remotes/work
+$ echo "Project scope" >> overview.txt
+$ git commit -am "Describe project scope"
+[main e69edef] Describe project scope
+ 1 file changed, 1 insertion(+)
 ```
+
+```{.terminal}
+$ git push
+To ~/ex02-remotes/central.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to '~/ex02-remotes/central.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+```
+
+The histories have diverged. The branch in the central repository points to a commit that is not part of the history of our local `main` branch.
 
 :::
 
-4. In the morning you come back to your work computer. Pull the updated from the "GitHub" repository to your "work computer".
+<b>4. Integrate the changes.</b>
+
+Retrieve the shared changes, inspect the diverging histories, integrate them using a merge and push the result. Update the home repository as well. Verify that both contributions are present.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
 ```{.terminal}
-$ cd ~/work-computer/ex2
-$ git pull origin main
+$ git fetch origin
+From ~/ex02-remotes/central
+   12092ca..e11b214  main       -> origin/main
+$ git log --oneline --all --graph
+* e69edef (HEAD -> main) Describe project scope
+| * e11b214 (origin/main) Add instruction
+|/  
+* 12092ca Describe project goals
+* 29aac6c Add project documentation
+$ git merge --no-edit origin/main
+Merge made by the 'ort' strategy.
+ instructions.txt | 1 +
+ 1 file changed, 1 insertion(+)
+$ git push
+To ~/ex02-remotes/central.git
+   e11b214..4054fa8  main -> main
+$ cd ~/ex02-remotes/home
+$ git pull --ff-only
+From ~/ex02-remotes/central
+   e11b214..4054fa8  main       -> origin/main
+Updating e11b214..4054fa8
+Fast-forward
+ overview.txt | 1 +
+ 1 file changed, 1 insertion(+)
+$ cat overview.txt
+Project overview
+Project goals
+Project scope
+$ cat instructions.txt
+Basic instructions
+Obsolete instruction
 ```
+
+Both contributions are now part of the shared history. No force-push was necessary.
 
 :::
 
-### Exercise 3 - Multiple remotes
+<b>5. Correct a shared mistake.</b>
 
-TODO: add exercise on multiple remotes. Use local remotes, but you could imagine
-a scenario with collaboration using a repository on GitHub as the central remote, but additionally you have a local remote you use as a backup.
+You realize that the instruction added in step 3 is obsolete. Undo the changes introduced by that commit without rewriting the shared history or removing the changes to the overview. Push the correction and update the work repository.
 
+::: {.callout-tip title="Hint" collapse="true" icon="false"}
 
-### Exercise 4 (optional) - Local collaboration playground
+Use the commit history to identify the commit you want to reverse.
 
-Optional exercise intended for groups of people who are working on the same network.
+:::
 
-In this exercise, we will (chaotically) practice collaboration on a Git project.
-One person sets up a bare repository acting as the central/true version of the code, and then everyone clones the repository to make their own local copy somewhere else, which automatically sets up a remote to the central version. The goal of this exercise is now to just play around:
-
-1) Try to add/change some code in your local copy of the repository
-
-2) Fetch updates from the remote. If someone has pushed changes into the central repository, incorporate these changes into your code.
-
-3) Push your changes to the remote.
-
-4) Repeat
-
-5) ???
-
-6) Complete chaos?
-
-The moral of this exercise is probably going to be, that if more than one person is allowed to push to the central repository (at least the main branch), you are probably not going to have a good time. In a real collaboration setup, only certain people would have write privileges to the main branch of the remote, and you would have a plan for how and where people are to commit changes they want to incorporate into the repository. More on this in a later chapter.
-
-
-
-## Exercise ? - problems with using non-bare remotes
-
-TODO: this started as a motivating example to start the chapter, but I realized that my own understanding of what happens if you push to a non-bare repository is lacking here. Also the example feels to complex to use as an introduction to the chapter, since it uses a lot of stuff that will be introduced in the chapter; it would be hard to people to understand it. Maybe this can be reformulated to an (optional) exercise, where the goal is to attempt to use a non-bare repository as a remote and to see why this is not working so well / what problesm arises?
-
-But why do we need remotes in the first place? Why can't you simply share changes directly between two collaborators? This is because, if you push changes to another person's repository, that is also going to update their worktree and index. You would be overwriting whatever your collaborator is currently working on which is ofcourse not ideal. Doing this would be similar to trying to collaborate on a project by working on the same files at the same time. You would constantly be running the risk of overwriting someone else's work, or losing your own work because someone overwrites it. To illustrate this, lets make a concrete example. Lets say person A has set-up a project and done a little work in it that has been committed to the project:
+::: {.callout-note title="Solution" collapse="true" icon="false"}
 
 ```{.terminal}
-$ mkdir -p ~/example-collaboration/person_a/project #the -p flag creates missing parent directories as needed
-$ cd ~/example-collaboration/person_a/project
-$ git init
-$ echo "some content" > file1.txt
-$ git add .
-$ git commit -m "Add file1.txt"
+$ git log --oneline
+4054fa8 (HEAD -> main, origin/main, origin/HEAD) Merge remote-tracking branch 'origin/main'
+e69edef Describe project scope
+e11b214 Add instruction
+12092ca Describe project goals
+29aac6c Add project documentation
+$ git revert --no-edit e11b214
+[main 3b6b853] Revert "Add instruction"
+ Date: Tue Dec 1 10:16:50 2026 +0000
+ 1 file changed, 1 deletion(-)
+$ git push
+To ~/ex02-remotes/central.git
+   4054fa8..3b6b853  main -> main
+$ cd ~/ex02-remotes/work
+$ git pull --ff-only
+From ~/ex02-remotes/central
+   4054fa8..3b6b853  main       -> origin/main
+Updating 4054fa8..3b6b853
+Fast-forward
+ instructions.txt | 1 -
+ 1 file changed, 1 deletion(-)
+$ cat overview.txt
+Project overview
+Project goals
+Project scope
+$ cat instructions.txt
+Basic instructions
 ```
 
-At this point, person B is brought in to help with the project, and makes a clone of person A's repository to work in.
+Use the ID of your own `Add instruction` commit in place of the ID shown in the solution. The instruction is removed, but the original commit and the other changes remain in the history.
+
+:::
+
+### Exercise 3 - Working with remote branches
+
+A collaborator wants to review and extend documentation that you are developing on a separate branch. Set up two local repositories and a central repository as follows.
 
 ```{.terminal}
-$ mkdir ~/example-collaboration/person_b
-$ cd ~/example-collaboration/person_b
-$ git clone ~/example-collaboration/person_a/project
+$ mkdir -p ~/ex03-remotes/central.git
+$ cd ~/ex03-remotes/central.git
+$ git init --bare
+Initialized empty Git repository in ~/ex03-remotes/central.git/
+$ cd ~/ex03-remotes
+$ mkdir project
 $ cd project
+$ git init
+Initialized empty Git repository in ~/ex03-remotes/project/.git/
+$ echo "Project overview" > README.txt
+$ git add README.txt
+$ git commit -m "Add project overview"
+[main (root-commit) 92889f6] Add project overview
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.txt
+$ git remote add origin ~/ex03-remotes/central.git
+$ git push -u origin main
+To ~/ex03-remotes/central.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+$ cd ~/ex03-remotes
+$ git clone ~/ex03-remotes/central.git collaborator
+Cloning into 'collaborator'...
+done.
 ```
 
-Cloning a repository automatically sets the cloned repository as a remote, and we can start pulling/pushing code to the remote immediately using `git pull` and `git push`. We will cover this in more details later. For now, let go back to person A, who has continued working on file1.txt and a new file, file2.txt:
+<b>1. Publish a development branch.</b>
+
+In `project`, create and switch to a branch called `add-guide`. Create a file called `guide.txt` containing `Getting started`, commit the change and publish the branch, configuring its upstream.
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
 
 ```{.terminal}
-$ cd ~/example-collaboration/person_a/project
-$ echo "more content added by person A" >> file1.txt
-$ echo "new file made by person A" > file2.txt
+$ cd ~/ex03-remotes/project
+$ git switch -c add-guide
+Switched to a new branch 'add-guide'
+$ echo "Getting started" > guide.txt
+$ git add guide.txt
+$ git commit -m "Add guide"
+[add-guide a3c3ae3] Add guide
+ 1 file changed, 1 insertion(+)
+ create mode 100644 guide.txt
+$ git push -u origin add-guide
+To ~/ex03-remotes/central.git
+ * [new branch]      add-guide -> add-guide
+branch 'add-guide' set up to track 'origin/add-guide'.
 ```
 
-While Person A is doing this work, person B is also making their own independent changes to file1.txt which they immediately commit in their local clone and push to the remote, which is person A's repository:
+:::
+
+<b>2. Retrieve the branch.</b>
+
+In `collaborator`, retrieve the new branch and create a corresponding local branch with an upstream. Append `Additional instructions` to `guide.txt`, commit the change and push it.
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
 
 ```{.terminal}
-$ cd ~/example-collaboration/person_b/project
-$ echo "more content added by person B" >> file1.txt
-$ git add .
-$ git commit -m "Update file1.txt"
+$ cd ~/ex03-remotes/collaborator
+$ git fetch origin
+From ~/ex03-remotes/central
+ * [new branch]      add-guide  -> origin/add-guide
+$ git branch -a
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/add-guide
+  remotes/origin/main
+$ git switch add-guide
+Switched to a new branch 'add-guide'
+branch 'add-guide' set up to track 'origin/add-guide'.
+$ echo "Additional instructions" >> guide.txt
+$ git commit -am "Extend guide"
+[add-guide 4cee9fd] Extend guide
+ 1 file changed, 1 insertion(+)
+$ git push
+To ~/ex03-remotes/central.git
+   a3c3ae3..4cee9fd  add-guide -> add-guide
+```
+
+:::
+
+<b>3. Integrate the completed work.</b>
+
+In `project`, integrate the collaborator's contribution on `add-guide`, merge the branch into `main` and push `main`. Delete `add-guide` in the remote repository and in your local repository.
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
+
+```{.terminal}
+$ cd ~/ex03-remotes/project
+$ git pull --ff-only
+From ~/ex03-remotes/central
+   a3c3ae3..4cee9fd  add-guide  -> origin/add-guide
+Updating a3c3ae3..4cee9fd
+Fast-forward
+ guide.txt | 1 +
+ 1 file changed, 1 insertion(+)
+$ git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+$ git merge add-guide
+Updating 92889f6..4cee9fd
+Fast-forward
+ guide.txt | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 guide.txt
+$ git push
+To ~/ex03-remotes/central.git
+   92889f6..4cee9fd  main -> main
+$ git push --delete origin add-guide
+To ~/ex03-remotes/central.git
+ - [deleted]         add-guide
+$ git branch -d add-guide
+Deleted branch add-guide (was 4cee9fd).
+```
+
+:::
+
+<b>4. Clean up the collaborator's repository.</b>
+
+Predict which references will still exist in the collaborator's repository. Inspect the branches, fetch with pruning, integrate the changes into `main`, and delete the now unnecessary local branch.
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
+
+```{.terminal}
+$ cd ~/ex03-remotes/collaborator
+$ git branch -a
+* add-guide
+  main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/add-guide
+  remotes/origin/main
+$ git fetch --prune origin
+From ~/ex03-remotes/central
+ - [deleted]         (none)     -> origin/add-guide
+   92889f6..4cee9fd  main       -> origin/main
+$ git branch -vv
+* add-guide 4cee9fd [origin/add-guide: gone] Extend guide
+  main      92889f6 [origin/main: behind 2] Add project overview
+$ git switch main
+Switched to branch 'main'
+Your branch is behind 'origin/main' by 2 commits, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+$ git merge origin/main
+Updating 92889f6..4cee9fd
+Fast-forward
+ guide.txt | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 guide.txt
+$ git branch -d add-guide
+Deleted branch add-guide (was 4cee9fd).
+$ git branch -a
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+$ cat guide.txt
+Getting started
+Additional instructions
+```
+
+Before fetching, both `add-guide` and `origin/add-guide` exist locally. Pruning removes only the remote-tracking branch. We merge the updated `origin/main` before deleting the local development branch.
+
+:::
+
+### Exercise 4 - Multiple remotes
+
+You use a central repository for collaboration, but also want to keep a separate backup. Set up a project and two empty bare repositories as follows.
+
+```{.terminal}
+$ mkdir -p ~/ex04-remotes/central.git
+$ cd ~/ex04-remotes/central.git
+$ git init --bare
+Initialized empty Git repository in ~/ex04-remotes/central.git/
+$ mkdir ~/ex04-remotes/backup.git
+$ cd ~/ex04-remotes/backup.git
+$ git init --bare
+Initialized empty Git repository in ~/ex04-remotes/backup.git/
+$ mkdir ~/ex04-remotes/project
+$ cd ~/ex04-remotes/project
+$ git init
+Initialized empty Git repository in ~/ex04-remotes/project/.git/
+$ echo "Project notes" > notes.txt
+$ git add notes.txt
+$ git commit -m "Add notes"
+[main (root-commit) 7400329] Add notes
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt
+```
+
+<b>1. Configure both remotes.</b>
+
+Use the names `origin` and `backup` for the central and backup repositories, respectively. Push `main` to both, but configure its upstream to track the central repository only. Inspect the local branches and remote-tracking branches.
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
+
+```{.terminal}
+$ git remote add origin ~/ex04-remotes/central.git
+$ git remote add backup ~/ex04-remotes/backup.git
 $ git push origin main
-Enumerating objects: 5, done.
-Counting objects: 100% (5/5), done.
-Writing objects: 100% (3/3), 299 bytes | 299.00 KiB/s, done.
-Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
-remote: error: refusing to update checked out branch: refs/heads/main
-remote: error: By default, updating the current branch in a non-bare repository
-remote: is denied, because it will make the index and work tree inconsistent
-remote: with what you pushed, and will require 'git reset --hard' to match
-remote: the work tree to HEAD.
-remote:
-remote: You can set the 'receive.denyCurrentBranch' configuration variable
-remote: to 'ignore' or 'warn' in the remote repository to allow pushing into
-remote: its current branch; however, this is not recommended unless you
-remote: arranged to update its work tree to match what you pushed in some
-remote: other way.
-remote:
-remote: To squelch this message and still keep the default behaviour, set
-remote: 'receive.denyCurrentBranch' configuration variable to 'refuse'.
-To /home/tbr/example-collaboration-no-remote/person_a
- ! [remote rejected] main -> main (branch is currently checked out)
-error: failed to push some refs to '/home/tbr/example-collaboratio
+To ~/ex04-remotes/central.git
+ * [new branch]      main -> main
+$ git branch --set-upstream-to=origin/main main
+branch 'main' set up to track 'origin/main'.
+$ git push backup main
+To ~/ex04-remotes/backup.git
+ * [new branch]      main -> main
+$ git branch -vv
+* main 7400329 [origin/main] Add notes
+$ git branch -rv
+  backup/main 7400329 Add notes
+  origin/main 7400329 Add notes
 ```
 
-git won't even let us do something this stupid. It detects that the repository we are trying to push changes to is not a bare repository, so doing so 
+:::
 
-TODO: Conclude that this is such a bad idea that Git won't even let us do it unless we start tinkering with the configuration of Git. Highlight that Git can see that the remote is not a bare repository, so and warns that the working tree would be replaced which is bad.
+<b>2. Compare the remote-tracking branches.</b>
 
-As we can see from the output, Git won't even let us do this, since it is a bad idea for this reasons we have stated. It w
+Create another commit updating `notes.txt`. Push it to the central repository only, using the configured upstream. Predict the commits the two remote-tracking branches will point to, and inspect them to verify your prediction.
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
+
+```{.terminal}
+$ echo "Additional notes" >> notes.txt
+$ git commit -am "Update notes"
+[main 5e4bd56] Update notes
+ 1 file changed, 1 insertion(+)
+$ git push
+To ~/ex04-remotes/central.git
+   7400329..5e4bd56  main -> main
+$ git branch -rv
+  backup/main 7400329 Add notes
+  origin/main 5e4bd56 Update notes
+```
+
+`origin/main` points to the second commit and `backup/main` still points to the first. The backup has not been updated.
+
+:::
+
+<b>3. Update and relocate the backup.</b>
+
+Push the new commit to the backup. Move the bare backup repository to `~/ex04-remotes/archive.git` and update its configured URL without removing the remote. Verify the URL and confirm that both remote-tracking branches point to the same commit.
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
+
+```{.terminal}
+$ git push backup main
+To ~/ex04-remotes/backup.git
+   7400329..5e4bd56  main -> main
+$ cd ~/ex04-remotes
+$ mv backup.git archive.git
+$ cd project
+$ git remote set-url backup ~/ex04-remotes/archive.git
+$ git remote -v
+backup	~/ex04-remotes/archive.git (fetch)
+backup	~/ex04-remotes/archive.git (push)
+origin	~/ex04-remotes/central.git (fetch)
+origin	~/ex04-remotes/central.git (push)
+$ git branch -rv
+  backup/main 5e4bd56 Update notes
+  origin/main 5e4bd56 Update notes
+```
+
+:::
+
+### Exercise 5 - Understanding the state of repositories
+
+Consider three repositories in the state shown below. Both local `main` branches have `origin/main` as their upstream, and `main` is the current branch in both local repositories. The questions are cumulative. Assume the repositories have clean working trees and ordinary default remote configuration. You do not need to create the repositories to answer the questions.
+
+<div style="display:flex;justify-content:center;">
+  <figure>
+    <img src="diagrams/part1-ch07-17.drawio.svg" alt="A main points to C3; A origin/main, central main, B main and B origin/main point to C2. C3 has C2 as parent, and C2 has C1 as parent.">
+    <figcaption>Initial state of repositories A, B and their central repository</figcaption>
+  </figure>
+</div>
+
+<b>1. Person A pushes `main` to `origin`.</b>
+
+Which references change? Which repository does not yet contain C3?
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
+
+The `main` branch in the central repository and `origin/main` in A advance to C3. B still does not contain C3; neither of its references changes.
+
+:::
+
+<b>2. Person B fetches from `origin`.</b>
+
+Which reference changes in B? Does the working tree change?
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
+
+B retrieves C3 and `origin/main` advances to C3. B’s local `main` still points to C2, and its working tree is unchanged.
+
+:::
+
+<b>3. Person B merges `origin/main`.</b>
+
+Which reference changes? Is a new commit created?
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
+
+B’s local `main` advances to C3 by a fast-forward merge. No new commit is created.
+
+:::
+
+<b>4. Person A creates C4 and pushes it. Person B independently creates C5, then attempts to push.</b>
+
+Both C4 and C5 have C3 as their parent. Will B’s push succeed? What can B do to share C5 without removing C4 from the history of the central branch?
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
+
+The push is rejected because C4 is not an ancestor of C5. B can fetch, inspect the diverging histories, merge `origin/main` into `main` (resolving any conflicts), then push the resulting merge commit. The merge commit has C5 and C4 as its parents, so the push can fast-forward the central branch.
+
+:::
+
+<b>5. Person B has merged the histories and successfully pushed the merge commit. They now discover a mistake in C4.</b>
+
+What operation can reverse the changes without replacing C4 in the commit history?
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
+
+B can use `git revert <commit>` with the ID of C4, resolve any conflicts if necessary, and push the new commit. C4 remains in the shared history.
+
+:::
+
+### Exercise 6 (optional) - Collaborating on a project
+
+If you are following the tutorial with other people, use this exercise to practise collaboration. Use a disposable bare repository in a shared directory accessible to all participants with appropriate permissions. If you are working alone or do not have a shared directory, simulate two collaborators using separate directories on your own computer.
+
+<b>1. Set up the project.</b>
+
+Agree on a simple project, for example a collection of notes about learning Git. One person initializes a bare central repository, creates a local project repository containing an introductory file, and pushes `main` to the central repository. The other participants clone the central repository.
+
+<b>2. Make independent contributions.</b>
+
+Each participant creates a file with a different name and commits it on their local `main` branch. Take turns attempting to push. If a push is rejected, retrieve and inspect the shared changes before integrating them and trying again. Do not force-push.
+
+<b>3. Synchronize and discuss.</b>
+
+Once everyone has contributed, update all local repositories and check that all the contributions are present. Discuss why some pushes were rejected, whether any merges were necessary, and how the group might organize its work if several participants needed to edit the same file.
+
+::: {.callout-note title="Solution" collapse="true" icon="false"}
+
+There is no single sequence of commands for this exercise, since the state of each repository depends on the participants' actions. The following is one possible solution using two simulated collaborators on one computer.
+
+First, person A initializes the project and shares the initial commit, and person B clones the repository.
+
+```{.terminal}
+$ mkdir -p ~/ex06-remotes/central.git
+$ cd ~/ex06-remotes/central.git
+$ git init --bare
+Initialized empty Git repository in ~/ex06-remotes/central.git/
+$ cd ~/ex06-remotes
+$ mkdir person-a
+$ cd person-a
+$ git init
+Initialized empty Git repository in ~/ex06-remotes/person-a/.git/
+$ echo "Notes about learning Git" > README.txt
+$ git add README.txt
+$ git commit -m "Add project overview"
+[main (root-commit) c55c9d4] Add project overview
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.txt
+$ git remote add origin ~/ex06-remotes/central.git
+$ git push -u origin main
+To ~/ex06-remotes/central.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+$ cd ~/ex06-remotes
+$ git clone ~/ex06-remotes/central.git person-b
+Cloning into 'person-b'...
+done.
+```
+
+Both participants create commits independently. Person A pushes first.
+
+```{.terminal}
+$ cd ~/ex06-remotes/person-a
+$ echo "A commit records a snapshot" > commits.txt
+$ git add commits.txt
+$ git commit -m "Add notes on commits"
+[main 1b7c4ce] Add notes on commits
+ 1 file changed, 1 insertion(+)
+ create mode 100644 commits.txt
+$ cd ~/ex06-remotes/person-b
+$ echo "A branch points to a commit" > branches.txt
+$ git add branches.txt
+$ git commit -m "Add notes on branches"
+[main d808059] Add notes on branches
+ 1 file changed, 1 insertion(+)
+ create mode 100644 branches.txt
+$ cd ~/ex06-remotes/person-a
+$ git push
+To ~/ex06-remotes/central.git
+   c55c9d4..1b7c4ce  main -> main
+$ cd ~/ex06-remotes/person-b
+```
+
+```{.terminal}
+$ git push
+To ~/ex06-remotes/central.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to '~/ex06-remotes/central.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+```
+
+Person B retrieves the shared contribution, integrates it and pushes again.
+
+```{.terminal}
+$ git fetch origin
+From ~/ex06-remotes/central
+   c55c9d4..1b7c4ce  main       -> origin/main
+$ git log --oneline --all --graph
+* d808059 (HEAD -> main) Add notes on branches
+| * 1b7c4ce (origin/main, origin/HEAD) Add notes on commits
+|/  
+* c55c9d4 Add project overview
+$ git merge --no-edit origin/main
+Merge made by the 'ort' strategy.
+ commits.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 commits.txt
+$ git push
+To ~/ex06-remotes/central.git
+   1b7c4ce..9a068e8  main -> main
+$ ls
+README.txt
+branches.txt
+commits.txt
+$ cd ~/ex06-remotes/person-a
+$ git pull --ff-only
+From ~/ex06-remotes/central
+   1b7c4ce..9a068e8  main       -> origin/main
+Updating 1b7c4ce..9a068e8
+Fast-forward
+ branches.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 branches.txt
+$ ls
+README.txt
+branches.txt
+commits.txt
+```
+
+Both repositories now contain the three files. If another participant pushes in the meantime, repeat the process. Resolve any merge conflicts as described in the previous chapter.
+
+A centralized workflow of this kind can be useful for small projects. For more complex projects, using separate branches and agreeing on how changes are integrated may make collaboration easier. We will explore different ways of organizing collaboration in the chapter on Git workflows.
+
+:::
