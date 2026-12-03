@@ -1,275 +1,404 @@
-/* Class to emulate terminal */
+/* ==========================================================================
+   Shared design properties and terminal palette
+   ========================================================================== */
+
+:root {
+  /* Typography and spacing for preformatted illustrations */
+  --font-monospace: Consolas, "Liberation Mono", Menlo, monospace;
+  --illustration-font-size: 0.9em;
+  --illustration-line-height: 1.5;
+  --illustration-border-radius: 5px;
+  --illustration-padding: 0.8em;
+  --illustration-margin: 1em 0;
+  --illustration-tab-size: 8;
+
+  /* Standard ANSI colours: normal and bright */
+  --terminal-black: #000000;
+  --terminal-red: #E04545;
+  --terminal-green: #00BF00;
+  --terminal-yellow: #C0A000;
+  --terminal-blue: #0000BF;
+  --terminal-magenta: #BF00BF;
+  --terminal-cyan: #00BFBF;
+  --terminal-white: #BFBFBF;
+  --terminal-bright-black: #404040;
+  --terminal-bright-red: #FF4040;
+  --terminal-bright-green: #40FF40;
+  --terminal-bright-yellow: #FFFF40;
+  --terminal-bright-blue: #6F6FFF;
+  --terminal-bright-magenta: #FF40FF;
+  --terminal-bright-cyan: #40FFFF;
+  --terminal-bright-white: #FFFFFF;
+
+  /* Terminal defaults */
+  --terminal-background: var(--terminal-black);
+  --terminal-foreground: var(--terminal-white);
+
+  /* Additional colours retained from the existing illustrations */
+  --terminal-ref-local: #00F200;
+  --terminal-ref-tag: #F2F200;
+  --terminal-prompt-user-host: #1CA800;
+  --terminal-prompt-environment: #C05AC0;
+  --terminal-directory: #7D97FF;
+  --terminal-muted: #808080;
+}
+
+/* ==========================================================================
+   Preformatted illustrations
+   ========================================================================== */
+
+/* Terminal emulation */
 .terminal {
-  font-family: monospace;
-  border-radius: 5px;
-  padding: 0.5em;
-  margin: 0.2em;
-  background-color: black;
-  color: #BFBFBF;
-  font-size: 0.9em;
-}
-
-.terminal-inline {
-  font-family: monospace;
-  background-color: black;
-  color: #BFBFBF;
-  border-radius: 5px;
-  padding-left: 0.1em;
-  padding-right: 0.1em;
-}
-
-/* Class used for presenting directory structures */
-.dir-structure {
-  font-family: monospace;
-  background-color: #f6f8fa;
-  padding: 1rem;
-  border-radius: 6px;
-  line-height: 1.5;
+  font-family: var(--font-monospace);
+  font-size: var(--illustration-font-size);
+  line-height: var(--illustration-line-height);
+  color: var(--terminal-foreground);
+  background-color: var(--terminal-background);
+  border-radius: var(--illustration-border-radius);
+  padding: var(--illustration-padding);
+  margin: var(--illustration-margin);
+  white-space: pre;
   overflow-x: auto;
+  tab-size: var(--illustration-tab-size);
 }
 
-
-/* Classes used to emulate notepad file content */
-.notepad-file {
-  border: 1px solid black;
-  border-radius:5px;
-  margin: 0.2em;
-}
-.notepad-header {
-  background-color:lightblue;
-  color:black;
-  padding:0.4em;
-  border-radius:5px 5px 0px 0px;
-  font-size:0.9em;
+/* Text editor emulation */
+.text-editor {
+  border: 1px solid #A0AAB5;
+  border-radius: var(--illustration-border-radius);
+  margin: var(--illustration-margin);
+  overflow: hidden;
 }
 
-.notepad-body {
-  background-color:white;
-  padding:0.4em;
-  border-radius:0px 0px 5px 5px ;
-  font-family:sans-serif;
-  font-size:0.9em
+.text-editor-header {
+  background-color: #E1EBF5;
+  color: #253444;
+  padding: 0.5em 0.8em;
+  font-size: var(--illustration-font-size);
+  font-weight: 600;
 }
 
-.notepad-body pre {
+.text-editor-body {
+  background-color: #FFFFFF;
+  color: #202020;
+  padding: var(--illustration-padding);
+}
+
+.text-editor-body pre {
+  font-family: var(--font-monospace);
+  font-size: var(--illustration-font-size);
+  line-height: var(--illustration-line-height);
+  white-space: pre;
+  overflow-x: auto;
+  tab-size: var(--illustration-tab-size);
   margin: 0;
+  padding: 0;
+  background-color: transparent;
+  color: inherit;
 }
 
-/* Classes used to colour git-specific output in terminal */
-.col-branch-local {
-  color: #00F200;
+/* Directory structure illustrations */
+.directory-structure {
+  font-family: var(--font-monospace);
+  font-size: var(--illustration-font-size);
+  line-height: var(--illustration-line-height);
+  background-color: #F6F8FA;
+  color: #252525;
+  padding: var(--illustration-padding);
+  margin: var(--illustration-margin);
+  border-radius: var(--illustration-border-radius);
+  white-space: pre;
+  overflow-x: auto;
+  tab-size: var(--illustration-tab-size);
+}
+
+/* ==========================================================================
+   Semantic terminal output formatting
+   ========================================================================== */
+
+/* Use semantic classes for ordinary output, including manually formatted
+   elements. The formatting rules are independent of the source of the markup. */
+
+/* Git: commit information and reference decorations */
+.fmt-git-commit-id {
+  color: var(--terminal-yellow);
+}
+
+.fmt-git-ref-head {
+  color: var(--terminal-cyan);
   font-weight: bold;
 }
 
-.col-branch-remote {
-  color: #BF0000;
+.fmt-git-ref-local {
+  color: var(--terminal-ref-local);
   font-weight: bold;
 }
 
-.col-hash {
-  color: #C0A000;
-}
-
-.col-head {
-  color: #00BFBF;
+.fmt-git-ref-remote {
+  color: var(--terminal-red);
   font-weight: bold;
 }
 
-.col-diff-addition {
-  color: #00BF00;
-}
-
-.col-diff-deletion {
-  color: #BF0000;
-}
-
-.col-diff-file-header {
-  color: #FFFFFF;
-}
-
-.col-diff-hunk-header {
-  color: #00BFBF;
-}
-
-.col-diff-markers {
-  color: #FFFFFF;
-}
-
-.col-diff-metadata {
-  color: #FFFFFF;
-}
-
-.col-log-graphline1 {
-  color: #BF0000;
-}
-
-.col-log-graphline2 {
-  color: #00BF00;
-}
-
-.col-status-added {
-  color: #00BF00;
-}
-
-.col-status-modified {
-  color: #00BF00;
-}
-
-.col-status-changed {
-  color: #BF0000;
-}
-
-.col-status-not-staged {
-  color: #BF0000;
-}
-
-.col-status-staged {
-  color: #00BF00;
-}
-
-.col-status-untracked {
-  color: #BF0000;
-}
-
-.col-tag {
-  color: #F2F200;
+.fmt-git-ref-tag {
+  color: var(--terminal-ref-tag);
   font-weight: bold;
 }
 
-/* Classes used to colour general output in terminal */
-.col-black {
-  color: #000000;
+.fmt-git-ref-punctuation {
+  color: var(--terminal-yellow);
 }
 
-.col-bright-black {
-  color: #404040;
+/* Git: status output */
+.fmt-git-status-staged {
+  color: var(--terminal-green);
 }
 
-.col-blue {
-  color: #0000BF;
+.fmt-git-status-unstaged {
+  color: var(--terminal-red);
 }
 
-.col-bright-blue {
-  color: #6060FF;
+.fmt-git-status-untracked {
+  color: var(--terminal-red);
 }
 
-.col-cyan {
-  color: #00BFBF;
+.fmt-git-status-unmerged {
+  color: var(--terminal-red);
 }
 
-.col-bright-cyan {
-  color: #40FFFF;
+.fmt-git-status-ignored {
+  color: var(--terminal-red);
 }
 
-.col-green {
-  color: #00BF00;
+.fmt-git-status-detached {
+  color: var(--terminal-red);
 }
 
-.col-bright-green {
-  color: #40FF40;
+.fmt-git-status-operation {
+  color: var(--terminal-red);
 }
 
-.col-magenta {
-  color: #BF00BF;
+.fmt-git-status-local-branch {
+  color: var(--terminal-green);
 }
 
-.col-bright-magenta {
-  color: #FF40FF;
+.fmt-git-status-remote-branch {
+  color: var(--terminal-red);
 }
 
-.col-red {
-  color: #BF0000;
+.fmt-git-status-ahead {
+  color: var(--terminal-green);
 }
 
-.col-bright-red {
-  color: #FF4040;
+.fmt-git-status-behind {
+  color: var(--terminal-red);
 }
 
-.col-grey {
-  color: #BFBFBF;
+/* Git: diff output (also used for diff statistics) */
+.fmt-git-diff-file-header {
+  color: var(--terminal-bright-white);
 }
 
-.col-white {
-  color: #FFFFFF;
+.fmt-git-diff-metadata {
+  color: var(--terminal-bright-white);
 }
 
-.col-yellow {
-  color: #C0A000;
+.fmt-git-diff-markers {
+  color: var(--terminal-bright-white);
 }
 
-.col-bright-yellow {
-  color: #FFFF40;
+.fmt-git-diff-hunk-header {
+  color: var(--terminal-cyan);
 }
 
-.col-cd {
-  color: #C0A000;
+.fmt-git-diff-addition {
+  color: var(--terminal-green);
 }
 
-.col-user-id {
-  color: #1CA800;
+.fmt-git-diff-deletion {
+  color: var(--terminal-red);
 }
 
-.col-compiler {
-  color: #B148B1;
+/* Git: branch listings */
+.fmt-git-branch-current {
+  color: var(--terminal-green);
 }
 
-.col-dir {
-  color: #7D97FF;
+.fmt-git-branch-remote {
+  color: var(--terminal-red);
 }
 
-.col-prompt-branch {
-  color: #00BFBF;
+.fmt-git-branch-upstream {
+  color: var(--terminal-directory);
 }
 
-/* Classes for git diff schematic */
-
-.diff-structure {
-  max-width: 650px;
-  margin: 1.5em auto;
-  font-family: inherit;
-}
-
-.diff-file {
-  border: 1px solid #adb5bd;
-  border-radius: 8px;
-  padding: 16px;
-  background-color: #f8f9fa;
-}
-
-.diff-file-title {
+/* Git: interactive output */
+.fmt-git-interactive-prompt {
+  color: var(--terminal-bright-blue);
   font-weight: bold;
-  margin-bottom: 12px;
 }
 
-.diff-file-content {
-  border-left: 2px solid #adb5bd;
-  margin-left: 8px;
-  padding-left: 16px;
-}
-
-.diff-component {
-  background-color: #ffffff;
-  border: 1px solid #dee2e6;
-  border-radius: 5px;
-  padding: 10px 14px;
-  margin-bottom: 8px;
-}
-
-.diff-component-title {
+.fmt-git-interactive-header {
+  color: var(--terminal-bright-white);
   font-weight: bold;
-  margin-bottom: 4px;
 }
 
-.diff-component-description {
-  font-family: monospace;
-  font-size: 0.9em;
-  color: #495057;
-}
-
-.diff-ellipsis {
-  text-align: center;
+.fmt-git-interactive-help {
+  color: var(--terminal-red);
   font-weight: bold;
-  font-size: 1.2em;
-  color: #6c757d;
-  margin: 10px 0;
+}
+
+.fmt-git-interactive-error {
+  color: var(--terminal-red);
+  font-weight: bold;
+}
+
+/* Git: commit history graph lines (manual formatting) */
+.fmt-git-graph-line-1 {
+  color: var(--terminal-red);
+}
+
+.fmt-git-graph-line-2 {
+  color: var(--terminal-green);
+}
+
+/* Git Bash: prompt and directory listings */
+.fmt-bash-prompt-user-host {
+  color: var(--terminal-prompt-user-host);
+}
+
+.fmt-bash-prompt-environment {
+  color: var(--terminal-prompt-environment);
+}
+
+.fmt-bash-prompt-cwd {
+  color: var(--terminal-yellow);
+}
+
+.fmt-bash-prompt-branch {
+  color: var(--terminal-cyan);
+}
+
+.fmt-bash-ls-directory {
+  color: var(--terminal-directory);
+}
+
+/* GitHub CLI */
+.fmt-gh-success {
+  color: var(--terminal-green);
+}
+
+.fmt-gh-error {
+  color: var(--terminal-red);
+}
+
+.fmt-gh-value {
+  color: var(--terminal-bright-white);
+}
+
+.fmt-gh-issue-id {
+  color: var(--terminal-bright-green);
+}
+
+.fmt-gh-table-header {
+  color: var(--terminal-muted);
+  text-decoration: underline;
+}
+
+.fmt-gh-muted {
+  color: var(--terminal-muted);
+}
+
+/* ==========================================================================
+   General-purpose terminal colours and formatting
+   ========================================================================== */
+
+/* Use these utility classes for manual exceptions without a semantic class. */
+.col-ansi-black {
+  color: var(--terminal-black);
+}
+
+.col-ansi-red {
+  color: var(--terminal-red);
+}
+
+.col-ansi-green {
+  color: var(--terminal-green);
+}
+
+.col-ansi-yellow {
+  color: var(--terminal-yellow);
+}
+
+.col-ansi-blue {
+  color: var(--terminal-blue);
+}
+
+.col-ansi-magenta {
+  color: var(--terminal-magenta);
+}
+
+.col-ansi-cyan {
+  color: var(--terminal-cyan);
+}
+
+.col-ansi-white {
+  color: var(--terminal-white);
+}
+
+.col-ansi-bright-black {
+  color: var(--terminal-bright-black);
+}
+
+.col-ansi-bright-red {
+  color: var(--terminal-bright-red);
+}
+
+.col-ansi-bright-green {
+  color: var(--terminal-bright-green);
+}
+
+.col-ansi-bright-yellow {
+  color: var(--terminal-bright-yellow);
+}
+
+.col-ansi-bright-blue {
+  color: var(--terminal-bright-blue);
+}
+
+.col-ansi-bright-magenta {
+  color: var(--terminal-bright-magenta);
+}
+
+.col-ansi-bright-cyan {
+  color: var(--terminal-bright-cyan);
+}
+
+.col-ansi-bright-white {
+  color: var(--terminal-bright-white);
+}
+
+/* Independent text attributes: brightness and bold are not equivalent. */
+.fmt-bold {
+  font-weight: bold;
+}
+
+.fmt-italic {
+  font-style: italic;
+}
+
+.fmt-underline {
+  text-decoration-line: underline;
+}
+
+.fmt-strikethrough {
+  text-decoration-line: line-through;
+}
+
+.fmt-underline.fmt-strikethrough {
+  text-decoration-line: underline line-through;
+}
+
+/* Approximate the ANSI faint attribute. */
+.fmt-dim {
+  opacity: 0.7;
 }

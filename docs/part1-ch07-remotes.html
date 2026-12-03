@@ -329,20 +329,16 @@ ul.task-list li input[type="checkbox"] {
 <pre class="terminal">$ mkdir ~/example-bare-repository
 $ cd ~/example-bare-repository
 $ git init --bare
-Initialized empty Git repository in ~/example-bare-repository/
-</pre>
+Initialized empty Git repository in ~/example-bare-repository/</pre>
 <p>First, lets look at the structure of the project directory:</p>
 <pre class="terminal">$ ls
-HEAD  config  description  <span class="bash-violet">hooks/  info/ objects/  refs/</span>
-</pre>
+HEAD  config  description  <span class="fmt-bash-ls-directory">hooks</span>/  <span class="fmt-bash-ls-directory">info</span>/ <span class="fmt-bash-ls-directory">objects</span>/  <span class="fmt-bash-ls-directory">refs</span>/</pre>
 <p>Listing the files in the repository, we can indeed see that the content of the top-level directory is what would normally be in the “.git” subdirectory. Next lets try to use <code>git status</code>, a command that uses the worktree:</p>
 <pre class="terminal">$ git status
-fatal: this operation must be run in a work tree
-</pre>
+fatal: this operation must be run in a work tree</pre>
 <p>As expected Git informs us that we can’t do this since there is no worktree.</p>
 <p>Finally, lets clean up by deleting the repository:</p>
-<pre class="terminal">$ rm -rf ~/example-bare-repository
-</pre>
+<pre class="terminal">$ rm -rf ~/example-bare-repository</pre>
 </div>
 <div style="grid-column: 2;">
 <figure class="figure">
@@ -364,8 +360,7 @@ Structure of an empty bare repository
 $ git clone https://github.com/thomas-rasmussen/git-tutorial.git
 $ cd git-tutorial
 $ git remote
-origin
-</pre>
+origin</pre>
 <p>Since we cloned a repository, Git has automatically added the cloned repository as a remote called “origin”. There is nothing special about the name “origin”, it is just the default name given by Git. You could call a remote anything, it is just a shortname with which we can easily reference the remote without typing the full URL. Since “origin” is the default name given by Git, the convention is that unless you have reason to do otherwise (for example if you have multiple remotes), just let Git give the remote the name “origin”. If we want more information on a particular remote, we can use the <code>git remote show &lt;remote&gt;</code> command:</p>
 <pre class="terminal">$ git remote show origin
 * remote origin
@@ -378,12 +373,10 @@ origin
   Local branch configured for 'git pull':
     main merges with remote main
   Local ref configured for 'git push':
-    main pushes to main (up to date)
-</pre>
+    main pushes to main (up to date)</pre>
 <p>The command gives us a lot of information which we will discuss in more detail later. For now we will just note that we can see that there is both a “fetch” and “pull” URL, and that the URL is the same; the URL of the cloned repository. Intuitively, this is a little confusing. Why is this specified in separate URL’s, and what else could it be than the URL of the remote repository? The reason for this is, that it is possible to set up remotes so that you eg “fetch” information from it, but when you want to integrate your local changes, you “push” them to another remote. We won’t explore this further in this tutorial, just know that this is how a remote is set up by default.</p>
 <p>Let wrap up by deleting the repository again:</p>
-<pre class="terminal">$ rm -rf ~/git-tutorial
-</pre>
+<pre class="terminal">$ rm -rf ~/git-tutorial</pre>
 </section>
 <section id="manually-adding-a-remote" class="level3">
 <h3 class="anchored" data-anchor-id="manually-adding-a-remote">Manually adding a remote</h3>
@@ -393,29 +386,24 @@ $ cd ~/example-manual-remote1
 $ git init
 $ touch file.txt
 $ git add .
-$ git commit -m"Add file.txt"
-</pre>
+$ git commit -m "Add file.txt"</pre>
 <p>If we use <code>git remote</code> at this point, nothing is printed in the terminal, since this is a repository we have made ourselves, not one we have cloned, so no remotes have been automatically created:</p>
-<pre class="terminal">$ git remote
-</pre>
+<pre class="terminal">$ git remote</pre>
 <p>Now lets create an empty bare repository we want to use as a remote:</p>
 <pre class="terminal">$ mkdir ~/example-manual-remote2
 $ cd ~/example-manual-remote2
-$ git init --bare
-</pre>
+$ git init --bare</pre>
 <p>To add the repository as a remote we can use the <code>git remote add &lt;name&gt; &lt;url&gt;</code> command, where <code>&lt;name&gt;</code> is the shortname we want to give the remote and with which we can easily reference it instead of using the full URL, and <code>&lt;url&gt;</code>, is the URL for the repository. As mentioned before, the convention is to name the remote “origin”:</p>
 <pre class="terminal">$ cd ~/example-manual-remote1
 $ git remote add origin ~/example-manual-remote2
 $ git remote
-origin
-</pre>
+origin</pre>
 <p>We can now see we have a remote called “origin”. If we use the <code>git remote show &lt;remote&gt;</code> command on this remote we get a noticeably more sparse output than in our previous example with a remote automatically created by cloning a repository:</p>
 <pre class="terminal">$ git remote show origin
 * remote origin
   Fetch URL: ~/example-manual-remote2/
   Push  URL: ~/example-manual-remote2/
-  HEAD branch: (unknown)
-</pre>
+  HEAD branch: (unknown)</pre>
 <p>As before, we can see that both the “fetch” and “pull” URL has been set to the same URL, namely the URL of the remote, but other than that we only get the additional information that it is unknown what HEAD is pointing at. This is because the remote is currently just an empty bare repository. All the information on “remote-tracking branches” etc is not present here. We will get back to that later on.</p>
 </section>
 </section>
@@ -423,12 +411,10 @@ origin
 <h2 data-number="7.3" class="anchored" data-anchor-id="removing-remotes"><span class="header-section-number">7.3</span> Removing remotes</h2>
 <p>If you want to remove a remote for some reason (maybe the remote has been moved to a new server), you can do so using the <code>git remote remove &lt;remote&gt;</code> command. Lets remove the remote we just added in the example in the previous example:</p>
 <pre class="terminal">$ git remote remove origin
-$ git remote
-</pre>
+$ git remote</pre>
 <p>At this point we won’t be using these repositories any more, so lets delete them:</p>
 <pre class="terminal">$ rm -rf ~/example-manual-remote1
-$ rm -rf ~/example-manual-remote2
-</pre>
+$ rm -rf ~/example-manual-remote2</pre>
 </section>
 <section id="pushing-to-a-remote" class="level2" data-number="7.4">
 <h2 data-number="7.4" class="anchored" data-anchor-id="pushing-to-a-remote"><span class="header-section-number">7.4</span> Pushing to a remote</h2>
@@ -438,16 +424,15 @@ $ cd ~/example-push-fetch
 $ git init
 $ echo "Initial content" &gt; file1.txt
 $ git add .
-$ git commit -m"Add file1.txt"
+$ git commit -m "Add file1.txt"
 $ echo "Some more content" &gt;&gt; file1.txt
 $ git add .
-$ git commit -m"Update file1.txt"
-</pre>
+$ git commit -m "Update file1.txt"</pre>
 <p>Next, lets create a bare repository in another folder that we want to use as a remote. In this example our plan could be to use the remote as a backup:</p>
 <pre class="terminal">$ mkdir -p ~/git-remotes/example-push-fetch
-<span># The -p flag is used to make parent directories as needed,</span>
-<span># In this case the "git-remotes" directory that does not</span>
-<span># currently exists.
+$ # The -p flag is used to make parent directories as needed,
+$ # In this case the "git-remotes" directory that does not
+$ # currently exists.
 $ cd ~/git-remotes/example-push-fetch
 $ git init --bare
 $ cd ~/example-push-fetch
@@ -456,14 +441,12 @@ $ git remote show origin
 * remote origin
   Fetch URL: ~/git-remotes/example-push-fetch/
   Push  URL: ~/git-remotes/example-push-fetch/
-  HEAD branch: (unknown)
-</span></pre>
+  HEAD branch: (unknown)</pre>
 <p>Note that we are placing the remote repository in another folder so we can give it the same name. You don’t have to do this, but it is nice if you, or others, have to clone the repository later. This way the cloned repository will automatically have the name “example-push-fetch” and not something like “example-push-fetch-remote”.</p>
 <p>At this point the remote is empty, and our repository has two commits:</p>
-<pre class="terminal">git log --oneline
-<span class="bash-gold">f6ed1b8 (</span><span class="bash-cyan">HEAD</span> <span class="bash-gold">-&gt;</span> <span class="bash-bright-green">main</span><span class="bash-gold">)</span> Update file1.txt
-<span class="bash-gold">4b201a5</span> Add file1.txt
-</pre>
+<pre class="terminal">$ git log --oneline
+<span class="fmt-git-commit-id">f6ed1b8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
+<span class="fmt-git-commit-id">4b201a5</span> Add file1.txt</pre>
 <div style="display:flex; justify-content:center; align-items: center;">
 <figure class="figure">
 <img src="diagrams/remotes_pushing_1.drawio.svg" width="90%" height="90%" class="figure-img">
@@ -481,14 +464,12 @@ Compressing objects: 100% (2/2), done.
 Writing objects: 100% (6/6), 489 bytes | 163.00 KiB/s, done.
 Total 6 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
 To ~/git-remotes/example-push-fetch/
- * [new branch]      main -&gt; main
-</pre>
+ * [new branch]      main -&gt; main</pre>
 <p>The remote does not currently have a main branch (it’s completely empty), and we can see in the end of the output that Git has automatically created one and pushed the changes there. The rest of the output is a lot of technical details we will not worry about, but in short, Git is giving us information on the process of identifying and writing objects from our local object database to the remote’s object database.</p>
 <p>If we run <code>git log</code> again, we see the following:</p>
 <pre class="terminal">$ git log --oneline
-<span class="sha1-col">f6ed1b8 (</span><span class="head-col">HEAD</span> <span class="sha1-col">-&gt;</span> <span class="active-branch-col">main</span><span class="sha1-col">,</span> <span class="remote-col">origin/main</span><span class="sha1-col">)</span> Update file1.txt
-<span class="sha1-col">4b201a5</span> Add file1.txt
-</pre>
+<span class="fmt-git-commit-id">f6ed1b8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/main</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
+<span class="fmt-git-commit-id">4b201a5</span> Add file1.txt</pre>
 <div style="display:flex; justify-content:center; align-items: center;">
 <figure class="figure">
 <img src="diagrams/remotes_pushing_2.drawio.svg" width="90%" height="90%" class="figure-img">
@@ -506,8 +487,7 @@ State of repositories after pushing to remote
   Remote branch:
     main tracked
   Local ref configured for 'git push':
-    main pushes to main (up to date)
-</pre>
+    main pushes to main (up to date)</pre>
 <p>Git informs us that HEAD is now on the main branch in the remote. Furthermore, we can see that Git has automatically set up remote-branch tracking for the main branch. We will go more into what this means later.</p>
 </section>
 <section id="fetching" class="level2" data-number="7.5">
@@ -519,8 +499,8 @@ $ cd ~/collaborator
 $ git clone ~/git-remotes/example-push-fetch
 $ cd example-push-fetch
 $ git log --oneline
-<span class="sha1-col">f6ed1b8 (</span><span class="head-col">HEAD</span> <span class="sha1-col">-&gt;</span> <span class="active-branch-col">main</span><span class="sha1-col">,</span> <span class="remote-col">origin/main</span><span class="sha1-col">)</span> Update file1.txt
-<span class="sha1-col">4b201a5</span> Add file1.txt git log --oneline
+<span class="fmt-git-commit-id">f6ed1b8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/main</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
+<span class="fmt-git-commit-id">4b201a5</span> Add file1.txt
 $ git remote show origin
 * remote origin
   Fetch URL: ~/git-remotes/example-push-fetch
@@ -531,8 +511,7 @@ $ git remote show origin
   Local branch configured for 'git pull':
     main merges with remote main
   Local ref configured for 'git push':
-    main pushes to main (up to date)
-</pre>
+    main pushes to main (up to date)</pre>
 <p>Our collaborator is now ready to contribute to the project. The state of our local repository, our collaborator’s, and our central repository (the remote), is now identical, as shown below:</p>
 <div style="display:flex; justify-content:center; align-items: center;">
 <figure class="figure">
@@ -545,13 +524,12 @@ State of repositories after collaborator set up
 <p>Let’s imagine our collaborator jumps right into the project by adding a new file and pushing the change to the remote:</p>
 <pre class="terminal">$ echo "New file added by collaborator" &gt; file2.txt
 $ git add .
-$ git commit -m"Add file2.txt"
+$ git commit -m "Add file2.txt"
 $ git push origin main
 $ git log --oneline
-<span class="sha1-col">50c4e9e (</span><span class="head-col">HEAD</span> <span class="sha1-col">-&gt; </span><span class="active-branch-col">main</span><span class="sha1-col">,</span> <span class="remote-col">origin/main</span><span class="sha1-col">,</span> <span class="remote-col">origin/HEAD</span><span class="sha1-col">)</span> Add file2.txt
-<span class="sha1-col">f6ed1b8</span> Update file1.txt
-<span class="sha1-col">4b201a5</span> Add file1.txt
-</pre>
+<span class="fmt-git-commit-id">50c4e9e</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/HEAD</span><span class="fmt-git-ref-punctuation">)</span> Add file2.txt
+<span class="fmt-git-commit-id">f6ed1b8</span> Update file1.txt
+<span class="fmt-git-commit-id">4b201a5</span> Add file1.txt</pre>
 <p>We can see that Git has suddenly added the pointer <code>origin/HEAD</code>, which is a little confusing based on what we know right now, but you don’t have to worry about that. We can see that HEAD in the remote is pointing at the same commit as the main branch pointer in the remote which makes sense.</p>
 <p>At this point the state of the different repositories is as shown below:</p>
 <div style="display:flex; justify-content:center; align-items: center;">
@@ -565,9 +543,8 @@ State of repositories after collaborator pushes
 <p>Now let’s go back to our own local clone of the remote, and use <code>git log</code>:</p>
 <pre class="terminal">$ cd ~/example-push-fetch
 $ git log --oneline --all
-<span class="sha1-col">f6ed1b8 (</span><span class="head-col">HEAD</span> <span class="sha1-col">-&gt;</span> <span class="active-branch-col">main</span><span class="sha1-col">,</span> <span class="remote-col">origin/main</span><span class="sha1-col">)</span> Update file1.txt
-<span class="sha1-col">4b201a5</span> Add file1.txt
-</pre>
+<span class="fmt-git-commit-id">f6ed1b8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/main</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
+<span class="fmt-git-commit-id">4b201a5</span> Add file1.txt</pre>
 <p>We have not been communicating with the remote since our collaborator pushed changes to the remote, so the changes are not visible to us. To rectify this we fetch from the remote to update our information about the state of the remote:</p>
 <pre class="terminal">$ git fetch origin
 remote: Enumerating objects: 4, done.
@@ -576,21 +553,20 @@ remote: Compressing objects: 100% (2/2), done.
 remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
 Unpacking objects: 100% (3/3), 290 bytes | 24.00 KiB/s, done.
 From ~/remotes/project_a
-   f6ed1b8..50c4e9e  main       -&gt; origin/main
-</pre>
+   f6ed1b8..50c4e9e  main       -&gt; origin/main</pre>
 <p>The last part of the output tells us we have fetched information on a series of commits on the main branch in the remote. If we look at our commit log again we see the following:</p>
-<pre class="terminal">$ git log --oneline --all
-<span># Note the use of the --all flag is needed here to see the commits on the remote that are not in our local repository.</span>
-<span class="sha1-col">50c4e9e (</span><span class="remote-col">origin/main</span><span class="sha1-col">,</span> <span class="remote-col">origin/HEAD</span><span class="sha1-col">)</span> Add file2.txt
-<span class="sha1-col">f6ed1b8 (</span><span class="head-col">HEAD</span> <span class="sha1-col">-&gt;</span> <span class="active-branch-col">main</span><span class="sha1-col">)</span> Update file1.txt
-<span class="sha1-col">4b201a5</span> Add file1.txt
-</pre>
+<pre class="terminal">$ # Use --all to include commits reachable from remote-tracking branches
+$ # that are not reachable from the current commit.
+$ git log --oneline --all
+<span class="fmt-git-commit-id">50c4e9e</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-remote">origin/main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/HEAD</span><span class="fmt-git-ref-punctuation">)</span> Add file2.txt
+<span class="fmt-git-commit-id">f6ed1b8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
+<span class="fmt-git-commit-id">4b201a5</span> Add file1.txt</pre>
 <p>We can now integrate the changes into our own local repository using <code>git merge</code>:</p>
 <pre class="terminal">$ git merge origin/main
-<span class="sha1-col">50c4e9e (</span><span class="head-col">HEAD</span> <span class="sha1-col">-&gt;</span> <span class="active-branch-col">main</span><span class="sha1-col">,</span> <span class="remote-col">origin/main</span><span class="sha1-col">,</span> <span class="remote-col">origin/HEAD</span><span class="sha1-col">)</span> Add file2.txt
-<span class="sha1-col">f6ed1b8</span> Update file1.txt
-<span class="sha1-col">4b201a5</span> Add file1.txt
-</pre>
+$ git log --oneline
+<span class="fmt-git-commit-id">50c4e9e</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/HEAD</span><span class="fmt-git-ref-punctuation">)</span> Add file2.txt
+<span class="fmt-git-commit-id">f6ed1b8</span> Update file1.txt
+<span class="fmt-git-commit-id">4b201a5</span> Add file1.txt</pre>
 <p>Once again, the state of our local repository, our collaborator’s, and the remote are the same.</p>
 <div style="display:flex; justify-content:center; align-items: center;">
 <figure class="figure">
@@ -606,8 +582,7 @@ State of repositories after fetching and merging
 <p>It is also possible to directly integrate changes from the remote into your local repository by <em>pulling</em> from the remote using the <code>git pull &lt;remote&gt;</code>. Instead of only fetching information from the remote, pulling fetches information and automatically integrates it into your local repository by performing a merge. While this is handy, the general advice is that it is better to fetch from the remote, and then integrate the changes yourself. This way you can inspect the changes in the remote before deciding if, when and how you want to integrate the changes. Let’s illustrate pulling by continuing our previous example.</p>
 <p>Let’s imagine that our collaborator makes a series of questionable commits and pushes them to the remote:</p>
 <pre class="terminal">$ cd ~/collaborator/example-push-fetch
-$ echo "
-</pre>
+$ echo "</pre>
 <p>TODO: Introduce pulling. Add more changes to example to illustrate. Make two commits as collaborator, pull from local repo.</p>
 <p>TODO: Add paragarph about how it is usually better to fetch + merge instead of pulling.</p>
 <p>TODO: go through old code below. Most/all can be deleted?</p>
@@ -627,13 +602,13 @@ remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
 Unpacking objects: 100% (3/3), 273 bytes | 91.00 KiB/s, done.
 From /home/tbr/example-remote-backup
    08b2d54..ef1e6d1  main       -&gt; origin/main
-$ git log --oneline --graph --all
-* 8a13562 (HEAD -&gt; main) Add file2.txt
-| * ef1e6d1 (origin/main, origin/HEAD) Update file.txt
+$ git log --oneline --all --graph
+* <span class="fmt-git-commit-id">8a13562</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file2.txt
+| * <span class="fmt-git-commit-id">ef1e6d1</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-remote">origin/main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/HEAD</span><span class="fmt-git-ref-punctuation">)</span> Update file.txt
 |/
-* 08b2d54 Initial commit of file.txt
+* <span class="fmt-git-commit-id">08b2d54</span> Initial commit of file.txt
 $ git show origin/main
-Author: Thomas Bøjer Rasmussen <thomasboejer@gmail.com>
+Author: Thomas Bøjer Rasmussen &lt;thomasboejer@gmail.com&gt;
 Date:   Mon Feb 2 12:27:04 2026 +0100
 
     Update file.txt
@@ -643,24 +618,21 @@ index e69de29..7e40661 100644
 --- a/file.txt
 +++ b/file.txt
 @@ -0,0 +1 @@
-+Content add by collaborator
-</thomasboejer@gmail.com></pre>
++Content add by collaborator</pre>
 <p>We see that the commit histories have diverged, since changes have been pushed to the repository. We are happy with the contribution that our collaborator has added, but had we used <code>git pull</code> Git would have made a merge-commit to integrate the changes into our local repository, and we would instead prefer to rebase our changes onto the remote, to retain a linear commit history:</p>
 <pre class="terminal">$ git rebase -i origin/main
-$git log --oneline --all --graph
-* 9258c5a (HEAD -&gt; main) Add file2.txt
-* ef1e6d1 (origin/main, origin/HEAD) Update file.txt
-* 08b2d54 Initial commit of file.txt
+$ git log --oneline --all --graph
+* <span class="fmt-git-commit-id">9258c5a</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file2.txt
+* <span class="fmt-git-commit-id">ef1e6d1</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-remote">origin/main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/HEAD</span><span class="fmt-git-ref-punctuation">)</span> Update file.txt
+* <span class="fmt-git-commit-id">08b2d54</span> Initial commit of file.txt
 $ ls
-file.txt  file2.txt
-</pre>
+file.txt  file2.txt</pre>
 <p>The changes in the remote has now been integrated cleanly into our local copy, and we can now push our own changes:</p>
-<pre class="terminal">git push origin main
-git log --oneline --all --graph
-* 9258c5a (HEAD -&gt; main, origin/main, origin/HEAD) Add file2.txt
-* ef1e6d1 Update file.txt
-* 08b2d54 Initial commit of file.txt
-</pre>
+<pre class="terminal">$ git push origin main
+$ git log --oneline --all --graph
+* <span class="fmt-git-commit-id">9258c5a</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/HEAD</span><span class="fmt-git-ref-punctuation">)</span> Add file2.txt
+* <span class="fmt-git-commit-id">ef1e6d1</span> Update file.txt
+* <span class="fmt-git-commit-id">08b2d54</span> Initial commit of file.txt</pre>
 </section>
 <section id="exercises" class="level2" data-number="7.8">
 <h2 data-number="7.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">7.8</span> Exercises</h2>
@@ -673,8 +645,7 @@ $ cd ~/ex1
 $ git init
 $ echo "Some content" &gt; file1.txt
 $ git add .
-$ git commit -m "Add file1.txt"
-</pre>
+$ git commit -m "Add file1.txt"</pre>
 <ol type="1">
 <li>Initialize a bare Git repository in `~/backups/ex1</li>
 </ol>
@@ -692,8 +663,7 @@ $ git commit -m "Add file1.txt"
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ mkdir ~/backups/ex1
 $ cd ~/backups/ex1
-$ git init --bare
-</pre>
+$ git init --bare</pre>
 </div>
 </div>
 </div>
@@ -713,8 +683,7 @@ $ git init --bare
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ cd ~/ex1
-$ git remote add origin ~/backups/ex1
-</pre>
+$ git remote add origin ~/backups/ex1</pre>
 </div>
 </div>
 </div>
@@ -733,8 +702,7 @@ $ git remote add origin ~/backups/ex1
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal">$ git push origin main
-</pre>
+<pre class="terminal">$ git push origin main</pre>
 </div>
 </div>
 </div>
@@ -756,17 +724,15 @@ $ git remote add origin ~/backups/ex1
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ touch file2.txt
 $ git add .
-$ git commit -m"Add file2.txt"
-$ git push origin main
-</pre>
+$ git commit -m "Add file2.txt"
+$ git push origin main</pre>
 </div>
 </div>
 </div>
 <p>At this point we decide we want to checkout an old commit. In our infinite wisdom we attempt to do so using <code>git reset --hard</code> instead of <code>git checkout</code>:</p>
 <pre class="terminal">$ git reset --hard 08b2d5
 $ ls
-file.txt
-</pre>
+file.txt</pre>
 <p>Ta-da, we just permanently deleted file2.txt from our repository<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>. Luckily, we kept a backup of our repository!</p>
 <ol start="5" type="1">
 <li>Pull from the remote to restore the commits we just deleted.</li>
@@ -785,12 +751,11 @@ file.txt
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ git pull origin main
 $ git log --oneline --all --graph
-* 9258c5a (HEAD -&gt; main, origin/main, origin/HEAD) Add file2.txt
-* ef1e6d1 Update file.txt
-* 08b2d54 Initial commit of file.txt
+* <span class="fmt-git-commit-id">9258c5a</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/HEAD</span><span class="fmt-git-ref-punctuation">)</span> Add file2.txt
+* <span class="fmt-git-commit-id">ef1e6d1</span> Update file.txt
+* <span class="fmt-git-commit-id">08b2d54</span> Initial commit of file.txt
 $ ls
-file.txt  file2.txt
-</pre>
+file.txt  file2.txt</pre>
 </div>
 </div>
 </div>
@@ -802,8 +767,7 @@ file.txt  file2.txt
 <p>Lets start by setting up a bare repository we are going to use as the central repository:</p>
 <pre class="terminal">$ mkdir ~/github/ex2
 $ cd ~/github/ex2
-$ git init --bare
-</pre>
+$ git init --bare</pre>
 <p>Now lets setup our “work computer” repository, and commit some code we developed during the day:</p>
 <pre class="terminal">$ mkdir ~/work_computer/ex2
 $ cd ~/work_computer/ex2
@@ -811,8 +775,7 @@ $ git init
 $ touch file1.txt
 $ touch file2.txt
 $ git add .
-$ git commit -m"Add file1.txt and file2.txt"
-</pre>
+$ git commit -m "Add file1.txt and file2.txt"</pre>
 <ol type="1">
 <li>Add ~/github/ex2 as a remote and push your code to the remote. Instead of using “origin” as the remote name, use “github”<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>.</li>
 </ol>
@@ -829,8 +792,7 @@ $ git commit -m"Add file1.txt and file2.txt"
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ git remote add github ~/github/ex2
-$ git push github main
-</pre>
+$ git push github main</pre>
 </div>
 </div>
 </div>
@@ -853,8 +815,7 @@ $ git push github main
 <pre class="terminal">$ mkdir ~/personal_computer
 $ cd ~/personal_computer
 $ git clone ~/github/ex2
-$ cd ~/personal_computer/ex2
-</pre>
+$ cd ~/personal_computer/ex2</pre>
 </div>
 </div>
 </div>
@@ -875,9 +836,8 @@ $ cd ~/personal_computer/ex2
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ echo "Add some content" &gt;&gt; file1.txt
 $ git add .
-$ git commit -m"Update file1.txt"
-$ git push github main
-</pre>
+$ git commit -m "Update file1.txt"
+$ git push github main</pre>
 </div>
 </div>
 </div>
@@ -897,8 +857,7 @@ $ git push github main
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ cd ~/work-computer/ex2
-$ git pull origin main
-</pre>
+$ git pull origin main</pre>
 </div>
 </div>
 </div>
@@ -931,24 +890,21 @@ $ cd ~/example-collaboration/person_a/project
 $ git init
 $ echo "some content" &gt; file1.txt
 $ git add .
-$ git commit -m"Add file1.txt"
-</pre>
+$ git commit -m "Add file1.txt"</pre>
 <p>At this point, person B is brought in to help with the project, and makes a clone of person A’s repository to work in.</p>
 <pre class="terminal">$ mkdir ~/example-collaboration/person_b
 $ cd ~/example-collaboration/person_b
 $ git clone ~/example-collaboration/person_a/project
-$ cd project
-</pre>
+$ cd project</pre>
 <p>Cloning a repository automatically sets the cloned repository as a remote, and we can start pulling/pushing code to the remote immediately using <code>git pull</code> and <code>git push</code>. We will cover this in more details later. For now, let go back to person A, who has continued working on file1.txt and a new file, file2.txt:</p>
 <pre class="terminal">$ cd ~/example-collaboration/person_a/project
 $ echo "more content added by person A" &gt;&gt; file1.txt
-$ echo "new file made by person A" &gt; file2.txt
-</pre>
+$ echo "new file made by person A" &gt; file2.txt</pre>
 <p>While Person A is doing this work, person B is also making their own independent changes to file1.txt which they immediately commit in their local clone and push to the remote, which is person A’s repository:</p>
 <pre class="terminal">$ cd ~/example-collaboration/person_b/project
 $ echo "more content added by person B" &gt;&gt; file1.txt
 $ git add .
-$ git commit -m"Update file1.txt"
+$ git commit -m "Update file1.txt"
 $ git push origin main
 Enumerating objects: 5, done.
 Counting objects: 100% (5/5), done.
@@ -970,8 +926,7 @@ remote: To squelch this message and still keep the default behaviour, set
 remote: 'receive.denyCurrentBranch' configuration variable to 'refuse'.
 To /home/tbr/example-collaboration-no-remote/person_a
  ! [remote rejected] main -&gt; main (branch is currently checked out)
-error: failed to push some refs to '/home/tbr/example-collaboratio
-</pre>
+error: failed to push some refs to '/home/tbr/example-collaboratio</pre>
 <p>git won’t even let us do something this stupid. It detects that the repository we are trying to push changes to is not a bare repository, so doing so</p>
 <p>TODO: Conclude that this is such a bad idea that Git won’t even let us do it unless we start tinkering with the configuration of Git. Highlight that Git can see that the remote is not a bare repository, so and warns that the working tree would be replaced which is bad.</p>
 <p>As we can see from the output, Git won’t even let us do this, since it is a bad idea for this reasons we have stated. It w</p>

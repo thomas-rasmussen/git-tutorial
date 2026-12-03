@@ -311,11 +311,9 @@ ul.task-list li input[type="checkbox"] {
 <h2 data-number="3.1" class="anchored" data-anchor-id="checksums"><span class="header-section-number">3.1</span> Checksums</h2>
 <p>To understand how Git identifies commits, we first need to introduce the concept of checksums.</p>
 <p>A checksum is a value calculated from data, such as the contents of a file. By default, Git uses the SHA-1 hashing algorithm to calculate checksums. The algorithm produces a 40-character hexadecimal string from the data. For example, the SHA-1 hash of the string “hello world” is:</p>
-<pre class="terminal">2aae6c35c94fcfb415dbe95f408b9ce91ee846ed
-</pre>
+<pre class="text"><code>2aae6c35c94fcfb415dbe95f408b9ce91ee846ed</code></pre>
 <p>Adding a single space to the end of the string produces the following hash:</p>
-<pre class="terminal">0b1f51a2c85a69ee1335df4eef69342169bd195b
-</pre>
+<pre class="text"><code>0b1f51a2c85a69ee1335df4eef69342169bd195b</code></pre>
 <p>Notice that even a minor change to the input can produce a completely different hash.</p>
 <p>Git uses checksums to identify objects stored in its internal database, including commits. When calculating the hash of an object, Git includes the object’s type and size along with its contents. Because accidental hash collisions are extremely unlikely, these hashes can be treated as unique identifiers for practical purposes. The hash identifying a commit is called its <em>commit ID</em>.</p>
 </section>
@@ -336,56 +334,50 @@ $ cd ~/example-git-log
 $ git init
 $ echo "Changes in first commit" &gt; file.txt
 $ git add file.txt
-$ git commit -m"First commit"
+$ git commit -m "First commit"
 $ echo "Changes in second commit" &gt;&gt; file.txt
 $ git add file.txt
-$ git commit -m"Second commit"
-</pre>
+$ git commit -m "Second commit"</pre>
 <p>Running <code>git log</code> now produces output similar to the following:</p>
 <pre class="terminal">$ git log
-<span class="col-hash">commit bd1a5e136e4acd10d16fe0e4a6199dc42b7abbed</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span>
+<span class="fmt-git-commit-id">commit bd1a5e136e4acd10d16fe0e4a6199dc42b7abbed</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span>
 Author: Your Name &lt;your@email.com&gt;
 Date:   &lt;Date and time of commit&gt;
 
     Second commit
 
-<span class="col-hash">commit ad3facc8ab413488c4195b6c39b6bd8ce89d1a40</span>
+<span class="fmt-git-commit-id">commit ad3facc8ab413488c4195b6c39b6bd8ce89d1a40</span>
 Author: Your Name &lt;your@email.com&gt;
 Date:   &lt;Date and time of commit&gt;
 
-    First commit
-
-</pre>
+    First commit</pre>
 <p>By default, <code>git log</code> shows the history leading up to the current commit, starting with that commit and working backwards through its history. For each commit, Git displays the full commit ID, the author’s name and email address, the date of the commit, and the commit message. The output also shows <code>HEAD</code>, which normally refers to the current branch and therefore identifies the currently checked-out commit. We will explain this in greater detail later in the tutorial.</p>
 <p>The default output of <code>git log</code> is quite verbose, and we are often interested only in the commit IDs and messages. We can use the <code>--oneline</code> option to show this information more concisely:</p>
 <pre class="terminal">$ git log --oneline
-<span class="col-hash">bd1a5e1</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Second commit
-<span class="col-hash">ad3facc</span> First commit
-</pre>
+<span class="fmt-git-commit-id">bd1a5e1</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Second commit
+<span class="fmt-git-commit-id">ad3facc</span> First commit</pre>
 <p>Notice that <code>git log --oneline</code> displays abbreviated commit IDs, rather than the full 40-character IDs. Git automatically chooses an abbreviation length sufficient to distinguish objects in the repository. These abbreviated IDs can also be used to refer to commits in Git commands.</p>
 </section>
 <section id="inspecting-individual-commits-with-git-show" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="inspecting-individual-commits-with-git-show"><span class="header-section-number">3.4</span> Inspecting individual commits with <code>git show</code></h2>
 <p>We can use <code>git show &lt;commit-id&gt;</code> to inspect an individual commit. For example, we can use <code>git log --oneline</code> to find the ID of the first commit and then inspect it using <code>git show</code>:</p>
 <pre class="terminal">$ git log --oneline
-<span class="col-hash">bd1a5e1</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Second commit
-<span class="col-hash">ad3facc</span> First commit
+<span class="fmt-git-commit-id">bd1a5e1</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Second commit
+<span class="fmt-git-commit-id">ad3facc</span> First commit
 $ git show ad3facc
-<span class="col-hash">commit ad3facc8ab413488c4195b6c39b6bd8ce89d1a40</span>
+<span class="fmt-git-commit-id">commit ad3facc8ab413488c4195b6c39b6bd8ce89d1a40</span>
 Author: Your Name &lt;your@email.com&gt;
 Date:   &lt;Date and time of commit&gt;
 
     First commit
 
-<span class="col-diff-file-header">diff --git a/file.txt b/file.txt</span>
-<span class="col-diff-metadata">new file mode 100644</span>
-<span class="col-diff-metadata">index 0000000..b25e6e1</span>
-<span class="col-diff-markers">--- /dev/null</span>
-<span class="col-diff-markers">+++ b/file.txt</span>
-<span class="col-diff-hunk-header">@@ -0,0 +1 @@</span>
-<span class="col-diff-addition">+Changes in first commit</span>
-
-</pre>
+<span class="fmt-git-diff-file-header">diff --git a/file.txt b/file.txt</span>
+<span class="fmt-git-diff-metadata">new file mode 100644</span>
+<span class="fmt-git-diff-metadata">index 0000000..b25e6e1</span>
+<span class="fmt-git-diff-markers">--- /dev/null</span>
+<span class="fmt-git-diff-markers">+++ b/file.txt</span>
+<span class="fmt-git-diff-hunk-header">@@ -0,0 +1 @@</span>
+<span class="fmt-git-diff-addition">+Changes in first commit</span></pre>
 <p><code>git show</code> displays the same basic commit information as <code>git log</code>, but also shows the changes introduced by the commit. We will learn how to interpret this output in the next chapter.</p>
 </section>
 <section id="writing-good-commit-messages" class="level2" data-number="3.5">
@@ -402,19 +394,17 @@ Date:   &lt;Date and time of commit&gt;
 <li><p><strong>Explain why, when relevant.</strong> For changes that are not immediately obvious, consider explaining the motivation for the changes. This can be particularly useful when revisiting a commit long after it was created.</p></li>
 </ul>
 <p>For simple changes, a single line is often sufficient. For example:</p>
-<pre class="terminal">$ git commit -m"Fix typo in README"
-</pre>
+<pre class="terminal">$ git commit -m "Fix typo in README"</pre>
 <p>For more complex changes, it can be useful to include a longer explanation. A commit message can contain a short summary followed by a blank line and a more detailed description. For example:</p>
-<div class="notepad-file">
-<div class="notepad-header">COMMIT_EDITMSG</div>
-<div class="notepad-body">
+<div class="text-editor">
+  <div class="text-editor-header">COMMIT_EDITMSG</div>
+  <div class="text-editor-body">
 <pre>Fix incorrect handling of missing values
 
 Exclude observations with missing dates before calculating
 follow-up time. Previously, these observations could produce
-incorrect follow-up times.
-</pre>
-</div>
+incorrect follow-up times.</pre>
+  </div>
 </div>
 <p>The first line provides a concise summary of the changes, while the additional text explains why the changes were necessary. To write a longer commit message, you can run <code>git commit</code> without the <code>-m</code> option. This opens a text editor where you can write the commit message, as illustrated in the example above. Git uses a file named <code>COMMIT_EDITMSG</code> to prepare the commit message. Alternatively, you can use multiple <code>-m</code> options to provide separate paragraphs, but using a text editor is often more convenient.</p>
 <p>These guidelines are conventions rather than strict rules. The most important principle is to write commit messages that will help someone understand the commit when reviewing the project’s history.</p>
@@ -453,11 +443,10 @@ $ cd ~/ex01-git-log
 $ git init
 $ touch file1.txt
 $ git add file1.txt
-$ git commit -m"Add file1.txt"
+$ git commit -m "Add file1.txt"
 $ touch file2.txt
 $ git add file2.txt
-$ git commit -m"abc"
-</pre>
+$ git commit -m "abc"</pre>
 </div>
 </div>
 </div>
@@ -476,9 +465,8 @@ $ git commit -m"abc"
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ git log --oneline
-<span class="col-hash">68823cd</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> abc
-<span class="col-hash">2ebb3e0</span> Add file1.txt
-</pre>
+<span class="fmt-git-commit-id">68823cd</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> abc
+<span class="fmt-git-commit-id">2ebb3e0</span> Add file1.txt</pre>
 </div>
 </div>
 </div>
@@ -534,16 +522,15 @@ $ git commit -m"abc"
 <div class="callout-body-container callout-body">
 <p>We can find the ID of the first commit using <code>git log --oneline</code> and then inspect it with <code>git show</code>.</p>
 <pre class="terminal">$ git show 2ebb3e0
-<span class="col-yellow">commit 2ebb3e008027ef2f137cf7b2fad15fcfef8591ba</span>
+<span class="fmt-git-commit-id">commit 2ebb3e008027ef2f137cf7b2fad15fcfef8591ba</span>
 Author: Your Name &lt;your@email.com&gt;
 Date:   &lt;Date and time of commit&gt;
 
     Add file1.txt
 
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">new file mode 100644</span>
-<span class="col-diff-metadata">index 0000000..e69de29</span>
-</pre>
+<span class="fmt-git-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
+<span class="fmt-git-diff-metadata">new file mode 100644</span>
+<span class="fmt-git-diff-metadata">index 0000000..e69de29</span></pre>
 <p>As we saw earlier, <code>git show</code> displays the changes introduced by a commit. Here, the output shows the creation of an empty file, but no added or removed lines.</p>
 </div>
 </div>
@@ -596,8 +583,7 @@ Date:   &lt;Date and time of commit&gt;
 <div class="callout-body-container callout-body">
 <p>One solution is to use <code>-&lt;number&gt;</code>, where <code>&lt;number&gt;</code> specifies the maximum number of commits to display.</p>
 <pre class="terminal">$ git log --oneline -1
-<span class="col-hash">68823cd</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-&gt;</span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> abc
-</pre>
+<span class="fmt-git-commit-id">68823cd</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> abc</pre>
 </div>
 </div>
 </div>

@@ -310,12 +310,12 @@ ul.task-list li input[type="checkbox"] {
 <h2 data-number="1.1" class="anchored" data-anchor-id="what-is-version-control"><span class="header-section-number">1.1</span> What is version control?</h2>
 <p><em>Version control</em> is the practice of organizing and tracking different versions of computer files over time. Version control can be used for almost any type of file, but is particularly useful for source code, which is typically stored in plain-text files. A <em>version control system</em> (VCS) is software that helps manage and track changes to files.</p>
 <p>You might not realize it, but you are probably already using some form of primitive version control. Do the filenames below look familiar? It is common for people to do manual version control by making copies of files and renaming them. You might even create a separate folder for older versions. The filenames shown here might seem exaggerated, but inconsistent naming like this is common in practice.</p>
-<pre class="dir-structure"><code>scripts/
+<pre class="directory-structure">scripts/
 ├── code.txt
 ├── code-2026-01-01.txt
 ├── code-final.txt
 ├── code-final-2026-02-02.txt
-└── code-final-fix.txt</code></pre>
+└── code-final-fix.txt</pre>
 <p>Even with a single file, manual version control quickly makes it difficult to determine which version of the file is the newest, and whether the versions follow a linear history or have diverged from a common starting point. It is also difficult to determine exactly what has changed between versions. Even for small projects with a single developer, this approach clearly has serious limitations.</p>
 <p>Using a VCS provides a more structured way of managing different versions of files. A VCS addresses many of the problems with manual version control. It keeps a history of changes, making it possible to see what has changed, when it changed, and who made the changes. It also makes it easier to restore previous versions of files and, depending on the type of VCS, collaborate with others on the same project.</p>
 <section id="local-vcs" class="level3">
