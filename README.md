@@ -105,7 +105,49 @@ The export script is run manually and is independent of Quarto rendering. When d
 
 Terminal transcripts can be formatted automatically during HTML rendering by the Lua filter in [`filters/format-terminal-output.lua`](filters/format-terminal-output.lua). The filter uses Pandoc and Lua bundled with Quarto, so no additional dependencies are required. The source conventions and semantic formatting rules are documented in the [terminal output formatting style guide](style-guides/terminal-output-formatting-style-guide.md).
 
-Run the regression tests after changing the formatter. See [the terminal output regression test instructions](tests/terminal-output/README.md) for the command, coverage and guidance on maintaining the tests. The tests are independent of normal book rendering.
+Use fenced terminal code blocks for ordinary transcripts. Write the commands and output as literal text, including the `$` prompt before each command:
+
+````markdown
+```{.terminal}
+$ git status
+On branch main
+nothing to commit, working tree clean
+```
+````
+
+For justified output-only excerpts, the optional `command` attribute supplies formatting context. Add `.no-format` to disable semantic formatting while retaining the terminal appearance. Use raw HTML with semantic CSS classes only when manual formatting is needed, for example for coloured graph lines, directory listings or ambiguous reference decorations. The filter leaves raw HTML and ordinary code blocks unchanged. See the [source conventions](style-guides/terminal-output-formatting-style-guide.md#7-terminal-block-source-structure) for examples.
+
+The HTML format configuration in [`_quarto.yml`](_quarto.yml) registers the filter and enables `preserve-tabs: true`. Keep this setting to preserve transcript alignment. The filter loads its internal modules relative to its own file path; keep the directory [`filters/terminal-output/`](filters/terminal-output/) together with the entry point. The implementation and module responsibilities are documented in the [automatic formatting section](style-guides/terminal-output-formatting-style-guide.md#8-automatic-formatting).
+
+Run the regression tests before and after changing the formatter. See [the terminal output regression test instructions](tests/terminal-output/README.md) for the command, coverage and guidance on maintaining the tests. The tests are independent of normal book rendering and compare generated HTML, not the appearance of the final page. Render and visually inspect the affected chapters when changing formatting rules or CSS.
+
+## Other preformatted illustrations
+
+Text editor and directory structure illustrations are not terminal transcripts. They use HTML and the corresponding classes in `styles.css`, independently of the Lua filter.
+
+For a text editor illustration, use the following structure in a raw HTML block:
+
+````markdown
+```{=html}
+<div class="text-editor">
+  <div class="text-editor-header">.gitignore</div>
+  <div class="text-editor-body">
+<pre>data/large-dataset.rds
+output/*.pdf</pre>
+  </div>
+</div>
+```
+````
+
+For a directory structure illustration, use:
+
+```html
+<pre class="directory-structure">project/
+├── README.txt
+└── scripts/</pre>
+```
+
+Keep meaningful indentation and internal blank lines. Place the opening and closing `pre` tags directly adjacent to the displayed contents, escape literal HTML-sensitive characters, and omit nested `code` elements or explicit line breaks. Use the stylesheet to control spacing, typography and colours. For diagrams rather than preformatted text, follow the diagram maintenance instructions above.
 
 ## Repository structure
 
@@ -133,10 +175,10 @@ The repository contains style guides intended for authors and maintainers. Refer
 
 - [Diagram style guide](style-guides/diagram-style-guide.md): visual conventions, source file organization and SVG export procedures.
 - [Exercise style guide](style-guides/exercise-style-guide.md): principles for designing and reviewing exercises and their progression throughout the tutorial.
-
+- [Terminal command style guide](style-guides/terminal-command-style-guide.md): consistent syntax and presentation of terminal commands.
 - [Terminal output formatting style guide](style-guides/terminal-output-formatting-style-guide.md): source conventions, semantic formatting rules and automatic formatting.
 
-When revising the tutorial, edit the source files rather than the generated HTML files in `docs/`. Regenerate any affected diagrams, render the tutorial, review the resulting changes, and commit the updated sources and rendered files as appropriate.
+When revising the tutorial, edit the source files rather than the generated files in `docs/`. Regenerate any affected diagrams in `diagrams/`, render the tutorial, review the resulting changes, and commit the updated sources and rendered files as appropriate. Do not copy changes from `docs/` into the source files as part of the ordinary authoring workflow; the source files and source assets are authoritative.
 
 ## License
 

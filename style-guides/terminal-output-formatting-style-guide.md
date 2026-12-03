@@ -101,7 +101,7 @@ For standard multi-line commit headers and numeric reflog entries, the surroundi
 
 Fully qualified `refs/heads/` and `refs/remotes/` names identify their respective namespaces. For shortened decorations, the formatter recognises `origin/` and `upstream/` as remote prefixes in the tutorial's examples, and treats the target of an ordinary `HEAD ->` decoration as a local branch. Do not classify all names containing a slash as remote-tracking branches. Other ambiguous shortened names, unfamiliar decoration syntax, and names containing ambiguous delimiters require manual formatting if their intended semantics cannot be determined.
 
-The initial implementation supports standard `git log` (including `--oneline`), standard multi-line commit displays from `git show`, and ordinary numeric `git reflog` entries. Custom formats, unfamiliar options, and object-path expressions remain unformatted. Commit IDs and recognisable decorations can be formatted in one-line graph output, but graph line colouring remains manual. When `git show` or `git log -p` includes a diff, apply the shared diff formatting conventions to the diff portion of the output.
+The formatter supports standard `git log` (including `--oneline`), standard multi-line commit displays from `git show`, and ordinary numeric `git reflog` entries. Custom formats, unfamiliar options, and object-path expressions remain unformatted. Commit IDs and recognisable decorations can be formatted in one-line graph output, but graph line colouring remains manual. When `git show` or `git log -p` includes a diff, apply the shared diff formatting conventions to the diff portion of the output.
 
 ### 3.2 Status output
 
@@ -319,7 +319,7 @@ For this example, colour the left `|` in red on the two lines immediately below 
 
 Graph colours must follow the actual graph segments, including transitions between columns. Do not assign colours merely according to the horizontal position of a character, the branch name, or a presumed association between a colour and a particular branch. Graph colours are unrelated to the semantic branch colours used in reference decorations or the colours used in Draw.io diagrams.
 
-Initially, format graph lines manually, using the original coloured output as the reference where available. If additional graph colours are required, extend the semantic graph class inventory. Avoid guessing missing colour assignments. Until a reliable automatic or hybrid approach is established, a complete graph transcript may be treated as a manual exception. Preserve the possibility of automatically formatting the commit IDs and decorations while retaining manually formatted graph lines.
+Format graph lines manually, using the original coloured output as the reference where available. If additional graph colours are required, extend the semantic graph class inventory. Avoid guessing missing colour assignments. When graph segment colouring is necessary, format the complete transcript manually, including commit IDs and decorations. Linear graphs and graphs whose connecting lines can remain plain may use the automatic formatter where their reference decorations are supported.
 
 ### 3.6 Interactive output
 
@@ -377,7 +377,7 @@ Most examples use an abbreviated `$` prompt without the preceding information. D
 
 Recognise the standard `user@host MINGW64 directory (branch)` information line (also accepting `MINGW32`), with or without the branch suffix. In a transcript, require that the next line be a `$` shell prompt, with or without an entered command. A standalone information line is also supported when it is the only nonblank line in the block and no explicit command context is supplied. Treat a recognised information line as a new prompt boundary, independent of the preceding command's output. Preserve the separators and the original command line without formatting them. Directory paths may contain spaces.
 
-The simple parenthesised branch suffix is interpreted according to the tutorial's prompt convention. A directory name ending in a space and a parenthesised word can be indistinguishable from a branch suffix in plain text. Use manual formatting for such ambiguous directory names and for custom prompts, unfamiliar environment identifiers or more elaborate branch and operation indicators. The command should be placed on its own `$` line, not appended to the information line. Correct the existing same-line prompt example in the Getting Started chapter during source migration.
+The simple parenthesised branch suffix is interpreted according to the tutorial's prompt convention. A directory name ending in a space and a parenthesised word can be indistinguishable from a branch suffix in plain text. Use manual formatting for such ambiguous directory names and for custom prompts, unfamiliar environment identifiers or more elaborate branch and operation indicators. The command should be placed on its own `$` line, not appended to the information line.
 
 Output containing a prompt-like information line without a following `$` line is not normally treated as a new prompt. Literal file contents can nevertheless imitate a complete two-line prompt, and the formatter cannot reliably distinguish that text from a genuine command boundary. Use `.no-format` or manual HTML for such transcripts, as described in Section 7.
 
@@ -392,7 +392,7 @@ file1.txt  file2.txt  subdir/
 
 Format `subdir` in blue. Leave ordinary filenames, the trailing classification slash, and separating whitespace unformatted. In recursive or long listings, leave headings, permissions, dates, sizes, and other metadata unformatted unless a separate convention is established.
 
-Initially, format directory listings manually. A plain listing may not contain enough information to determine whether an entry is a directory. Do not infer this from filename extensions or naming conventions. An explicit trailing slash, file type indicator, or known directory structure can provide evidence for manual formatting and may allow reliable automatic formatting in the future.
+Format directory listings manually when directory colours are needed. A plain listing may not contain enough information to determine whether an entry is a directory. Do not infer this from filename extensions or naming conventions. An explicit trailing slash, file type indicator, or known directory structure can provide evidence for manual formatting and may allow reliable automatic formatting in the future.
 
 Do not introduce a trailing slash or change the output solely to make automatic formatting possible. A directory structure illustration that is not terminal output uses `.directory-structure` instead and is outside this guide.
 
@@ -493,7 +493,7 @@ Manual formatting is appropriate when:
 
 Use existing semantic classes wherever possible, even for manual exceptions. Use the general-purpose colour and text attribute classes only when needed. Do not use inline styles or reintroduce superseded classes. Make deliberate departures from the conventions identifiable in the source and document the reason when it is not obvious.
 
-Use raw HTML terminal blocks for manual exceptions, as specified in Section 7. The automatic formatter must leave these blocks untouched and must not remove or overwrite their intended formatting. Initially, do not combine manual and automatic formatting within a single block.
+Use raw HTML terminal blocks for manual exceptions, as specified in Section 7. The automatic formatter must leave these blocks untouched and must not remove or overwrite their intended formatting. Do not combine manual and automatic formatting within a single block.
 
 ## 7. Terminal block source structure
 
@@ -574,7 +574,7 @@ file1.txt  <span class="fmt-bash-ls-directory">data</span>/</pre>
 
 Use semantic classes according to the conventions in this guide. Escape literal HTML-sensitive characters in the transcript (in particular `&` and `<`) as necessary, without escaping the actual formatting markup. Avoid incidental leading or trailing blank lines.
 
-The Lua filter leaves raw HTML blocks untouched. Use either automatic formatting or manual formatting for the whole block; do not introduce hybrid markup. Retain raw HTML when preserving intended graph-line colours, directory colours, or ambiguous reference decorations requires information that is absent from the plain transcript. If a block needs no semantic formatting, use the ordinary fenced representation instead. Keep all semantic classes in a manual block consistent with this guide, including elements that the filter could otherwise format automatically. Do not retain obsolete classes or reproduce incidental inconsistencies in earlier manual formatting. The review below records the rationale and migration candidates.
+The Lua filter leaves raw HTML blocks untouched. Use either automatic formatting or manual formatting for the whole block; do not introduce hybrid markup. Retain raw HTML when preserving intended graph-line colours, directory colours, or ambiguous reference decorations requires information that is absent from the plain transcript. If a block needs no semantic formatting, use the ordinary fenced representation instead. Keep all semantic classes in a manual block consistent with this guide, including elements that the filter could otherwise format automatically. Do not retain obsolete classes or reproduce incidental inconsistencies in earlier manual formatting. Section 8 explains the rationale for retaining these exceptions.
 
 ### Generated HTML
 
@@ -586,11 +586,11 @@ All four source forms use the same basic rendered terminal structure:
 
 For fenced terminal code blocks, the Lua filter receives a Pandoc `CodeBlock` with the transcript in its text field and the classes and attributes available separately. It replaces that element with a raw HTML block containing the terminal `pre` element and, where appropriate, semantic `span` elements. The filter escapes literal transcript text before inserting it into HTML and does not introduce an additional `code` element, wrapper, or incidental newline. The `command` attribute and `.no-format` class are source-level controls, not visual styles. Raw HTML terminal blocks already use the target structure.
 
-This transformation was verified in an isolated Quarto 1.11.9 / Pandoc 3.10 (Lua 5.4) experiment, including terminal blocks inside collapsible callouts, tested indentation and blank lines, and literal angle brackets. Further whitespace edge cases and actual command-specific formatting must be covered by subsequent tests.
+This transformation was verified in an isolated Quarto 1.11.9 / Pandoc 3.10 (Lua 5.4) experiment, including terminal blocks inside collapsible callouts, tested indentation and blank lines, and literal angle brackets. The regression suite also covers command-specific formatting, whitespace, escaping and source-level controls.
 
 ## 8. Automatic formatting
 
-Implement automatic formatting in `filters/format-terminal-output.lua`, integrated into Quarto rendering. Store ordinary terminal transcripts without formatting markup and add formatting to the rendered document rather than writing it back to the source files. The structural experiments established that the Lua approach is viable without additional dependencies; a separate JavaScript implementation is not planned.
+Automatic formatting is implemented in `filters/format-terminal-output.lua` and runs during HTML rendering through Quarto's Pandoc Lua environment. Store ordinary terminal transcripts without formatting markup and add formatting to the rendered document rather than writing it back to the source files. No separate Lua, JavaScript or other language installation is required.
 
 The formatting rules in this guide remain independent of the internal parsing algorithms. Follow the source conventions and transformation described in Section 7.
 
@@ -625,7 +625,7 @@ The entry point loads these modules relative to its own file path using Pandoc's
 
 Each command-specific module exposes `format(text, command, excerpt)` (unused arguments may be omitted in its declaration). Return `nil` for an unsupported command; return the formatted, HTML-escaped text for a recognised command, even if it is empty or receives no semantic spans. The dispatcher tries each registered formatter in order and falls back to escaping the original text. Do not have a command-specific module process unrelated commands, write global filter handlers, or execute the displayed commands. Keep helper functions local unless they are needed by another module. Add or extend a module only when its responsibility warrants the separation.
 
-The Stage 9.9 refactoring intentionally retains the existing formatting rules. The full regression suite and byte-for-byte comparison of its generated HTML verify behavioural equivalence. Continue to run the same regression command after modifying any module.
+The dispatcher order is status, patch staging, diff, branch, GitHub CLI, and commit information. Preserve this order unless an intentional change is supported by tests. Run the entire regression suite after modifying any module, including shared helpers.
 
 ### Tab preservation
 
@@ -635,7 +635,7 @@ Enable `preserve-tabs: true` in the HTML format configuration in `_quarto.yml`. 
 
 The regression tests in [`tests/terminal-output/`](../tests/terminal-output/) compare the output of the production filter against independently specified expected results. Run the suite before and after modifying automatic formatting. Add cases for new rules and relevant edge cases, including output that should remain unformatted. Update existing expectations only for intentional changes in behavior. See the [regression test instructions](../tests/terminal-output/README.md) for the command and maintenance procedure. These tests complement, rather than replace, Quarto rendering and visual review.
 
-### Initial automation scope
+### Automation scope
 
 | Output type | Intended approach |
 | --- | --- |
@@ -646,34 +646,27 @@ The regression tests in [`tests/terminal-output/`](../tests/terminal-output/) co
 | `git add -p` patches and interactive prompts | Automatic where supported |
 | Full Git Bash prompts | Automatic |
 | Recognised GitHub CLI output | Automatic where practical |
-| Commit history graph lines | Initially manual |
-| `ls` directory listings | Initially manual |
+| Commit history graph lines | Manual when colour is needed |
+| `ls` directory listings | Manual when colour is needed |
 | Unusual output and pedagogical exceptions | Manual or unformatted |
 
 Develop and test automatic formatting incrementally. The existence of a class in `styles.css` or a rule in this guide does not mean that the implementation must support it automatically.
 
 ### Review of unsupported output and manual exceptions
 
-The Stage 9.8 review inspected the existing terminal transcripts at commit [`a933a6f`](https://github.com/thomas-rasmussen/git-tutorial/commit/a933a6f2b1b815130d0b0aa9740b391e57635105), before source migration. Of the 385 raw terminal blocks matched in the 19 `.qmd` files, 31 contain existing markup for at least one of the following categories. This is a static inventory of migration candidates, not a rendered comparison or a guarantee that every other block can be migrated without review.
+The completed migration showed that most ordinary terminal transcripts can use fenced blocks without manual annotations. The principal exceptions are coloured graph segments, directory entries whose type is not evident from the output, and local-only reference decorations that cannot reliably be distinguished from commit subjects.
 
-| Category | Blocks | Decision |
-| --- | ---: | --- |
-| Existing coloured graph segments | 16 | Retain manual graph formatting where required. Preserve known segment colours; do not guess missing assignments. |
-| Existing directory colour markup | 5 | Retain manual directory formatting. A trailing slash can provide evidence of a directory, but plain listings need not include type indicators. |
-| Local-only reference decorations without a stronger reference cue | 24 | Preserve genuine decorations manually where the existing parser cannot distinguish them from subjects. |
-| Distinct blocks across these categories | 31 | About 8% of the matched raw terminal blocks; 14 blocks overlap the graph and reference categories. |
+Do not extend the parser to guess graph colours, branch namespaces, directory types, or arbitrary label colours. Do not introduce hybrid markup or a reference-context attribute merely to eliminate the remaining manual blocks. Revisit this decision only if future examples demonstrate a substantial recurring maintenance burden and the proposed approach can be tested reliably.
 
-Do not extend the parser to guess graph colours, branch namespaces, directory types, or arbitrary label colours. Do not add a hybrid markup or reference-context attribute merely to eliminate the remaining manual blocks. The relatively small inventory does not currently justify a second source syntax, positional annotations, or additional parsing and regression-test maintenance. Revisit this decision if migration or future examples demonstrate a substantial recurring burden.
+When adding or revising a transcript:
 
-Use the following order when migrating a block:
+1. Check that the commands, command boundaries and displayed output agree with the surrounding example. Correct demonstrable transcript errors rather than compensating for them in the formatter.
+2. Use `.terminal` for supported output and ordinary output that does not require colour. Supply `command` for justified output-only excerpts.
+3. If intended formatting cannot be recovered reliably, use raw HTML and existing semantic classes for the entire block. Do not rewrite an accurate command or output just to trigger the parser.
+4. Use `.no-format` for intentionally uncoloured examples or ambiguous literal output that would otherwise be interpreted as a transcript. It is not a substitute for manual formatting when colours are required.
+5. Check the displayed text, spacing and semantic formatting. Existing markup is evidence of intended formatting, not proof that every original colour is correct.
 
-1. Correct source-level command boundaries and other demonstrable transcript errors, checking the surrounding example. These are not reasons to extend the formatter.
-2. Use `.terminal` for supported output and for ordinary output that does not require colour. Supply `command` for justified output-only excerpts.
-3. If automatic formatting omits an intended colour that cannot be reliably recovered, retain raw HTML and use the new semantic classes for the entire block. Do not rewrite an accurate command or output just to trigger the parser.
-4. Use `.no-format` for intentionally uncoloured examples or misleading literal output that would otherwise be interpreted as a transcript. It is not a substitute for manual formatting when colours are required.
-5. Check the displayed text, spacing, and semantic formatting during migration. The existing markup is evidence of intended formatting, not proof that every original colour is correct.
-
-Uncoloured graph segments in existing transcripts are not evidence of their original ANSI colours. They may remain plain unless verified coloured output is available. Linear graphs without coloured connecting segments can be migrated automatically when their reference decorations are supported. Output such as `git show-ref`, `git rev-parse`, ordinary command summaries, and file contents is intentionally unformatted. Unsupported machine-readable formats, custom options, unusual interactive messages, ambiguous references, and Unicode issue-list rows should remain plain or use justified manual formatting. No additional automation is planned for these cases before source migration.
+Uncoloured graph segments are not evidence of their original ANSI colours. They may remain plain unless verified coloured output is available. Output such as `git show-ref`, `git rev-parse`, ordinary command summaries and file contents is intentionally unformatted. Unsupported machine-readable formats, custom options, unusual interactive messages, ambiguous references and Unicode issue-list rows should remain plain or use justified manual formatting.
 
 ## 9. Review checklist
 
@@ -689,7 +682,7 @@ When developing or reviewing terminal output, check the following:
 - [ ] The correct semantic classes are used, including the intended font weight and other attributes.
 - [ ] Manual exceptions are justified and use existing classes where appropriate.
 - [ ] Graph lines and directory entries are not assigned colours based on unsupported assumptions.
-- [ ] The rendered output is readable and long lines can be viewed without altering the layout of the transcript.
+- [ ] The rendered output is readable and long lines can be viewed without altering the layout of the transcript. Semantic foreground colours meet the contrast requirement in Section 2.
 - [ ] Changes to automatic formatting have been tested against representative examples, including output that should remain unformatted.
 
 ## 10. Maintaining this guide
@@ -700,63 +693,33 @@ When extending automatic formatting, establish the intended rule in this guide, 
 
 Changes to the colour palette should normally require changes only to the CSS custom properties in `styles.css`, not to the source transcripts or formatting algorithm. Update this guide if a change affects the semantic colour conventions or other formatting attributes.
 
-Use this guide together with the terminal command style guide when creating or reviewing chapters. During migration, existing manually formatted output may not conform to the new conventions; use the conventions in this guide as the intended standard rather than reproducing incidental inconsistencies in older examples.
+Use this guide together with the [terminal command style guide](terminal-command-style-guide.md) when creating or reviewing chapters. Use the conventions in this guide as the intended standard rather than reproducing incidental inconsistencies in older examples.
 
-### Initial migration notes
+### Maintenance workflow
 
-The following findings from the audit of commit [`ccf36a1`](https://github.com/thomas-rasmussen/git-tutorial/commit/ccf36a11605a871e5c2728eeae89541ae59538bd) on `develop-automatic-coloring` should be addressed when migrating the existing terminal blocks, not while establishing the source conventions. Line references refer to that snapshot.
-
-| File | Line(s) | Migration action |
+| Change | Where to make it | Verification |
 | --- | --- | --- |
-| [`part1-ch02-getting-started.qmd`](../part1-ch02-getting-started.qmd) | 180 | Retain the output after the commit message editor illustration; supply command context if formatting requires it. |
-| [`part1-ch03-inspecting-the-commit-history.qmd`](../part1-ch03-inspecting-the-commit-history.qmd) | 12, 18 | Reconsider whether the SHA-1 checksum illustrations should be terminal blocks. |
-| [`part1-ch04-git-diff.qmd`](../part1-ch04-git-diff.qmd) | 62, 77, 88, 100, 119 | Retain the five explanatory excerpts; use `command="git diff"` where automatic formatting is reliable. |
-| [`part1-ch04-git-diff.qmd`](../part1-ch04-git-diff.qmd) | 781 | Include the command that produced the commit history (`git log --oneline`). |
-| [`part1-ch07-remotes.qmd`](../part1-ch07-remotes.qmd) | 217, 477 | Add missing `$` prompts to command lines. |
-| [`part2-git-rebase.qmd`](../part2-git-rebase.qmd) | 78, 328 | Add missing `$` prompts to command lines; follow the terminal command style guide when correcting the invocations. |
-| [`part2-git-rebase.qmd`](../part2-git-rebase.qmd) | 1035 | Include the `git reflog` command in the solution. |
+| Command, transcript text or manual exception | Chapter or appendix source (`.qmd`) | Check technical accuracy and render the affected example. |
+| New or revised automatic formatting rule | This guide, the relevant Lua module, and regression fixtures; CSS if a new semantic class is needed | Run the regression suite before and after the change, then render representative examples. |
+| Palette, typography or spacing | `styles.css` | Recheck contrast, wrapping and horizontal scrolling as applicable; visually review automatic and manual blocks. |
+| Text editor or directory illustration | Chapter or appendix source and the shared CSS conventions in the [README](../README.md#other-preformatted-illustrations) | Check displayed text, indentation, and rendered appearance. |
 
-Review the surrounding examples when making these changes and confirm that the commands reproduce the intended output. Also review existing HTML entities, literal angle brackets, manual formatting, and incidental blank lines as part of the migration. The initial migration actions were addressed in Step 10; the output following `git commit` remains intentionally uncoloured, and the two checksum illustrations are now ordinary `text` code blocks. The other actions were implemented as recorded above.
+If automatic formatting is missing, first check the source fence, shell prompts, command options, and any explicit command context. If the command is unsupported, leave it plain unless a justified manual exception is needed. If a supported example is formatted incorrectly, add an independently specified regression case that reproduces the problem and correct the relevant module rather than adding a chapter-specific workaround.
 
-### Stage 9.8 migration inventory
+If literal text or indentation is damaged, investigate the source, Pandoc parsing (including `preserve-tabs`), and HTML escaping before changing the visual styles. If the generated classes are correct but their appearance is wrong, investigate CSS rather than the Lua formatter. Inspect the generated HTML when distinguishing these cases.
 
-Line numbers below refer to commit [`a933a6f`](https://github.com/thomas-rasmussen/git-tutorial/commit/a933a6f2b1b815130d0b0aa9740b391e57635105) and identify the opening `pre` tag. The categories overlap. Inspect each block before deciding whether it must remain manual.
+Do not execute the commands embedded in tutorial transcripts during rendering or testing. Do not edit the generated files in `docs/` to repair formatting; make the correction in the authoritative source and regenerate the book.
 
-| File | Graph colour candidates | Directory colour candidates | Ambiguous local-reference candidates |
-| --- | --- | --- | --- |
-| `app-git-bash.qmd` | — | 198, 487, 691 | — |
-| `app-git-references.qmd` | 577 | — | 522, 577 |
-| `part1-ch02-getting-started.qmd` | — | 48 | — |
-| `part1-ch06-branching-and-merging.qmd` | 325, 348, 396, 566, 593, 800, 843, 915, 954, 980, 1142, 1188 | — | 226, 237, 325, 348, 396, 566, 771, 800, 843, 915, 954, 1142, 1188 |
-| `part1-ch07-remotes.qmd` | — | 37 | — |
-| `part2-git-rebase.qmd` | 42, 263, 585 | — | 42, 78, 99, 242, 263, 328, 585, 743 |
-| `part2-git-reflog.qmd` | — | — | 64 |
+Before finalising a substantial formatting revision, run the regression suite and render the complete book with Quarto. Review representative ordinary and manual transcripts, including long and short status, diffs, full prompts, coloured graphs, interactive patch staging, GitHub CLI output, and examples inside collapsed solution callouts. Check that text editor and directory illustrations remain unaffected. Review the generated changes before committing them.
 
-The review also identified the following additional source issues and candidates that are not included in the 31-block count solely on the basis of existing markup:
+### Development and migration record
 
-| File | Line(s) | Migration action |
-| --- | --- | --- |
-| `app-git-bash.qmd` | 817–822 | Review the uncoloured `.git/` entry in the `ls -1A` example. The slash is evidence of a directory; apply the directory class if consistent with the surrounding examples. |
-| `part1-ch02-getting-started.qmd` | 279 | Put the `$ git log` command on its own line after the full prompt information. |
-| `part1-ch07-remotes.qmd` | 285–316 | Check the stray `git log --oneline` text appended to a commit subject against the surrounding example. |
-| `part1-ch07-remotes.qmd` | 373–378 | The output is a commit listing, not merge output. Verify and restore the missing command boundary rather than treating `git merge` as a commit display command. |
-| `part1-ch07-remotes.qmd` | 435–460 | Graph lines lack recorded colours; verify before adding manual graph colours. The `git show origin/main` output lacks the standard commit header. Verify the original output before restoring the header or retaining an explicitly justified excerpt; do not invent a full commit ID. |
-| `part1-ch07-remotes.qmd` | 465–482 | Correct `$git` to `$ git` and add missing prompts. |
-| `part2-git-rebase.qmd` | 328–335 | Correct the missing prompt and repeated `--oneline` option using the terminal command style guide. |
+The original automatic-formatting project was implemented and migrated in fourteen development steps. The pre-migration inventories, detailed source issues and decisions remain available in the [historical version of this guide](https://github.com/thomas-rasmussen/git-tutorial/blob/9ca0993d514cc717e1ce84b56b5533f0bc323888/style-guides/terminal-output-formatting-style-guide.md). They are not outstanding work lists.
 
-### Step 10 migration outcome
+The final source audit at commit [`b3e665d`](https://github.com/thomas-rasmussen/git-tutorial/commit/b3e665db25b888a26563fcdfcaa7af09b02e9810) covered all 19 `.qmd` files: 352 fenced terminal blocks, 32 justified manual exceptions, and two former terminal blocks reclassified as ordinary text code blocks (386 original blocks addressed). The migration found no obsolete terminal span classes in the final raw terminal blocks. These counts describe the migration snapshot, not requirements for future chapters.
 
-The source migration is complete at commit [`b3e665d`](https://github.com/thomas-rasmussen/git-tutorial/commit/b3e665db25b888a26563fcdfcaa7af09b02e9810). The final audit of all 19 `.qmd` files found:
+The subsequent changes migrated 17 text editor illustrations and two directory structure illustrations ([`47ad4cb`](https://github.com/thomas-rasmussen/git-tutorial/commit/47ad4cb05a6a19f2f0fa1340f88e8b70c6d862fa)), replaced the diff schematic with an editable draw.io diagram and canonical SVG ([`51ba495`](https://github.com/thomas-rasmussen/git-tutorial/commit/51ba49564046c9c329d85fd6e22fe62258687a21), [`bc52e34`](https://github.com/thomas-rasmussen/git-tutorial/commit/bc52e34bfede184c782197b7022b0113cf10ecd9)), and improved terminal contrast ([`9ca0993`](https://github.com/thomas-rasmussen/git-tutorial/commit/9ca0993d514cc717e1ce84b56b5533f0bc323888)). All 43 semantic foreground classes met the adopted 4.5:1 minimum at that palette revision.
 
-| Representation | Blocks |
-| --- | ---: |
-| Fenced terminal blocks | 352 |
-| Manually formatted terminal blocks | 32 |
-| Former terminal blocks reclassified as ordinary text code blocks | 2 |
-| Original blocks addressed | 386 |
+One issue remains deferred to the substantive review of the remotes chapter: its old draft contains an incomplete `git show origin/main` transcript and graph segments without recorded colours. These remain uncoloured where their context is insufficient; resolve them during the chapter review rather than inventing a commit ID or colour assignment. Other incomplete examples in that chapter are outside the formatting migration.
 
-The original Stage 9.8 inventory counted 385 blocks because it missed an opening tag with unusual whitespace in the configuration appendix. The revised total includes this block. Of the 384 blocks that remain terminal illustrations, 352 (91.7%) use the fenced representation. The 32 raw HTML blocks are justified directory, graph, or reference-decoration exceptions; all their span classes are current semantic classes defined in `styles.css`. The final audit found no obsolete terminal span classes or inline styling in these raw terminal blocks. The GitHub and workflows chapters required no additional manual exceptions.
-
-The source corrections identified above have been addressed, with one deliberate deferral: the old remotes draft still contains an incomplete `git show origin/main` transcript and graph segments without recorded colours. These remain uncoloured where their context is insufficient; resolve them during the chapter's substantive review rather than inventing a commit ID or colour assignment. Other incomplete examples in that draft remain outside this formatting migration.
-
-The regression suite remains unchanged at 173 tests. The intermediate Windows/Quarto visual review was successful; the final complete book render and visual review remain to be performed before moving on. Text editor and directory-structure illustrations, the legacy diff schematic, and the final colour palette remain separate development steps. The historical inventories above record the pre-migration snapshots and are not outstanding work lists.
+The regression suite contained 173 cases at the end of the implementation. The author verified the Windows/Quarto environment and reviewed the migrated terminal blocks and illustrations. The final book render and review of the adjusted palette and generated files are separate from implementation verification.
