@@ -13,7 +13,7 @@ Common mistakes include forgetting to stage changes before making a commit and m
 
 Let's illustrate this with an example. First, we create a repository, add a file named `file1.txt`, and commit it:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/example01-undoing-changes
 $ cd ~/example01-undoing-changes
 $ git init
@@ -21,22 +21,22 @@ $ echo "Contents" > file1.txt
 $ git add file1.txt
 $ git commit -m "Add file.txt"
 $ git log --oneline
-<span class="col-hash">1d38fb6</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-></span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Add file.txt
+1d38fb6 (HEAD -> main) Add file.txt
 $ cat file1.txt
 Contents
-</pre>
+```
 
 Now we stage additional changes to `file1.txt` and use `git commit --amend`:
 
-<pre class="terminal">
+```{.terminal}
 $ echo "Updated contents" > file1.txt
 $ git add file1.txt
 $ git commit --amend -m "Add file1.txt"
 $ git log --oneline
-<span class="col-hash">32c7f65</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-></span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Add file1.txt
+32c7f65 (HEAD -> main) Add file1.txt
 $ cat file1.txt
 Updated contents
-</pre>
+```
 
 Notice that the current commit has been replaced with a new commit with a different commit ID. Here we used the `-m` option to specify the new commit message directly. If you amend the commit without specifying `-m`, Git opens a text editor with the existing commit message already filled in. You can then change it if you want to.
 
@@ -54,18 +54,18 @@ By default, `git restore <file>` restores files in the working tree, which is eq
 
 Let's illustrate how we can use `git restore <file>` to discard changes in the working tree. First, we create a repository containing a single commit that adds a file named `file1.txt`:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/example02-undoing-changes
 $ cd ~/example02-undoing-changes
 $ git init
 $ echo "Contents of first commit" > file1.txt
 $ git add file1.txt
 $ git commit -m "Add file1.txt"
-</pre>
+```
 
 Next, we modify `file1.txt` in the working tree but decide that we do not want to keep the changes. We can discard them using `git restore file1.txt`:
 
-<pre class="terminal">
+```{.terminal}
 $ echo "Unstaged changes in working tree" >> file1.txt
 $ cat file1.txt
 Contents of first commit
@@ -73,7 +73,7 @@ Unstaged changes in working tree
 $ git restore file1.txt
 $ cat file1.txt
 Contents of first commit
-</pre>
+```
 
 After using `git restore file1.txt`, the working tree version of `file1.txt` has been restored using the version from the staging area, which in this example matches the current commit.
 
@@ -86,9 +86,9 @@ If we use `git restore` with the `--staged` option, Git will restore the file in
 
 Let's illustrate this by continuing the previous example. First, we check the status of our repository and then stage some changes to `file1.txt`:
 
-<pre class="terminal">
+```{.terminal}
 $ git log --oneline
-<span class="col-hash">4827a13</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-></span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Add file1.txt
+4827a13 (HEAD -> main) Add file1.txt
 $ git status
 On branch main
 nothing to commit, working tree clean
@@ -98,22 +98,22 @@ $ git status
 On branch main
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
-<span class="col-status-staged">        modified:   file1.txt</span>
-</pre>
+        modified:   file1.txt
+```
 
 Next, we unstage the changes by replacing the staged version of `file1.txt` with the version from `HEAD`:
 
-<pre class="terminal">
+```{.terminal}
 $ git restore --staged file1.txt
 $ git status
 On branch main
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
-<span class="col-status-not-staged">        modified:   file1.txt</span>
+        modified:   file1.txt
 
 no changes added to commit (use "git add" and/or "git commit -a")
-</pre>
+```
 
 Notice that when we run `git status` with staged changes, Git tells us how to unstage them using `git restore --staged <file>`.
 
@@ -124,7 +124,7 @@ So far, we have relied on Git's default restore sources. However, the `--source`
 
 Let's illustrate this by creating a repository containing three committed versions of `file1.txt`:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/example03-undoing-changes
 $ cd ~/example03-undoing-changes
 $ git init
@@ -137,15 +137,15 @@ $ git commit -m "Second commit"
 $ echo "Contents in third commit" > file1.txt
 $ git add file1.txt
 $ git commit -m "Third commit"
-</pre>
+```
 
 We can restore the version of `file1.txt` from the first commit by identifying its commit ID and specifying it using the `--source` option with `git restore`:
 
-<pre class="terminal">
+```{.terminal}
 $ git log --oneline
-<span class="col-hash">926eed2</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-></span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Third commit
-<span class="col-hash">98ea03d</span> Second commit
-<span class="col-hash">6910c18</span> First commit
+926eed2 (HEAD -> main) Third commit
+98ea03d Second commit
+6910c18 First commit
 $ cat file1.txt
 Contents in third commit
 $ git restore --source=6910c18 file1.txt
@@ -156,22 +156,21 @@ On branch main
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
-<span class="col-status-not-staged">        modified:   file1.txt</span>
+        modified:   file1.txt
 
 no changes added to commit (use "git add" and/or "git commit -a")
-</pre>
+```
 
 We could stage this change using `git add`. Alternatively, we can restore the earlier version directly into the staging area using `--staged`:
 
-<pre class="terminal">
+```{.terminal}
 $ git restore --staged --source=6910c18 file1.txt
 $ git status
 On branch main
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
-<span class="col-status-staged">        modified:   file1.txt</span>
-
-</pre>
+        modified:   file1.txt
+```
 
 The commit history remains unchanged, and the restored version is now staged and ready to commit.
 
@@ -182,14 +181,14 @@ So far, we have seen how to restore files in the working tree or staging area se
 
 Continuing the previous example, we can restore `file1.txt` to the version from the third commit in both the working tree and staging area:
 
-<pre class="terminal">
+```{.terminal}
 $ git restore --worktree --staged --source=HEAD file1.txt
 $ cat file1.txt
 Contents in third commit
 $ git status
 On branch main
 nothing to commit, working tree clean
-</pre>
+```
 
 As demonstrated here, using the `--worktree` and `--staged` options allows us to restore files in the working tree and staging area either separately or simultaneously.
 
@@ -200,7 +199,7 @@ We can use `git reset <commit>` to change the current commit to the specified co
 
 Let's illustrate this with an example. First, we create a repository with two commits of a file named `file1.txt`:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/example04-undoing-changes
 $ cd ~/example04-undoing-changes
 $ git init
@@ -215,31 +214,30 @@ On branch main
 nothing to commit, working tree clean
 
 $ git log --oneline
-<span class="col-hash">0411b50</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-></span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Second commit
-<span class="col-hash">f1aedfd</span> First commit
-</pre>
+0411b50 (HEAD -> main) Second commit
+f1aedfd First commit
+```
 
 Now we use `git reset HEAD^` to change the current commit to the parent of `HEAD`, which is the first commit in our example:
 
-<pre class="terminal">
+```{.terminal}
 $ git reset HEAD^
 Unstaged changes after reset:
 M       file1.txt
 $ git log --oneline
-<span class="col-hash">f1aedfd</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-></span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> First commit
+f1aedfd (HEAD -> main) First commit
 $ git status
 On branch main
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
-<span class="col-status-not-staged">        modified:   file1.txt</span>
+        modified:   file1.txt
 
 no changes added to commit (use "git add" and/or "git commit -a")
 
 $ cat file1.txt
 Contents of second commit
-
-</pre>
+```
 
 The first commit is now the current commit, and the second commit no longer appears in the commit history. However, the working tree has been preserved and still contains the changes introduced by the second commit.
 
@@ -302,14 +300,14 @@ Some of these operations can permanently discard changes, while others modify th
 
 In this exercise, you will practice amending commits. Run the following commands to set up a repository with a single commit of a file named `file1.txt`:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/ex01-undoing-changes
 $ cd ~/ex01-undoing-changes
 $ git init
 $ echo "Draft of contents" > file1.txt
 $ git add file1.txt
 $ git commit -m "Add file1.txt"
-</pre>
+```
 
 <b>1. Update `file1.txt` by amending the commit.</b>
 
@@ -317,15 +315,15 @@ Change the line in `file1.txt` from `Draft of contents` to `Contents`, stage the
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ echo "Contents" > file1.txt
 $ git add file1.txt
 $ git log --oneline
-<span class="col-hash">86b78d9</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-></span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Add file1.txt
+86b78d9 (HEAD -> main) Add file1.txt
 $ git commit --amend -m "Add file1.txt"
 $ git log --oneline
-<span class="col-hash">8d1a459</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-></span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Add file1.txt
-</pre>
+8d1a459 (HEAD -> main) Add file1.txt
+```
 
 The commit ID has changed because amending the commit replaces it with a new commit.
 
@@ -335,10 +333,10 @@ The commit ID has changed because amending the commit replaces it with a new com
 
 Run the following commands to stage additional changes to `file1.txt` that we want to include by amending the commit again:
 
-<pre class="terminal">
+```{.terminal}
 $ echo "More content" >> file1.txt
 $ git add file1.txt
-</pre>
+```
 
 In Step 1 we had to either use the `-m` option to specify the new commit message, or confirm the commit message in a text editor. However, opening a text editor or using the `-m` option is inconvenient when we want to retain the existing commit message. Consult the `git commit` documentation to find an option that allows us to reuse the existing commit message without launching a text editor, and use this option to amend the commit with the new changes.
 
@@ -356,9 +354,9 @@ The option we are looking for is `--no-edit`.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git commit --amend --no-edit
-</pre>
+```
 
 :::
 
@@ -367,7 +365,7 @@ $ git commit --amend --no-edit
 
 In this exercise, you will practice restoring files. First, use the following commands to set up a repository with two commits of a file named `file.txt`:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/ex02-undoing-changes
 $ cd ~/ex02-undoing-changes
 $ git init
@@ -377,7 +375,7 @@ $ git commit -m "First commit"
 $ echo "Contents in second commit" > file.txt
 $ git add file.txt
 $ git commit -m "Second commit"
-</pre>
+```
 
 
 <b>1. Discard unstaged changes.</b>
@@ -388,7 +386,7 @@ Make a change in `file.txt` in the working tree, and then use `git restore` to d
 
 We want to restore `file.txt` in the working tree using either `HEAD` or the staging area as the restore source. Both sources contain the version of `file.txt` with the line `Contents in second commit`. By default, `git restore` restores the working tree, which is equivalent to specifying `--worktree`. When restoring the working tree, Git's default restore source is the staging area, which is also what we want. So we can simply use `git restore file.txt` to discard the change in the working tree:
 
-<pre class="terminal">
+```{.terminal}
 $ echo "Add change in working tree" >> file.txt
 $ cat file.txt
 Contents in second commit
@@ -398,7 +396,7 @@ On branch main
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
-<span class="col-status-not-staged">        modified:   file.txt</span>
+        modified:   file.txt
 
 no changes added to commit (use "git add" and/or "git commit -a")
 
@@ -408,7 +406,7 @@ Contents in second commit
 $ git status
 On branch main
 nothing to commit, working tree clean
-</pre>
+```
 
 :::
 
@@ -420,7 +418,7 @@ Make another change to `file.txt` and stage it. Use `git restore` to unstage the
 
 To unstage changes, we restore the staging area using the version of the file from the current commit. We can restore files in the staging area by using the `--staged` option. By default, Git uses the contents of the current commit as the restore source:
 
-<pre class="terminal">
+```{.terminal}
 $ echo "Staged change" >> file.txt
 $ git add file.txt
 $ cat file.txt
@@ -431,7 +429,7 @@ $ git status
 On branch main
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
-<span class="col-status-staged">        modified:   file.txt</span>
+        modified:   file.txt
 
 $ git restore --staged file.txt
 $ cat file.txt
@@ -442,11 +440,10 @@ On branch main
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
-<span class="col-status-not-staged">        modified:   file.txt</span>
+        modified:   file.txt
 
 no changes added to commit (use "git add" and/or "git commit -a")
-
-</pre>
+```
 
 :::
 
@@ -456,9 +453,9 @@ Use `git restore` to restore `file.txt` in both the working tree and the staging
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git restore --worktree --staged --source=HEAD^ file.txt
-</pre>
+```
 
 The unstaged changes in the working tree will be discarded.
 
@@ -470,26 +467,26 @@ Use `git log --oneline` and `git status` to inspect the state of the repository.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git log --oneline
-<span class="col-hash">0d2e21e</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-></span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Second commit
-<span class="col-hash">28f4517</span> First commit
+0d2e21e (HEAD -> main) Second commit
+28f4517 First commit
 $ cat file.txt
 Contents in first commit
 $ git status
 On branch main
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
-<span class="col-status-staged">        modified:   file.txt</span>
+        modified:   file.txt
 $ git diff --staged
-<span class="col-diff-file-header">diff --git a/file.txt b/file.txt</span>
-<span class="col-diff-metadata">index 24710b0..ce44375 100644</span>
-<span class="col-diff-markers">--- a/file.txt</span>
-<span class="col-diff-markers">+++ b/file.txt</span>
-<span class="col-diff-hunk-header">@@ -1 +1 @@</span>
-<span class="col-diff-deletion">-Contents in second commit</span>
-<span class="col-diff-addition">+Contents in first commit</span>
-</pre>
+diff --git a/file.txt b/file.txt
+index 24710b0..ce44375 100644
+--- a/file.txt
++++ b/file.txt
+@@ -1 +1 @@
+-Contents in second commit
++Contents in first commit
+```
 
 We have restored the first version of `file.txt` in both the working tree and the staging area, but we have not altered the commit history, so `git log --oneline` will still show two commits in the repository.
 
@@ -504,7 +501,7 @@ The `git diff --staged` output shows the differences between the current commit 
 
 In this exercise, you will practice undoing a commit. Start by setting up a repository with two commits of a file named `file.txt`:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/ex03-undoing-changes
 $ cd ~/ex03-undoing-changes
 $ git init
@@ -514,7 +511,7 @@ $ git commit -m "Add file.txt"
 $ echo "Experimental changes" > file.txt
 $ git add file.txt
 $ git commit -m "Make experimental changes to file.txt"
-</pre>
+```
 
 The repository now contains two commits, the second of which introduces experimental changes to `file.txt`.
 
@@ -526,9 +523,9 @@ Imagine that we regret the experimental changes introduced by the second commit 
 
 We can use `git reset --hard HEAD^` to make the first commit the current commit and reset both the working tree and staging area to match it. This discards the experimental changes introduced by the second commit:
 
-<pre class="terminal">
+```{.terminal}
 $ git reset --hard HEAD^
-</pre>
+```
 
 :::
 
@@ -540,16 +537,16 @@ After undoing the second commit in the first step, inspect the repository using 
 
 We have made the first commit the current commit and reset both the working tree and staging area to match it. We expect `git log --oneline` to show only the first commit and the working tree and staging area to match that commit. We also expect the contents of `file.txt` to be the line `Original contents`.
 
-<pre class="terminal">
+```{.terminal}
 $ git log --oneline
-<span class="col-hash">aa35b38</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-></span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Add file.txt
+aa35b38 (HEAD -> main) Add file.txt
 $ git status
 On branch main
 nothing to commit, working tree clean
 
 $ cat file.txt
 Original contents
-</pre>
+```
 
 :::
 

@@ -69,13 +69,13 @@ The `git config` command provides subcommands for inspecting and modifying Git c
 
 To list the configuration settings Git reads in the current context, use `git config list`. To list only the settings from a specific scope, e.g. the global settings, use `git config list --global`. By default, `git config list` shows a list of settings with no additional information, and will include multiple instances of the same setting if it is defined in multiple configuration files that Git reads in the current context. For example, suppose `core.editor` is set to `vim` in the system configuration file and `notepad` in the global configuration file. The output of `git config list` might then look like this:
 
-<pre class="terminal">
+```{.terminal}
 $ git config list
 core.editor=vim
 user.name=Your name
 user.email=your@email.com
 core.editor=notepad
-</pre>
+```
 
 In Exercise 1, you will learn how to display the source and scope of each setting.
 
@@ -86,10 +86,10 @@ Use `git config get [<scope>] <name>` to retrieve the value of a configuration v
 
 To retrieve the configuration value of `user.name` from the global configuration scope, you could run the following command:
 
-<pre class="terminal">
+```{.terminal}
 $ git config get --global user.name
 Your name
-</pre>
+```
 
 If the requested variable is not defined, the command produces no output and exits with a nonzero status.
 
@@ -100,18 +100,18 @@ Use `git config set [<scope>] <name> <value>` to set a configuration variable to
 
 For example, to set `user.email` to `some@email.com` in the global configuration file, run:
 
-<pre class="terminal">
+```{.terminal}
 $ git config set --global user.email some@email.com
-</pre>
+```
 
 
 ### Unset the value of a configuration variable
 
 Use `git config unset [<scope>] <name>` to remove a configuration setting. For example, to remove the value of `core.editor` in the global configuration file, run:
 
-<pre class="terminal">
+```{.terminal}
 $ git config unset --global core.editor
-</pre>
+```
 
 Removing a setting does not necessarily remove its effective value if it is also defined in another scope.
 
@@ -132,15 +132,15 @@ The `core.editor` setting specifies what text editor Git uses for operations tha
 
 If you are not familiar with Vim, you can configure Git to use Windows Notepad with the following command:
 
-<pre class="terminal">
+```{.terminal}
 $ git config set --global core.editor notepad
-</pre>
+```
 
 Git can normally locate the Notepad executable by its command name. Alternatively, you can specify the full path to the Notepad executable explicitly. For example:
 
-<pre class="terminal">
+```{.terminal}
 $ git config set --global core.editor "C:/Windows/System32/notepad.exe"
-</pre>
+```
 
 ### `commit.template`
 
@@ -166,9 +166,9 @@ By default, Git removes lines starting with `#` before saving the commit message
 
 To use this file as a template for commit messages, save it as `~/.git-commit-template` and configure Git using the following command:
 
-<pre class="terminal">
+```{.terminal}
 $ git config set --global commit.template ~/.git-commit-template
-</pre>
+```
 
 
 ### `user.name` and `user.email`
@@ -180,25 +180,25 @@ The `user.name` and `user.email` settings provide the default name and email add
 
 Git aliases let you define shortcuts for Git commands. Aliases are particularly useful for commands that are frequently used but difficult to remember or tedious to type. As a contrived example, consider the `git status` command. You will probably use this command frequently. Git does not automatically recognize abbreviated subcommand names, but you could set up an alias allowing you to type `git st` instead of `git status`.
 
-<pre class="terminal">
+```{.terminal}
 $ git config set --global alias.st status
-</pre>
+```
 
 As seen above, aliases are settings in configuration files in the `alias` section. The value specifies the Git command and any additional arguments to use. If the alias value contains spaces, enclose the value in quotes. Choose a descriptive alias name that does not conflict with an existing Git subcommand.
 
 A more practical example is the `git log` command. Unlike graphical Git clients, Git's command-line interface does not display the commit history as a graph by default. However, `git log --graph` can display a text-based representation of the history. For example, the following command displays a compact, text-based graph of the commit history:
 
-<pre class="terminal">
-$ git log --graph --oneline --all
-</pre>
+```{.terminal}
+$ git log --oneline --all --graph
+```
 
 As mentioned above, `--graph` displays a text-based representation of the history, `--oneline` condenses information about each commit to one line, and `--all` tells Git to consider all references, including branches, when displaying the history. Because the command combines several flags, it is a useful candidate for an alias:
 
-<pre class= "terminal">
-$ git config set --global alias.graph "log --graph --oneline --all"
-</pre>
+```{.terminal}
+$ git config set --global alias.graph "log --oneline --all --graph"
+```
 
-You can now run `git graph` to execute `git log --graph --oneline --all`.
+You can now run `git graph` to execute `git log --oneline --all --graph`.
 
 
 ## Exercises
@@ -219,11 +219,11 @@ You can use `git config set` to set values of configuration variables. You need 
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git config set --global core.editor notepad
 $ git config set --global user.email your@email.com
 $ git config set --global user.name "Your Name"
-</pre>
+```
 
 :::
 
@@ -233,12 +233,12 @@ Create a directory named `ex01-git-config` in your home directory, navigate into
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/ex01-git-config
 $ cd ~/ex01-git-config
 $ git init
 $ git config set --local user.email another@email.com
-</pre>
+```
 
 :::
 
@@ -248,12 +248,12 @@ While your current working directory is still `~/ex01-git-config`, retrieve the 
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git config get core.editor
 notepad
 $ git config get user.email
 another@email.com
-</pre>
+```
 
 The effective value of `core.editor` is `notepad` because it is defined globally and is not overridden by a local setting. The `user.email` setting is defined in both the global and local configuration files. The local value, `another@email.com`, takes precedence and is therefore returned.
 
@@ -273,13 +273,13 @@ Consult the documentation for `git config list` to identify flags that display e
 
 Your output may differ from the example below, which shows only settings relevant to this exercise.
 
-<pre class="terminal">
+```{.terminal}
 $ git config list --show-scope --show-origin
 global  file:C:/Users/<username>/.gitconfig       user.name=Your Name
 global  file:C:/Users/<username>/.gitconfig       user.email=your@email.com
 global  file:C:/Users/<username>/.gitconfig       core.editor=notepad
 local   file:.git/config        user.email=another@email.com
-</pre>
+```
 :::
 
 <b>5. Make an alias.</b>
@@ -288,9 +288,9 @@ Suppose you frequently use the command from the previous step but find its flags
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git config set --global alias.config-show "config list --show-scope --show-origin"
-</pre>
+```
 
 :::
 
@@ -300,8 +300,8 @@ Test the alias by running it and verifying that it displays the configuration se
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git config-show
-</pre>
+```
 
 :::

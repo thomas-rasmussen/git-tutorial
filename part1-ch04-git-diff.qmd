@@ -9,36 +9,34 @@ Using `git diff` with no arguments will show changes in the working tree that ar
 
 Let's illustrate this with an example. First, we initialize a new Git repository and create a file in the working tree:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/example01-git-diff
 $ cd ~/example01-git-diff
 $ git init
 $ echo "Contents of file1.txt" > file1.txt
-</pre>
+```
 
 Now let's run `git diff`:
 
-<pre class="terminal">
+```{.terminal}
 $ git diff
-
-</pre>
+```
 
 Notice that `git diff` produces no output. This is because `file1.txt` is an untracked file at this point, and the staging area is empty, so there is nothing for `git diff` to compare. Let's add `file1.txt` to the staging area and commit the file, then make additional changes in the working tree and run `git diff` again:
 
-<pre class="terminal">
+```{.terminal}
 $ git add file1.txt
 $ git commit -m "Add file1.txt"
 $ echo "New content in working tree" >> file1.txt
 $ git diff
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">index 85e8799..ebfc449 100644</span>
-<span class="col-diff-markers">--- a/file1.txt</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-<span class="col-diff-hunk-header">@@ -1 +1,2 @@</span>
+diff --git a/file1.txt b/file1.txt
+index 85e8799..ebfc449 100644
+--- a/file1.txt
++++ b/file1.txt
+@@ -1 +1,2 @@
  Contents of file1.txt
-<span class="col-diff-addition">+New content in working tree</span>
-
-</pre>
++New content in working tree
+```
 
 `git diff` now shows us the changes in the working tree relative to the staging area. In this example, it shows that we have added the line "New content in the working tree" to `file1.txt`.
 
@@ -59,9 +57,9 @@ In our simple example, only one file has been modified, and its changes are cont
 
 The first line of each file section is called the file header:
 
-<pre class="terminal">
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-</pre>
+```{.terminal command="git diff"}
+diff --git a/file1.txt b/file1.txt
+```
 
 The file header identifies the two versions of the file being compared. Git uses the prefixes `a/` and `b/` to distinguish them. These prefixes do not indicate actual directories, but represent the original and modified versions of the file, respectively.
 
@@ -74,9 +72,9 @@ The prefix `diff --git` might suggest that Git has executed the Bash command `di
 
 The second line
 
-<pre class="terminal">
-<span class="col-diff-metadata">index 85e8799..ebfc449 100644</span>
-</pre>
+```{.terminal command="git diff"}
+index 85e8799..ebfc449 100644
+```
 
 displays some Git metadata. We will not examine this metadata in detail, but simply note that `85e8799` and `ebfc449` are abbreviated object IDs identifying the two versions of the file being compared. In addition to the `index` line, Git may display other metadata, such as `new file mode 100644` when a file has been added or `deleted file mode 100644` when a file has been deleted.
 
@@ -85,10 +83,10 @@ displays some Git metadata. We will not examine this metadata in detail, but sim
 
 The next two lines establish which symbols are associated with each version of the file:
 
-<pre class="terminal">
-<span class="col-diff-markers">--- a/file1.txt</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-</pre>
+```{.terminal command="git diff"}
+--- a/file1.txt
++++ b/file1.txt
+```
 
 The `---` line associates the `-` symbol with the original version of the file (`a/file1.txt`), while the `+++` line associates the `+` symbol with the modified version (`b/file1.txt`). These symbols are used in the diff content to indicate which lines are present in one version but not the other.
 
@@ -97,9 +95,9 @@ The `---` line associates the `-` symbol with the original version of the file (
 
 The next line
 
-<pre class="terminal">
-<span class="col-diff-hunk-header">@@ -1 +1,2 @@</span>
-</pre>
+```{.terminal command="git diff"}
+@@ -1 +1,2 @@
+```
 
 is called the hunk header. It identifies the line ranges shown in the hunk for each of the two versions being compared.
 
@@ -116,10 +114,10 @@ A file may contain multiple hunks, each with its own hunk header. We will see an
 
 The remaining output
 
-<pre class="terminal">
+```{.terminal command="git diff"}
  Contents of file1.txt
-<span class="col-diff-addition">+New content in working tree</span>
-</pre>
++New content in working tree
+```
 
 contains the *diff content*, which consists of individual *diff lines* that can be divided into three types:
 
@@ -222,7 +220,7 @@ The following schematic summarizes how Git organizes diff output into file secti
 
 Now that we can interpret the output of `git diff`, let's look at a slightly more realistic example of a diff with changes to multiple files. First, we create a repository containing two files, commit them, and then modify both files:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/example02-git-diff
 $ cd ~/example02-git-diff
 $ git init
@@ -232,26 +230,25 @@ $ git add .
 $ git commit -m "Add file1.txt and file2.txt"
 $ echo "Contents of file1.txt" >> file1.txt
 $ echo "Contents of file2.txt" >> file2.txt
-</pre>
+```
 
 Next, we run `git diff`:
 
-<pre class="terminal">
+```{.terminal}
 $ git diff
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">index e69de29..85e8799 100644</span>
-<span class="col-diff-markers">--- a/file1.txt</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-<span class="col-diff-hunk-header">@@ -0,0 +1 @@</span>
-<span class="col-diff-addition">+Contents of file1.txt</span>
-<span class="col-diff-file-header">diff --git a/file2.txt b/file2.txt</span>
-<span class="col-diff-metadata">index e69de29..92e49c3 100644</span>
-<span class="col-diff-markers">--- a/file2.txt</span>
-<span class="col-diff-markers">+++ b/file2.txt</span>
-<span class="col-diff-hunk-header">@@ -0,0 +1 @@</span>
-<span class="col-diff-addition">+Contents of file2.txt</span>
-
-</pre>
+diff --git a/file1.txt b/file1.txt
+index e69de29..85e8799 100644
+--- a/file1.txt
++++ b/file1.txt
+@@ -0,0 +1 @@
++Contents of file1.txt
+diff --git a/file2.txt b/file2.txt
+index e69de29..92e49c3 100644
+--- a/file2.txt
++++ b/file2.txt
+@@ -0,0 +1 @@
++Contents of file2.txt
+```
 
 Notice that the output contains two separate file sections, one for `file1.txt` and another for `file2.txt`. Each section begins with a file header (`diff --git`) identifying the file being compared, followed by metadata and the changes to that file. In this example, each file section contains a single hunk, identified by its hunk header (`@@ ... @@`).
 
@@ -262,7 +259,7 @@ When a file contains multiple changes, and these changes are not near each other
 
 First, we create a repository where we create and commit the file, then modify its first and last lines:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/example03-git-diff
 $ cd ~/example03-git-diff
 $ git init
@@ -271,30 +268,29 @@ $ git add file1.txt
 $ git commit -m "Add file1.txt"
 $ sed -i '1s/.*/Modified first line/' file1.txt
 $ sed -i '$s/.*/Modified last line/' file1.txt
-</pre>
+```
 
 Next, we execute `git diff`:
 
-<pre class="terminal">
+```{.terminal}
 $ git diff
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">index 0ff3bbb..b5ad34d 100644</span>
-<span class="col-diff-markers">--- a/file1.txt</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-<span class="col-diff-hunk-header">@@ -1,4 +1,4 @@</span>
-<span class="col-diff-deletion">-1</span>
-<span class="col-diff-addition">+Modified first line</span>
+diff --git a/file1.txt b/file1.txt
+index 0ff3bbb..b5ad34d 100644
+--- a/file1.txt
++++ b/file1.txt
+@@ -1,4 +1,4 @@
+-1
++Modified first line
  2
  3
  4
-<span class="col-diff-hunk-header">@@ -17,4 +17,4 @@</span>
+@@ -17,4 +17,4 @@
  17
  18
  19
-<span class="col-diff-deletion">-20</span>
-<span class="col-diff-addition">+Modified last line</span>
-
-</pre>
+-20
++Modified last line
+```
 
 Notice that the diff contains two hunks because the changes occur in different parts of the file. Each hunk has its own hunk header, indicating which lines from the original and modified versions are shown. The first hunk shows a change to line 1, while the second shows a change to line 20. Each hunk also contains a few surrounding context lines.
 
@@ -307,44 +303,44 @@ In Git, `HEAD` is a special reference that identifies the current commit. We can
 
 Let's illustrate this with a new example. First, we create a repository and stage a new file:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/example04-git-diff
 $ cd ~/example04-git-diff
 $ git init
 $ echo "Original content" > file1.txt
 $ git add file1.txt
-</pre>
+```
 
 We can now execute `git diff --staged` to see the changes we have staged:
 
-<pre class="terminal">
+```{.terminal}
 $ git diff --staged
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">new file mode 100644</span>
-<span class="col-diff-metadata">index 0000000..3b94cd9</span>
-<span class="col-diff-markers">--- /dev/null</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-<span class="col-diff-hunk-header">@@ -0,0 +1 @@</span>
-<span class="col-diff-addition">+Original content</span>
-</pre>
+diff --git a/file1.txt b/file1.txt
+new file mode 100644
+index 0000000..3b94cd9
+--- /dev/null
++++ b/file1.txt
+@@ -0,0 +1 @@
++Original content
+```
 
 Notice the `/dev/null` output in the markers. The marker `--- /dev/null` indicates that the file does not exist in the original version being compared.
 
 Next, we commit the staged changes, modify the file, stage the modification, and run `git diff --staged` again:
 
-<pre class="terminal">
+```{.terminal}
 $ git commit -m "Add file1.txt"
 $ echo "Change original content" > file1.txt
 $ git add .
 $ git diff --staged
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">index 3b94cd9..74e17e4 100644</span>
-<span class="col-diff-markers">--- a/file1.txt</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-<span class="col-diff-hunk-header">@@ -1 +1 @@</span>
-<span class="col-diff-deletion">-Original content</span>
-<span class="col-diff-addition">+Change original content</span>
-</pre>
+diff --git a/file1.txt b/file1.txt
+index 3b94cd9..74e17e4 100644
+--- a/file1.txt
++++ b/file1.txt
+@@ -1 +1 @@
+-Original content
++Change original content
+```
 
 Notice that Git represents the modified line as a deletion of the original line followed by an addition of the new line. The original line `Original content` is present in `HEAD` but has been replaced in the staging area.
 
@@ -355,7 +351,7 @@ Sometimes it is useful to see all differences between the current commit and the
 
 Consider the following example, where we first create `file1.txt` containing a single line and commit it. Next, we add another line and stage that change. Finally, we add a third line in the working tree that is not staged:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/example05-git-diff
 $ cd ~/example05-git-diff
 $ git init
@@ -365,21 +361,21 @@ $ git commit -m "Add file1.txt"
 $ echo "Line 2" >> file1.txt
 $ git add file1.txt
 $ echo "Line 3" >> file1.txt
-</pre>
+```
 
 Running `git diff` at this point would show only the unstaged change of adding the third line, and using `git diff --staged` would only show us the staged change of adding the second line. However, running `git diff HEAD` shows both changes:
 
-<pre class="terminal">
+```{.terminal}
 $ git diff HEAD
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">index 3be9c81..6ad36e5 100644</span>
-<span class="col-diff-markers">--- a/file1.txt</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-<span class="col-diff-hunk-header">@@ -1 +1,3 @@</span>
+diff --git a/file1.txt b/file1.txt
+index 3be9c81..6ad36e5 100644
+--- a/file1.txt
++++ b/file1.txt
+@@ -1 +1,3 @@
  Line 1
-<span class="col-diff-addition">+Line 2</span>
-<span class="col-diff-addition">+Line 3</span>
-</pre>
++Line 2
++Line 3
+```
 
 
 ## Compare two commits
@@ -388,7 +384,7 @@ We can use the form `git diff <commit1> <commit2>` to compare two different comm
 
 First, let's create a new repository with three commits:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/example06-git-diff
 $ cd ~/example06-git-diff
 $ git init
@@ -401,40 +397,38 @@ $ git commit -m "Add line to file1.txt"
 $ echo "Completely change contents in third commit" > file1.txt
 $ git add file1.txt
 $ git commit -m "Completely change content of file1.txt"
-</pre>
+```
 
 As we have already seen, `HEAD` refers to the current commit. We can also use `HEAD^` to refer to the first parent of the commit identified by `HEAD`. We can therefore use `git diff HEAD^ HEAD` to show the changes introduced in the current commit:
 
-<pre class="terminal">
+```{.terminal}
 $ git diff HEAD^ HEAD
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">index cecb547..9dc41f3 100644</span>
-<span class="col-diff-markers">--- a/file1.txt</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-<span class="col-diff-hunk-header">@@ -1,2 +1 @@</span>
-<span class="col-diff-deletion">-Line added in first commit</span>
-<span class="col-diff-deletion">-Line added in second commit</span>
-<span class="col-diff-addition">+Completely change contents in third commit</span>
-
-</pre>
+diff --git a/file1.txt b/file1.txt
+index cecb547..9dc41f3 100644
+--- a/file1.txt
++++ b/file1.txt
+@@ -1,2 +1 @@
+-Line added in first commit
+-Line added in second commit
++Completely change contents in third commit
+```
 
 We can also use `git log --oneline` to find the abbreviated commit IDs of the commits in the repository, then use these to compare the first and third commits:
 
-<pre class="terminal">
+```{.terminal}
 $ git log --oneline
-<span class="col-hash">1fdab67</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-></span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Completely change content of file1.txt
-<span class="col-hash">d481959</span> Add line to file1.txt
-<span class="col-hash">a41cc0a</span> Add file1.txt
+1fdab67 (HEAD -> main) Completely change content of file1.txt
+d481959 Add line to file1.txt
+a41cc0a Add file1.txt
 $ git diff a41cc0a 1fdab67
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">index 67b6d9e..9dc41f3 100644</span>
-<span class="col-diff-markers">--- a/file1.txt</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-<span class="col-diff-hunk-header">@@ -1 +1 @@</span>
-<span class="col-diff-deletion">-Line added in first commit</span>
-<span class="col-diff-addition">+Completely change contents in third commit</span>
-
-</pre>
+diff --git a/file1.txt b/file1.txt
+index 67b6d9e..9dc41f3 100644
+--- a/file1.txt
++++ b/file1.txt
+@@ -1 +1 @@
+-Line added in first commit
++Completely change contents in third commit
+```
 
 
 ## Comparing individual files
@@ -443,27 +437,27 @@ By default, `git diff` shows differences for all tracked files that have changed
 
 For example, to show only unstaged changes to `file1.txt`, we can use:
 
-<pre class="terminal">
+```{.terminal}
 $ git diff -- file1.txt
-</pre>
+```
 
 The `--` separates the filename from the other arguments passed to `git diff`. This tells Git that `file1.txt` is a file whose changes we want to inspect.
 
 We can also specify a filename when using other forms of `git diff`:
 
-<pre class="terminal">
+```{.terminal}
 $ git diff --staged -- file1.txt
 $ git diff HEAD -- file1.txt
 $ git diff HEAD^ HEAD -- file1.txt
-</pre>
+```
 
 These commands perform the same comparisons introduced earlier in the chapter, but restrict the output to changes involving `file1.txt`.
 
 We can also specify multiple filenames to compare only the selected files:
 
-<pre class="terminal">
+```{.terminal}
 $ git diff -- file1.txt file2.txt
-</pre>
+```
 
 ## Summary
 
@@ -515,13 +509,13 @@ Remember that the order of the versions being compared matters when using `git d
 
 In this exercise, you will practice interpreting the output of `git diff`. First, create a repository with the following commands:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/ex01-git-diff
 $ cd ~/ex01-git-diff
 $ git init
 $ echo "First line of file1.txt" > file1.txt
 $ echo "First line of file2.txt" > file2.txt
-</pre>
+```
 
 <b>1. Using `git diff` with untracked files.</b>
 
@@ -547,24 +541,24 @@ Add `file1.txt` and `file2.txt` to the staging area, and run `git diff --staged`
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git add file1.txt file2.txt
 $ git diff --staged
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">new file mode 100644</span>
-<span class="col-diff-metadata">index 0000000..edb460f</span>
-<span class="col-diff-markers">--- /dev/null</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-<span class="col-diff-hunk-header">@@ -0,0 +1 @@</span>
-<span class="col-diff-addition">+First line of file1.txt</span>
-<span class="col-diff-file-header">diff --git a/file2.txt b/file2.txt</span>
-<span class="col-diff-metadata">new file mode 100644</span>
-<span class="col-diff-metadata">index 0000000..2ff87b8</span>
-<span class="col-diff-markers">--- /dev/null</span>
-<span class="col-diff-markers">+++ b/file2.txt</span>
-<span class="col-diff-hunk-header">@@ -0,0 +1 @@</span>
-<span class="col-diff-addition">+First line of file2.txt</span>
-</pre>
+diff --git a/file1.txt b/file1.txt
+new file mode 100644
+index 0000000..edb460f
+--- /dev/null
++++ b/file1.txt
+@@ -0,0 +1 @@
++First line of file1.txt
+diff --git a/file2.txt b/file2.txt
+new file mode 100644
+index 0000000..2ff87b8
+--- /dev/null
++++ b/file2.txt
+@@ -0,0 +1 @@
++First line of file2.txt
+```
 
 Since the repository does not yet contain any commits, `git diff --staged` compares the staging area with an empty version of the repository containing no files. The output contains two file sections, one for `file1.txt` and another for `file2.txt`. Each file section contains a single hunk with one addition line and no deletion lines, since both files are newly added and contain only one line.
 
@@ -574,7 +568,7 @@ Since the repository does not yet contain any commits, `git diff --staged` compa
 
 First, run the following commands to commit the staged changes, then create two additional commits:
 
-<pre class="terminal">
+```{.terminal}
 $ git commit -m "Add file1.txt and file2.txt"
 $ touch file3.txt
 $ git add file3.txt
@@ -582,22 +576,22 @@ $ git commit -m "Add file3.txt"
 $ echo "Second line in file1.txt" >> file1.txt
 $ git add file1.txt
 $ git commit -m "Add second line to file1.txt"
-</pre>
+```
 
 Next, use `git diff HEAD^ HEAD` to show the changes included in the current commit. Before running the command, explain which commits `HEAD^` and `HEAD` identify, and which additions and deletions you expect to see in the diff.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git diff HEAD^ HEAD
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">index edb460f..3366c1d 100644</span>
-<span class="col-diff-markers">--- a/file1.txt</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-<span class="col-diff-hunk-header">@@ -1 +1,2 @@</span>
+diff --git a/file1.txt b/file1.txt
+index edb460f..3366c1d 100644
+--- a/file1.txt
++++ b/file1.txt
+@@ -1 +1,2 @@
  First line of file1.txt
-<span class="col-diff-addition">+Second line in file1.txt</span>
-</pre>
++Second line in file1.txt
+```
 
 `HEAD` refers to the current commit, while `HEAD^` refers to its parent, which is the second commit in this example. The command `git diff HEAD^ HEAD` therefore shows the changes introduced in the third commit. The output contains only one file section, for `file1.txt`, with a single hunk showing one addition line and no deletion lines. This is because the third commit added a line to `file1.txt` without removing or modifying any existing lines.
 
@@ -609,32 +603,32 @@ Use `git log --oneline` to identify the abbreviated commit IDs of the first and 
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git log --oneline
-<span class="col-hash">d01e4ee</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span>-></span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Add second line to file1.txt
-<span class="col-hash">81b3aa2</span> Add file3.txt
-<span class="col-hash">fa1357c</span> Add file1.txt and file2.txt
+d01e4ee (HEAD -> main) Add second line to file1.txt
+81b3aa2 Add file3.txt
+fa1357c Add file1.txt and file2.txt
 $ git diff fa1357c d01e4ee
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">index edb460f..3366c1d 100644</span>
-<span class="col-diff-markers">--- a/file1.txt</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-<span class="col-diff-hunk-header">@@ -1 +1,2 @@</span>
+diff --git a/file1.txt b/file1.txt
+index edb460f..3366c1d 100644
+--- a/file1.txt
++++ b/file1.txt
+@@ -1 +1,2 @@
  First line of file1.txt
-<span class="col-diff-addition">+Second line in file1.txt</span>
-<span class="col-diff-file-header">diff --git a/file3.txt b/file3.txt</span>
-<span class="col-diff-metadata">new file mode 100644</span>
-<span class="col-diff-metadata">index 0000000..e69de29</span>
-</pre>
++Second line in file1.txt
+diff --git a/file3.txt b/file3.txt
+new file mode 100644
+index 0000000..e69de29
+```
 
 The command compares the first and third commits in the repository. The output contains two file sections, one for `file1.txt` and another for `file3.txt`. The section for `file1.txt` contains a single hunk with one addition line and no deletion lines, since a new line was added to the file between the two commits. The section for `file3.txt` shows that the file was added between the two commits. However, because `file3.txt` is empty, this section contains only a file header and metadata, with no hunks or addition lines. The output does not include `file2.txt` because its contents are identical in both commits.
 
 :::
 
-<pre class="terminal">
+```{.terminal}
 $ cd
 $ rm -rf ~/ex01-git-diff
-</pre>
+```
 
 
 ### Exercise 2 - Practising comparing different states of a repository
@@ -643,13 +637,13 @@ In this exercise, you will practice comparing different states of a repository.
 
 First, use the following commands to set up a repository with three empty files that have been added to the staging area:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/ex02-git-diff
 $ cd ~/ex02-git-diff
 $ git init
 $ touch file1.txt file2.txt file3.txt
 $ git add .
-</pre>
+```
 
 <b>1. Display changes staged for the initial commit.</b>
 
@@ -657,18 +651,18 @@ Use an appropriate invocation of `git diff` to display the changes staged for th
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git diff --staged
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">new file mode 100644</span>
-<span class="col-diff-metadata">index 0000000..e69de29</span>
-<span class="col-diff-file-header">diff --git a/file2.txt b/file2.txt</span>
-<span class="col-diff-metadata">new file mode 100644</span>
-<span class="col-diff-metadata">index 0000000..e69de29</span>
-<span class="col-diff-file-header">diff --git a/file3.txt b/file3.txt</span>
-<span class="col-diff-metadata">new file mode 100644</span>
-<span class="col-diff-metadata">index 0000000..e69de29</span>
-</pre>
+diff --git a/file1.txt b/file1.txt
+new file mode 100644
+index 0000000..e69de29
+diff --git a/file2.txt b/file2.txt
+new file mode 100644
+index 0000000..e69de29
+diff --git a/file3.txt b/file3.txt
+new file mode 100644
+index 0000000..e69de29
+```
 
 :::
 
@@ -676,35 +670,35 @@ $ git diff --staged
 
 Run the following commands to commit the files, then make changes to `file1.txt` and `file2.txt`, stage some of the changes for `file1.txt`, and stage `file3.txt` for deletion using `git rm`:
 
-<pre class="terminal">
+```{.terminal}
 $ git commit -m "Add files"
 $ echo "Staged contents of file1.txt" >> file1.txt
 $ git add file1.txt
 $ echo "Unstaged contents of file1.txt" >> file1.txt
 $ echo "Unstaged contents of file2.txt" >> file2.txt
 $ git rm file3.txt
-</pre>
+```
 
 Use an invocation of `git diff` to compare the working tree with the staging area to see which changes remain unstaged.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git diff
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">index c79d91d..caaf2c0 100644</span>
-<span class="col-diff-markers">--- a/file1.txt</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-<span class="col-diff-hunk-header">@@ -1 +1,2 @@</span>
+diff --git a/file1.txt b/file1.txt
+index c79d91d..caaf2c0 100644
+--- a/file1.txt
++++ b/file1.txt
+@@ -1 +1,2 @@
  Staged contents of file1.txt
-<span class="col-diff-addition">+Unstaged contents of file1.txt</span>
-<span class="col-diff-file-header">diff --git a/file2.txt b/file2.txt</span>
-<span class="col-diff-metadata">index e69de29..5dd500d 100644</span>
-<span class="col-diff-markers">--- a/file2.txt</span>
-<span class="col-diff-markers">+++ b/file2.txt</span>
-<span class="col-diff-hunk-header">@@ -0,0 +1 @@</span>
-<span class="col-diff-addition">+Unstaged contents of file2.txt</span>
-</pre>
++Unstaged contents of file1.txt
+diff --git a/file2.txt b/file2.txt
+index e69de29..5dd500d 100644
+--- a/file2.txt
++++ b/file2.txt
+@@ -0,0 +1 @@
++Unstaged contents of file2.txt
+```
 
 
 :::
@@ -716,25 +710,25 @@ Use an invocation of `git diff` to compare the working tree with the current com
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git diff HEAD
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">index e69de29..caaf2c0 100644</span>
-<span class="col-diff-markers">--- a/file1.txt</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-<span class="col-diff-hunk-header">@@ -0,0 +1,2 @@</span>
-<span class="col-diff-addition">+Staged contents of file1.txt</span>
-<span class="col-diff-addition">+Unstaged contents of file1.txt</span>
-<span class="col-diff-file-header">diff --git a/file2.txt b/file2.txt</span>
-<span class="col-diff-metadata">index e69de29..5dd500d 100644</span>
-<span class="col-diff-markers">--- a/file2.txt</span>
-<span class="col-diff-markers">+++ b/file2.txt</span>
-<span class="col-diff-hunk-header">@@ -0,0 +1 @@</span>
-<span class="col-diff-addition">+Unstaged contents of file2.txt</span>
-<span class="col-diff-file-header">diff --git a/file3.txt b/file3.txt</span>
-<span class="col-diff-metadata">deleted file mode 100644</span>
-<span class="col-diff-metadata">index e69de29..0000000</span>
-</pre>
+diff --git a/file1.txt b/file1.txt
+index e69de29..caaf2c0 100644
+--- a/file1.txt
++++ b/file1.txt
+@@ -0,0 +1,2 @@
++Staged contents of file1.txt
++Unstaged contents of file1.txt
+diff --git a/file2.txt b/file2.txt
+index e69de29..5dd500d 100644
+--- a/file2.txt
++++ b/file2.txt
+@@ -0,0 +1 @@
++Unstaged contents of file2.txt
+diff --git a/file3.txt b/file3.txt
+deleted file mode 100644
+index e69de29..0000000
+```
 
 The diff contains three file sections, one for each file. For `file1.txt`, both the staged and unstaged changes appear as additions, while `file2.txt` contains only an unstaged addition.
 
@@ -748,16 +742,16 @@ Use an appropriate invocation of `git diff` to compare the working tree with the
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git diff HEAD -- file1.txt
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">index e69de29..caaf2c0 100644</span>
-<span class="col-diff-markers">--- a/file1.txt</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-<span class="col-diff-hunk-header">@@ -0,0 +1,2 @@</span>
-<span class="col-diff-addition">+Staged contents of file1.txt</span>
-<span class="col-diff-addition">+Unstaged contents of file1.txt</span>
-</pre>
+diff --git a/file1.txt b/file1.txt
+index e69de29..caaf2c0 100644
+--- a/file1.txt
++++ b/file1.txt
+@@ -0,0 +1,2 @@
++Staged contents of file1.txt
++Unstaged contents of file1.txt
+```
 
 The output contains only the changes to `file1.txt`. The comparison is the same as in the previous question, but the `-- file1.txt` argument restricts the output to this file. Consequently, the changes to `file2.txt` and the deletion of `file3.txt` are not shown.
 
@@ -767,45 +761,46 @@ The output contains only the changes to `file1.txt`. The comparison is the same 
 
 Run the following commands to stage and commit all changes from the previous step, and make an additional commit with more changes to `file1.txt` and `file2.txt`:
 
-<pre class="terminal">
+```{.terminal}
 $ git add .
 $ git commit -m "Add content to file1.txt and file2.txt and remove file3.txt"
 $ echo "More content" >> file1.txt
 $ echo "More content" >> file2.txt
 $ git add .
 $ git commit -m "Add more content to file1.txt and file2.txt"
-</pre>
+```
 
 The repository now contains three commits:
 
-<pre class="terminal">
-<span class="col-hash">d42df25</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-></span> <span class="col-branch-local">main</span><span class="col-yellow">)</span> Add more content to file1.txt and file2.txt
-<span class="col-hash">19c0e5f</span> Add content to file1.txt and file2.txt and remove file3.txt
-<span class="col-hash">55cef4f</span> Add files
-</pre>
+```{.terminal}
+$ git log --oneline
+d42df25 (HEAD -> main) Add more content to file1.txt and file2.txt
+19c0e5f Add content to file1.txt and file2.txt and remove file3.txt
+55cef4f Add files
+```
 
 Use an appropriate invocation of `git diff` to see the changes introduced in the current commit.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git diff HEAD^ HEAD
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">index caaf2c0..6c52455 100644</span>
-<span class="col-diff-markers">--- a/file1.txt</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-<span class="col-diff-hunk-header">@@ -1,2 +1,3 @@</span>
+diff --git a/file1.txt b/file1.txt
+index caaf2c0..6c52455 100644
+--- a/file1.txt
++++ b/file1.txt
+@@ -1,2 +1,3 @@
  Staged contents of file1.txt
  Unstaged contents of file1.txt
-<span class="col-diff-addition">+More content</span>
-<span class="col-diff-file-header">diff --git a/file2.txt b/file2.txt</span>
-<span class="col-diff-metadata">index 5dd500d..17fce18 100644</span>
-<span class="col-diff-markers">--- a/file2.txt</span>
-<span class="col-diff-markers">+++ b/file2.txt</span>
-<span class="col-diff-hunk-header">@@ -1 +1,2 @@</span>
++More content
+diff --git a/file2.txt b/file2.txt
+index 5dd500d..17fce18 100644
+--- a/file2.txt
++++ b/file2.txt
+@@ -1 +1,2 @@
  Unstaged contents of file2.txt
-<span class="col-diff-addition">+More content</span>
-</pre>
++More content
+```
 
 :::
 
@@ -815,36 +810,36 @@ Use `git diff` to compare the first commit with the third commit.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git diff 55cef4f d42df25
-<span class="col-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
-<span class="col-diff-metadata">index e69de29..6c52455 100644</span>
-<span class="col-diff-markers">--- a/file1.txt</span>
-<span class="col-diff-markers">+++ b/file1.txt</span>
-<span class="col-diff-hunk-header">@@ -0,0 +1,3 @@</span>
-<span class="col-diff-addition">+Staged contents of file1.txt</span>
-<span class="col-diff-addition">+Unstaged contents of file1.txt</span>
-<span class="col-diff-addition">+More content</span>
-<span class="col-diff-file-header">diff --git a/file2.txt b/file2.txt</span>
-<span class="col-diff-metadata">index e69de29..17fce18 100644</span>
-<span class="col-diff-markers">--- a/file2.txt</span>
-<span class="col-diff-markers">+++ b/file2.txt</span>
-<span class="col-diff-hunk-header">@@ -0,0 +1,2 @@</span>
-<span class="col-diff-addition">+Unstaged contents of file2.txt</span>
-<span class="col-diff-addition">+More content</span>
-<span class="col-diff-file-header">diff --git a/file3.txt b/file3.txt</span>
-<span class="col-diff-metadata">deleted file mode 100644</span>
-<span class="col-diff-metadata">index e69de29..0000000</span>
-</pre>
+diff --git a/file1.txt b/file1.txt
+index e69de29..6c52455 100644
+--- a/file1.txt
++++ b/file1.txt
+@@ -0,0 +1,3 @@
++Staged contents of file1.txt
++Unstaged contents of file1.txt
++More content
+diff --git a/file2.txt b/file2.txt
+index e69de29..17fce18 100644
+--- a/file2.txt
++++ b/file2.txt
+@@ -0,0 +1,2 @@
++Unstaged contents of file2.txt
++More content
+diff --git a/file3.txt b/file3.txt
+deleted file mode 100644
+index e69de29..0000000
+```
 
 :::
 
 Wrap up by deleting the exercise repository:
 
-<pre class="terminal">
+```{.terminal}
 $ cd
 $ rm -rf ~/ex02-git-diff
-</pre>
+```
 
 
 ### Exercise 3 - Understanding the direction of comparisons
@@ -853,7 +848,7 @@ In this exercise, we will explore how the order of commits specified when using 
 
 First, create a Git repository with two commits containing different versions of a file named `article.txt`:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/ex03-git-diff
 $ cd ~/ex03-git-diff
 $ git init
@@ -868,7 +863,7 @@ $ echo "Methods" >> article.txt
 $ echo "Discussion" >> article.txt
 $ git add article.txt
 $ git commit -m "Revise article draft"
-</pre>
+```
 
 <b>1. Compare the first commit with the second commit.</b>
 
@@ -882,18 +877,18 @@ Before running the command, consider the following questions:
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git diff HEAD^ HEAD
-<span class="col-diff-file-header">diff --git a/article.txt b/article.txt</span>
-<span class="col-diff-metadata">index 8353619..a5d5ce8 100644</span>
-<span class="col-diff-markers">--- a/article.txt</span>
-<span class="col-diff-markers">+++ b/article.txt</span>
-<span class="col-diff-hunk-header">@@ -1,3 +1,3 @@</span>
+diff --git a/article.txt b/article.txt
+index 8353619..a5d5ce8 100644
+--- a/article.txt
++++ b/article.txt
+@@ -1,3 +1,3 @@
  Introduction
  Methods
-<span class="col-diff-deletion">-Results</span>
-<span class="col-diff-addition">+Discussion</span>
-</pre>
+-Results
++Discussion
+```
 
 The first commit (`HEAD^`) is treated as the original version, while the second commit (`HEAD`) is treated as the modified version.
 
@@ -909,18 +904,18 @@ Before running the command, predict how the output will differ from the previous
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git diff HEAD HEAD^
-<span class="col-diff-file-header">diff --git a/article.txt b/article.txt</span>
-<span class="col-diff-metadata">index a5d5ce8..8353619 100644</span>
-<span class="col-diff-markers">--- a/article.txt</span>
-<span class="col-diff-markers">+++ b/article.txt</span>
-<span class="col-diff-hunk-header">@@ -1,3 +1,3 @@</span>
+diff --git a/article.txt b/article.txt
+index a5d5ce8..8353619 100644
+--- a/article.txt
++++ b/article.txt
+@@ -1,3 +1,3 @@
  Introduction
  Methods
-<span class="col-diff-deletion">-Discussion</span>
-<span class="col-diff-addition">+Results</span>
-</pre>
+-Discussion
++Results
+```
 
 The same two versions of the file are being compared, but their order has been reversed. The second commit (`HEAD`) is now treated as the original version, while the first commit (`HEAD^`) is treated as the modified version.
 
@@ -948,7 +943,7 @@ Remember that `git diff` only displays differences between versions of files. It
 
 Wrap up by deleting the exercise repository:
 
-<pre class="terminal">
+```{.terminal}
 $ cd
 $ rm -rf ~/ex03-git-diff
-</pre>
+```

@@ -142,12 +142,12 @@ First, prepare the directory structure for the project. A diagram depicting the 
 
 You can create the necessary directories and files using the following commands:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/ex01-ignoring-files
 $ cd ex01-ignoring-files
 $ mkdir data output scripts
 $ touch README.txt data/large-dataset.rds
-</pre>
+```
 
 :::
 
@@ -166,14 +166,14 @@ Create a `.gitignore` file in the root of `ex01-ignoring-files` that ignores the
 
 You can create the `.gitignore` file shown below with the following commands:
 
-<pre class="terminal">
-<span class="col-user-id">user-id@computer-id</span> <span class="col-compiler">MINGW64</span> <span class="col-cd">~/ex01-ignoring-files</span>
+```{.terminal}
+user-id@computer-id MINGW64 ~/ex01-ignoring-files
 $ echo "data/large-dataset.rds" >> .gitignore
 $ echo "output/*.pdf" >> .gitignore
 $ cat .gitignore
 data/large-dataset.rds
 output/*.pdf
-</pre>
+```
 
 ```{=html}
 <div class="notepad-file">
@@ -193,7 +193,7 @@ Now that you have set up the project structure, initialize a Git repository in `
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git init
 $ git status
 On branch main
@@ -202,14 +202,14 @@ No commits yet
 
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
-<span class="col-status-untracked">        .gitignore</span>
-<span class="col-status-untracked">        README.txt</span>
+        .gitignore
+        README.txt
 
 nothing added to commit but untracked files present (use "git add" to track)
 
 $ git add .
-$ git commit -m"Initial commit"
-</pre>
+$ git commit -m "Initial commit"
+```
 
 The files `.gitignore` and `README.txt` show up as untracked. The dataset `data/large-dataset.rds` does not show up because its path matches a pattern in `.gitignore`. Note that the empty directories `output/` and `scripts/` do not appear in the `git status` output, because Git does not track empty directories. Notice that `.gitignore` itself appears as an untracked file, even though its patterns are already being applied by Git.
 
@@ -231,22 +231,22 @@ Afterwards, run `git status -u` to see the status of the files. The `-u` flag en
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ touch scripts/clean-data.R scripts/analyses.R
 $ touch data/clean-data.rds output/analyses.pdf
 $ git status -u
 On branch main
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
-<span class="col-status-untracked">        data/clean-data.rds</span>
-<span class="col-status-untracked">        scripts/analyses.R</span>
-<span class="col-status-untracked">        scripts/clean-data.R</span>
+        data/clean-data.rds
+        scripts/analyses.R
+        scripts/clean-data.R
 
 nothing added to commit but untracked files present (use "git add" to track)
 
 $ git add .
-$ git commit -m"Clean data and run analyses"
-</pre>
+$ git commit -m "Clean data and run analyses"
+```
 
 The files `data/clean-data.rds`, `scripts/analyses.R`, and `scripts/clean-data.R` appear as untracked files, but `output/analyses.pdf` does not, because the name matches a pattern in `.gitignore`.
 
@@ -271,7 +271,7 @@ At this point you realise that you have committed `data/clean-data.rds` and are 
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git rm --cached data/clean-data.rds
 $ echo "data/*.rds" >> .gitignore
 $ git add .
@@ -279,12 +279,12 @@ $ git status
 On branch main
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
-<span class="col-status-modified">        modified:   .gitignore</span>
-<span class="col-status-modified">        deleted:    data/clean-data.rds</span>
+        modified:   .gitignore
+        deleted:    data/clean-data.rds
 
 
-$ git commit -m"Stop tracking clean-data.rds"
-</pre>
+$ git commit -m "Stop tracking clean-data.rds"
+```
 
 Notice that `data/clean-data.rds` is shown as deleted, even though the file still exists in the working tree. This is because Git is preparing to record the file's removal in the next commit, rather than deleting it from your computer.
 
