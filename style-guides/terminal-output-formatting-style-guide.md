@@ -572,7 +572,7 @@ file1.txt  <span class="fmt-bash-ls-directory">data</span>/</pre>
 
 Use semantic classes according to the conventions in this guide. Escape literal HTML-sensitive characters in the transcript (in particular `&` and `<`) as necessary, without escaping the actual formatting markup. Avoid incidental leading or trailing blank lines.
 
-The Lua filter leaves raw HTML blocks untouched. Initially, use either automatic formatting or manual formatting for the whole block; do not introduce hybrid markup. In particular, graphs or directory listings that require manual formatting may be represented as raw HTML. Reconsider mixed formatting only when a concrete need justifies it.
+The Lua filter leaves raw HTML blocks untouched. Use either automatic formatting or manual formatting for the whole block; do not introduce hybrid markup. Retain raw HTML when preserving intended graph-line colours, directory colours, or ambiguous reference decorations requires information that is absent from the plain transcript. If a block needs no semantic formatting, use the ordinary fenced representation instead. Keep all semantic classes in a manual block consistent with this guide, including elements that the filter could otherwise format automatically. Do not retain obsolete classes or reproduce incidental inconsistencies in earlier manual formatting. The review below records the rationale and migration candidates.
 
 ### Generated HTML
 
@@ -627,7 +627,30 @@ The regression tests in [`tests/terminal-output/`](../tests/terminal-output/) co
 | `ls` directory listings | Initially manual |
 | Unusual output and pedagogical exceptions | Manual or unformatted |
 
-Develop and test automatic formatting incrementally. The first implementation should focus on a small, well-defined output format, such as ordinary `git status` output. The existence of a class in `styles.css` or a rule in this guide does not mean that the first implementation must support it.
+Develop and test automatic formatting incrementally. The existence of a class in `styles.css` or a rule in this guide does not mean that the implementation must support it automatically.
+
+### Review of unsupported output and manual exceptions
+
+The Stage 9.8 review inspected the existing terminal transcripts at commit [`a933a6f`](https://github.com/thomas-rasmussen/git-tutorial/commit/a933a6f2b1b815130d0b0aa9740b391e57635105), before source migration. Of the 385 raw terminal blocks matched in the 19 `.qmd` files, 31 contain existing markup for at least one of the following categories. This is a static inventory of migration candidates, not a rendered comparison or a guarantee that every other block can be migrated without review.
+
+| Category | Blocks | Decision |
+| --- | ---: | --- |
+| Existing coloured graph segments | 16 | Retain manual graph formatting where required. Preserve known segment colours; do not guess missing assignments. |
+| Existing directory colour markup | 5 | Retain manual directory formatting. A trailing slash can provide evidence of a directory, but plain listings need not include type indicators. |
+| Local-only reference decorations without a stronger reference cue | 24 | Preserve genuine decorations manually where the existing parser cannot distinguish them from subjects. |
+| Distinct blocks across these categories | 31 | About 8% of the matched raw terminal blocks; 14 blocks overlap the graph and reference categories. |
+
+Do not extend the parser to guess graph colours, branch namespaces, directory types, or arbitrary label colours. Do not add a hybrid markup or reference-context attribute merely to eliminate the remaining manual blocks. The relatively small inventory does not currently justify a second source syntax, positional annotations, or additional parsing and regression-test maintenance. Revisit this decision if migration or future examples demonstrate a substantial recurring burden.
+
+Use the following order when migrating a block:
+
+1. Correct source-level command boundaries and other demonstrable transcript errors, checking the surrounding example. These are not reasons to extend the formatter.
+2. Use `.terminal` for supported output and for ordinary output that does not require colour. Supply `command` for justified output-only excerpts.
+3. If automatic formatting omits an intended colour that cannot be reliably recovered, retain raw HTML and use the new semantic classes for the entire block. Do not rewrite an accurate command or output just to trigger the parser.
+4. Use `.no-format` for intentionally uncoloured examples or misleading literal output that would otherwise be interpreted as a transcript. It is not a substitute for manual formatting when colours are required.
+5. Check the displayed text, spacing, and semantic formatting during migration. The existing markup is evidence of intended formatting, not proof that every original colour is correct.
+
+Uncoloured graph segments in existing transcripts are not evidence of their original ANSI colours. They may remain plain unless verified coloured output is available. Linear graphs without coloured connecting segments can be migrated automatically when their reference decorations are supported. Output such as `git show-ref`, `git rev-parse`, ordinary command summaries, and file contents is intentionally unformatted. Unsupported machine-readable formats, custom options, unusual interactive messages, ambiguous references, and Unicode issue-list rows should remain plain or use justified manual formatting. No additional automation is planned for these cases before source migration.
 
 ## 9. Review checklist
 
@@ -671,3 +694,31 @@ The following findings from the audit of commit [`ccf36a1`](https://github.com/t
 | [`part2-git-rebase.qmd`](../part2-git-rebase.qmd) | 1035 | Include the `git reflog` command in the solution. |
 
 Review the surrounding examples when making these changes and confirm that the commands reproduce the intended output. Also review existing HTML entities, literal angle brackets, manual formatting, and incidental blank lines as part of the migration. Remove or mark these notes as resolved when the migration is complete.
+
+### Stage 9.8 migration inventory
+
+Line numbers below refer to commit [`a933a6f`](https://github.com/thomas-rasmussen/git-tutorial/commit/a933a6f2b1b815130d0b0aa9740b391e57635105) and identify the opening `pre` tag. The categories overlap. Inspect each block before deciding whether it must remain manual.
+
+| File | Graph colour candidates | Directory colour candidates | Ambiguous local-reference candidates |
+| --- | --- | --- | --- |
+| `app-git-bash.qmd` | — | 198, 487, 691 | — |
+| `app-git-references.qmd` | 577 | — | 522, 577 |
+| `part1-ch02-getting-started.qmd` | — | 48 | — |
+| `part1-ch06-branching-and-merging.qmd` | 325, 348, 396, 566, 593, 800, 843, 915, 954, 980, 1142, 1188 | — | 226, 237, 325, 348, 396, 566, 771, 800, 843, 915, 954, 1142, 1188 |
+| `part1-ch07-remotes.qmd` | — | 37 | — |
+| `part2-git-rebase.qmd` | 42, 263, 585 | — | 42, 78, 99, 242, 263, 328, 585, 743 |
+| `part2-git-reflog.qmd` | — | — | 64 |
+
+The review also identified the following additional source issues and candidates that are not included in the 31-block count solely on the basis of existing markup:
+
+| File | Line(s) | Migration action |
+| --- | --- | --- |
+| `app-git-bash.qmd` | 817–822 | Review the uncoloured `.git/` entry in the `ls -1A` example. The slash is evidence of a directory; apply the directory class if consistent with the surrounding examples. |
+| `part1-ch02-getting-started.qmd` | 279 | Put the `$ git log` command on its own line after the full prompt information. |
+| `part1-ch07-remotes.qmd` | 285–316 | Check the stray `git log --oneline` text appended to a commit subject against the surrounding example. |
+| `part1-ch07-remotes.qmd` | 373–378 | The output is a commit listing, not merge output. Verify and restore the missing command boundary rather than treating `git merge` as a commit display command. |
+| `part1-ch07-remotes.qmd` | 435–460 | Graph lines lack recorded colours; verify before adding manual graph colours. The `git show origin/main` output lacks the standard commit header. Verify the original output before restoring the header or retaining an explicitly justified excerpt; do not invent a full commit ID. |
+| `part1-ch07-remotes.qmd` | 465–482 | Correct `$git` to `$ git` and add missing prompts. |
+| `part2-git-rebase.qmd` | 328–335 | Correct the missing prompt and repeated `--oneline` option using the terminal command style guide. |
+
+These are migration notes, not changes to the tutorial's examples. Recheck the relevant source and rendered output in Step 10.
