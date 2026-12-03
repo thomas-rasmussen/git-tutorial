@@ -132,17 +132,15 @@ $ git commit -m "Fix typo in README"
 For more complex changes, it can be useful to include a longer explanation. A commit message can contain a short summary followed by a blank line and a more detailed description. For example:
 
 ```{=html}
-<div class="notepad-file">
-<div class="notepad-header">COMMIT_EDITMSG</div>
-<div class="notepad-body">
-<pre>
-Fix incorrect handling of missing values
+<div class="text-editor">
+  <div class="text-editor-header">COMMIT_EDITMSG</div>
+  <div class="text-editor-body">
+<pre>Fix incorrect handling of missing values
 
 Exclude observations with missing dates before calculating
 follow-up time. Previously, these observations could produce
-incorrect follow-up times.
-</pre>
-</div>
+incorrect follow-up times.</pre>
+  </div>
 </div>
 ```
 

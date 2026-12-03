@@ -520,14 +520,12 @@ $ notepad file.txt
 Remove the conflict markers from the file while retaining both lines of additional text. The contents of the file should now be as follows:
 
 ```{=html}
-<div class="notepad-file">
-  <div class="notepad-header">file.txt</div>
-  <div class="notepad-body">
-<pre>
-Original content
+<div class="text-editor">
+  <div class="text-editor-header">file.txt</div>
+  <div class="text-editor-body">
+<pre>Original content
 Main content
-Feature content
-</pre>
+Feature content</pre>
   </div>
 </div>
 ```

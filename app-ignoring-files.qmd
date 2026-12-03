@@ -130,13 +130,12 @@ Imagine you are a researcher who has to clean and analyse a large dataset using 
 
 First, prepare the directory structure for the project. A diagram depicting the structure is shown below. For each file shown in the diagram, create an empty file with the specified name.
 
-<pre class="dir-structure"><code>~/ex01-ignoring-files/
+<pre class="directory-structure">~/ex01-ignoring-files/
 ├── README.txt
 ├── data/
 │   └── large-dataset.rds
 ├── output/
-└── scripts/
-</code></pre>
+└── scripts/</pre>
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
@@ -176,12 +175,12 @@ output/*.pdf
 ```
 
 ```{=html}
-<div class="notepad-file">
-<div class="notepad-header">.gitignore</div>
-<div class="notepad-body">
+<div class="text-editor">
+  <div class="text-editor-header">.gitignore</div>
+  <div class="text-editor-body">
 <pre>data/large-dataset.rds
 output/*.pdf</pre>
-</div>
+  </div>
 </div>
 ```
 
