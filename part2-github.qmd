@@ -13,9 +13,9 @@ To create repositories or contribute to projects on GitHub, you need a GitHub ac
 
 To interact with GitHub from the command line, we will use the GitHub CLI. You can install it by running the following command:
 
-<pre class="terminal">
+```{.terminal}
 $ winget install --id GitHub.cli
-</pre>
+```
 
 This should work from Git Bash. If not, try running the command in PowerShell. Alternatively, download and install it from [https://cli.github.com/](https://cli.github.com/).
 
@@ -26,24 +26,23 @@ After installation, restart your terminal so that the `gh` command becomes avail
 
 Before using the GitHub CLI to create or modify repositories on GitHub, we need to authenticate with our GitHub account. This verifies our identity and allows the CLI to access our account. Git can communicate with GitHub using either HTTPS or SSH, but explaining the differences between these protocols is outside the scope of this tutorial. Here, we will use the GitHub CLI to authenticate with GitHub through a web browser and configure HTTPS as our preferred protocol for Git operations. This also allows the GitHub CLI to provide authentication credentials when pushing changes to GitHub using Git.
 
-<pre class="terminal">
+```{.terminal}
 $ gh auth login --git-protocol https --web --clipboard
-</pre>
+```
 
 Open the URL displayed in the terminal. If you are not logged into your GitHub account already, you will be prompted to do so first. Then you will be asked to enter the one-time code displayed in the terminal (which should already have been copied to the clipboard).
 
 Once you have completed the authentication process, verify that it succeeded using `gh auth status`. The output should resemble the following:
 
-<pre class="terminal">
+```{.terminal}
 $ gh auth status
-<span class="col-white">github.com</span>
-  <span class="col-green">✓</span> Logged in to github.com account <span class="col-white">your-user-name</span> (keyring)
-  - Active account: <span class="col-white">true</span>
-  - Git operations protocol: <span class="col-white">https</span>
-  - Token: <span class="col-white">gho_************************************</span>
-  - Token scopes: <span class="col-white">'gist', 'read:org', 'repo', 'workflow'</span>
-
-</pre>
+github.com
+  ✓ Logged in to github.com account your-user-name (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+```
 
 The output may vary depending on your GitHub CLI configuration and the permissions granted to your account. In particular, the token scopes shown in the output indicate which permissions have been granted to the GitHub CLI.
 
@@ -63,26 +62,26 @@ We can use `gh repo create` to create a repository on GitHub, either from scratc
 
 Let's illustrate how to initialize a new Git repository directly on GitHub. We need to give the repository a name and specify whether it should be public or private. It is also common to initialize a repository with a README file:
 
-<pre class="terminal">
+```{.terminal}
 $ gh repo create init-on-github --public --add-readme
-</pre>
+```
 
 This creates a new public repository called `init-on-github` in your GitHub account with an initial `README.md` file.
 
 We can now clone the repository and start working on the project. Cloning automatically configures the GitHub repository as a remote:
 
-<pre class="terminal">
+```{.terminal}
 $ cd ~
 $ git clone https://github.com/your-user-name/init-on-github.git
 $ cd init-on-github
 $ git log --oneline
-<span class="col-hash">9caef1d</span> <span class="col-yellow">(</span><span class="col-head">HEAD </span><span class="col-yellow">-></span> <span class="col-branch-local">main</span><span class="col-yellow">,</span> <span class="col-branch-remote">origin/main</span><span class="col-yellow">,</span> <span class="col-branch-remote">origin/HEAD</span><span class="col-yellow">)</span> Initial commit
+9caef1d (HEAD -> main, origin/main, origin/HEAD) Initial commit
 $ ls
 README.md
 $ git remote -v
 origin  https://github.com/your-user-name/init-on-github.git (fetch)
 origin  https://github.com/your-user-name/init-on-github.git (push)
-</pre>
+```
 
 In the terminal commands above, replace `your-user-name` with your GitHub username.
 
@@ -91,44 +90,44 @@ In the terminal commands above, replace `your-user-name` with your GitHub userna
 
 Imagine that we have created the following local Git repository:
 
-<pre class="terminal">
+```{.terminal}
 $ mkdir ~/init-local-repo
 $ cd ~/init-local-repo
 $ git init
 $ touch README.txt
 $ git add README.txt
 $ git commit -m "Initial commit"
-</pre>
+```
 
 To upload the repository to GitHub, we use `gh repo create` with the `--source` option to specify the local repository. We can use `--push` to push the local commits to GitHub and `--remote` to specify the name for the remote:
 
-<pre class="terminal">
+```{.terminal}
 $ gh repo create init-local-repo --public --source=. --remote=origin --push
 $ git log --oneline
-<span class="col-hash">f662630</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-></span> <span class="col-branch-local">main</span><span class="col-yellow">,</span> <span class="col-branch-remote">origin/main</span><span class="col-yellow">)</span> Initial commit
+f662630 (HEAD -> main, origin/main) Initial commit
 $ git remote -v
 origin  https://github.com/your-user-name/init-local-repo (fetch)
 origin  https://github.com/your-user-name/init-local-repo (push)
-</pre>
+```
 
 
 ## Deleting a repository on GitHub
 
 We can use `gh repo delete` to remove a repository from GitHub when it is no longer needed. For example, let's delete the two repositories we created in the previous examples:
 
-<pre class="terminal">
+```{.terminal}
 $ gh repo delete init-on-github --yes
 $ gh repo delete init-local-repo --yes
-</pre>
+```
 
 The `--yes` option skips the confirmation prompt. Use this command with care, as deleting a repository can permanently remove its contents and associated data.
 
 Deleting a repository from GitHub does not delete any local clones. We can remove these separately:
 
-<pre class="terminal">
+```{.terminal}
 $ cd
 $ rm -rf init-on-github init-local-repo
-</pre>
+```
 
 If the GitHub CLI reports insufficient permissions to delete the repositories, you may need to run `gh auth refresh -s delete_repo` and try again.
 
@@ -150,53 +149,52 @@ The GitHub CLI provides several commands for managing issues, which we will illu
 
 Imagine that we are working on a project with several collaborators. To illustrate how issues can be used to coordinate work, we first create a repository on GitHub and clone it locally:
 
-<pre class="terminal">
+```{.terminal}
 $ cd ~
 $ gh repo create issues-example --public --add-readme --clone
 $ cd issues-example
-</pre>
+```
 
 Suppose we want a new feature implemented in the project. We can create an issue describing the proposed feature using `gh issue create`:
 
-<pre class="terminal">
+```{.terminal}
 $ gh issue create --title "Implement feature A" --body "Description of the feature to implement."
-</pre>
+```
 
 GitHub assigns each issue a unique number within the repository. We can use `gh issue list` to list the issues in the repository:
 
-<pre class="terminal">
+```{.terminal}
 $ gh issue list
 
-<span style="color:grey"><u>ID</u>  <u>TITLE              </u>  <u>LABELS</u>  <u>UPDATED           </u></span>
-<span class="col-bright-green">#1</span>  <span class="col-white">Implement feature A</span>          <span style="color:grey">about 1 minute ago</span>
-
-</pre>
+ID  TITLE                LABELS  UPDATED           
+#1  Implement feature A          about 1 minute ago
+```
 
 The issue has been assigned the number 1. We can inspect its contents by passing this number to `gh issue view`:
 
-<pre class="terminal">
+```{.terminal}
 $ gh issue view 1
-</pre>
+```
 
 Other collaborators can now see the issue and discuss the proposed feature. For example, we can add a comment indicating that we will implement the feature:
 
-<pre class="terminal">
+```{.terminal}
 $ gh issue comment 1 --body "I'll implement this feature."
-</pre>
+```
 
 Once the requested feature has been implemented, we can close the issue using `gh issue close`:
 
-<pre class="terminal">
+```{.terminal}
 $ gh issue close 1
-</pre>
+```
 
 Finally, we clean up by deleting the example repository from GitHub and removing the clone:
 
-<pre class="terminal">
+```{.terminal}
 $ gh repo delete issues-example --yes
 $ cd
 $ rm -rf issues-example
-</pre>
+```
 
 
 ### Pull requests
@@ -221,57 +219,57 @@ Let's illustrate how forks and pull requests can be used together to contribute 
 
 First, we use `gh repo fork` to create a fork under our own GitHub account and clone it to our computer:
 
-<pre class="terminal">
+```{.terminal}
 $ cd
 $ gh repo fork thomas-rasmussen-alt/git-tutorial-fork-example --clone
 $ cd git-tutorial-fork-example
-</pre>
+```
 
 Let's inspect the remotes that have been configured in our local clone:
 
-<pre class="terminal">
+```{.terminal}
 $ git remote -v
 origin    https://github.com/your-user-name/git-tutorial-fork-example.git (fetch)
 origin    https://github.com/your-user-name/git-tutorial-fork-example.git (push)
 upstream  https://github.com/thomas-rasmussen-alt/git-tutorial-fork-example.git (fetch)
 upstream  https://github.com/thomas-rasmussen-alt/git-tutorial-fork-example.git (push)
-</pre>
+```
 
 We can see that two remotes have been configured automatically: `origin`, which points to our fork, and `upstream`, which points to the original repository. We can push changes to our fork through `origin`, but we do not have permission to push changes directly to the upstream repository.
 
 Next, we create a feature branch, implement a change, and push the new branch to our fork:
 
-<pre class="terminal">
+```{.terminal}
 $ git switch -c implement-feature
 $ echo "Implementation of feature" > feature.txt
 $ git add feature.txt
 $ git commit -m "Implement feature"
 $ git push -u origin implement-feature
-</pre>
+```
 
 We can inspect the commit history to see how our feature branch differs from the `main` branches in our fork and the upstream repository:
 
-<pre class="terminal">
+```{.terminal}
 $ git log --oneline
-<span class="col-hash">d134f37</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-></span> <span class="col-branch-local">implement-feature</span><span class="col-yellow">,</span> <span class="col-branch-remote">origin/implement-feature</span><span class="col-yellow">)</span> Implement feature
-<span class="col-hash">dd7b9d9</span> <span class="col-yellow">(</span><span class="col-branch-remote">origin/main</span><span class="col-yellow">,</span> <span class="col-branch-remote">origin/HEAD</span><span class="col-yellow">,</span> <span class="col-branch-remote">upstream/main</span><span class="col-yellow">,</span> <span class="col-branch-remote">upstream/HEAD</span><span class="col-yellow">)</span> Initial commit
-</pre>
+d134f37 (HEAD -> implement-feature, origin/implement-feature) Implement feature
+dd7b9d9 (origin/main, origin/HEAD, upstream/main, upstream/HEAD) Initial commit
+```
 
 The new commit is now present in our feature branch and has been pushed to our fork on GitHub. However, the upstream repository remains unchanged. We have not added any commits or branches to the upstream repository, and its `main` branch still points to the original commit. Our changes exist only in our local clone and our fork.
 
 We can now create a pull request proposing that our changes be merged into the `main` branch of the upstream repository:
 
-<pre class="terminal">
+```{.terminal}
 $ gh pr create --base main --title "Implement feature" --body "Implementation of a new feature"
-</pre>
+```
 
 Here, `--base main` specifies that we want to merge our changes into the `main` branch of the upstream repository. Since we are currently on the `implement-feature` branch, the GitHub CLI automatically uses this branch from our fork as the source of the proposed changes. The pull request is created in the upstream repository, which was configured as the default repository when we created the fork.
 
 The command creates the pull request on GitHub and displays its URL. We can inspect the pull request using `gh pr view`:
 
-<pre class="terminal">
+```{.terminal}
 $ gh pr view
-</pre>
+```
 
 `gh pr view` displays the pull request associated with our current branch in the upstream repository.
 
@@ -279,12 +277,12 @@ The maintainers of the upstream repository can now review and discuss the propos
 
 Finally, we can clean up by closing the pull request, deleting our fork, and removing the local clone. Replace `<number>` with the pull request number. Although we do not have write access to the upstream repository, we are allowed to close the pull request because we created it:
 
-<pre class="terminal">
-$ gh pr close &lt;number&gt; --repo thomas-rasmussen-alt/git-tutorial-fork-example
+```{.terminal}
+$ gh pr close <number> --repo thomas-rasmussen-alt/git-tutorial-fork-example
 $ gh repo delete your-user-name/git-tutorial-fork-example --yes
 $ cd
 $ rm -rf git-tutorial-fork-example
-</pre>
+```
 
 
 ## GitHub Pages
@@ -348,9 +346,9 @@ Use `gh repo create --help` to explore the available options for creating a repo
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ gh repo create my-repo --public --add-readme --license=mit
-</pre>
+```
 
 :::
 
@@ -366,9 +364,9 @@ Look at the documentation for `gh repo view` to find an option for opening the r
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ gh repo view my-repo --web
-</pre>
+```
 
 :::
 
@@ -378,15 +376,15 @@ Clone the repository to your computer and navigate into its directory. Then insp
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ cd
 $ git clone https://github.com/your-user-name/my-repo.git
 $ cd my-repo
 $ git log --oneline
-<span class="col-hash">a4b8f65</span> <span class="col-yellow">(</span><span class="col-head">HEAD</span> <span class="col-yellow">-></span> <span class="col-branch-local">main</span><span class="col-yellow">,</span> <span class="col-branch-remote">origin/main</span><span class="col-yellow">,</span> <span class="col-branch-remote">origin/HEAD</span><span class="col-yellow">)</span> Initial commit
+a4b8f65 (HEAD -> main, origin/main, origin/HEAD) Initial commit
 $ ls
 LICENSE  README.md
-</pre>
+```
 
 Replace `your-user-name` with your GitHub username.
 
@@ -404,9 +402,9 @@ Use `gh issue create`. Refer to its documentation to find the options for assign
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ gh issue create --title "Implement feature A" --body "Add a file named feature_A.txt describing feature A." --assignee "@me" --label "enhancement"
-</pre>
+```
 
 :::
 
@@ -414,20 +412,20 @@ $ gh issue create --title "Implement feature A" --body "Add a file named feature
 
 Implement the feature requested in Step 4 by creating a new branch named `implement-feature-A` and adding a file named `feature_A.txt`. Use the following commands to create the branch, add the file, and commit the changes:
 
-<pre class="terminal">
+```{.terminal}
 $ git switch -c implement-feature-A
 $ echo "Implementation of feature A" > feature_A.txt
 $ git add feature_A.txt
 $ git commit -m "Implement feature A"
-</pre>
+```
 
 Now push the new branch to the GitHub repository.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git push -u origin implement-feature-A
-</pre>
+```
 
 :::
 
@@ -443,9 +441,9 @@ Use `gh pr create`. You can find its documentation using `gh pr create --help`.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ gh pr create --base main --title "Implement feature A" --body "Implements the change requested in issue #1."
-</pre>
+```
 
 :::
 
@@ -461,11 +459,11 @@ Use `gh pr view` to inspect the pull request and `gh pr merge` to merge it. Cons
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ gh pr view
 $ gh pr merge --merge --delete-branch
 $ gh issue close 1 --reason completed
-</pre>
+```
 
 :::
 
@@ -475,9 +473,9 @@ Use `gh issue list` to verify that the issue has been closed. By default, this c
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ gh issue list --state closed
-</pre>
+```
 
 :::
 
@@ -487,11 +485,11 @@ Delete the GitHub repository and its local clone.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ gh repo delete my-repo --yes
 $ cd
 $ rm -rf my-repo
-</pre>
+```
 
 If the GitHub CLI reports insufficient permissions to delete the repository, run `gh auth refresh -s delete_repo` and try again.
 
@@ -508,11 +506,11 @@ Create a fork of `thomas-rasmussen-alt/git-tutorial-fork-example` under your Git
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ cd
 $ gh repo fork thomas-rasmussen-alt/git-tutorial-fork-example --clone
 $ cd git-tutorial-fork-example
-</pre>
+```
 
 :::
 
@@ -522,12 +520,12 @@ Create a new branch named `exercise-change`. In this branch, create a file named
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git switch -c exercise-change
 $ echo "A contribution to the project" > exercise.txt
 $ git add exercise.txt
 $ git commit -m "Add exercise contribution"
-</pre>
+```
 
 :::
 
@@ -537,9 +535,9 @@ Push the new branch to your fork on GitHub.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ git push -u origin exercise-change
-</pre>
+```
 
 :::
 
@@ -549,9 +547,9 @@ Create a pull request proposing to merge the changes from your feature branch in
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ gh pr create --base main --title "Add exercise contribution" --body "A contribution made as part of the Git tutorial exercise."
-</pre>
+```
 
 :::
 
@@ -561,9 +559,9 @@ Use the GitHub CLI to inspect the pull request you just created. Verify that it 
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
+```{.terminal}
 $ gh pr view
-</pre>
+```
 
 :::
 
@@ -573,12 +571,12 @@ Close the pull request without merging it, delete your fork on GitHub, and remov
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-<pre class="terminal">
-$ gh pr close &lt;number&gt;
+```{.terminal}
+$ gh pr close <number>
 $ cd
 $ gh repo delete your-user-name/git-tutorial-fork-example --yes
 $ rm -rf git-tutorial-fork-example
-</pre>
+```
 
 Replace `<number>` with the number of the pull request, and replace `your-user-name` with your GitHub username when deleting the fork.
 
