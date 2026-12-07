@@ -22,10 +22,10 @@ Going into a bit more details, the way rebasing work is:
 </div>
 
 <div style="grid-column: 2">
-  <figure>
-    <img src="diagrams/rebase-illustration.drawio.svg">
-    <figcaption>Illustration of rebasing</figcaption>
-  </figure>
+  <figure class="tutorial-figure">
+  <img src="diagrams/rebase-illustration.drawio.svg" alt="Comparison of merging divergent branches with a merge commit and replaying feature commits onto main using rebase.">
+  <figcaption>Illustration of rebasing</figcaption>
+</figure>
 </div>
 
 </div>
@@ -81,9 +81,11 @@ In this simple example, Git will successfully rebase the commits on `feature` on
 As expected we can see that the commit ID of the C3 and C4 commit has changed, while the commit ID of C1 and C2 has stayed the same.
 
 
-<div style="width:100%;margin:auto">
-![](./diagrams/rebase-example.drawio.svg)
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/rebase-example.drawio.svg" alt="Before and after rebasing feature onto main: the replayed commits have new commit IDs.">
+</figure>
+```
 
 
 
@@ -237,9 +239,12 @@ As you might be able to grasp at this point, you can rewrite your commit history
 
 So far we have only considered trivial examples where we have no merge conflicts. If there is a merge conflict during rebasing, `git rebase` will stop at the time of the first conflict, add conflict markers to the files with conflicting changes, and give control back to the user to resolve the conflict, before moving forward with the rebase. During this process, Git will provide details on what to do and how, but generally speaking you resolve the conflict by editing files, use `git add` to mark the conflicts as resolved, and then use `git rebase --continue` to continue the rebasing process. During a rebase it is also possible to abort the process and return to the state of the repository before starting the rebase using `git rebase --abort`. Let's illustrate a merge conflict during a rebase with an example. Consider the following repository:
 
-<div style="width:100%;margin:auto">
-![Repository before rebasing](./diagrams/rebase-merge-conflict-example-before-rebase.drawio.svg)
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/rebase-merge-conflict-example-before-rebase.drawio.svg" alt="Commit histories of the branches before the rebase in the merge conflict example.">
+  <figcaption>Repository before rebasing</figcaption>
+</figure>
+```
 
 Which can be created with the following commmands:
 
@@ -312,9 +317,12 @@ This will finalize the rebase, and Git opens a file for us to edit the commit me
 
 Which is also illustrated in the diagram below:
 
-<div style="width:100%;margin:auto">
-![Repository after rebasing](./diagrams/rebase-merge-conflict-example-after-rebase.drawio.svg)
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/rebase-merge-conflict-example-after-rebase.drawio.svg" alt="Commit history after completing the rebase and resolving the conflict.">
+  <figcaption>Repository after rebasing</figcaption>
+</figure>
+```
 
 We end this example with cleaning up:
 
@@ -328,7 +336,11 @@ $ rm -rf rebase-merge-conflict
 
 So far we have focused on rebasing commits from the active branch, pointed to by HEAD, onto another branch. But `git rebase` is a lot more flexible than this, which we will explore a little bit here to show how to rebase commits on a branch onto the branch itself. As has been explained earlier in the tutorial, a branch is literally just a pointer to a commit, and `git rebase` allows us to specify commit ID's instead of branch names. Imagine we have a commit history as outlined below:
 
-<img style="display:block;margin:auto" src="./diagrams/rebase-branch-onto-self.drawio.svg">
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/rebase-branch-onto-self.drawio.svg" alt="A linear commit history from C1 through C4.">
+</figure>
+```
 
 If we run the command `git rebase <commit ID>` using the commit ID for the C1 commit, the following will happen:
 
@@ -403,11 +415,12 @@ Again, notice that the C1 commit ID is the same before, but that the commit ID f
 
 Rebasing is not always a good idea. When collaborating on a project with others, rebasing commits that other people base their work will result in a lot of confusion and irritation for everyone involved. Imagine a repository with two commits in the remote repository used as a central repository for the project. You make a local clone of this repository, and add a commit of your own. Now imagine a collaborator notices that the commit message in C2 was not ideal and runs `git commit --amend` to update it in their local clone and then uses `git push -f` to force-push the changes to the central repository, rewriting the history of commits there as well. Suddenly there is a mismatch between the history in the remote and your local repository. If you try to to push your own local changes now, Git won't allow it, since your local history suddenly does not match the history of the central repository: the C2 commit has been replaced with C2'. It is possible to recover from situations like this, but in general these type of situations will create a lot of frustration and can result in very confusing commit histories. We will not go into more details on how to recover from situations like this in this tutorial^[See "The Perils of Rebasing" in [https://git-scm.com/book/en/v2/Git-Branching-Rebasing](https://git-scm.com/book/en/v2/Git-Branching-Rebasing) for a more detailed example and how to recover.], but will instead give the following advice: <b>do not rebase commits that other people may have based work on</b>.
 
-<div style="width:100%;margin:auto">
-
-![Illustration of the perils of rebasing](./diagrams/rebase-perils.drawio.svg)
-
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/rebase-perils.drawio.svg" alt="Illustration of the consequences of rewriting a commit history that collaborators have based work on.">
+  <figcaption>Illustration of the perils of rebasing</figcaption>
+</figure>
+```
 
 ## Should I merge or rebase?
 
