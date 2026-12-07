@@ -56,10 +56,10 @@ $ rm -rf ~/example-bare-repository
 </div>
 
 <div style="grid-column: 2;">
-  <figure>
-    <img src="diagrams/dir-structure-bare-repository.drawio.svg">
-    <figcaption>Structure of an empty bare repository </figcaption>
-  </figure>
+  <figure class="tutorial-figure">
+  <img src="diagrams/dir-structure-bare-repository.drawio.svg" alt="The repository root contains HEAD, config, description, hooks, info, objects and refs, without a separate working tree.">
+  <figcaption>Structure of an empty bare repository </figcaption>
+</figure>
 </div>
 
 </div>
@@ -218,12 +218,12 @@ f6ed1b8 (HEAD -> main) Update file1.txt
 4b201a5 Add file1.txt
 ```
 
-<div style="display:flex; justify-content:center; align-items: center;">
-<figure>
-  <img src="diagrams/remotes_pushing_1.drawio.svg" width="90%" height="90%">
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/remotes_pushing_1.drawio.svg" style="width: 90%;" alt="Local and remote repository histories before the next push.">
   <figcaption>State of repositories after set-up</figcaption>
 </figure>
-</div>
+```
 
 
 We now decide that we are happy with our local commits, and that we want to push our local changes to the remote. We do this using the aforementioned `git push` command, pushing our local `main` branch to the remote:
@@ -250,12 +250,12 @@ f6ed1b8 (HEAD -> main, origin/main) Update file1.txt
 4b201a5 Add file1.txt
 ```
 
-<div style="display:flex; justify-content:center; align-items: center;">
-<figure>
-  <img src="diagrams/remotes_pushing_2.drawio.svg" width="90%" height="90%">
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/remotes_pushing_2.drawio.svg" style="width: 90%;" alt="Local and remote repository histories after the local changes have been pushed.">
   <figcaption>State of repositories after pushing to remote</figcaption>
 </figure>
-</div>
+```
 
 Git has added a "origin/main" pointer, tracking what commit the main branch in the remote was pointing at the last time we communicated with the remote. We can see that the state of the remote now matches our local repository. Lets run `git remote show` again at this point:
 
@@ -303,12 +303,12 @@ $ git remote show origin
 
 Our collaborator is now ready to contribute to the project. The state of our local repository, our collaborator's, and our central repository (the remote), is now identical, as shown below:
 
-<div style="display:flex; justify-content:center; align-items: center;">
-<figure>
-  <img src="diagrams/remotes_fetching_1.drawio.svg">
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/remotes_fetching_1.drawio.svg" alt="The original local repository, remote repository and collaborator's clone after setup.">
   <figcaption>State of repositories after collaborator set up</figcaption>
 </figure>
-</div>
+```
 
 Let's imagine our collaborator jumps right into the project by adding a new file and pushing the change to the remote:
 
@@ -327,12 +327,12 @@ We can see that Git has suddenly added the pointer `origin/HEAD`, which is a lit
 
 At this point the state of the different repositories is as shown below:
 
-<div style="display:flex; justify-content:center; align-items: center;">
-<figure>
-  <img src="diagrams/remotes_fetching_2.drawio.svg">
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/remotes_fetching_2.drawio.svg" alt="The collaborator's new commits have been pushed to the remote, while the original local repository has not yet integrated them.">
   <figcaption>State of repositories after collaborator pushes</figcaption>
 </figure>
-</div>
+```
 
 Now let's go back to our own local clone of the remote, and use `git log`:
 
@@ -379,12 +379,12 @@ f6ed1b8 Update file1.txt
 
 Once again, the state of our local repository, our collaborator's, and the remote are the same.
 
-<div style="display:flex; justify-content:center; align-items: center;">
-<figure>
-  <img src="diagrams/remotes_fetching_3.drawio.svg">
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/remotes_fetching_3.drawio.svg" alt="The three repositories after the original local repository fetches and merges the changes.">
   <figcaption>State of repositories after fetching and merging</figcaption>
 </figure>
-</div>
+```
 
 
 ## Pulling

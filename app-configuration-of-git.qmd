@@ -29,12 +29,12 @@ The file contains *configuration settings* expressed as key-value pairs and grou
 
 Git uses three main configuration scopes: *system*, *global*, and *local*. These scopes determine which users and repositories the settings apply to. The same setting can be defined in multiple scopes. When this happens, settings from more specific scopes generally take precedence over settings from broader scopes. In other words, local settings take precedence over global settings, which in turn take precedence over system settings.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/git-configuration-precedence.drawio.svg">
-    <figcaption>Git configuration precedence</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/git-configuration-precedence.drawio.svg" alt="Local configuration takes precedence over global configuration, which takes precedence over system configuration.">
+  <figcaption>Git configuration precedence</figcaption>
+</figure>
+```
 
 Suppose `core.editor` is set to `vim` in the system-level configuration file and to `notepad` in the global-level configuration file. Because global configuration takes precedence over system configuration, Git uses `notepad` as the effective value of `core.editor`. The system-level setting remains unchanged.
 

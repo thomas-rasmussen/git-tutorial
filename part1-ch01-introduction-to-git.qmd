@@ -29,9 +29,12 @@ One type of version control system is a *local VCS*. A local VCS uses a database
 
 - It is difficult to collaborate with others using a local VCS, since changes cannot easily be shared or consolidated.
 
-<div style="width:50%;margin:auto">
-![Local VCS](./diagrams/local-vcs.drawio.svg)
-</div>
+```{=html}
+<figure class="tutorial-figure" style="width: 50%;">
+  <img src="diagrams/local-vcs.drawio.svg" alt="A local version control system stores the version history on the developer's computer." style="width: 100%;">
+  <figcaption>Local VCS</figcaption>
+</figure>
+```
 
 
 ### Centralized VCS
@@ -52,9 +55,12 @@ However, centralized VCSs still have limitations:
 
 - Many operations require communication with the central server, which can make them slower.
 
-<div style="width:50%;margin:auto">
-![Centralized VCS](./diagrams/centralized-vcs.drawio.svg)
-</div>
+```{=html}
+<figure class="tutorial-figure" style="width: 50%;">
+  <img src="diagrams/centralized-vcs.drawio.svg" alt="Developers use a central server containing the shared version history." style="width: 100%;">
+  <figcaption>Centralized VCS</figcaption>
+</figure>
+```
 
 
 ### Distributed VCS
@@ -75,9 +81,12 @@ However, distributed VCSs also have some limitations:
 
 - It is difficult to control which files individual developers can access, since they typically have a complete copy of the database.
 
-<div style="width:50%;margin:auto">
-![Distributed VCS](./diagrams/distributed-vcs.drawio.svg)
-</div>
+```{=html}
+<figure class="tutorial-figure" style="width: 50%;">
+  <img src="diagrams/distributed-vcs.drawio.svg" alt="Developers each have a local copy of the version history." style="width: 100%;">
+  <figcaption>Distributed VCS</figcaption>
+</figure>
+```
 
 
 ## What is Git?
@@ -95,9 +104,12 @@ Although Git was originally developed for large projects involving many develope
 
 A typical Git project consists of three main parts: the Git directory, the working tree, and the staging area.
 
-<div style="width:80%;margin:auto">
-![The three main parts of a Git project](./diagrams/git-project-main-parts.drawio.svg){width=100%}
-</div>
+```{=html}
+<figure class="tutorial-figure" style="width: 80%;">
+  <img src="diagrams/git-project-main-parts.drawio.svg" alt="The three main parts of a Git project are the Git directory, working tree and staging area." style="width: 100%;">
+  <figcaption>The three main parts of a Git project</figcaption>
+</figure>
+```
 
 The *Git directory* is where Git stores the history of your project, including previous versions of your files. In a typical Git repository, the Git directory is a hidden subdirectory named `.git` within the working tree.
 
@@ -118,11 +130,21 @@ The typical Git workflow is a cycle involving the following steps:
 
 A major difference between Git and many other VCSs is how Git stores data. Many other VCSs represent file histories by storing an initial version of each file and the changes made in subsequent versions. This is commonly called *delta-based* version control.
 
-![Delta-based version control - data is stored as changes to a base version of each file](./diagrams/delta-based-version-control.drawio.svg)
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/delta-based-version-control.drawio.svg" alt="Versions are represented using a base version of each file and changes made in subsequent versions.">
+  <figcaption>Delta-based version control - data is stored as changes to a base version of each file</figcaption>
+</figure>
+```
 
 Git takes a different approach. Rather than representing each version as a collection of changes to individual files, Git represents versions of a project as snapshots of its files. Every time you commit changes, Git records a new snapshot. To be efficient, Git can reuse the stored contents of files that have not changed.
 
-![Snapshot version control - data is stored as snapshots](./diagrams/snapshot-version-control.drawio.svg)
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/snapshot-version-control.drawio.svg" alt="Each version represents a snapshot of the files, with unchanged file contents reused.">
+  <figcaption>Snapshot version control - data is stored as snapshots</figcaption>
+</figure>
+```
 
 
 ### Summary

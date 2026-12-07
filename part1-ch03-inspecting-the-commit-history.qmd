@@ -28,7 +28,11 @@ Git uses checksums to identify objects stored in its internal database, includin
 
 A commit represents a snapshot of the repository based on the contents of the staging area at the time the commit was created. A commit also contains information about its author, the time it was created, a commit message, and references to its parent commits. The first commit of a repository does not have a parent commit. These references to parent commits connect the commits into a history.
 
-![](./diagrams/parent-commits-simple-version.drawio.svg){fig-align="center"}
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/parent-commits-simple-version.drawio.svg" alt="Three commits connected in a linear history: commit 3 points to commit 2, which points to commit 1.">
+</figure>
+```
 
 
 ## Inspecting commit history with `git log`

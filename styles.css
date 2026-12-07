@@ -177,6 +177,37 @@
 }
 
 /* ==========================================================================
+   Tutorial figures
+   ========================================================================== */
+
+/* Size the figure from its image, not the length of its caption. Allow a
+   modest minimum caption width for especially narrow diagrams. */
+.tutorial-figure {
+  width: fit-content;
+  max-width: 100%;
+  min-width: min(100%, 18rem);
+  margin: 1.5em auto;
+}
+
+.tutorial-figure > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.tutorial-figure > figcaption {
+  width: 0;
+  min-width: 100%;
+  margin-top: 0.5em;
+  text-align: left;
+  color: #475569;
+  font-size: 0.9em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
    Semantic terminal output formatting
    ========================================================================== */
 
