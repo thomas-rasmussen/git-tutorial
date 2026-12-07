@@ -218,7 +218,7 @@ Simplify by omitting unnecessary detail, not by introducing inaccuracies. Establ
 
 Distinguish general behavior from defaults, configuration-dependent behavior, version-dependent behavior and the result observed in a particular example. Qualify statements when the qualification affects the reader's understanding or practical use. Avoid unqualified claims such as *always*, *never* or *permanently* unless warranted.
 
-Do not require every explanation to discuss all possible exceptions. State material assumptions or limits and defer detail when its inclusion would distract from the learning objective. Use authoritative documentation or practical verification where needed; detailed verification procedures belong in the technical verification guide when that guide is developed. The [Git glossary](https://git-scm.com/docs/gitglossary) and the [git status documentation](https://git-scm.com/docs/git-status) are useful references for terminology and repository states.
+Do not require every explanation to discuss all possible exceptions. State material assumptions or limits and defer detail when its inclusion would distract from the learning objective. Use authoritative documentation or practical verification where needed; detailed verification procedures are established in the [technical verification guide](technical-verification-guide.md). The [Git glossary](https://git-scm.com/docs/gitglossary) and the [git status documentation](https://git-scm.com/docs/git-status) are useful references for terminology and repository states.
 
 ## 8. Explaining commands, output and consequences
 

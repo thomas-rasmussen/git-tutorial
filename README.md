@@ -162,6 +162,7 @@ The repository contains guides that establish conventions for authoring, maintai
 - [Language and terminology style guide](development-guides/language-and-terminology-style-guide.md): editorial conventions, preferred Git terminology and technically precise, accessible explanations.
 - [Preformatted illustrations style guide](development-guides/preformatted-illustrations-style-guide.md): source structure and presentation of terminal transcripts, text editor illustrations and directory trees.
 - [Table style guide](development-guides/table-style-guide.md): semantic HTML table structure, formatting and responsive presentation.
+- [Technical verification guide](development-guides/technical-verification-guide.md): principles and procedures for verifying technical material and supporting implementation, including verification environments and reporting.
 - [Terminal command style guide](development-guides/terminal-command-style-guide.md): consistent syntax and presentation of terminal commands.
 - [Terminal output formatting style guide](development-guides/terminal-output-formatting-style-guide.md): source conventions, semantic formatting rules and automatic formatting.
 - [Visual design guide](development-guides/visual-design-guide.md): shared visual principles, neutral palette, representation choices, figure presentation and maintainability.

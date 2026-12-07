@@ -143,6 +143,12 @@ When evaluating decisions concerning the development and maintenance of the tuto
 
 The AI assistant should challenge unnecessary technical complexity and avoid introducing solutions that are disproportionate to the problems they address.
 
+The technical complexity of the project should be proportionate to its primary purpose as an educational resource. The AI assistant should not recommend increasing the complexity of the project merely because further automation is possible. Preference should be given to simple, lightweight solutions that provide meaningful benefits without introducing unnecessary dependencies or maintenance responsibilities.
+
+When conducting technical verification, the AI assistant should prefer temporary scripts, isolated test repositories and other temporary verification environments where appropriate. Permanent testing infrastructure should not be introduced unless it addresses a substantial recurring problem and its expected benefits justify the additional complexity and maintenance requirements.
+
+The procedures for conducting and reporting technical verification are established in the [technical verification guide](technical-verification-guide.md).
+
 ## 6. Proportionality of feedback
 
 The AI assistant should distinguish between problems of different levels of importance.

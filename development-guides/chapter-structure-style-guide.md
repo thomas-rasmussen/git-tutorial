@@ -14,7 +14,7 @@ Use this guide together with the following development guides:
 - [Terminal command style guide](terminal-command-style-guide.md): command syntax and preferred invocations.
 - [Visual design guide](visual-design-guide.md) and its related guides: choice, construction and presentation of visual representations.
 
-This guide addresses the educational design of examples and other instructional material. Detailed technical verification procedures belong in the technical verification guide when that guide is developed.
+This guide addresses the educational design of examples and other instructional material. Detailed technical verification procedures are established in the [technical verification guide](technical-verification-guide.md).
 
 ## 2. Pedagogical foundations
 
@@ -241,7 +241,7 @@ Prefer local repositories and simulated collaborators when an external service i
 
 Make examples repeatable without requiring destructive cleanup. If cleanup is useful, clearly identify the example files or repositories to be removed and the consequences of removal. Cleanup may be optional when it is incidental to the objective, but account for external resources and state that would interfere with later material.
 
-Verify that executable examples can be followed from the stated starting state and that their outputs, diagrams and explanations are consistent. For conceptual examples, verify the stated assumptions, relationships and conclusions even when no command sequence is provided. The future technical verification guide will establish detailed verification procedures; this guide does not prescribe additional automated testing infrastructure.
+Verify that executable examples can be followed from the stated starting state and that their outputs, diagrams and explanations are consistent. For conceptual examples, verify the stated assumptions, relationships and conclusions even when no command sequence is provided. The [technical verification guide](technical-verification-guide.md) establishes detailed verification procedures; this guide does not prescribe additional automated testing infrastructure.
 
 ## 8. Explaining concepts and operations
 
