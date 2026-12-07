@@ -79,13 +79,14 @@ In the examples in this appendix, some output from setup and commit commands has
 The output contains one line for each of the three files that we have added to the staging area. The following table describes the four columns of the output, using the first line of the output as an example.
 
 ```{=html}
-<table>
+<div class="tutorial-table-container">
+<table class="tutorial-table">
   <thead>
     <tr>
-      <th>Column</th>
-      <th>Name</th>
-      <th>Example</th>
-      <th>Description</th>
+      <th scope="col">Column</th>
+      <th scope="col">Name</th>
+      <th scope="col">Example</th>
+      <th scope="col">Description</th>
     </tr>
   </thead>
   <tbody>
@@ -115,6 +116,7 @@ The output contains one line for each of the three files that we have added to t
     </tr>
   </tbody>
 </table>
+</div>
 ```
 
 Notice that Git has already stored the contents of the three files as objects and recorded their object IDs in the index, even though we have not yet created a commit in the repository. Staging a file does not create a commit.
