@@ -112,10 +112,11 @@
   font-family: var(--font-monospace);
   font-size: var(--illustration-font-size);
   line-height: var(--illustration-line-height);
-  background-color: var(--visual-panel);
+  background-color: var(--visual-header);
   color: var(--visual-text);
   padding: var(--illustration-padding);
   margin: var(--illustration-margin);
+  border: 1px solid var(--visual-border);
   border-radius: var(--illustration-border-radius);
   white-space: pre;
   overflow-x: auto;
