@@ -29,12 +29,12 @@ A branch in Git is essentially a reference that points to the last commit on tha
 
 For example, if we created the three commits illustrated above on the `main` branch, the branch would point to commit C3.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/part1-ch06-02.drawio.svg" alt="A linear history of three commits with the main reference pointing to C3." style="max-width:100%;height:auto;">
-    <figcaption>The branch reference <code>main</code> points to commit C3.</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch06-02.drawio.svg" alt="A linear history of three commits with the main reference pointing to C3.">
+  <figcaption>The branch reference <code>main</code> points to commit C3.</figcaption>
+</figure>
+```
 
 There is nothing technically special about a branch named `main`. However, it is common to use this branch to represent the main version of a project.
 
@@ -70,12 +70,12 @@ $ git branch
 
 When we create a branch using `git branch <branch>`, Git creates a branch reference pointing to the current commit. In our example, both `main` and `feature` therefore point to the second commit in the repository.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/part1-ch06-03.drawio.svg" alt="Before and after creating feature, showing main and feature pointing to the same commit C2." style="max-width:100%;height:auto;">
-    <figcaption>Creating <code>feature</code> adds a branch reference pointing to the same commit as <code>main</code>.</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch06-03.drawio.svg" alt="Before and after creating feature, showing main and feature pointing to the same commit C2.">
+  <figcaption>Creating <code>feature</code> adds a branch reference pointing to the same commit as <code>main</code>.</figcaption>
+</figure>
+```
 
 At this point, the histories of the two branches are identical. A commit can be part of the history of multiple branches; it does not belong exclusively to the branch on which it was created.
 
@@ -100,12 +100,12 @@ $ git branch
 
 Git has updated `HEAD` to point to the reference for the `feature` branch. Neither of the branch references has changed.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/part1-ch06-04.drawio.svg" alt="Before and after switching branches, showing HEAD moving from main to feature while both branch references continue to point to C2." style="max-width:100%;height:auto;">
-    <figcaption>Switching branches changes which branch reference <code>HEAD</code> points to.</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch06-04.drawio.svg" alt="Before and after switching branches, showing HEAD moving from main to feature while both branch references continue to point to C2.">
+  <figcaption>Switching branches changes which branch reference <code>HEAD</code> points to.</figcaption>
+</figure>
+```
 
 When we switch branches, Git also updates the contents of the staging area and the working tree as needed. If we have no uncommitted changes, Git ensures that the staging area and the tracked files in the working tree reflect the snapshot recorded in the current commit after switching branches. In this example, both branches point to the same commit, so the contents of the files do not change when we switch to the `feature` branch.
 
@@ -124,12 +124,12 @@ $ git commit -m "Add feature content"
 
 When we create a commit while working on a branch, Git updates the reference for that branch to point to the newly created commit. In this case, Git updates the `feature` reference. The `main` reference remains unchanged and continues to point to the second commit in the repository. `HEAD` still points to the `feature` reference and therefore identifies the newly created commit.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/part1-ch06-05.drawio.svg" alt="Three commits with main pointing to C2, feature pointing to the new commit C3, and HEAD pointing to feature." style="max-width:100%;height:auto;">
-    <figcaption>Creating commit C3 on <code>feature</code> advances the <code>feature</code> reference but not the <code>main</code> reference.</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch06-05.drawio.svg" alt="Three commits with main pointing to C2, feature pointing to the new commit C3, and HEAD pointing to feature.">
+  <figcaption>Creating commit C3 on <code>feature</code> advances the <code>feature</code> reference but not the <code>main</code> reference.</figcaption>
+</figure>
+```
 
 Let's examine the contents of `file1.txt` before and after switching back to the `main` branch:
 
@@ -330,12 +330,12 @@ $ git log --oneline --all --graph
 
 The histories of the two branches have now diverged. The history of each branch contains a commit that is not part of the history of the other branch. In the graphical representation of the commit history, we can see that the two most recent commits share the same parent commit.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/part1-ch06-07.drawio.svg" alt="Two commits on different branches, both pointing to the common ancestor C1. HEAD points to main." style="max-width:100%;height:auto;">
-    <figcaption>The two branches have diverged. Commit C1 is the common ancestor from which they diverged.</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch06-07.drawio.svg" alt="Two commits on different branches, both pointing to the common ancestor C1. HEAD points to main.">
+  <figcaption>The two branches have diverged. Commit C1 is the common ancestor from which they diverged.</figcaption>
+</figure>
+```
 
 Suppose we are now satisfied with the change to `file2.txt` and want to integrate it into `main`. As we are already on `main`, we can use `git merge update-file2`:
 
@@ -365,12 +365,12 @@ If Git compared only the two snapshots being merged, it could determine how they
 
 The resulting commit is referred to as a *merge commit*. Unlike the other commits we have created so far, this commit has two parent commits: the commits that `main` and `update-file2` pointed to before the merge. The `main` reference now points to the merge commit, while the `update-file2` reference remains unchanged.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/part1-ch06-08.drawio.svg" alt="Before and after merging diverging branches, with the new merge commit C4 pointing to both previous branch tips as parents." style="max-width:100%;height:auto;">
-    <figcaption>Merging the diverging branches creates a merge commit (C4) with two parent commits.</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch06-08.drawio.svg" alt="Before and after merging diverging branches, with the new merge commit C4 pointing to both previous branch tips as parents.">
+  <figcaption>Merging the diverging branches creates a merge commit (C4) with two parent commits.</figcaption>
+</figure>
+```
 
 In the graphical representation of the commit history, we can see two lines connecting the merge commit to its parent commits. Thus, the histories of both branches before the merge are now part of the history of `main`. By examining the contents of the files, we can also see that the snapshot in the merge commit includes both the bug fix in `file1.txt` and the additional content in `file2.txt`.
 
@@ -504,12 +504,12 @@ By default, Git inserts lines referred to as *conflict markers* into the file to
 </div>
 ```
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/part1-ch06-09.drawio.svg" alt="The two branch snapshots and the file in the working tree after the attempted merge, with the conflicting contents and conflict markers highlighted." style="max-width:100%;height:auto;">
-    <figcaption>Conflict markers distinguish the conflicting content from the two branches in the working tree.</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch06-09.drawio.svg" alt="The two branch snapshots and the file in the working tree after the attempted merge, with the conflicting contents and conflict markers highlighted.">
+  <figcaption>Conflict markers distinguish the conflicting content from the two branches in the working tree.</figcaption>
+</figure>
+```
 
 To resolve the conflict, we need to decide what the contents of the file should be after the merge. We may choose to keep the content from one of the branches, combine the content from both branches, or replace the conflicting content with something different from both versions. In this example, let's keep both lines of text that we added.
 
@@ -592,12 +592,12 @@ $ git log --oneline --all --graph
 
 Notice that deleting `feature` has not removed any commits from the history of `main`. Git has simply removed the `feature` reference. All the commits that were part of the history of `feature` remain reachable through the parent relationships of the merge commit and therefore remain part of the history of `main`.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/part1-ch06-10.drawio.svg" alt="Before and after deleting feature, showing the same four commits and the removal of the feature reference." style="max-width:100%;height:auto;">
-    <figcaption>Deleting the merged <code>feature</code> branch removes the branch reference without changing the commit history of <code>main</code>.</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch06-10.drawio.svg" alt="Before and after deleting feature, showing the same four commits and the removal of the feature reference.">
+  <figcaption>Deleting the merged <code>feature</code> branch removes the branch reference without changing the commit history of <code>main</code>.</figcaption>
+</figure>
+```
 
 The same applies when we delete a branch after a fast-forward merge: the commits remain part of the history of the branch into which we merged it. We cannot delete the branch we are currently on, so we first need to switch to another branch.
 
