@@ -328,13 +328,14 @@ In this appendix, we have examined the following types of Git references:
 The following table shows examples of the short and full names of the references that we have examined in this appendix and summarizes what the different types of references point to.
 
 ```{=html}
-<table>
+<div class="tutorial-table-container">
+<table class="tutorial-table">
   <thead>
     <tr>
-      <th>Type of reference</th>
-      <th>Short name</th>
-      <th>Full name</th>
-      <th>Points to</th>
+      <th scope="col">Type of reference</th>
+      <th scope="col">Short name</th>
+      <th scope="col">Full name</th>
+      <th scope="col">Points to</th>
     </tr>
   </thead>
   <tbody>
@@ -370,6 +371,7 @@ The following table shows examples of the short and full names of the references
     </tr>
   </tbody>
 </table>
+</div>
 ```
 
 We have also used `git show-ref` to display references and their associated object IDs and examined the contents of the `.git/HEAD` file to determine whether `HEAD` points to a branch reference or directly to the current commit.
