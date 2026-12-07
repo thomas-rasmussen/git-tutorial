@@ -147,6 +147,6 @@ Git takes a different approach. Rather than representing each version as a colle
 ```
 
 
-### Summary
+## Summary
 
 Version control provides a structured way to track changes to files, restore earlier versions, and collaborate with others. Git is a distributed version control system that allows developers to keep and work with a project's history locally. In the following chapters, we will look at how to use Git in practice and how Git works in more detail.

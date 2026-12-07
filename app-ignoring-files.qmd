@@ -124,9 +124,9 @@ A `.gitignore` file can also contain comments and blank lines. Lines beginning w
 There are additional rules for writing ignore patterns, but those described here cover most common situations. For a complete description, see the [Git documentation on gitignore](https://git-scm.com/docs/gitignore).
 
 
-# Exercises
+## Exercises
 
-## Exercise 1 - Using a `.gitignore` file in a project
+### Exercise 1 - Using a `.gitignore` file in a project
 
 Imagine you are a researcher who has to clean and analyse a large dataset using the R programming language.
 
