@@ -16,12 +16,12 @@ Throughout this chapter, we will use a series of small example repositories. Som
 
 As explained in @sec-inspecting-the-commit-history, a commit represents a snapshot of the repository and contains references to its parent commits. These references connect the commits into a history. Consider the simple commit history shown below, where C1 is the initial commit and the parent of C2, and C2 is the parent of C3. In the figures throughout this chapter, arrows between commits point from a commit to its parent commit.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/part1-ch06-01.drawio.svg" alt="Three commits connected by arrows pointing to their parent commits." style="max-width:100%;height:auto;">
-    <figcaption>A simple linear commit history. The arrows point from a commit to its parent commit.</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch06-01.drawio.svg" alt="Three commits connected by arrows pointing to their parent commits.">
+  <figcaption>A simple linear commit history. The arrows point from a commit to its parent commit.</figcaption>
+</figure>
+```
 
 When we create the first commit in a new Git repository, it becomes the first commit on the default branch. Throughout this tutorial, this branch is named `main`. You have already seen the name of this branch in the output of commands such as `git status` and `git log`.
 
@@ -279,12 +279,12 @@ The output from `git merge` includes the phrase `Fast-forward`. This type of mer
 
 Since all the commits in the history of `main` before the merge were already part of the history of `feature`, Git could integrate the histories of the two branches simply by moving the `main` reference to the commit that `feature` points to. Git also updates the staging area and working tree to reflect the snapshot in this commit.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/part1-ch06-06.drawio.svg" alt="Before and after a fast-forward merge, with main advancing from C2 to C3 and feature staying at C3." style="max-width:100%;height:auto;">
-    <figcaption>A fast-forward merge advances the <code>main</code> reference to C3 without creating a new commit.</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch06-06.drawio.svg" alt="Before and after a fast-forward merge, with main advancing from C2 to C3 and feature staying at C3.">
+  <figcaption>A fast-forward merge advances the <code>main</code> reference to C3 without creating a new commit.</figcaption>
+</figure>
+```
 
 Notice that a fast-forward merge does not create a new commit. The two branches now point to the same commit and therefore have identical histories. The working tree contains the updated version of `file1.txt` that we committed on `feature`.
 
