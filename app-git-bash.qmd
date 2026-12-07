@@ -87,39 +87,40 @@ The terminal also has many useful shortcut keys. An extensive list can be found 
 
 
 ```{=html}
-<div style="margin-top:2em; margin-bottom:2em">
-<table class="table-striped">
+<div class="tutorial-table-container">
+<table class="tutorial-table">
   <thead>
     <tr>
-      <th>Description</th>
-      <th>Shortcut</th>
+      <th scope="col">Description</th>
+      <th scope="col">Shortcut</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>Previous command (Up arrow)</td>
-      <td style="font-family:monospace">Ctrl+p</td>
+      <td><kbd>Ctrl+p</kbd></td>
     </tr>
     <tr>
       <td>Next command (Down arrow)</td>
-      <td style="font-family:monospace">Ctrl+n</td>
+      <td><kbd>Ctrl+n</kbd></td>
     </tr>
     <tr>
       <td>Copy</td>
-      <td style="font-family:monospace">Ctrl+ins</td>
+      <td><kbd>Ctrl+ins</kbd></td>
     </tr>
     <tr>
       <td>Paste</td>
-      <td style="font-family:monospace">Shift+ins</td>
+      <td><kbd>Shift+ins</kbd></td>
     </tr>
     <tr>
       <td>Clear the screen</td>
-      <td style="font-family:monospace">Ctrl+l</td>
+      <td><kbd>Ctrl+l</kbd></td>
     </tr>
     <tr>
       <td>Interrupt/kill current process (SIGINT)</td>
-      <td style="font-family:monospace">Ctrl+c</td>
-    </tr>  </tbody>
+      <td><kbd>Ctrl+c</kbd></td>
+    </tr>
+  </tbody>
 </table>
 </div>
 ```

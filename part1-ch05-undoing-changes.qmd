@@ -248,13 +248,13 @@ As explained earlier, `git reset` uses the `--mixed` option by default, preservi
 The following table summarizes how the different modes of `git reset` affect the working tree and staging area:
 
 ```{=html}
-<div style="margin-top:2em; margin-bottom:2em">
-<table class="table-striped">
+<div class="tutorial-table-container">
+<table class="tutorial-table">
   <thead>
     <tr>
-      <th>Mode</th>
-      <th>Working tree</th>
-      <th>Staging area</th>
+      <th scope="col">Mode</th>
+      <th scope="col">Working tree</th>
+      <th scope="col">Staging area</th>
     </tr>
   </thead>
   <tbody>

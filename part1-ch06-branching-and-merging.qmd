@@ -478,11 +478,12 @@ Feature content
 By default, Git inserts lines referred to as *conflict markers* into the file to help us identify the conflicting changes. The line `Original content` is unchanged. Between the conflict markers, we can see the lines of text that were added on the two branches:
 
 ```{=html}
-<table>
+<div class="tutorial-table-container">
+<table class="tutorial-table">
   <thead>
     <tr>
-      <th>Conflict marker</th>
-      <th>Meaning</th>
+      <th scope="col">Conflict marker</th>
+      <th scope="col">Meaning</th>
     </tr>
   </thead>
   <tbody>
@@ -500,6 +501,7 @@ By default, Git inserts lines referred to as *conflict markers* into the file to
     </tr>
   </tbody>
 </table>
+</div>
 ```
 
 <div style="display:flex;justify-content:center;">
@@ -640,11 +642,12 @@ When we no longer need a branch and it has been fully merged, we can delete it u
 The following table summarizes the main commands and options introduced in this chapter:
 
 ```{=html}
-<table>
+<div class="tutorial-table-container">
+<table class="tutorial-table">
   <thead>
     <tr>
-      <th>Command</th>
-      <th>Description</th>
+      <th scope="col">Command</th>
+      <th scope="col">Description</th>
     </tr>
   </thead>
   <tbody>
@@ -702,6 +705,7 @@ The following table summarizes the main commands and options introduced in this 
     </tr>
   </tbody>
 </table>
+</div>
 ```
 
 When resolving merge conflicts, use `git status` to identify files with unresolved conflicts, edit the files to resolve the conflicts, and use `git add` to stage the resolved versions. Once all conflicts have been resolved and the resolutions have been staged, use `git commit` to conclude the merge.

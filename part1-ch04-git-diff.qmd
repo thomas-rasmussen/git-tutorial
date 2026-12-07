@@ -394,12 +394,12 @@ In this chapter, we have learned how to use `git diff` to compare different stat
 We have introduced several ways to use `git diff` to compare different states of a repository:
 
 ```{=html}
-<div style="margin-top:2em; margin-bottom:2em">
-<table class="table-striped">
+<div class="tutorial-table-container">
+<table class="tutorial-table">
   <thead>
     <tr>
-      <th>Command</th>
-      <th>Comparison</th>
+      <th scope="col">Command</th>
+      <th scope="col">Comparison</th>
     </tr>
   </thead>
   <tbody>
