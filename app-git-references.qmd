@@ -262,11 +262,12 @@ Although we have primarily used these expressions in combination with `HEAD`, we
 For example, the following table shows different ways of identifying commits using the `main` branch reference.
 
 ```{=html}
-<table>
+<div class="tutorial-table-container">
+<table class="tutorial-table">
   <thead>
     <tr>
-      <th>Expression</th>
-      <th>Commit identified</th>
+      <th scope="col">Expression</th>
+      <th scope="col">Commit identified</th>
     </tr>
   </thead>
   <tbody>
@@ -292,6 +293,7 @@ For example, the following table shows different ways of identifying commits usi
     </tr>
   </tbody>
 </table>
+</div>
 ```
 
 <div style="display:flex;justify-content:center;">
