@@ -156,8 +156,10 @@ The shared visual framework uses a neutral slate palette, component-specific sty
 The repository contains guides that establish conventions for authoring, maintaining and reviewing the tutorial, as well as principles and procedures for collaboration between the author and the AI assistant:
 
 - [AI collaboration guide](development-guides/ai-collaboration-guide.md): principles for critical collaboration, review procedures, communication and authorization to modify the repository.
+- [Chapter structure style guide](development-guides/chapter-structure-style-guide.md): pedagogical principles, chapter scope and progression, instructional examples, summaries and structural conventions.
 - [Diagram style guide](development-guides/diagram-style-guide.md): visual conventions, source file organization and SVG export procedures.
 - [Exercise style guide](development-guides/exercise-style-guide.md): principles for designing and reviewing exercises and their progression throughout the tutorial.
+- [Language and terminology style guide](development-guides/language-and-terminology-style-guide.md): editorial conventions, preferred Git terminology and technically precise, accessible explanations.
 - [Preformatted illustrations style guide](development-guides/preformatted-illustrations-style-guide.md): source structure and presentation of terminal transcripts, text editor illustrations and directory trees.
 - [Table style guide](development-guides/table-style-guide.md): semantic HTML table structure, formatting and responsive presentation.
 - [Terminal command style guide](development-guides/terminal-command-style-guide.md): consistent syntax and presentation of terminal commands.

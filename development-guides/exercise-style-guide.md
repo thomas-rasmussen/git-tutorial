@@ -4,6 +4,8 @@ This guide defines principles and conventions for designing and reviewing exerci
 
 The principal aim is to help beginners develop proficiency with Git, understand how Git works, and transfer their knowledge to their own projects. Use the guide when creating exercises, revising individual chapters, and reviewing the progression of exercises across the tutorial. Treat it as a living document rather than a rigid set of rules.
 
+Use the [chapter structure style guide](chapter-structure-style-guide.md) for chapter-level learning objectives, prerequisites, instructional examples and the role of exercises within chapters. Follow the [language and terminology style guide](language-and-terminology-style-guide.md) for editorial conventions and technical terminology. This guide remains authoritative for exercise design, structure, hints and solutions.
+
 ## 1. General design principles
 
 - Give every exercise a clear learning objective. Decide what the reader should learn, practice, or understand before deciding on the exercise's scenario and structure.
@@ -141,9 +143,9 @@ Follow the established presentation conventions in the tutorial. Keep the struct
 
 ### Titles and introduction
 
-- Place the `Exercises` section after the chapter summary, where a summary is present.
-- Use the existing heading convention, for example `### Exercise 1 - Inspect the commit history`.
-- Number exercises within each chapter and give each a concise, informative title that reflects its objective or task.
+- Use `## Exercises` as the section heading and place it after the chapter summary, where a summary is present.
+- Use numbered level-three headings for individual exercises, for example `### Exercise 1 - Inspect the commit history`, even when the chapter contains only one exercise.
+- Number exercises within each chapter and give each a concise, informative title that reflects its objective or task. Use the form `### Exercise 2 (optional) - Descriptive title` for optional exercises.
 - Introduce the exercise with a short description of its purpose or scenario when this helps the reader. A separate statement of the learning objective is not necessary if the title and task already communicate it clearly.
 - Mark optional exercises or tasks explicitly when they are genuinely optional; do not make essential learning objectives optional merely because they are challenging.
 

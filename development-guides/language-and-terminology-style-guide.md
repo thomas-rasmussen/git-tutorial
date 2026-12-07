@@ -6,7 +6,7 @@ This guide establishes conventions for writing and reviewing the Git tutorial. I
 
 The guide is an editorial resource, not a comprehensive glossary of Git or a general English style manual. Apply its conventions with judgment. Consistency is valuable when it improves understanding, helps readers recognize familiar concepts or reduces recurring editorial decisions. Do not rewrite satisfactory text merely to impose superficial uniformity.
 
-Consult the [AI collaboration guide](ai-collaboration-guide.md) for review procedures and the principles governing collaborative decisions. The chapter structure style guide addresses the selection, organization and progression of educational material. The [exercise style guide](exercise-style-guide.md) governs exercise design, instructions, hints and solutions. The [terminal command style guide](terminal-command-style-guide.md) governs command syntax and invocations, and the relevant visual guides govern the presentation of technical material.
+Consult the [AI collaboration guide](ai-collaboration-guide.md) for review procedures and the principles governing collaborative decisions. The [chapter structure style guide](chapter-structure-style-guide.md) addresses the selection, organization and progression of educational material. The [exercise style guide](exercise-style-guide.md) governs exercise design, instructions, hints and solutions. The [terminal command style guide](terminal-command-style-guide.md) governs command syntax and invocations, and the relevant visual guides govern the presentation of technical material.
 
 ## 2. General writing principles
 

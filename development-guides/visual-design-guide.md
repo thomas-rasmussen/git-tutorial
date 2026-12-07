@@ -12,6 +12,8 @@ Use this guide together with the [AI collaboration guide](ai-collaboration-guide
 - [Terminal output formatting style guide](terminal-output-formatting-style-guide.md): terminal-specific semantic formatting and automation.
 - [Terminal command style guide](terminal-command-style-guide.md) and [exercise style guide](exercise-style-guide.md): command conventions and exercise structure.
 
+For the pedagogical role and placement of visual elements within instructional material, consult the [chapter structure style guide](chapter-structure-style-guide.md). Follow the [language and terminology style guide](language-and-terminology-style-guide.md) for the wording of captions, labels and explanatory text.
+
 The specialised guides govern their own subject matter. The stylesheet in [`styles.css`](../styles.css) defines the implemented appearance of HTML elements. The diagram guide defines the corresponding design values used in editable draw.io sources. The guides apply to the book, not automatically to the seminar slides or development documentation.
 
 ## 2. General principles
