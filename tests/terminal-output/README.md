@@ -1,6 +1,6 @@
 # Terminal output regression tests
 
-These tests verify the automatic terminal output formatter in [`filters/format-terminal-output.lua`](../../filters/format-terminal-output.lua). The conventions being tested are described in the [terminal output formatting style guide](../../style-guides/terminal-output-formatting-style-guide.md).
+These tests verify the automatic terminal output formatter in [`filters/format-terminal-output.lua`](../../filters/format-terminal-output.lua). The conventions being tested are described in the [terminal output formatting style guide](../../development-guides/terminal-output-formatting-style-guide.md).
 
 ## Running the tests
 

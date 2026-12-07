@@ -99,11 +99,11 @@ bash scripts/export-diagrams.sh --help
 
 The intended export settings are SVG format, a transparent background, Light appearance, zero export border and no embedded copy of the editable diagram.
 
-The export script is run manually and is independent of Quarto rendering. When diagrams are modified, review the regenerated SVGs and commit them together with their editable sources. See the [diagram style guide](style-guides/diagram-style-guide.md) for the naming conventions, visual conventions and detailed export procedure.
+The export script is run manually and is independent of Quarto rendering. When diagrams are modified, review the regenerated SVGs and commit them together with their editable sources. See the [diagram style guide](development-guides/diagram-style-guide.md) for the naming conventions, visual conventions and detailed export procedure.
 
 ## Terminal output formatting
 
-Terminal transcripts can be formatted automatically during HTML rendering by the Lua filter in [`filters/format-terminal-output.lua`](filters/format-terminal-output.lua). The filter uses Pandoc and Lua bundled with Quarto, so no additional dependencies are required. The source conventions and semantic formatting rules are documented in the [terminal output formatting style guide](style-guides/terminal-output-formatting-style-guide.md).
+Terminal transcripts can be formatted automatically during HTML rendering by the Lua filter in [`filters/format-terminal-output.lua`](filters/format-terminal-output.lua). The filter uses Pandoc and Lua bundled with Quarto, so no additional dependencies are required. The source conventions and semantic formatting rules are documented in the [terminal output formatting style guide](development-guides/terminal-output-formatting-style-guide.md).
 
 Use fenced terminal code blocks for ordinary transcripts. Write the commands and output as literal text, including the `$` prompt before each command:
 
@@ -115,9 +115,9 @@ nothing to commit, working tree clean
 ```
 ````
 
-For justified output-only excerpts, the optional `command` attribute supplies formatting context. Add `.no-format` to disable semantic formatting while retaining the terminal appearance. Use raw HTML with semantic CSS classes only when manual formatting is needed, for example for coloured graph lines, directory listings or ambiguous reference decorations. The filter leaves raw HTML and ordinary code blocks unchanged. See the [source conventions](style-guides/terminal-output-formatting-style-guide.md#7-terminal-block-source-structure) for examples.
+For justified output-only excerpts, the optional `command` attribute supplies formatting context. Add `.no-format` to disable semantic formatting while retaining the terminal appearance. Use raw HTML with semantic CSS classes only when manual formatting is needed, for example for coloured graph lines, directory listings or ambiguous reference decorations. The filter leaves raw HTML and ordinary code blocks unchanged. See the [source conventions](development-guides/terminal-output-formatting-style-guide.md#7-terminal-block-source-structure) for examples.
 
-The HTML format configuration in [`_quarto.yml`](_quarto.yml) registers the filter and enables `preserve-tabs: true`. Keep this setting to preserve transcript alignment. The filter loads its internal modules relative to its own file path; keep the directory [`filters/terminal-output/`](filters/terminal-output/) together with the entry point. The implementation and module responsibilities are documented in the [automatic formatting section](style-guides/terminal-output-formatting-style-guide.md#8-automatic-formatting).
+The HTML format configuration in [`_quarto.yml`](_quarto.yml) registers the filter and enables `preserve-tabs: true`. Keep this setting to preserve transcript alignment. The filter loads its internal modules relative to its own file path; keep the directory [`filters/terminal-output/`](filters/terminal-output/) together with the entry point. The implementation and module responsibilities are documented in the [automatic formatting section](development-guides/terminal-output-formatting-style-guide.md#8-automatic-formatting).
 
 Run the regression tests before and after changing the formatter. See [the terminal output regression test instructions](tests/terminal-output/README.md) for the command, coverage and guidance on maintaining the tests. The tests are independent of normal book rendering and compare generated HTML, not the appearance of the final page. Render and visually inspect the affected chapters when changing formatting rules or CSS.
 
@@ -164,19 +164,20 @@ Keep meaningful indentation and internal blank lines. Place the opening and clos
 | `scripts/` | Maintenance scripts |
 | `filters/` | Lua filters used during rendering |
 | `tests/` | Regression tests for automatic terminal output formatting |
-| `style-guides/` | Authoring and maintenance conventions |
+| `development-guides/` | Authoring, maintenance and collaboration guidelines |
 | `docs/` | Rendered HTML tutorial published on GitHub Pages |
 | `slides.qmd` / `slides.html` | Seminar slide source and rendered presentation |
 | `git-tutorial.Rproj` | RStudio project file |
 
-## Style guides
+## Development guides
 
-The repository contains style guides intended for authors and maintainers. Refer to them when developing or reviewing the tutorial:
+The repository contains guides that establish conventions for authoring, maintaining and reviewing the tutorial, as well as principles and procedures for collaboration between the author and the AI assistant:
 
-- [Diagram style guide](style-guides/diagram-style-guide.md): visual conventions, source file organization and SVG export procedures.
-- [Exercise style guide](style-guides/exercise-style-guide.md): principles for designing and reviewing exercises and their progression throughout the tutorial.
-- [Terminal command style guide](style-guides/terminal-command-style-guide.md): consistent syntax and presentation of terminal commands.
-- [Terminal output formatting style guide](style-guides/terminal-output-formatting-style-guide.md): source conventions, semantic formatting rules and automatic formatting.
+- [AI collaboration guide](development-guides/ai-collaboration-guide.md): principles for critical collaboration, review procedures, communication and authorization to modify the repository.
+- [Diagram style guide](development-guides/diagram-style-guide.md): visual conventions, source file organization and SVG export procedures.
+- [Exercise style guide](development-guides/exercise-style-guide.md): principles for designing and reviewing exercises and their progression throughout the tutorial.
+- [Terminal command style guide](development-guides/terminal-command-style-guide.md): consistent syntax and presentation of terminal commands.
+- [Terminal output formatting style guide](development-guides/terminal-output-formatting-style-guide.md): source conventions, semantic formatting rules and automatic formatting.
 
 When revising the tutorial, edit the source files rather than the generated files in `docs/`. Regenerate any affected diagrams in `diagrams/`, render the tutorial, review the resulting changes, and commit the updated sources and rendered files as appropriate. Do not copy changes from `docs/` into the source files as part of the ordinary authoring workflow; the source files and source assets are authoritative.
 
