@@ -91,9 +91,12 @@ Based on these considerations, a workflow inspired by the feature branch workflo
 
 New features and revisions were developed in separate feature branches, created from `dev`. Once a task was completed, its feature branch could be merged into `dev`. When the development version had progressed sufficiently, the changes could then be integrated into `main`. Pushing the updated website files to GitHub would then trigger an update of the published tutorial.
 
-<div style="width:100%;margin:auto">
-![Illustration of the workflow used to develop this tutorial](./diagrams/workflows-example.drawio.svg)
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/workflows-example.drawio.svg" alt="Branching and merging workflow used during development of this tutorial.">
+  <figcaption>Illustration of the workflow used to develop this tutorial</figcaption>
+</figure>
+```
 
 This workflow made it possible to work on several different parts of the tutorial independently, while maintaining a stable version for publication. It also provided some flexibility in deciding when completed changes should be made publicly available.
 
