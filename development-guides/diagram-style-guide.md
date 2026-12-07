@@ -1,6 +1,6 @@
 # Diagram style guide
 
-This guide defines the visual conventions for diagrams in the Git tutorial. It is intended for authors and maintainers, not as part of the tutorial itself.
+This guide defines the visual conventions for diagrams in the Git tutorial. It is intended for authors and maintainers, not as part of the tutorial itself. It complements the [visual design guide](visual-design-guide.md), which governs the choice of visual representation, shared design conventions and the presentation of figures in the rendered book.
 
 The conventions were established during the revision of the diagrams in Part I, Chapter 6, *Branching and merging*. Apply them when creating new diagrams or revising existing ones, including diagrams in the appendices and the chapters on remotes, workflows, rebasing and the reflog.
 
@@ -18,7 +18,7 @@ The principal aim is to make Git concepts and operations easy to understand for 
 
 ## 2. Color palette
 
-Use the following colors as the standard palette. Hexadecimal values are intended to be reused in draw.io.
+Use the following colors as the standard palette. Hexadecimal values are intended to be reused in draw.io. The neutral colors are coordinated with the shared palette in the visual design guide; the semantic reference colors are specific to diagrams, not terminal output.
 
 ### Neutral elements
 
@@ -207,6 +207,10 @@ Using branch-associated colors for conflicting file contents is a deliberate exc
 - Ensure alternative text describes the relevant relationships or state change, not just the colors and shapes. For example: "Before and after switching to feature. HEAD points to main before the switch and to feature afterwards. Both branches point to C2 in both states."
 - Keep terminology, branch names, commit identifiers and commands consistent with the surrounding tutorial text.
 
+### Embedding diagrams in the tutorial
+
+Use the semantic HTML figure structure documented in the [visual design guide](visual-design-guide.md#6-figures-in-the-tutorial): a `figure` with class `tutorial-figure`, an `img` with meaningful alternative text, and a `figcaption` where appropriate. Let `styles.css` control shared figure alignment, spacing, responsive sizing and caption presentation. Preserve individual image widths only when justified by readability or layout. Avoid Markdown image syntax and redundant inline presentation rules for tutorial diagrams.
+
 ## 10. Source files and exports
 
 Follow the established file organization in `diagrams/`:
@@ -292,18 +296,18 @@ The following designs are the baseline examples for the conventions in this guid
 
 | Diagram | Subject | Main convention illustrated |
 |---|---|---|
-| [01](part1-ch06-01.drawio.svg) | Parent relationships | Neutral commits; arrows point to parents. Original diagram retained. |
-| [02](part1-ch06-02.drawio.svg) | Branch reference | Reference box points to a commit; omit redundant label. |
-| [03](part1-ch06-03.drawio.svg) | Creating a branch | Opposite-side references; Before/After transition. |
-| [04](part1-ch06-04.drawio.svg) | Switching branches | HEAD aligned outside its target branch reference. |
-| [05](part1-ch06-05.drawio.svg) | Creating a commit | Before/After comparison; all commits remain white. |
-| [06](part1-ch06-06.drawio.svg) | Fast-forward merge | Current branch advances without a new commit. |
-| [07](part1-ch06-07.drawio.svg) | Diverging histories | Horizontal central history; lower development history; direct diagonal arrows. |
-| [08](part1-ch06-08.drawio.svg) | Three-way merge | Merge commit on central axis; multiple parent arrows; no special highlighting. |
-| [09](part1-ch06-09.drawio.svg) | Conflict markers | File cards; matching source colors; neutral conflict markers. |
-| [10](part1-ch06-10.drawio.svg) | Deleting a merged branch | Only the deleted reference and its arrow disappear. |
+| [01](../diagrams/part1-ch06-01.drawio.svg) | Parent relationships | Neutral commits; arrows point to parents. Original diagram retained. |
+| [02](../diagrams/part1-ch06-02.drawio.svg) | Branch reference | Reference box points to a commit; omit redundant label. |
+| [03](../diagrams/part1-ch06-03.drawio.svg) | Creating a branch | Opposite-side references; Before/After transition. |
+| [04](../diagrams/part1-ch06-04.drawio.svg) | Switching branches | HEAD aligned outside its target branch reference. |
+| [05](../diagrams/part1-ch06-05.drawio.svg) | Creating a commit | Before/After comparison; all commits remain white. |
+| [06](../diagrams/part1-ch06-06.drawio.svg) | Fast-forward merge | Current branch advances without a new commit. |
+| [07](../diagrams/part1-ch06-07.drawio.svg) | Diverging histories | Horizontal central history; lower development history; direct diagonal arrows. |
+| [08](../diagrams/part1-ch06-08.drawio.svg) | Three-way merge | Merge commit on central axis; multiple parent arrows; no special highlighting. |
+| [09](../diagrams/part1-ch06-09.drawio.svg) | Conflict markers | File cards; matching source colors; neutral conflict markers. |
+| [10](../diagrams/part1-ch06-10.drawio.svg) | Deleting a merged branch | Only the deleted reference and its arrow disappear. |
 
-Editable source: [part1-ch06.drawio](part1-ch06.drawio).
+Editable source: [part1-ch06.drawio](../diagrams/part1-ch06.drawio).
 
 ## 12. Review checklist
 
@@ -317,7 +321,7 @@ Before finalizing a diagram, check the following:
 - [ ] Transition arrows are visually distinct from parent and reference arrows.
 - [ ] Labels, commands and file contents agree with the surrounding text.
 - [ ] There are no unnecessary annotations, crossed arrows, clipped labels or misleading visual encodings.
-- [ ] The figure remains readable at its rendered size.
+- [ ] The figure remains readable at its rendered size and uses the standard embedding conventions, including appropriate alternative text.
 - [ ] Source and page names follow the naming convention, and exported SVG filenames match the chapter source references.
 - [ ] SVGs have been regenerated from the editable source using the export script or equivalent manual settings: transparent background, Light appearance, zero border and no embedded diagram data.
 - [ ] The rendered figure retains its intended colors with light and dark browser color preferences.
@@ -327,4 +331,4 @@ Before finalizing a diagram, check the following:
 
 Treat this document as the reference for future diagram revisions. Extend it when new concepts require additional conventions, such as remote-tracking references, multiple repositories, fetch and push operations, or rebasing. Preserve the existing conventions unless a deliberate, documented change improves the visual language of the tutorial as a whole.
 
-When requesting diagram revisions, refer to `diagrams/STYLE-GUIDE.md` and the relevant reference diagrams. Use the written conventions as the authoritative starting point rather than reproducing incidental details of an older diagram.
+When requesting diagram revisions, refer to `development-guides/diagram-style-guide.md` and the relevant reference diagrams. Use the written conventions as the authoritative starting point rather than reproducing incidental details of an older diagram.
