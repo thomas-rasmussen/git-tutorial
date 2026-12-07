@@ -12,6 +12,13 @@
   --illustration-margin: 1em 0;
   --illustration-tab-size: 8;
 
+  /* Neutral palette shared by explanatory visual elements */
+  --visual-surface: #FFFFFF;
+  --visual-header: #F1F5F9;
+  --visual-divider: #E2E8F0;
+  --visual-border: #CBD5E1;
+  --visual-text: #1E293B;
+
   /* Standard ANSI colours: normal and bright */
   --terminal-black: #000000;
   --terminal-red: #E04545;
@@ -64,23 +71,25 @@
 
 /* Text editor emulation */
 .text-editor {
-  border: 1px solid #A0AAB5;
+  border: 1px solid var(--visual-border);
   border-radius: var(--illustration-border-radius);
   margin: var(--illustration-margin);
   overflow: hidden;
 }
 
 .text-editor-header {
-  background-color: #E1EBF5;
-  color: #253444;
+  background-color: var(--visual-header);
+  color: var(--visual-text);
+  border-bottom: 1px solid var(--visual-divider);
   padding: 0.5em 0.8em;
+  font-family: var(--font-monospace);
   font-size: var(--illustration-font-size);
   font-weight: 600;
 }
 
 .text-editor-body {
-  background-color: #FFFFFF;
-  color: #202020;
+  background-color: var(--visual-surface);
+  color: var(--visual-text);
   padding: var(--illustration-padding);
 }
 
@@ -102,10 +111,11 @@
   font-family: var(--font-monospace);
   font-size: var(--illustration-font-size);
   line-height: var(--illustration-line-height);
-  background-color: #F6F8FA;
-  color: #252525;
+  background-color: var(--visual-header);
+  color: var(--visual-text);
   padding: var(--illustration-padding);
   margin: var(--illustration-margin);
+  border: 1px solid var(--visual-border);
   border-radius: var(--illustration-border-radius);
   white-space: pre;
   overflow-x: auto;
