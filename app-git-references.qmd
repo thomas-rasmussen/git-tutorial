@@ -13,12 +13,12 @@ A Git reference is a name that points to either a Git object or another referenc
 
 For example, the branch name `main` is a reference that points to the last commit on the `main` branch. When we use `main` instead of a commit ID in a Git command, Git determines which commit the reference points to.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/git-references01.drawio.svg">
-    <figcaption>The branch reference `main` points to commit C3</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/git-references01.drawio.svg" alt="The branch main points to commit C3.">
+  <figcaption>The branch reference <code>main</code> points to commit C3</figcaption>
+</figure>
+```
 
 An important distinction between objects and references is that a reference can be changed to point to a different object without modifying either object. Furthermore, several references can point to the same object.
 
@@ -35,12 +35,12 @@ However, Git does not necessarily store references as individual files. We can i
 
 Consider the commit history shown below:
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/git-references02.drawio.svg">
-    <figcaption>Two branch references pointing to different commits</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/git-references02.drawio.svg" alt="Two branch references point to different commits in a repository.">
+  <figcaption>Two branch references pointing to different commits</figcaption>
+</figure>
+```
 
 If we examined the references in this repository using `git show-ref`, we would get the following output:
 
@@ -65,21 +65,21 @@ When we create a new branch, Git creates a new branch reference that points to a
 
 Suppose that we have a repository containing a branch named `main` whose history consists of three commits. If we create a new branch named `dev` at the last commit on the `main` branch, both branch references will initially point to the same commit.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/git-references03.drawio.svg">
-    <figcaption>Creating a branch</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/git-references03.drawio.svg" alt="Creating a branch adds a reference that initially points to the same commit as the current branch.">
+  <figcaption>Creating a branch</figcaption>
+</figure>
+```
 
 If we subsequently switch to the `dev` branch and create a new commit, Git updates the `dev` reference to point to the newly created commit. The `main` reference remains unchanged.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/git-references04.drawio.svg">
-    <figcaption>Creating a commit on the `dev` branch</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/git-references04.drawio.svg" alt="A new commit on dev advances that branch reference while main remains unchanged.">
+  <figcaption>Creating a commit on the <code>dev</code> branch</figcaption>
+</figure>
+```
 
 A branch reference can also be moved to an existing commit. For example, this happens when we perform a fast-forward merge or use `git reset` to change the current commit while on a branch.
 
@@ -87,12 +87,12 @@ The distinction between a branch reference and the commits that constitute the h
 
 Suppose that we switch back to the `main` branch and forcibly delete the `dev` branch in the example above.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/git-references05.drawio.svg">
-    <figcaption>Deleting the `dev` branch</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/git-references05.drawio.svg" alt="Deleting dev removes its branch reference from the graph.">
+  <figcaption>Deleting the <code>dev</code> branch</figcaption>
+</figure>
+```
 
 Although commit C4 is no longer part of the history of any branch, the commit object still exists in the repository. This is why it is often possible to recover commits that we have seemingly lost, for example by using reflogs, as described in @sec-git-reflog.
 
@@ -107,12 +107,12 @@ A reference that points to another reference rather than directly to a Git objec
 
 For example, if we are currently on the `main` branch, `HEAD` points to the branch reference `refs/heads/main`, which in turn points to a commit. Consequently, `HEAD` identifies the current commit indirectly through the branch reference.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/git-references06.drawio.svg">
-    <figcaption>`HEAD` as a symbolic reference</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/git-references06.drawio.svg" alt="HEAD points to a branch reference, which in turn points to a commit.">
+  <figcaption><code>HEAD</code> as a symbolic reference</figcaption>
+</figure>
+```
 
 We can inspect the `HEAD` reference by displaying the contents of the `.git/HEAD` file. For example, if we are currently on the `main` branch, the contents of this file will typically be as follows:
 
@@ -138,21 +138,21 @@ Understanding this relationship between `HEAD` and branch references helps expla
 
 When we switch to another branch, Git updates `HEAD` to point to the reference for that branch and updates the contents of the staging area and the working tree as needed. The branch references themselves remain unchanged.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/git-references07.drawio.svg">
-    <figcaption>Switching branches</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/git-references07.drawio.svg" alt="Switching branches changes the reference to which HEAD points without moving the branch references.">
+  <figcaption>Switching branches</figcaption>
+</figure>
+```
 
 When we create a new commit while on a branch, Git updates the reference for the current branch to point to the newly created commit. `HEAD` continues to point to the same branch reference and thereby identifies the newly created commit indirectly.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/git-references08.drawio.svg">
-    <figcaption>Updating the current branch reference</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/git-references08.drawio.svg" alt="Creating a commit advances the current branch reference while HEAD still points to that branch.">
+  <figcaption>Updating the current branch reference</figcaption>
+</figure>
+```
 
 Thus, although the current commit changes when we create a new commit while on a branch, `HEAD` itself remains unchanged.
 
@@ -163,12 +163,12 @@ Although `HEAD` normally points to a branch reference, it can also point directl
 
 We can enter a detached HEAD state by using `git switch --detach <commit>`, which allows us to switch to a particular commit rather than to a branch.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/git-references09.drawio.svg">
-    <figcaption>Attached and detached `HEAD`</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/git-references09.drawio.svg" alt="In the attached state HEAD points to a branch; in the detached state HEAD points directly to a commit.">
+  <figcaption>Attached and detached <code>HEAD</code></figcaption>
+</figure>
+```
 
 In a detached HEAD state, the `.git/HEAD` file contains a commit ID rather than the name of a branch reference, as shown below:
 
@@ -179,12 +179,12 @@ d8a31c27bf04e95a619d36c852fd0ab7e1439c65
 
 In a detached HEAD state, there is no current branch, but there is still a current commit. If we create a new commit, Git updates `HEAD` to point directly to the newly created commit rather than updating a branch reference.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/git-references10.drawio.svg">
-    <figcaption>Creating a commit in a detached HEAD state</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/git-references10.drawio.svg" alt="A new commit in a detached HEAD state advances HEAD directly without updating a branch reference.">
+  <figcaption>Creating a commit in a detached HEAD state</figcaption>
+</figure>
+```
 
 If we subsequently switch to an existing branch, `HEAD` once again points to a branch reference. The commit that we created in the detached HEAD state may then be difficult to find, since it may not be part of the history of any branch.
 
@@ -201,21 +201,21 @@ It is important to distinguish between the `main` branch in the remote repositor
 
 Suppose that we have cloned a remote repository whose default branch is `main`. The history of the `main` branch consists of three commits. Immediately after cloning the repository, the `main` branch and the remote-tracking branch `origin/main` in the local repository point to the same commit. If a new commit is subsequently created on the `main` branch in the remote repository, neither of these references in the local repository will be automatically updated.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/git-references11.drawio.svg">
-    <figcaption>Local and remote branch references</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/git-references11.drawio.svg" alt="Branch references in a local repository and a remote repository, including a remote-tracking branch in the local repository.">
+  <figcaption>Local and remote branch references</figcaption>
+</figure>
+```
 
 When we fetch changes from the remote repository using `git fetch`, Git retrieves the new commit and updates the remote-tracking branch reference `origin/main` to point to it. However, the `main` branch in the local repository remains unchanged.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/git-references12.drawio.svg">
-    <figcaption>Updating a remote-tracking branch</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/git-references12.drawio.svg" alt="Fetching changes updates the remote-tracking branch in the local repository without advancing its main branch.">
+  <figcaption>Updating a remote-tracking branch</figcaption>
+</figure>
+```
 
 Thus, local branch references are updated when we, for example, create commits on the corresponding branches. Remote-tracking branch references are instead typically updated when we fetch changes from or successfully push changes to the corresponding branches in remote repositories.
 
@@ -230,23 +230,23 @@ The main difference between branch references and tag references is that a branc
 
 For example, suppose that we create a tag named `v1.0` that identifies the last commit on the `main` branch. If we subsequently create a new commit on the `main` branch, Git updates the `main` reference to point to the newly created commit, but the tag continues to identify the same commit as before.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/git-references13.drawio.svg">
-    <figcaption>The difference between branch and tag references</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/git-references13.drawio.svg" alt="A branch reference advances when a commit is created, while a tag continues to point to its original target.">
+  <figcaption>The difference between branch and tag references</figcaption>
+</figure>
+```
 
 Although it is possible to change or delete tags, Git does not automatically update tags as we create new commits. Tags are therefore useful for identifying particular points in the history of a repository that we may wish to return to later.
 
 There are two types of tags in Git: lightweight tags and annotated tags. A lightweight tag is a reference that points directly to the object with which the tag is associated, whereas an annotated tag is a reference that points to a separate Git object called a *tag object*. The tag object, in turn, points to another Git object and contains additional information, such as the name of the person who created the tag, the date of creation, and a message.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/git-references14.drawio.svg">
-    <figcaption>Lightweight and annotated tags</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/git-references14.drawio.svg" alt="Lightweight tags point directly to an object, while annotated tags point to a tag object.">
+  <figcaption>Lightweight and annotated tags</figcaption>
+</figure>
+```
 
 Although lightweight and annotated tags differ in how they are associated with Git objects, both types of tags can be used to identify particular commits in the history of a repository.
 
@@ -296,12 +296,12 @@ For example, the following table shows different ways of identifying commits usi
 </div>
 ```
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/git-references15.drawio.svg">
-    <figcaption>Identifying commits using the `main` branch reference</figcaption>
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/git-references15.drawio.svg" alt="A commit history illustrating how commits are identified relative to main by following parent relationships.">
+  <figcaption>Identifying commits using the <code>main</code> branch reference</figcaption>
+</figure>
+```
 
 It is useful to distinguish between references, such as `main` and `HEAD`, and expressions that use these references, such as `main^` and `HEAD~2`. These expressions are not themselves references but are evaluated by Git to identify particular commits.
 
@@ -633,11 +633,11 @@ The current commit has not changed because the newly created branch reference po
 
 The following figure illustrates the commits and references in a Git repository.
 
-<div style="display:flex;justify-content:center;">
-  <figure>
-    <img src="diagrams/git-references-ex02.drawio.svg">
-  </figure>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/git-references-ex02.drawio.svg" alt="Commit graph: C2 has parent C1; C3 and C6 have parent C2; C4 has parent C3; C5 has parent C4; C7 has parent C6. The references v1.0, main, origin/main and dev point to C3, C4, C5 and C7 respectively. HEAD points to dev.">
+</figure>
+```
 
 Answer the following questions based on the figure. Assume that each question refers to the original state of the repository illustrated in the figure. When describing changes to references, consider only those shown in the figure.
 
