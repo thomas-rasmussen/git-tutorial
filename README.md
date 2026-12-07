@@ -121,33 +121,15 @@ The HTML format configuration in [`_quarto.yml`](_quarto.yml) registers the filt
 
 Run the regression tests before and after changing the formatter. See [the terminal output regression test instructions](tests/terminal-output/README.md) for the command, coverage and guidance on maintaining the tests. The tests are independent of normal book rendering and compare generated HTML, not the appearance of the final page. Render and visually inspect the affected chapters when changing formatting rules or CSS.
 
-## Other preformatted illustrations
+## Other visual elements
 
-Text editor and directory structure illustrations are not terminal transcripts. They use HTML and the corresponding classes in `styles.css`, independently of the Lua filter.
+Text editor illustrations and directory trees use semantic HTML and the corresponding classes in `styles.css`, independently of the terminal Lua filter. Preserve literal text, indentation and meaningful line breaks. See the [preformatted illustrations style guide](development-guides/preformatted-illustrations-style-guide.md) for source examples and maintenance conventions.
 
-For a text editor illustration, use the following structure in a raw HTML block:
+Use semantic HTML tables inside a `tutorial-table-container`, with class `tutorial-table` on the table itself. See the [table style guide](development-guides/table-style-guide.md) for the standard structure and presentation.
 
-````markdown
-```{=html}
-<div class="text-editor">
-  <div class="text-editor-header">.gitignore</div>
-  <div class="text-editor-body">
-<pre>data/large-dataset.rds
-output/*.pdf</pre>
-  </div>
-</div>
-```
-````
+Embed tutorial diagrams using a `figure` with class `tutorial-figure`, an image with descriptive alternative text and a caption where appropriate. Shared figure styling is defined in `styles.css`. See the [visual design guide](development-guides/visual-design-guide.md#6-figures-in-the-tutorial) for embedding conventions and the diagram style guide for design and export procedures.
 
-For a directory structure illustration, use:
-
-```html
-<pre class="directory-structure">project/
-├── README.txt
-└── scripts/</pre>
-```
-
-Keep meaningful indentation and internal blank lines. Place the opening and closing `pre` tags directly adjacent to the displayed contents, escape literal HTML-sensitive characters, and omit nested `code` elements or explicit line breaks. Use the stylesheet to control spacing, typography and colours. For diagrams rather than preformatted text, follow the diagram maintenance instructions above.
+The shared visual framework uses a neutral slate palette, component-specific styling and native Quarto callouts. Consult the visual design guide when introducing or revising visual conventions. Render and review representative examples before applying shared styling changes across the book.
 
 ## Repository structure
 
@@ -176,8 +158,11 @@ The repository contains guides that establish conventions for authoring, maintai
 - [AI collaboration guide](development-guides/ai-collaboration-guide.md): principles for critical collaboration, review procedures, communication and authorization to modify the repository.
 - [Diagram style guide](development-guides/diagram-style-guide.md): visual conventions, source file organization and SVG export procedures.
 - [Exercise style guide](development-guides/exercise-style-guide.md): principles for designing and reviewing exercises and their progression throughout the tutorial.
+- [Preformatted illustrations style guide](development-guides/preformatted-illustrations-style-guide.md): source structure and presentation of terminal transcripts, text editor illustrations and directory trees.
+- [Table style guide](development-guides/table-style-guide.md): semantic HTML table structure, formatting and responsive presentation.
 - [Terminal command style guide](development-guides/terminal-command-style-guide.md): consistent syntax and presentation of terminal commands.
 - [Terminal output formatting style guide](development-guides/terminal-output-formatting-style-guide.md): source conventions, semantic formatting rules and automatic formatting.
+- [Visual design guide](development-guides/visual-design-guide.md): shared visual principles, neutral palette, representation choices, figure presentation and maintainability.
 
 When revising the tutorial, edit the source files rather than the generated files in `docs/`. Regenerate any affected diagrams in `diagrams/`, render the tutorial, review the resulting changes, and commit the updated sources and rendered files as appropriate. Do not copy changes from `docs/` into the source files as part of the ordinary authoring workflow; the source files and source assets are authoritative.
 

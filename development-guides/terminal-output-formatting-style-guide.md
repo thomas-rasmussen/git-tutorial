@@ -6,7 +6,7 @@ This guide defines how terminal output is presented throughout the Git tutorial.
 
 The purpose of formatting is to reproduce the meaningful visual distinctions made by Git, Git Bash, and the GitHub CLI, while maintaining a consistent and readable presentation throughout the tutorial. The tutorial does not aim to reproduce the precise appearance of every terminal emulator or configuration.
 
-The guide applies to terminal blocks in the main text, examples, exercises, hints, and solutions, including excerpts of terminal output shown without the corresponding command. Formatting of commands in prose and conventions for writing commands are covered by the [terminal command style guide](terminal-command-style-guide.md). Text editor illustrations, directory structure illustrations, and diagrams are outside the scope of this guide.
+The guide applies to terminal blocks in the main text, examples, exercises, hints, and solutions, including excerpts of terminal output shown without the corresponding command. Formatting of commands in prose and conventions for writing commands are covered by the [terminal command style guide](terminal-command-style-guide.md). Text editor illustrations, directory structure illustrations, and diagrams are outside the scope of this guide. See the [preformatted illustrations style guide](preformatted-illustrations-style-guide.md) for common presentation and source conventions, and the [visual design guide](visual-design-guide.md) for the broader visual framework. The terminal palette remains separate from the explanatory neutral and reference palettes.
 
 ## 1. General principles
 
@@ -702,7 +702,7 @@ Use this guide together with the [terminal command style guide](terminal-command
 | Command, transcript text or manual exception | Chapter or appendix source (`.qmd`) | Check technical accuracy and render the affected example. |
 | New or revised automatic formatting rule | This guide, the relevant Lua module, and regression fixtures; CSS if a new semantic class is needed | Run the regression suite before and after the change, then render representative examples. |
 | Palette, typography or spacing | `styles.css` | Recheck contrast, wrapping and horizontal scrolling as applicable; visually review automatic and manual blocks. |
-| Text editor or directory illustration | Chapter or appendix source and the shared CSS conventions in the [README](../README.md#other-preformatted-illustrations) | Check displayed text, indentation, and rendered appearance. |
+| Text editor or directory illustration | Chapter or appendix source, `styles.css`, and the [preformatted illustrations style guide](preformatted-illustrations-style-guide.md) | Check displayed text, indentation, and rendered appearance. |
 
 If automatic formatting is missing, first check the source fence, shell prompts, command options, and any explicit command context. If the command is unsupported, leave it plain unless a justified manual exception is needed. If a supported example is formatted incorrectly, add an independently specified regression case that reproduces the problem and correct the relevant module rather than adding a chapter-specific workaround.
 
