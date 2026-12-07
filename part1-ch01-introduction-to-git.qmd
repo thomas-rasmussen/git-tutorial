@@ -130,11 +130,21 @@ The typical Git workflow is a cycle involving the following steps:
 
 A major difference between Git and many other VCSs is how Git stores data. Many other VCSs represent file histories by storing an initial version of each file and the changes made in subsequent versions. This is commonly called *delta-based* version control.
 
-![Delta-based version control - data is stored as changes to a base version of each file](./diagrams/delta-based-version-control.drawio.svg)
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/delta-based-version-control.drawio.svg" alt="Versions are represented using a base version of each file and changes made in subsequent versions.">
+  <figcaption>Delta-based version control - data is stored as changes to a base version of each file</figcaption>
+</figure>
+```
 
 Git takes a different approach. Rather than representing each version as a collection of changes to individual files, Git represents versions of a project as snapshots of its files. Every time you commit changes, Git records a new snapshot. To be efficient, Git can reuse the stored contents of files that have not changed.
 
-![Snapshot version control - data is stored as snapshots](./diagrams/snapshot-version-control.drawio.svg)
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/snapshot-version-control.drawio.svg" alt="Each version represents a snapshot of the files, with unchanged file contents reused.">
+  <figcaption>Snapshot version control - data is stored as snapshots</figcaption>
+</figure>
+```
 
 
 ### Summary
