@@ -80,7 +80,12 @@ Tracked files can be unmodified or modified, and their changes can be either sta
 
 A file can also have both staged and unstaged changes if we modify it again after staging it. We will explore this distinction later in the tutorial.
 
-![State of files](./diagrams/states-of-files.drawio.svg){width=100%}
+```{=html}
+<figure class="tutorial-figure" style="width: 100%;">
+  <img src="diagrams/states-of-files.drawio.svg" style="width: 100%;" alt="File states are untracked, unmodified, modified and staged. Changes to files, staging and committing move files between these states.">
+  <figcaption>State of files</figcaption>
+</figure>
+```
 
 
 ## Checking the state of files
