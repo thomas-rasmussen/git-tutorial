@@ -311,14 +311,10 @@ ul.task-list li input[type="checkbox"] {
 <p>As explained in <a href="part1-ch02-getting-started.html" class="quarto-xref"><span>Chapter 2</span></a>, the staging area represents the proposed snapshot of the files to be recorded in the next commit. It is also commonly referred to as the <em>index</em> in Git’s documentation.</p>
 <p>When we create a commit, we are not simply recording the changes that we have staged since the current commit was created. We are recording a snapshot of the files in the repository. The staging area represents this entire snapshot, including the files that have not changed since the current commit. When we stage changes, we modify this proposed snapshot.</p>
 <p>To illustrate this, consider a repository in which the current commit contains three files, <code>file1.txt</code>, <code>file2.txt</code>, and <code>file3.txt</code>. Suppose that we have subsequently modified both <code>file2.txt</code> and <code>file3.txt</code> in the working tree but have only staged the changes to <code>file2.txt</code>. The following figure illustrates the versions of the files represented in the current commit, the staging area, and the working tree.</p>
-<div style="display:flex;justify-content:center;">
-<figure class="figure">
-<img src="diagrams/app-git-index01.drawio.svg" alt="Three columns show all three files in the current commit, staging area and working tree, with only the changes to file2.txt staged." style="max-width:100%;height:auto;" class="figure-img">
-<figcaption>
-The staging area represents all three files, even though only the changes to <code>file2.txt</code> have been staged.
-</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/app-git-index01.drawio.svg" alt="Three columns show all three files in the current commit, staging area and working tree, with only the changes to file2.txt staged." class="figure-img">
+  <figcaption>The staging area represents all three files, even though only the changes to <code>file2.txt</code> have been staged.</figcaption>
 </figure>
-</div>
 <p>Although we have only staged changes to <code>file2.txt</code>, the staging area represents versions of all three files. If we were to create a commit at this point, it would record the updated version of <code>file2.txt</code> along with the original versions of <code>file1.txt</code> and <code>file3.txt</code>.</p>
 <p>When we use <code>git status</code>, Git does not display all the files represented in the staging area. Instead, it compares the staging area with the current commit to determine which changes have been staged. It also compares the working tree with the staging area to determine which changes to tracked files have not been staged. Git also reports any untracked files that are not ignored.</p>
 <p>Thus, we should distinguish between the files represented in the staging area and the changes that have been staged. The former constitute the proposed snapshot, while the latter are the differences between this snapshot and the snapshot in the current commit.</p>
@@ -338,14 +334,10 @@ The staging area represents all three files, even though only the changes to <co
 <p>In a typical Git repository, the staging area is stored in a binary file named <code>index</code> in the Git directory (<code>.git/index</code>). The contents of the files represented in the staging area are stored separately as objects in the Git directory. A Git object containing the contents of an ordinary file is called a <em>blob</em> (short for <em>binary large object</em>).</p>
 <p>As explained in <a href="part1-ch03-inspecting-the-commit-history.html" class="quarto-xref"><span>Chapter 3</span></a>, Git uses checksums to identify the objects stored in its internal database. By default, these checksums are calculated using the SHA-1 hashing algorithm. To calculate the checksum of a blob, Git uses the contents of the blob together with information about its type and size. The resulting checksum is the object ID of the blob.</p>
 <p>When we stage an ordinary file using <code>git add</code>, Git stores its contents as a blob if the corresponding blob does not already exist. Git then records the path of the file relative to the root of the repository, the object ID of the blob, and some additional information in the index. If the file already has an entry in the index, Git updates that entry to represent the version we have just staged. The blob itself does not contain information about the path of the file.</p>
-<div style="display:flex;justify-content:center;">
-<figure class="figure">
-<img src="diagrams/app-git-index02.drawio.svg" alt="The index records three file paths and the object IDs of the corresponding blobs in the Git object database." style="max-width:100%;height:auto;" class="figure-img">
-<figcaption>
-The index records file paths and object IDs, while the contents of the files are stored as blob objects in the Git directory.
-</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/app-git-index02.drawio.svg" alt="The index records three file paths and the object IDs of the corresponding blobs in the Git object database." class="figure-img">
+  <figcaption>The index records file paths and object IDs, while the contents of the files are stored as blob objects in the Git directory.</figcaption>
 </figure>
-</div>
 <p>We can use <code>git ls-files --stage</code> to examine the entries in the index. Let’s create a new repository, create three files in the working tree, and add them to the staging area:</p>
 <pre class="terminal">$ mkdir ~/example-staging-area
 $ cd ~/example-staging-area
@@ -360,13 +352,15 @@ $ git ls-files --stage
 100644 994e4be8b752fa9ea15655efa78d815eb9c2250d 0       file3.txt</pre>
 <p>In the examples in this appendix, some output from setup and commit commands has been omitted. The examples are based on a repository using SHA-1 to calculate object IDs. Depending on your Git configuration, the object IDs and the lengths of abbreviated object IDs displayed in your repository may differ from those shown here.</p>
 <p>The output contains one line for each of the three files that we have added to the staging area. The following table describes the four columns of the output, using the first line of the output as an example.</p>
-<table class="caption-top table">
+<div class="tutorial-table-container">
+
+<table class="tutorial-table caption-top table">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th">Column</th>
-<th data-quarto-table-cell-role="th">Name</th>
-<th data-quarto-table-cell-role="th">Example</th>
-<th data-quarto-table-cell-role="th">Description</th>
+<th data-quarto-table-cell-role="th" scope="col">Column</th>
+<th data-quarto-table-cell-role="th" scope="col">Name</th>
+<th data-quarto-table-cell-role="th" scope="col">Example</th>
+<th data-quarto-table-cell-role="th" scope="col">Description</th>
 </tr>
 </thead>
 <tbody>
@@ -396,6 +390,8 @@ $ git ls-files --stage
 </tr>
 </tbody>
 </table>
+
+</div>
 <p>Notice that Git has already stored the contents of the three files as objects and recorded their object IDs in the index, even though we have not yet created a commit in the repository. Staging a file does not create a commit.</p>
 <p>Now let’s create the first commit in the repository:</p>
 <pre class="terminal">$ git commit -m "Add three files"
@@ -413,14 +409,10 @@ $ git ls-files --stage
 100644 6787d0b110dfd75261b53b1f5a0a58759a32c854 0       file2.txt
 100644 994e4be8b752fa9ea15655efa78d815eb9c2250d 0       file3.txt</pre>
 <p>Notice that the output still contains entries for all three files. However, the object ID associated with <code>file2.txt</code> has changed, as its entry in the index now points to a blob containing the updated contents of the file. The object IDs associated with <code>file1.txt</code> and <code>file3.txt</code> have not changed.</p>
-<div style="display:flex;justify-content:center;">
-<figure class="figure">
-<img src="diagrams/app-git-index03.drawio.svg" alt="Before and after staging file2.txt: its index entry changes to point to a new blob, while the original blob remains unchanged." style="max-width:100%;height:auto;" class="figure-img">
-<figcaption>
-Staging a modified file updates its index entry to point to a blob containing the staged version of the file.
-</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/app-git-index03.drawio.svg" alt="Before and after staging file2.txt: its index entry changes to point to a new blob, while the original blob remains unchanged." class="figure-img">
+  <figcaption>Staging a modified file updates its index entry to point to a blob containing the staged version of the file.</figcaption>
 </figure>
-</div>
 <p>If we use <code>git status -s</code>, we see the following:</p>
 <pre class="terminal">$ git status -s
 <span class="fmt-git-status-staged">M</span>  file2.txt
@@ -437,14 +429,10 @@ $ git status -s
 <span class="fmt-git-status-staged">M</span><span class="fmt-git-status-unstaged">M</span> file2.txt
  <span class="fmt-git-status-unstaged">M</span> file3.txt</pre>
 <p>Notice that the output of <code>git status -s</code> now contains an <code>M</code> in both columns for <code>file2.txt</code>. This indicates that there are both staged and unstaged changes to the file. The <code>M</code> in the first column indicates that the version in the staging area differs from the version in the current commit. The <code>M</code> in the second column indicates that the version in the working tree differs from the version in the staging area.</p>
-<div style="display:flex;justify-content:center;">
-<figure class="figure">
-<img src="diagrams/app-git-index04.drawio.svg" alt="Three versions of file2.txt and the comparisons made by git diff --staged, git diff, and git diff HEAD." style="max-width:100%;height:auto;" class="figure-img">
-<figcaption>
-The current commit, staging area, and working tree can contain three different versions of the same file.
-</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/app-git-index04.drawio.svg" alt="Three versions of file2.txt and the comparisons made by git diff --staged, git diff, and git diff HEAD." class="figure-img">
+  <figcaption>The current commit, staging area, and working tree can contain three different versions of the same file.</figcaption>
 </figure>
-</div>
 <p>We can use <code>git diff --staged</code> to examine the staged changes to <code>file2.txt</code>:</p>
 <pre class="terminal">$ git diff --staged -- file2.txt
 <span class="fmt-git-diff-file-header">diff --git a/file2.txt b/file2.txt</span>
@@ -472,14 +460,10 @@ The current commit, staging area, and working tree can contain three different v
 <h2 data-number="E.5" class="anchored" data-anchor-id="from-the-staging-area-to-a-commit"><span class="header-section-number">E.5</span> From the staging area to a commit</h2>
 <p>When we use <code>git commit</code> without specifying any files or using options that modify what is committed, Git creates a commit based on the snapshot represented in the staging area. As explained in <a href="part1-ch03-inspecting-the-commit-history.html" class="quarto-xref"><span>Chapter 3</span></a>, the commit also contains information such as the author, the commit message, and references to its parent commits.</p>
 <p>More specifically, Git uses the entries in the index to construct one or more objects called <em>tree objects</em>, which represent the snapshot. Tree objects represent the structure of the files and directories in the snapshot. They point to blob objects containing file contents and, where necessary, to other tree objects representing subdirectories. The commit object points to the tree object representing the root directory of the snapshot. Git can reuse objects that already exist in the object database. In particular, the blobs containing the file contents represented in the staging area were already stored when the files were staged.</p>
-<div style="display:flex;justify-content:center;">
-<figure class="figure">
-<img src="diagrams/app-git-index05.drawio.svg" alt="The index and the root tree object refer to the same three blobs, and the new commit points to the tree object." style="max-width:100%;height:auto;" class="figure-img">
-<figcaption>
-Git creates a commit pointing to a tree object that represents the snapshot in the staging area. The tree object and the index refer to the same blob objects.
-</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/app-git-index05.drawio.svg" alt="The index and the root tree object refer to the same three blobs, and the new commit points to the tree object." class="figure-img">
+  <figcaption>Git creates a commit pointing to a tree object that represents the snapshot in the staging area. The tree object and the index refer to the same blob objects.</figcaption>
 </figure>
-</div>
 <p>Recall that we staged changes to <code>file2.txt</code> and subsequently modified the file again without staging the new changes. We also have unstaged changes to <code>file3.txt</code>. Let’s create a commit without staging any further changes:</p>
 <pre class="terminal">$ git commit -m "Update file2.txt"
 $ git status -s
@@ -492,14 +476,10 @@ $ git status -s
 100644 6787d0b110dfd75261b53b1f5a0a58759a32c854 0       file2.txt
 100644 994e4be8b752fa9ea15655efa78d815eb9c2250d 0       file3.txt</pre>
 <p>As when we created the first commit in the repository, the entries in the index remain unchanged. The snapshot in the current commit now matches the snapshot represented in the staging area, even though the working tree still contains unstaged changes.</p>
-<div style="display:flex;justify-content:center;">
-<figure class="figure">
-<img src="diagrams/app-git-index06.drawio.svg" alt="Before and after git commit: the snapshot in the new current commit matches the snapshot in the staging area, while the working tree remains unchanged." style="max-width:100%;height:auto;" class="figure-img">
-<figcaption>
-After creating a commit, the snapshot in the current commit matches the snapshot represented in the staging area, while the working tree remains unchanged.
-</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/app-git-index06.drawio.svg" alt="Before and after git commit: the snapshot in the new current commit matches the snapshot in the staging area, while the working tree remains unchanged." class="figure-img">
+  <figcaption>After creating a commit, the snapshot in the current commit matches the snapshot represented in the staging area, while the working tree remains unchanged.</figcaption>
 </figure>
-</div>
 </section>
 <section id="partial-staging" class="level2" data-number="E.6">
 <h2 data-number="E.6" class="anchored" data-anchor-id="partial-staging"><span class="header-section-number">E.6</span> Partial staging</h2>
@@ -521,11 +501,13 @@ $ git commit -m "Add file.txt"</pre>
 <p>We have now made two independent changes to the file. We have updated the title on the first line and the footer on the last line. Since the two changes are separated by only one unchanged line, Git displays them in the same hunk when we examine the differences using the default diff settings.</p>
 <p>Suppose that we want to record the change to the title in one commit and the change to the footer in another commit. We can use <code>git add -p file.txt</code> to stage only the change to the title.</p>
 <p>For each hunk, Git presents us with several options. The available options may vary depending on the hunk being displayed and the version of Git we are using. The following options are sufficient for our example:</p>
-<table class="caption-top table">
+<div class="tutorial-table-container">
+
+<table class="tutorial-table caption-top table">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th">Option</th>
-<th data-quarto-table-cell-role="th">Description</th>
+<th data-quarto-table-cell-role="th" scope="col">Option</th>
+<th data-quarto-table-cell-role="th" scope="col">Description</th>
 </tr>
 </thead>
 <tbody>
@@ -551,6 +533,8 @@ $ git commit -m "Add file.txt"</pre>
 </tr>
 </tbody>
 </table>
+
+</div>
 <pre class="terminal">$ git add -p file.txt
 <span class="fmt-git-diff-file-header">diff --git a/file.txt b/file.txt</span>
 <span class="fmt-git-diff-metadata">index 16f9364..2ad3bbd 100644</span>
@@ -577,14 +561,10 @@ $ git commit -m "Add file.txt"</pre>
 <p>Initially, Git displays both changes in the same hunk. Since we want to stage only one of the changes, we enter <code>s</code> when Git prompts us to stage the hunk. Git splits the hunk into two smaller hunks, each containing one of the changes.</p>
 <p>We then enter <code>y</code> when Git prompts us to stage the first hunk and <code>n</code> when it prompts us to stage the second hunk. Consequently, the change to the title has been staged, whereas the change to the footer remains unstaged.</p>
 <p>Git can split a hunk into smaller hunks when it contains separate blocks of changes separated by unchanged lines. If Git cannot split a hunk, we may still be able to stage individual changes within the hunk by manually editing the patch using the <code>e</code> option. However, this requires a more detailed understanding of patches and is beyond the scope of this tutorial.</p>
-<div style="display:flex;justify-content:center;">
-<figure class="figure">
-<img src="diagrams/app-git-index07.drawio.svg" alt="Three versions of file.txt in the current commit, staging area, and working tree. After we use s, y, and n during partial staging, the staging area contains the new title and the original footer, while the working tree contains the new title and the new footer." style="max-width:100%;height:auto;" class="figure-img">
-<figcaption>
-By splitting the original hunk and staging only the first resulting hunk, we create a version of <code>file.txt</code> in the staging area that contains the new title and the original footer.
-</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/app-git-index07.drawio.svg" alt="Three versions of file.txt in the current commit, staging area, and working tree. After we use s, y, and n during partial staging, the staging area contains the new title and the original footer, while the working tree contains the new title and the new footer." class="figure-img">
+  <figcaption>By splitting the original hunk and staging only the first resulting hunk, we create a version of <code>file.txt</code> in the staging area that contains the new title and the original footer.</figcaption>
 </figure>
-</div>
 <p>Notice that the version of <code>file.txt</code> represented in the staging area differs from both the version in the current commit and the version in the working tree. Unlike in the previous example, this version has never existed in the working tree. Git has applied the changes that we chose to stage to the version of the file previously represented in the staging area and stored the resulting file contents as a blob.</p>
 <p>Let’s examine the staged changes:</p>
 <pre class="terminal">$ git diff --staged

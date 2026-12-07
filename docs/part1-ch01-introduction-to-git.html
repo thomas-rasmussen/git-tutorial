@@ -325,14 +325,10 @@ ul.task-list li input[type="checkbox"] {
 <li><p>All file versions are stored on your computer, making them vulnerable to data loss if that computer fails.</p></li>
 <li><p>It is difficult to collaborate with others using a local VCS, since changes cannot easily be shared or consolidated.</p></li>
 </ul>
-<div style="width:50%;margin:auto">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="./diagrams/local-vcs.drawio.svg" class="img-fluid figure-img"></p>
-<figcaption>Local VCS</figcaption>
+<figure class="tutorial-figure figure" style="width: 50%;">
+  <img src="diagrams/local-vcs.drawio.svg" alt="A local version control system stores the version history on the developer's computer." style="width: 100%;" class="figure-img">
+  <figcaption>Local VCS</figcaption>
 </figure>
-</div>
-</div>
 </section>
 <section id="centralized-vcs" class="level3">
 <h3 class="anchored" data-anchor-id="centralized-vcs">Centralized VCS</h3>
@@ -348,14 +344,10 @@ ul.task-list li input[type="checkbox"] {
 <li><p>Committing changes typically requires access to the central server, making it difficult to work fully offline.</p></li>
 <li><p>Many operations require communication with the central server, which can make them slower.</p></li>
 </ul>
-<div style="width:50%;margin:auto">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="./diagrams/centralized-vcs.drawio.svg" class="img-fluid figure-img"></p>
-<figcaption>Centralized VCS</figcaption>
+<figure class="tutorial-figure figure" style="width: 50%;">
+  <img src="diagrams/centralized-vcs.drawio.svg" alt="Developers use a central server containing the shared version history." style="width: 100%;" class="figure-img">
+  <figcaption>Centralized VCS</figcaption>
 </figure>
-</div>
-</div>
 </section>
 <section id="distributed-vcs" class="level3">
 <h3 class="anchored" data-anchor-id="distributed-vcs">Distributed VCS</h3>
@@ -371,14 +363,10 @@ ul.task-list li input[type="checkbox"] {
 <li><p>Storing the complete database history can take up more disk space, especially if the project contains binary files or has a long and complicated history.</p></li>
 <li><p>It is difficult to control which files individual developers can access, since they typically have a complete copy of the database.</p></li>
 </ul>
-<div style="width:50%;margin:auto">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="./diagrams/distributed-vcs.drawio.svg" class="img-fluid figure-img"></p>
-<figcaption>Distributed VCS</figcaption>
+<figure class="tutorial-figure figure" style="width: 50%;">
+  <img src="diagrams/distributed-vcs.drawio.svg" alt="Developers each have a local copy of the version history." style="width: 100%;" class="figure-img">
+  <figcaption>Distributed VCS</figcaption>
 </figure>
-</div>
-</div>
 </section>
 </section>
 <section id="what-is-git" class="level2" data-number="1.2">
@@ -390,14 +378,10 @@ ul.task-list li input[type="checkbox"] {
 <section id="main-parts-of-a-git-project" class="level3">
 <h3 class="anchored" data-anchor-id="main-parts-of-a-git-project">Main parts of a Git project</h3>
 <p>A typical Git project consists of three main parts: the Git directory, the working tree, and the staging area.</p>
-<div style="width:80%;margin:auto">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="./diagrams/git-project-main-parts.drawio.svg" class="img-fluid figure-img" style="width:100.0%"></p>
-<figcaption>The three main parts of a Git project</figcaption>
+<figure class="tutorial-figure figure" style="width: 80%;">
+  <img src="diagrams/git-project-main-parts.drawio.svg" alt="The three main parts of a Git project are the Git directory, working tree and staging area." style="width: 100%;" class="figure-img">
+  <figcaption>The three main parts of a Git project</figcaption>
 </figure>
-</div>
-</div>
 <p>The <em>Git directory</em> is where Git stores the history of your project, including previous versions of your files. In a typical Git repository, the Git directory is a hidden subdirectory named <code>.git</code> within the working tree.</p>
 <p>The <em>working tree</em> consists of the files and directories you work with in your project. In a typical Git repository, these are located in the main project directory, alongside the hidden <code>.git</code> directory. This is where you view and modify your project files.</p>
 <p>The <em>staging area</em> contains a snapshot of the files that will be recorded in the next commit.</p>
@@ -411,19 +395,15 @@ ul.task-list li input[type="checkbox"] {
 <section id="sec-file-storage-in-git" class="level3">
 <h3 class="anchored" data-anchor-id="sec-file-storage-in-git">How Git stores data</h3>
 <p>A major difference between Git and many other VCSs is how Git stores data. Many other VCSs represent file histories by storing an initial version of each file and the changes made in subsequent versions. This is commonly called <em>delta-based</em> version control.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="./diagrams/delta-based-version-control.drawio.svg" class="img-fluid figure-img"></p>
-<figcaption>Delta-based version control - data is stored as changes to a base version of each file</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/delta-based-version-control.drawio.svg" alt="Versions are represented using a base version of each file and changes made in subsequent versions." class="figure-img">
+  <figcaption>Delta-based version control - data is stored as changes to a base version of each file</figcaption>
 </figure>
-</div>
 <p>Git takes a different approach. Rather than representing each version as a collection of changes to individual files, Git represents versions of a project as snapshots of its files. Every time you commit changes, Git records a new snapshot. To be efficient, Git can reuse the stored contents of files that have not changed.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="./diagrams/snapshot-version-control.drawio.svg" class="img-fluid figure-img"></p>
-<figcaption>Snapshot version control - data is stored as snapshots</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/snapshot-version-control.drawio.svg" alt="Each version represents a snapshot of the files, with unchanged file contents reused." class="figure-img">
+  <figcaption>Snapshot version control - data is stored as snapshots</figcaption>
 </figure>
-</div>
 </section>
 <section id="summary" class="level3">
 <h3 class="anchored" data-anchor-id="summary">Summary</h3>

@@ -341,8 +341,8 @@ fatal: this operation must be run in a work tree</pre>
 <pre class="terminal">$ rm -rf ~/example-bare-repository</pre>
 </div>
 <div style="grid-column: 2;">
-<figure class="figure">
-<img src="diagrams/dir-structure-bare-repository.drawio.svg" class="figure-img">
+<figure class="tutorial-figure figure">
+<img src="diagrams/dir-structure-bare-repository.drawio.svg" alt="The repository root contains HEAD, config, description, hooks, info, objects and refs, without a separate working tree." class="figure-img">
 <figcaption>
 Structure of an empty bare repository
 </figcaption>
@@ -447,14 +447,10 @@ $ git remote show origin
 <pre class="terminal">$ git log --oneline
 <span class="fmt-git-commit-id">f6ed1b8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
 <span class="fmt-git-commit-id">4b201a5</span> Add file1.txt</pre>
-<div style="display:flex; justify-content:center; align-items: center;">
-<figure class="figure">
-<img src="diagrams/remotes_pushing_1.drawio.svg" width="90%" height="90%" class="figure-img">
-<figcaption>
-State of repositories after set-up
-</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/remotes_pushing_1.drawio.svg" style="width: 90%;" alt="Local and remote repository histories before the next push." class="figure-img">
+  <figcaption>State of repositories after set-up</figcaption>
 </figure>
-</div>
 <p>We now decide that we are happy with our local commits, and that we want to push our local changes to the remote. We do this using the aforementioned <code>git push</code> command, pushing our local <code>main</code> branch to the remote:</p>
 <pre class="terminal">$ git push origin main
 Enumerating objects: 6, done.
@@ -470,14 +466,10 @@ To ~/git-remotes/example-push-fetch/
 <pre class="terminal">$ git log --oneline
 <span class="fmt-git-commit-id">f6ed1b8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/main</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
 <span class="fmt-git-commit-id">4b201a5</span> Add file1.txt</pre>
-<div style="display:flex; justify-content:center; align-items: center;">
-<figure class="figure">
-<img src="diagrams/remotes_pushing_2.drawio.svg" width="90%" height="90%" class="figure-img">
-<figcaption>
-State of repositories after pushing to remote
-</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/remotes_pushing_2.drawio.svg" style="width: 90%;" alt="Local and remote repository histories after the local changes have been pushed." class="figure-img">
+  <figcaption>State of repositories after pushing to remote</figcaption>
 </figure>
-</div>
 <p>Git has added a “origin/main” pointer, tracking what commit the main branch in the remote was pointing at the last time we communicated with the remote. We can see that the state of the remote now matches our local repository. Lets run <code>git remote show</code> again at this point:</p>
 <pre class="terminal">$ git remote show origin
 * remote origin
@@ -513,14 +505,10 @@ $ git remote show origin
   Local ref configured for 'git push':
     main pushes to main (up to date)</pre>
 <p>Our collaborator is now ready to contribute to the project. The state of our local repository, our collaborator’s, and our central repository (the remote), is now identical, as shown below:</p>
-<div style="display:flex; justify-content:center; align-items: center;">
-<figure class="figure">
-<img src="diagrams/remotes_fetching_1.drawio.svg" class="figure-img">
-<figcaption>
-State of repositories after collaborator set up
-</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/remotes_fetching_1.drawio.svg" alt="The original local repository, remote repository and collaborator's clone after setup." class="figure-img">
+  <figcaption>State of repositories after collaborator set up</figcaption>
 </figure>
-</div>
 <p>Let’s imagine our collaborator jumps right into the project by adding a new file and pushing the change to the remote:</p>
 <pre class="terminal">$ echo "New file added by collaborator" &gt; file2.txt
 $ git add .
@@ -532,14 +520,10 @@ $ git log --oneline
 <span class="fmt-git-commit-id">4b201a5</span> Add file1.txt</pre>
 <p>We can see that Git has suddenly added the pointer <code>origin/HEAD</code>, which is a little confusing based on what we know right now, but you don’t have to worry about that. We can see that HEAD in the remote is pointing at the same commit as the main branch pointer in the remote which makes sense.</p>
 <p>At this point the state of the different repositories is as shown below:</p>
-<div style="display:flex; justify-content:center; align-items: center;">
-<figure class="figure">
-<img src="diagrams/remotes_fetching_2.drawio.svg" class="figure-img">
-<figcaption>
-State of repositories after collaborator pushes
-</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/remotes_fetching_2.drawio.svg" alt="The collaborator's new commits have been pushed to the remote, while the original local repository has not yet integrated them." class="figure-img">
+  <figcaption>State of repositories after collaborator pushes</figcaption>
 </figure>
-</div>
 <p>Now let’s go back to our own local clone of the remote, and use <code>git log</code>:</p>
 <pre class="terminal">$ cd ~/example-push-fetch
 $ git log --oneline --all
@@ -568,14 +552,10 @@ $ git log --oneline
 <span class="fmt-git-commit-id">f6ed1b8</span> Update file1.txt
 <span class="fmt-git-commit-id">4b201a5</span> Add file1.txt</pre>
 <p>Once again, the state of our local repository, our collaborator’s, and the remote are the same.</p>
-<div style="display:flex; justify-content:center; align-items: center;">
-<figure class="figure">
-<img src="diagrams/remotes_fetching_3.drawio.svg" class="figure-img">
-<figcaption>
-State of repositories after fetching and merging
-</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/remotes_fetching_3.drawio.svg" alt="The three repositories after the original local repository fetches and merges the changes." class="figure-img">
+  <figcaption>State of repositories after fetching and merging</figcaption>
 </figure>
-</div>
 </section>
 <section id="pulling" class="level2" data-number="7.6">
 <h2 data-number="7.6" class="anchored" data-anchor-id="pulling"><span class="header-section-number">7.6</span> Pulling</h2>

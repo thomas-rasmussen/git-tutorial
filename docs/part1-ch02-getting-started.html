@@ -370,12 +370,10 @@ $ git clone https://github.com/thomas-rasmussen/git-tutorial.git</pre>
 <p>Each file in the working tree is either <em>tracked</em> or <em>untracked</em>. Tracked files are files that Git knows about, meaning files that have previously been committed or added to the staging area. All other files are untracked.</p>
 <p>Tracked files can be unmodified or modified, and their changes can be either staged or unstaged. When we modify a tracked file, Git can detect that its contents differ from those in the staging area. When we stage these changes, Git updates the staging area with the current contents of the file.</p>
 <p>A file can also have both staged and unstaged changes if we modify it again after staging it. We will explore this distinction later in the tutorial.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="./diagrams/states-of-files.drawio.svg" class="img-fluid figure-img" style="width:100.0%"></p>
-<figcaption>State of files</figcaption>
+<figure class="tutorial-figure figure" style="width: 100%;">
+  <img src="diagrams/states-of-files.drawio.svg" style="width: 100%;" alt="File states are untracked, unmodified, modified and staged. Changes to files, staging and committing move files between these states." class="figure-img">
+  <figcaption>State of files</figcaption>
 </figure>
-</div>
 </section>
 <section id="checking-the-state-of-files" class="level2" data-number="2.4">
 <h2 data-number="2.4" class="anchored" data-anchor-id="checking-the-state-of-files"><span class="header-section-number">2.4</span> Checking the state of files</h2>

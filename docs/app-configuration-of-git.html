@@ -339,14 +339,10 @@ ul.task-list li input[type="checkbox"] {
 <section id="git-configuration-scopes-and-precedence" class="level2" data-number="B.2">
 <h2 data-number="B.2" class="anchored" data-anchor-id="git-configuration-scopes-and-precedence"><span class="header-section-number">B.2</span> Git configuration scopes and precedence</h2>
 <p>Git uses three main configuration scopes: <em>system</em>, <em>global</em>, and <em>local</em>. These scopes determine which users and repositories the settings apply to. The same setting can be defined in multiple scopes. When this happens, settings from more specific scopes generally take precedence over settings from broader scopes. In other words, local settings take precedence over global settings, which in turn take precedence over system settings.</p>
-<div style="display:flex;justify-content:center;">
-<figure class="figure">
-<img src="diagrams/git-configuration-precedence.drawio.svg" class="figure-img">
-<figcaption>
-Git configuration precedence
-</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/git-configuration-precedence.drawio.svg" alt="Local configuration takes precedence over global configuration, which takes precedence over system configuration." class="figure-img">
+  <figcaption>Git configuration precedence</figcaption>
 </figure>
-</div>
 <p>Suppose <code>core.editor</code> is set to <code>vim</code> in the system-level configuration file and to <code>notepad</code> in the global-level configuration file. Because global configuration takes precedence over system configuration, Git uses <code>notepad</code> as the effective value of <code>core.editor</code>. The system-level setting remains unchanged.</p>
 <section id="system-level" class="level3">
 <h3 class="anchored" data-anchor-id="system-level">System level</h3>

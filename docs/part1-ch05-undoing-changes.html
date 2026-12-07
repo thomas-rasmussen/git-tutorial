@@ -486,14 +486,14 @@ Contents of second commit</pre>
 <p>We can therefore use <code>git reset</code> to undo one or more commits without necessarily discarding their changes.</p>
 <p>As explained earlier, <code>git reset</code> uses the <code>--mixed</code> option by default, preserving the working tree. You can also use <code>--soft</code> to preserve both the working tree and the staging area. Finally, <code>--hard</code> resets both the working tree and staging area to match the specified commit. This discards changes to tracked files that differ from the specified commit, including any uncommitted changes. Therefore, <code>--hard</code> should be used with care.</p>
 <p>The following table summarizes how the different modes of <code>git reset</code> affect the working tree and staging area:</p>
-<div style="margin-top:2em; margin-bottom:2em">
+<div class="tutorial-table-container">
 
-<table class="table-striped caption-top table">
+<table class="tutorial-table caption-top table">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th">Mode</th>
-<th data-quarto-table-cell-role="th">Working tree</th>
-<th data-quarto-table-cell-role="th">Staging area</th>
+<th data-quarto-table-cell-role="th" scope="col">Mode</th>
+<th data-quarto-table-cell-role="th" scope="col">Working tree</th>
+<th data-quarto-table-cell-role="th" scope="col">Staging area</th>
 </tr>
 </thead>
 <tbody>

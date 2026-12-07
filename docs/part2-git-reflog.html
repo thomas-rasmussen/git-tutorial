@@ -305,14 +305,10 @@ ul.task-list li input[type="checkbox"] {
 <h2 data-number="11.1" class="anchored" data-anchor-id="what-happens-when-commits-become-unreachable"><span class="header-section-number">11.1</span> What happens when commits become unreachable?</h2>
 <p>A commit is unreachable when it can no longer be reached by following the commit history from any remaining reference. Commits can become unreachable when a branch is reset to an earlier commit or when a branch containing unmerged commits is deleted.</p>
 <p>The figure illustrates how a commit can become unreachable when a branch is deleted. Deleting the <code>feature</code> branch removes the reference pointing to commit C3. Since no other reference provides access to this commit, it becomes unreachable. However, the commit object still exists in Git’s database.</p>
-<div style="width:100%;margin:auto">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="./diagrams/reflog-deleted-branch.drawio.svg" class="img-fluid figure-img"></p>
-<figcaption>Unreachable commits on a deleted branch</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/reflog-deleted-branch.drawio.svg" alt="Deleting a branch reference can leave commits that are no longer reachable through any remaining reference." class="figure-img">
+  <figcaption>Unreachable commits on a deleted branch</figcaption>
 </figure>
-</div>
-</div>
 <p>Git may eventually remove unreachable commits as part of its regular maintenance. Therefore, lost commits can often be recovered, but recovery is not guaranteed indefinitely.</p>
 </section>
 <section id="recovering-commits-using-the-reflog" class="level2" data-number="11.2">

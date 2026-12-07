@@ -12,6 +12,13 @@
   --illustration-margin: 1em 0;
   --illustration-tab-size: 8;
 
+  /* Neutral palette shared by explanatory visual elements */
+  --visual-surface: #FFFFFF;
+  --visual-header: #F1F5F9;
+  --visual-divider: #E2E8F0;
+  --visual-border: #CBD5E1;
+  --visual-text: #1E293B;
+
   /* Standard ANSI colours: normal and bright */
   --terminal-black: #000000;
   --terminal-red: #E04545;
@@ -64,23 +71,25 @@
 
 /* Text editor emulation */
 .text-editor {
-  border: 1px solid #A0AAB5;
+  border: 1px solid var(--visual-border);
   border-radius: var(--illustration-border-radius);
   margin: var(--illustration-margin);
   overflow: hidden;
 }
 
 .text-editor-header {
-  background-color: #E1EBF5;
-  color: #253444;
+  background-color: var(--visual-header);
+  color: var(--visual-text);
+  border-bottom: 1px solid var(--visual-divider);
   padding: 0.5em 0.8em;
+  font-family: var(--font-monospace);
   font-size: var(--illustration-font-size);
   font-weight: 600;
 }
 
 .text-editor-body {
-  background-color: #FFFFFF;
-  color: #202020;
+  background-color: var(--visual-surface);
+  color: var(--visual-text);
   padding: var(--illustration-padding);
 }
 
@@ -102,14 +111,100 @@
   font-family: var(--font-monospace);
   font-size: var(--illustration-font-size);
   line-height: var(--illustration-line-height);
-  background-color: #F6F8FA;
-  color: #252525;
+  background-color: var(--visual-header);
+  color: var(--visual-text);
   padding: var(--illustration-padding);
   margin: var(--illustration-margin);
+  border: 1px solid var(--visual-border);
   border-radius: var(--illustration-border-radius);
   white-space: pre;
   overflow-x: auto;
   tab-size: var(--illustration-tab-size);
+}
+
+/* ==========================================================================
+   Tutorial tables
+   ========================================================================== */
+
+/* Keep the semantic table intact; scroll its container on narrow screens. */
+.tutorial-table-container {
+  max-width: 100%;
+  margin: 1em 0;
+  overflow-x: auto;
+}
+
+.tutorial-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  color: var(--visual-text);
+  background-color: var(--visual-surface);
+}
+
+.tutorial-table th,
+.tutorial-table td {
+  padding: 0.6em 0.8em;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tutorial-table thead th {
+  background-color: var(--visual-header);
+  border-bottom: 1px solid var(--visual-border);
+  font-weight: 600;
+}
+
+.tutorial-table tbody td,
+.tutorial-table tbody th {
+  background-color: var(--visual-surface);
+  border-bottom: 1px solid var(--visual-divider);
+}
+
+.tutorial-table code,
+.tutorial-table kbd {
+  font-family: var(--font-monospace);
+  white-space: normal;
+}
+
+/* Keyboard shortcuts are literal labels, not simulated keycaps. */
+.tutorial-table kbd {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Tutorial figures
+   ========================================================================== */
+
+/* Size the figure from its image, not the length of its caption. Allow a
+   modest minimum caption width for especially narrow diagrams. */
+.tutorial-figure {
+  width: fit-content;
+  max-width: 100%;
+  min-width: min(100%, 18rem);
+  margin: 1.5em auto;
+}
+
+.tutorial-figure > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.tutorial-figure > figcaption {
+  width: 0;
+  min-width: 100%;
+  margin-top: 0.5em;
+  text-align: left;
+  color: #475569;
+  font-size: 0.9em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================================================

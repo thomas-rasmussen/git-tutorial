@@ -358,14 +358,10 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <p>Based on these considerations, a workflow inspired by the feature branch workflow was selected. The repository was hosted on GitHub, with <code>main</code> serving as the branch used to publish the tutorial on GitHub Pages. A second branch, <code>dev</code>, was created to maintain a stable development version of the tutorial.</p>
 <p>New features and revisions were developed in separate feature branches, created from <code>dev</code>. Once a task was completed, its feature branch could be merged into <code>dev</code>. When the development version had progressed sufficiently, the changes could then be integrated into <code>main</code>. Pushing the updated website files to GitHub would then trigger an update of the published tutorial.</p>
-<div style="width:100%;margin:auto">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="./diagrams/workflows-example.drawio.svg" class="img-fluid figure-img"></p>
-<figcaption>Illustration of the workflow used to develop this tutorial</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/workflows-example.drawio.svg" alt="Branching and merging workflow used during development of this tutorial." class="figure-img">
+  <figcaption>Illustration of the workflow used to develop this tutorial</figcaption>
 </figure>
-</div>
-</div>
 <p>This workflow made it possible to work on several different parts of the tutorial independently, while maintaining a stable version for publication. It also provided some flexibility in deciding when completed changes should be made publicly available.</p>
 <p>In practice, however, the role of the <code>dev</code> branch was less pronounced than originally anticipated. Most changes were suitable for publication as soon as the corresponding feature or revision was completed. Consequently, there was often little reason to maintain separate versions of the tutorial in <code>dev</code> and <code>main</code> for extended periods.</p>
 <p>The workflow nevertheless worked well for the project. Using feature branches proved useful for organizing development, while the <code>dev</code> branch provided an additional level of separation between development and publication when needed. In retrospect, the project could probably have been managed just as effectively without <code>dev</code>, integrating completed feature branches directly into <code>main</code>. This illustrates that a workflow can be appropriate for a project even if some aspects of it turn out to be less important than initially anticipated.</p>

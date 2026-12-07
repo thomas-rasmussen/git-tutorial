@@ -279,14 +279,13 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#the-diff-content" id="toc-the-diff-content" class="nav-link" data-scroll-target="#the-diff-content">The diff content</a></li>
   <li><a href="#general-structure-of-diff-output" id="toc-general-structure-of-diff-output" class="nav-link" data-scroll-target="#general-structure-of-diff-output">General structure of diff output</a></li>
   </ul></li>
-  <li><a href="#understanding-diff-output-with-changes-to-multiple-files" id="toc-understanding-diff-output-with-changes-to-multiple-files" class="nav-link" data-scroll-target="#understanding-diff-output-with-changes-to-multiple-files"><span class="header-section-number">4.3</span> Understanding diff output with changes to multiple files</a></li>
-  <li><a href="#understanding-diff-output-with-multiple-changes-to-a-file" id="toc-understanding-diff-output-with-multiple-changes-to-a-file" class="nav-link" data-scroll-target="#understanding-diff-output-with-multiple-changes-to-a-file"><span class="header-section-number">4.4</span> Understanding diff output with multiple changes to a file</a></li>
-  <li><a href="#compare-the-staging-area-with-the-current-commit" id="toc-compare-the-staging-area-with-the-current-commit" class="nav-link" data-scroll-target="#compare-the-staging-area-with-the-current-commit"><span class="header-section-number">4.5</span> Compare the staging area with the current commit</a></li>
-  <li><a href="#compare-the-working-tree-with-the-current-commit" id="toc-compare-the-working-tree-with-the-current-commit" class="nav-link" data-scroll-target="#compare-the-working-tree-with-the-current-commit"><span class="header-section-number">4.6</span> Compare the working tree with the current commit</a></li>
-  <li><a href="#compare-two-commits" id="toc-compare-two-commits" class="nav-link" data-scroll-target="#compare-two-commits"><span class="header-section-number">4.7</span> Compare two commits</a></li>
-  <li><a href="#comparing-individual-files" id="toc-comparing-individual-files" class="nav-link" data-scroll-target="#comparing-individual-files"><span class="header-section-number">4.8</span> Comparing individual files</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">4.9</span> Summary</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">4.10</span> Exercises</a>
+  <li><a href="#understanding-diff-output-with-multiple-changes-to-a-file" id="toc-understanding-diff-output-with-multiple-changes-to-a-file" class="nav-link" data-scroll-target="#understanding-diff-output-with-multiple-changes-to-a-file"><span class="header-section-number">4.3</span> Understanding diff output with multiple changes to a file</a></li>
+  <li><a href="#compare-the-staging-area-with-the-current-commit" id="toc-compare-the-staging-area-with-the-current-commit" class="nav-link" data-scroll-target="#compare-the-staging-area-with-the-current-commit"><span class="header-section-number">4.4</span> Compare the staging area with the current commit</a></li>
+  <li><a href="#compare-the-working-tree-with-the-current-commit" id="toc-compare-the-working-tree-with-the-current-commit" class="nav-link" data-scroll-target="#compare-the-working-tree-with-the-current-commit"><span class="header-section-number">4.5</span> Compare the working tree with the current commit</a></li>
+  <li><a href="#compare-two-commits" id="toc-compare-two-commits" class="nav-link" data-scroll-target="#compare-two-commits"><span class="header-section-number">4.6</span> Compare two commits</a></li>
+  <li><a href="#comparing-individual-files" id="toc-comparing-individual-files" class="nav-link" data-scroll-target="#comparing-individual-files"><span class="header-section-number">4.7</span> Comparing individual files</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">4.8</span> Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">4.9</span> Exercises</a>
   <ul class="collapse">
   <li><a href="#exercise-1---interpreting-diff-output" id="toc-exercise-1---interpreting-diff-output" class="nav-link" data-scroll-target="#exercise-1---interpreting-diff-output">Exercise 1 - Interpreting diff output</a></li>
   <li><a href="#exercise-2---practising-comparing-different-states-of-a-repository" id="toc-exercise-2---practising-comparing-different-states-of-a-repository" class="nav-link" data-scroll-target="#exercise-2---practising-comparing-different-states-of-a-repository">Exercise 2 - Practising comparing different states of a repository</a></li>
@@ -397,18 +396,19 @@ $ git diff
 <section id="general-structure-of-diff-output" class="level3">
 <h3 class="anchored" data-anchor-id="general-structure-of-diff-output">General structure of diff output</h3>
 <p>The following schematic summarizes how Git organizes diff output into file sections and hunks. When differences are found, the output consists of one or more file sections, each beginning with a file header and associated metadata. Within each file section, changes are grouped into one or more hunks, each beginning with a hunk header followed by the lines showing the changes. The number of file sections and hunks depends on the files being compared and the changes made to them.</p>
-<div style="display:flex;justify-content:center;">
-  <figure class="figure">
-    <img src="diagrams/part1-ch04-01.drawio.svg" alt="The diff consists of successive file sections. Each begins with a file header, metadata and markers, followed by one or more hunks. Each hunk has a hunk header followed by diff lines." style="width:464px;max-width:100%;height:auto;" class="figure-img">
-    <figcaption>General structure of diff output.</figcaption>
-  </figure>
-</div>
-</section>
-</section>
-<section id="understanding-diff-output-with-changes-to-multiple-files" class="level2" data-number="4.3">
-<h2 data-number="4.3" class="anchored" data-anchor-id="understanding-diff-output-with-changes-to-multiple-files"><span class="header-section-number">4.3</span> Understanding diff output with changes to multiple files</h2>
-<p>Now that we can interpret the output of <code>git diff</code>, let’s look at a slightly more realistic example of a diff with changes to multiple files. First, we create a repository containing two files, commit them, and then modify both files:</p>
-<pre class="terminal">$ mkdir ~/example02-git-diff
+```{=html}
+<figure class="tutorial-figure figure">
+  <img src="diagrams/part1-ch04-01.drawio.svg" alt="The diff consists of successive file sections. Each begins with a file header, metadata and markers, followed by one or more hunks. Each hunk has a hunk header followed by diff lines." style="width: 464px;" class="figure-img">
+  <figcaption>General structure of diff output.</figcaption>
+</figure>
+<pre><code>
+
+## Understanding diff output with changes to multiple files
+
+Now that we can interpret the output of `git diff`, let's look at a slightly more realistic example of a diff with changes to multiple files. First, we create a repository containing two files, commit them, and then modify both files:
+
+```{.terminal}
+$ mkdir ~/example02-git-diff
 $ cd ~/example02-git-diff
 $ git init
 $ touch file1.txt
@@ -416,7 +416,7 @@ $ touch file2.txt
 $ git add .
 $ git commit -m "Add file1.txt and file2.txt"
 $ echo "Contents of file1.txt" &gt;&gt; file1.txt
-$ echo "Contents of file2.txt" &gt;&gt; file2.txt</pre>
+$ echo "Contents of file2.txt" &gt;&gt; file2.txt</code></pre>
 <p>Next, we run <code>git diff</code>:</p>
 <pre class="terminal">$ git diff
 <span class="fmt-git-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
@@ -433,8 +433,9 @@ $ echo "Contents of file2.txt" &gt;&gt; file2.txt</pre>
 <span class="fmt-git-diff-addition">+Contents of file2.txt</span></pre>
 <p>Notice that the output contains two separate file sections, one for <code>file1.txt</code> and another for <code>file2.txt</code>. Each section begins with a file header (<code>diff --git</code>) identifying the file being compared, followed by metadata and the changes to that file. In this example, each file section contains a single hunk, identified by its hunk header (<code>@@ ... @@</code>).</p>
 </section>
-<section id="understanding-diff-output-with-multiple-changes-to-a-file" class="level2" data-number="4.4">
-<h2 data-number="4.4" class="anchored" data-anchor-id="understanding-diff-output-with-multiple-changes-to-a-file"><span class="header-section-number">4.4</span> Understanding diff output with multiple changes to a file</h2>
+</section>
+<section id="understanding-diff-output-with-multiple-changes-to-a-file" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="understanding-diff-output-with-multiple-changes-to-a-file"><span class="header-section-number">4.3</span> Understanding diff output with multiple changes to a file</h2>
 <p>When a file contains multiple changes, and these changes are not near each other, Git may divide the changes into multiple hunks rather than displaying the entire file, with a few context lines around each change. Let’s illustrate this using the Bash command <code>seq</code> to create a file with 20 numbered lines. We then use <code>sed</code> to modify its first and last lines of the file. You do not need to understand the syntax of these commands; they are used only to prepare the example.</p>
 <p>First, we create a repository where we create and commit the file, then modify its first and last lines:</p>
 <pre class="terminal">$ mkdir ~/example03-git-diff
@@ -465,8 +466,8 @@ $ sed -i '$s/.*/Modified last line/' file1.txt</pre>
 <span class="fmt-git-diff-addition">+Modified last line</span></pre>
 <p>Notice that the diff contains two hunks because the changes occur in different parts of the file. Each hunk has its own hunk header, indicating which lines from the original and modified versions are shown. The first hunk shows a change to line 1, while the second shows a change to line 20. Each hunk also contains a few surrounding context lines.</p>
 </section>
-<section id="compare-the-staging-area-with-the-current-commit" class="level2" data-number="4.5">
-<h2 data-number="4.5" class="anchored" data-anchor-id="compare-the-staging-area-with-the-current-commit"><span class="header-section-number">4.5</span> Compare the staging area with the current commit</h2>
+<section id="compare-the-staging-area-with-the-current-commit" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="compare-the-staging-area-with-the-current-commit"><span class="header-section-number">4.4</span> Compare the staging area with the current commit</h2>
 <p>To compare the staging area with the current commit (<code>HEAD</code>), we can use <code>git diff --staged</code>. This will show us the changes that have been added using <code>git add</code> and would be included in the next commit if <code>git commit</code> were executed. When the repository has no commits, Git compares the staging area with an empty version of the repository containing no files.</p>
 <p>In Git, <code>HEAD</code> is a special reference that identifies the current commit. We can use <code>HEAD</code> to refer to this commit without having to specify its commit ID. Git references, including <code>HEAD</code>, are explained in more detail in <a href="app-git-references.html" class="quarto-xref"><span>Appendix D</span></a>.</p>
 <p>Let’s illustrate this with a new example. First, we create a repository and stage a new file:</p>
@@ -499,8 +500,8 @@ $ git diff --staged
 <span class="fmt-git-diff-addition">+Change original content</span></pre>
 <p>Notice that Git represents the modified line as a deletion of the original line followed by an addition of the new line. The original line <code>Original content</code> is present in <code>HEAD</code> but has been replaced in the staging area.</p>
 </section>
-<section id="compare-the-working-tree-with-the-current-commit" class="level2" data-number="4.6">
-<h2 data-number="4.6" class="anchored" data-anchor-id="compare-the-working-tree-with-the-current-commit"><span class="header-section-number">4.6</span> Compare the working tree with the current commit</h2>
+<section id="compare-the-working-tree-with-the-current-commit" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="compare-the-working-tree-with-the-current-commit"><span class="header-section-number">4.5</span> Compare the working tree with the current commit</h2>
 <p>Sometimes it is useful to see all differences between the current commit and the working tree, regardless of whether they have been staged or not. To do this we can use <code>git diff HEAD</code>, which compares <code>HEAD</code> (the current commit) with the working tree.</p>
 <p>Consider the following example, where we first create <code>file1.txt</code> containing a single line and commit it. Next, we add another line and stage that change. Finally, we add a third line in the working tree that is not staged:</p>
 <pre class="terminal">$ mkdir ~/example05-git-diff
@@ -523,8 +524,8 @@ $ echo "Line 3" &gt;&gt; file1.txt</pre>
 <span class="fmt-git-diff-addition">+Line 2</span>
 <span class="fmt-git-diff-addition">+Line 3</span></pre>
 </section>
-<section id="compare-two-commits" class="level2" data-number="4.7">
-<h2 data-number="4.7" class="anchored" data-anchor-id="compare-two-commits"><span class="header-section-number">4.7</span> Compare two commits</h2>
+<section id="compare-two-commits" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="compare-two-commits"><span class="header-section-number">4.6</span> Compare two commits</h2>
 <p>We can use the form <code>git diff &lt;commit1&gt; &lt;commit2&gt;</code> to compare two different commits.</p>
 <p>First, let’s create a new repository with three commits:</p>
 <pre class="terminal">$ mkdir ~/example06-git-diff
@@ -563,8 +564,8 @@ $ git diff a41cc0a 1fdab67
 <span class="fmt-git-diff-deletion">-Line added in first commit</span>
 <span class="fmt-git-diff-addition">+Completely change contents in third commit</span></pre>
 </section>
-<section id="comparing-individual-files" class="level2" data-number="4.8">
-<h2 data-number="4.8" class="anchored" data-anchor-id="comparing-individual-files"><span class="header-section-number">4.8</span> Comparing individual files</h2>
+<section id="comparing-individual-files" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="comparing-individual-files"><span class="header-section-number">4.7</span> Comparing individual files</h2>
 <p>By default, <code>git diff</code> shows differences for all tracked files that have changed between the versions being compared. However, we can also restrict the comparison to individual files.</p>
 <p>For example, to show only unstaged changes to <code>file1.txt</code>, we can use:</p>
 <pre class="terminal">$ git diff -- file1.txt</pre>
@@ -577,17 +578,17 @@ $ git diff HEAD^ HEAD -- file1.txt</pre>
 <p>We can also specify multiple filenames to compare only the selected files:</p>
 <pre class="terminal">$ git diff -- file1.txt file2.txt</pre>
 </section>
-<section id="summary" class="level2" data-number="4.9">
-<h2 data-number="4.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">4.9</span> Summary</h2>
+<section id="summary" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">4.8</span> Summary</h2>
 <p>In this chapter, we have learned how to use <code>git diff</code> to compare different states of a Git repository and how to interpret the output it produces. A diff shows the differences between two versions of a file, including added and deleted lines, as well as modified lines represented by deletions and additions. It also shows unchanged lines surrounding the changes to provide context. Understanding this output is useful not only when using <code>git diff</code>, but also when using other Git commands that display diffs, such as <code>git show</code>.</p>
 <p>We have introduced several ways to use <code>git diff</code> to compare different states of a repository:</p>
-<div style="margin-top:2em; margin-bottom:2em">
+<div class="tutorial-table-container">
 
-<table class="table-striped caption-top table">
+<table class="tutorial-table caption-top table">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th">Command</th>
-<th data-quarto-table-cell-role="th">Comparison</th>
+<th data-quarto-table-cell-role="th" scope="col">Command</th>
+<th data-quarto-table-cell-role="th" scope="col">Comparison</th>
 </tr>
 </thead>
 <tbody>
@@ -617,8 +618,8 @@ $ git diff HEAD^ HEAD -- file1.txt</pre>
 </div>
 <p>Remember that the order of the versions being compared matters when using <code>git diff &lt;commit1&gt; &lt;commit2&gt;</code>. Changes are presented as additions or deletions relative to the first version, so reversing the order of the versions being compared causes additions to appear as deletions and vice versa.</p>
 </section>
-<section id="exercises" class="level2" data-number="4.10">
-<h2 data-number="4.10" class="anchored" data-anchor-id="exercises"><span class="header-section-number">4.10</span> Exercises</h2>
+<section id="exercises" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">4.9</span> Exercises</h2>
 <section id="exercise-1---interpreting-diff-output" class="level3">
 <h3 class="anchored" data-anchor-id="exercise-1---interpreting-diff-output">Exercise 1 - Interpreting diff output</h3>
 <p>In this exercise, you will practice interpreting the output of <code>git diff</code>. First, create a repository with the following commands:</p>

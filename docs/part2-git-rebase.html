@@ -321,8 +321,8 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 </div>
 <div style="grid-column: 2">
-<figure class="figure">
-<img src="diagrams/rebase-illustration.drawio.svg" class="figure-img">
+<figure class="tutorial-figure figure">
+<img src="diagrams/rebase-illustration.drawio.svg" alt="Comparison of merging divergent branches with a merge commit and replaying feature commits onto main using rebase." class="figure-img">
 <figcaption>
 Illustration of rebasing
 </figcaption>
@@ -367,9 +367,9 @@ $ git rebase main</pre>
 * <span class="fmt-git-commit-id">26806c3</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> C2
 * <span class="fmt-git-commit-id">7639344</span> C1</pre>
 <p>As expected we can see that the commit ID of the C3 and C4 commit has changed, while the commit ID of C1 and C2 has stayed the same.</p>
-<div style="width:100%;margin:auto">
-<p><img src="./diagrams/rebase-example.drawio.svg" class="img-fluid"></p>
-</div>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/rebase-example.drawio.svg" alt="Before and after rebasing feature onto main: the replayed commits have new commit IDs." class="figure-img">
+</figure>
 </section>
 <section id="interactive-rebasing" class="level2" data-number="10.2">
 <h2 data-number="10.2" class="anchored" data-anchor-id="interactive-rebasing"><span class="header-section-number">10.2</span> Interactive rebasing</h2>
@@ -494,14 +494,10 @@ Refactor to make more efficient
 <section id="handling-merge-conflicts-while-rebasing" class="level2" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="handling-merge-conflicts-while-rebasing"><span class="header-section-number">10.3</span> Handling merge conflicts while rebasing</h2>
 <p>So far we have only considered trivial examples where we have no merge conflicts. If there is a merge conflict during rebasing, <code>git rebase</code> will stop at the time of the first conflict, add conflict markers to the files with conflicting changes, and give control back to the user to resolve the conflict, before moving forward with the rebase. During this process, Git will provide details on what to do and how, but generally speaking you resolve the conflict by editing files, use <code>git add</code> to mark the conflicts as resolved, and then use <code>git rebase --continue</code> to continue the rebasing process. During a rebase it is also possible to abort the process and return to the state of the repository before starting the rebase using <code>git rebase --abort</code>. Let’s illustrate a merge conflict during a rebase with an example. Consider the following repository:</p>
-<div style="width:100%;margin:auto">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="./diagrams/rebase-merge-conflict-example-before-rebase.drawio.svg" class="img-fluid figure-img"></p>
-<figcaption>Repository before rebasing</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/rebase-merge-conflict-example-before-rebase.drawio.svg" alt="Commit histories of the branches before the rebase in the merge conflict example." class="figure-img">
+  <figcaption>Repository before rebasing</figcaption>
 </figure>
-</div>
-</div>
 <p>Which can be created with the following commmands:</p>
 <pre class="terminal">$ mkdir ~/rebase-merge-conflict
 $ cd ~/rebase-merge-conflict
@@ -556,14 +552,10 @@ $ git rebase --continue</pre>
 * <span class="fmt-git-commit-id">b744d7b</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Second commit on main branch
 * <span class="fmt-git-commit-id">87d57f0</span> First commit on main branch</pre>
 <p>Which is also illustrated in the diagram below:</p>
-<div style="width:100%;margin:auto">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="./diagrams/rebase-merge-conflict-example-after-rebase.drawio.svg" class="img-fluid figure-img"></p>
-<figcaption>Repository after rebasing</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/rebase-merge-conflict-example-after-rebase.drawio.svg" alt="Commit history after completing the rebase and resolving the conflict." class="figure-img">
+  <figcaption>Repository after rebasing</figcaption>
 </figure>
-</div>
-</div>
 <p>We end this example with cleaning up:</p>
 <pre class="terminal">$ cd
 $ rm -rf rebase-merge-conflict</pre>
@@ -571,7 +563,9 @@ $ rm -rf rebase-merge-conflict</pre>
 <section id="rebasing-commits-on-a-branch-onto-itself" class="level2" data-number="10.4">
 <h2 data-number="10.4" class="anchored" data-anchor-id="rebasing-commits-on-a-branch-onto-itself"><span class="header-section-number">10.4</span> Rebasing commits on a branch onto itself</h2>
 <p>So far we have focused on rebasing commits from the active branch, pointed to by HEAD, onto another branch. But <code>git rebase</code> is a lot more flexible than this, which we will explore a little bit here to show how to rebase commits on a branch onto the branch itself. As has been explained earlier in the tutorial, a branch is literally just a pointer to a commit, and <code>git rebase</code> allows us to specify commit ID’s instead of branch names. Imagine we have a commit history as outlined below:</p>
-<p><img style="display:block;margin:auto" src="./diagrams/rebase-branch-onto-self.drawio.svg"></p>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/rebase-branch-onto-self.drawio.svg" alt="A linear commit history from C1 through C4." class="figure-img">
+</figure>
 <p>If we run the command <code>git rebase &lt;commit ID&gt;</code> using the commit ID for the C1 commit, the following will happen:</p>
 <ol type="1">
 <li><p>Git will find the common ancestor to HEAD and the C1 commit, which is the C1 commit..</p></li>
@@ -626,14 +620,10 @@ Fourth commit</pre>
 <section id="when-not-to-rebase" class="level2" data-number="10.5">
 <h2 data-number="10.5" class="anchored" data-anchor-id="when-not-to-rebase"><span class="header-section-number">10.5</span> When not to rebase</h2>
 <p>Rebasing is not always a good idea. When collaborating on a project with others, rebasing commits that other people base their work will result in a lot of confusion and irritation for everyone involved. Imagine a repository with two commits in the remote repository used as a central repository for the project. You make a local clone of this repository, and add a commit of your own. Now imagine a collaborator notices that the commit message in C2 was not ideal and runs <code>git commit --amend</code> to update it in their local clone and then uses <code>git push -f</code> to force-push the changes to the central repository, rewriting the history of commits there as well. Suddenly there is a mismatch between the history in the remote and your local repository. If you try to to push your own local changes now, Git won’t allow it, since your local history suddenly does not match the history of the central repository: the C2 commit has been replaced with C2’. It is possible to recover from situations like this, but in general these type of situations will create a lot of frustration and can result in very confusing commit histories. We will not go into more details on how to recover from situations like this in this tutorial<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, but will instead give the following advice: <b>do not rebase commits that other people may have based work on</b>.</p>
-<div style="width:100%;margin:auto">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="./diagrams/rebase-perils.drawio.svg" class="img-fluid figure-img"></p>
-<figcaption>Illustration of the perils of rebasing</figcaption>
+<figure class="tutorial-figure figure">
+  <img src="diagrams/rebase-perils.drawio.svg" alt="Illustration of the consequences of rewriting a commit history that collaborators have based work on." class="figure-img">
+  <figcaption>Illustration of the perils of rebasing</figcaption>
 </figure>
-</div>
-</div>
 </section>
 <section id="should-i-merge-or-rebase" class="level2" data-number="10.6">
 <h2 data-number="10.6" class="anchored" data-anchor-id="should-i-merge-or-rebase"><span class="header-section-number">10.6</span> Should I merge or rebase?</h2>
