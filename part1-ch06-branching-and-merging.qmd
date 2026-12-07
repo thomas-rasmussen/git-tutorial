@@ -478,11 +478,12 @@ Feature content
 By default, Git inserts lines referred to as *conflict markers* into the file to help us identify the conflicting changes. The line `Original content` is unchanged. Between the conflict markers, we can see the lines of text that were added on the two branches:
 
 ```{=html}
-<table>
+<div class="tutorial-table-container">
+<table class="tutorial-table">
   <thead>
     <tr>
-      <th>Conflict marker</th>
-      <th>Meaning</th>
+      <th scope="col">Conflict marker</th>
+      <th scope="col">Meaning</th>
     </tr>
   </thead>
   <tbody>
@@ -500,6 +501,7 @@ By default, Git inserts lines referred to as *conflict markers* into the file to
     </tr>
   </tbody>
 </table>
+</div>
 ```
 
 <div style="display:flex;justify-content:center;">
