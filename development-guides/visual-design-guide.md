@@ -48,7 +48,7 @@ The neutral palette originates in the diagram style guide. Use the following sha
 | Role | Hex value | CSS custom property where applicable |
 | --- | --- | --- |
 | White content surface | `#FFFFFF` | `--visual-surface` |
-| Very light slate panel | `#F8FAFC` | `--visual-panel` |
+| Very light slate panel | `#F8FAFC` | — |
 | Light slate header or directory background | `#F1F5F9` | `--visual-header` |
 | Subtle separator | `#E2E8F0` | `--visual-divider` |
 | Visible neutral border | `#CBD5E1` | `--visual-border` |
