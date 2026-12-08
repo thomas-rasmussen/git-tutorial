@@ -2,7 +2,7 @@
 
 ```{.terminal}
 $ git status
-On branch main
+On branch master
 
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
@@ -1102,7 +1102,7 @@ $ git status -s
 
 ```{.terminal}
 $ git log --oneline --all
-3a91b24 (HEAD -> main, origin/main) Update file.txt
+3a91b24 (HEAD -> master, origin/master) Update file.txt
 7c82d13 (tag: v1.0, feature) Add file.txt
 9a18b0c Earlier commit
 ```
@@ -1551,12 +1551,12 @@ $ git diff
 ```{.terminal}
 $ git branch
   feature
-* main
+* master
 $ git switch feature
 Switched to branch 'feature'
 $ git branch
 * feature
-  main
+  master
 ```
 
 ## Branch listing: All branches and symbolic remote reference
@@ -1564,10 +1564,10 @@ $ git branch
 ```{.terminal}
 $ git branch -a
   feature/topic
-* main
+* master
   origin/local
-  remotes/origin/HEAD -> origin/main
-  remotes/origin/main
+  remotes/origin/HEAD -> origin/master
+  remotes/origin/master
   remotes/other/topic
 ```
 
@@ -1740,7 +1740,7 @@ $ cd ~/project
 username@computer-id MINGW64 ~/project
 $ git init
 Initialized empty Git repository
-username@computer-id MINGW64 ~/project (main)
+username@computer-id MINGW64 ~/project (master)
 $
 ```
 

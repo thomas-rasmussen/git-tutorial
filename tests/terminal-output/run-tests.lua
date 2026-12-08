@@ -4,7 +4,7 @@ local cases = {
     name = "Long status with a tab and special characters",
     kind = "RawBlock",
     expected = '<pre class="terminal">$ git status\n' ..
-      'On branch main\n\nChanges to be committed:\n' ..
+      'On branch master\n\nChanges to be committed:\n' ..
       '  (use "git restore --staged &lt;file&gt;..." to unstage)\n' ..
       '\t<span class="fmt-git-status-staged">modified:   a&amp;b.txt</span></pre>'
   },
@@ -1024,7 +1024,7 @@ local cases = {
     name = "Commit display: One-line log with decorations",
     kind = "RawBlock",
     expected = "<pre class=\"terminal\">$ git log --oneline --all\n" ..
-      "<span class=\"fmt-git-commit-id\">3a91b24</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-head\">HEAD</span> <span class=\"fmt-git-ref-punctuation\">-&gt;</span> <span class=\"fmt-git-ref-local\">main</span><span class=\"fmt-git-ref-punctuation\">,</span> <span class=\"fmt-git-ref-remote\">origin/main</span><span class=\"fmt-git-ref-punctuation\">)</span> Update file.txt\n" ..
+      "<span class=\"fmt-git-commit-id\">3a91b24</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-head\">HEAD</span> <span class=\"fmt-git-ref-punctuation\">-&gt;</span> <span class=\"fmt-git-ref-local\">master</span><span class=\"fmt-git-ref-punctuation\">,</span> <span class=\"fmt-git-ref-remote\">origin/master</span><span class=\"fmt-git-ref-punctuation\">)</span> Update file.txt\n" ..
       "<span class=\"fmt-git-commit-id\">7c82d13</span> <span class=\"fmt-git-ref-punctuation\">(</span><span class=\"fmt-git-ref-tag\">tag: v1.0</span><span class=\"fmt-git-ref-punctuation\">,</span> <span class=\"fmt-git-ref-local\">feature</span><span class=\"fmt-git-ref-punctuation\">)</span> Add file.txt\n" ..
       "<span class=\"fmt-git-commit-id\">9a18b0c</span> Earlier commit</pre>"
   },
@@ -1440,22 +1440,22 @@ local cases = {
     kind = "RawBlock",
     expected = "<pre class=\"terminal\">$ git branch\n" ..
       "  feature\n" ..
-      "* <span class=\"fmt-git-branch-current\">main</span>\n" ..
+      "* <span class=\"fmt-git-branch-current\">master</span>\n" ..
       "$ git switch feature\n" ..
       "Switched to branch 'feature'\n" ..
       "$ git branch\n" ..
       "* <span class=\"fmt-git-branch-current\">feature</span>\n" ..
-      "  main</pre>"
+      "  master</pre>"
   },
   {
     name = "Branch listing: All branches and symbolic remote reference",
     kind = "RawBlock",
     expected = "<pre class=\"terminal\">$ git branch -a\n" ..
       "  feature/topic\n" ..
-      "* <span class=\"fmt-git-branch-current\">main</span>\n" ..
+      "* <span class=\"fmt-git-branch-current\">master</span>\n" ..
       "  origin/local\n" ..
-      "  <span class=\"fmt-git-branch-remote\">remotes/origin/HEAD</span> -&gt; origin/main\n" ..
-      "  <span class=\"fmt-git-branch-remote\">remotes/origin/main</span>\n" ..
+      "  <span class=\"fmt-git-branch-remote\">remotes/origin/HEAD</span> -&gt; origin/master\n" ..
+      "  <span class=\"fmt-git-branch-remote\">remotes/origin/master</span>\n" ..
       "  <span class=\"fmt-git-branch-remote\">remotes/other/topic</span></pre>"
   },
   {
@@ -1613,7 +1613,7 @@ local cases = {
       "<span class=\"fmt-bash-prompt-user-host\">username@computer-id</span> <span class=\"fmt-bash-prompt-environment\">MINGW64</span> <span class=\"fmt-bash-prompt-cwd\">~/project</span>\n" ..
       "$ git init\n" ..
       "Initialized empty Git repository\n" ..
-      "<span class=\"fmt-bash-prompt-user-host\">username@computer-id</span> <span class=\"fmt-bash-prompt-environment\">MINGW64</span> <span class=\"fmt-bash-prompt-cwd\">~/project</span> <span class=\"fmt-bash-prompt-branch\">(main)</span>\n" ..
+      "<span class=\"fmt-bash-prompt-user-host\">username@computer-id</span> <span class=\"fmt-bash-prompt-environment\">MINGW64</span> <span class=\"fmt-bash-prompt-cwd\">~/project</span> <span class=\"fmt-bash-prompt-branch\">(master)</span>\n" ..
       "$</pre>"
   },
   {
