@@ -270,21 +270,27 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#terminology" id="toc-terminology" class="nav-link active" data-scroll-target="#terminology"><span class="header-section-number">A.1</span> Terminology</a>
+  <li><a href="#sec-git-bash-installation" id="toc-sec-git-bash-installation" class="nav-link active" data-scroll-target="#sec-git-bash-installation"><span class="header-section-number">A.1</span> Installing Git for Windows and starting Git Bash</a>
+  <ul class="collapse">
+  <li><a href="#installing-git-for-windows" id="toc-installing-git-for-windows" class="nav-link" data-scroll-target="#installing-git-for-windows">Installing Git for Windows</a></li>
+  <li><a href="#sec-git-bash-opening" id="toc-sec-git-bash-opening" class="nav-link" data-scroll-target="#sec-git-bash-opening">Opening Git Bash</a></li>
+  <li><a href="#checking-the-git-version" id="toc-checking-the-git-version" class="nav-link" data-scroll-target="#checking-the-git-version">Checking the Git version</a></li>
+  </ul></li>
+  <li><a href="#terminology" id="toc-terminology" class="nav-link" data-scroll-target="#terminology"><span class="header-section-number">A.2</span> Terminology</a>
   <ul class="collapse">
   <li><a href="#terminal" id="toc-terminal" class="nav-link" data-scroll-target="#terminal">Terminal</a></li>
   <li><a href="#shell" id="toc-shell" class="nav-link" data-scroll-target="#shell">Shell</a></li>
   <li><a href="#prompts-and-outputs" id="toc-prompts-and-outputs" class="nav-link" data-scroll-target="#prompts-and-outputs">Prompts and outputs</a></li>
   <li><a href="#working-from-the-command-line-using-a-cli-and-working-in-the-terminal" id="toc-working-from-the-command-line-using-a-cli-and-working-in-the-terminal" class="nav-link" data-scroll-target="#working-from-the-command-line-using-a-cli-and-working-in-the-terminal">Working from the command line, using a CLI, and working in the terminal</a></li>
   </ul></li>
-  <li><a href="#using-the-git-bash-terminal" id="toc-using-the-git-bash-terminal" class="nav-link" data-scroll-target="#using-the-git-bash-terminal"><span class="header-section-number">A.2</span> Using the Git Bash terminal</a>
+  <li><a href="#using-the-git-bash-terminal" id="toc-using-the-git-bash-terminal" class="nav-link" data-scroll-target="#using-the-git-bash-terminal"><span class="header-section-number">A.3</span> Using the Git Bash terminal</a>
   <ul class="collapse">
   <li><a href="#shortcuts" id="toc-shortcuts" class="nav-link" data-scroll-target="#shortcuts">Shortcuts</a></li>
   <li><a href="#comments" id="toc-comments" class="nav-link" data-scroll-target="#comments">Comments</a></li>
   <li><a href="#the-current-working-directory-and-paths" id="toc-the-current-working-directory-and-paths" class="nav-link" data-scroll-target="#the-current-working-directory-and-paths">The current working directory and paths</a></li>
   <li><a href="#command-line-completion" id="toc-command-line-completion" class="nav-link" data-scroll-target="#command-line-completion">Command-line completion</a></li>
   </ul></li>
-  <li><a href="#bash-commands" id="toc-bash-commands" class="nav-link" data-scroll-target="#bash-commands"><span class="header-section-number">A.3</span> Bash commands</a>
+  <li><a href="#bash-commands" id="toc-bash-commands" class="nav-link" data-scroll-target="#bash-commands"><span class="header-section-number">A.4</span> Bash commands</a>
   <ul class="collapse">
   <li><a href="#show-and-change-the-current-working-directory" id="toc-show-and-change-the-current-working-directory" class="nav-link" data-scroll-target="#show-and-change-the-current-working-directory">Show and change the current working directory</a></li>
   <li><a href="#list-files-and-directories" id="toc-list-files-and-directories" class="nav-link" data-scroll-target="#list-files-and-directories">List files and directories</a></li>
@@ -295,7 +301,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#move-or-rename-a-file" id="toc-move-or-rename-a-file" class="nav-link" data-scroll-target="#move-or-rename-a-file">Move or rename a file</a></li>
   <li><a href="#delete-a-file-or-directory" id="toc-delete-a-file-or-directory" class="nav-link" data-scroll-target="#delete-a-file-or-directory">Delete a file or directory</a></li>
   </ul></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">A.4</span> Exercises</a>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">A.5</span> Exercises</a>
   <ul class="collapse">
   <li><a href="#exercise-1---practice-basic-commands" id="toc-exercise-1---practice-basic-commands" class="nav-link" data-scroll-target="#exercise-1---practice-basic-commands">Exercise 1 - Practice basic commands</a></li>
   <li><a href="#exercise-2---specifying-paths-with-path-components" id="toc-exercise-2---specifying-paths-with-path-components" class="nav-link" data-scroll-target="#exercise-2---specifying-paths-with-path-components">Exercise 2 - Specifying paths with path components</a></li>
@@ -328,18 +334,64 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Git Bash is a Bash emulation that allows you to use Git from the command line. It is part of <a href="https://gitforwindows.org/" target="_blank">Git for Windows</a>, which is a set of tools for Windows users, including a Bash emulator and a Git installation, among other things. Git Bash allows Windows users to run <code>git</code> commands in the same way as they would in Linux and Unix environments. Besides the full set of Git core commands, Git Bash is also packaged with additional basic Bash shell commands that can be useful.</p>
-<p>When you run Git Bash, a terminal window will open that looks something like this:</p>
+<p>Git Bash is part of <a href="https://gitforwindows.org/" target="_blank">Git for Windows</a> and provides a Bash environment for Windows. In Git Bash, you can run Git commands as well as many of the command-line tools commonly available on macOS and Linux.</p>
+<p>In this appendix, we will explain how to install Git for Windows, how to start Git Bash, and how to work from the terminal. No previous experience working from the terminal is required.</p>
+<section id="sec-git-bash-installation" class="level2" data-number="A.1">
+<h2 data-number="A.1" class="anchored" data-anchor-id="sec-git-bash-installation"><span class="header-section-number">A.1</span> Installing Git for Windows and starting Git Bash</h2>
+<p>If you already have Git for Windows installed, you do not necessarily need to install a newer version to follow this tutorial. If you are unsure whether Git for Windows is installed, open the Windows Start menu and search for Git Bash. If you find Git Bash, skip the installation instructions below and proceed to <a href="#sec-git-bash-opening" class="quarto-xref"><span>Section A.1.2</span></a>.</p>
+<p>If you have Git installed through another application but do not have Git Bash, we recommend installing Git for Windows as described below.</p>
+<section id="installing-git-for-windows" class="level3">
+<h3 class="anchored" data-anchor-id="installing-git-for-windows">Installing Git for Windows</h3>
+<p>Download the latest stable version of Git for Windows from the <a href="https://git-scm.com/install/windows" target="_blank">official download page</a>.</p>
+<p>Under “Standalone Installer”, select the installer appropriate for your computer:</p>
+<ul>
+<li>Git for Windows/x64 Setup for computers with a 64-bit Intel or AMD processor.</li>
+<li>Git for Windows/ARM64 Setup for computers with an ARM64 processor.</li>
+</ul>
+<p>If you are unsure which installer to download, you can find your system type under Settings &gt; System &gt; About in Windows.</p>
+<p>Once you have downloaded the installer, follow these steps:</p>
+<ol type="1">
+<li>Open the downloaded file to start the installation.</li>
+<li>Proceed through the installation wizard by clicking <strong>Next</strong> without changing the preselected options.</li>
+<li>Click <strong>Install</strong> when prompted.</li>
+<li>Click <strong>Finish</strong> when the installation is complete.</li>
+</ol>
+<p>During the installation, you will be presented with several options concerning how Git and Git Bash should be configured. If this is your first installation of Git for Windows, we recommend accepting all the default options. You are not expected to understand these options at this point, and you can change the relevant settings later if needed.</p>
+<p>If you are upgrading an existing installation of Git for Windows, the preselected options may reflect choices you made during a previous installation rather than the defaults of a fresh installation. You can generally retain these choices, although you may notice some differences between your Git environment and the one used in this tutorial.</p>
+</section>
+<section id="sec-git-bash-opening" class="level3">
+<h3 class="anchored" data-anchor-id="sec-git-bash-opening">Opening Git Bash</h3>
+<p>To open Git Bash:</p>
+<ol type="1">
+<li>Open the Windows Start menu.</li>
+<li>Search for Git Bash.</li>
+<li>Open the application named Git Bash.</li>
+</ol>
+<p>Throughout this tutorial, we will use Git Bash, not Git CMD, Git GUI, Windows Command Prompt or PowerShell. Although you may also be able to run Git commands in some of these environments, they do not necessarily provide the same commands and features as Git Bash.</p>
+<p>When you open Git Bash, you will see a terminal window that looks something like this:</p>
 <pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~</span>
 $</pre>
 <p>Let’s break down what we see in the terminal:</p>
 <ul>
-<li><p><code>username@computer-id</code>: an ID based on the name of the logged-in user and the name of the device running Git Bash.</p></li>
-<li><p><code>MINGW64</code>: indicates that Git Bash is running in the 64-bit MinGW environment provided by Git for Windows. This is technical information that we do not need to worry about here.</p></li>
-<li><p>The <code>~</code> at the end of the first line, shown in yellow, represents the current working directory (more on this later). When you open Git Bash, the current working directory is typically your home directory, shown as <code>~</code>. The tilde (<code>~</code>) is a special character in Bash that represents the user’s home directory.</p></li>
+<li><p><code>username@computer-id</code>: the name of the logged-in user and the name of the computer running Git Bash.</p></li>
+<li><p><code>MINGW64</code>: indicates which environment Git Bash is running in. Depending on your version of Git for Windows and the type of computer you are using, you may see a different name, such as <code>UCRT64</code> or <code>CLANGARM64</code>. This is technical information that we do not need to worry about here.</p></li>
+<li><p><code>~</code>: represents your current working directory (more on this later). When you open Git Bash from the Windows Start menu using the default installation settings, the current working directory is typically your home directory, represented by the tilde (<code>~</code>).</p></li>
+<li><p><code>$</code>: indicates that you can enter a command. You type your commands after this character.</p></li>
 </ul>
-<section id="terminology" class="level2" data-number="A.1">
-<h2 data-number="A.1" class="anchored" data-anchor-id="terminology"><span class="header-section-number">A.1</span> Terminology</h2>
+</section>
+<section id="checking-the-git-version" class="level3">
+<h3 class="anchored" data-anchor-id="checking-the-git-version">Checking the Git version</h3>
+<p>To check which version of Git you have installed, type <code>git --version</code> in Git Bash and press <kbd title="Enter" aria-hidden="true">Enter</kbd><span class="visually-hidden">Enter</span>. Do not type the <code>$</code> character shown in the examples in this tutorial.</p>
+<pre class="terminal">$ git --version
+git version 2.51.0.windows.1</pre>
+<p>The version number displayed on your computer may differ from the one shown here. In this example, the Git version is 2.51.0, and the <code>.windows.1</code> suffix identifies a particular release of Git for Windows.</p>
+<p>This tutorial requires Git version 2.46.0 or newer. If your version meets this requirement, you do not need to install a different version to follow the tutorial.</p>
+<p>If your Git version is older than 2.46.0, close Git Bash and upgrade Git for Windows by following the installation instructions above. Once the installation is complete, open Git Bash again and repeat the version check.</p>
+<p>You are now ready to start learning how to work from the terminal.</p>
+</section>
+</section>
+<section id="terminology" class="level2" data-number="A.2">
+<h2 data-number="A.2" class="anchored" data-anchor-id="terminology"><span class="header-section-number">A.2</span> Terminology</h2>
 <p>The terms <em>terminal</em>, <em>shell</em>, <em>command line</em>, and <em>CLI</em> are often used interchangeably. In most cases, this is fine and does not lead to confusion, but they are not synonyms, and understanding the difference makes it easier to work in text-based environments. Terms such as <em>prompt</em> and <em>output</em> are also commonly used when working in a terminal.</p>
 <section id="terminal" class="level3">
 <h3 class="anchored" data-anchor-id="terminal">Terminal</h3>
@@ -380,8 +432,8 @@ $</pre>
 <p>The terms <em>working from the command line</em>, <em>using a CLI</em> (command-line interface), and <em>working in the terminal</em> are often used in similar contexts. Although they are not technically synonymous, they all refer to interacting with a computer using text-based commands.</p>
 </section>
 </section>
-<section id="using-the-git-bash-terminal" class="level2" data-number="A.2">
-<h2 data-number="A.2" class="anchored" data-anchor-id="using-the-git-bash-terminal"><span class="header-section-number">A.2</span> Using the Git Bash terminal</h2>
+<section id="using-the-git-bash-terminal" class="level2" data-number="A.3">
+<h2 data-number="A.3" class="anchored" data-anchor-id="using-the-git-bash-terminal"><span class="header-section-number">A.3</span> Using the Git Bash terminal</h2>
 <section id="shortcuts" class="level3">
 <h3 class="anchored" data-anchor-id="shortcuts">Shortcuts</h3>
 <p>Git Bash works well without additional configuration. The only thing that you, as a Windows user, might want to configure is how to copy and paste text from the terminal. Windows users are accustomed to using <kbd title="Ctrl+c" aria-hidden="true">Ctrl+c</kbd><span class="visually-hidden">Ctrl+c</span> and <kbd title="Ctrl+v" aria-hidden="true">Ctrl+v</kbd><span class="visually-hidden">Ctrl+v</span> to “copy” and “paste”, but these shortcuts are not available in Git Bash since they are reserved for other commands. You can enable copying with <kbd title="Ctrl+Shift+c" aria-hidden="true">Ctrl+Shift+c</kbd><span class="visually-hidden">Ctrl+Shift+c</span> and pasting with <kbd title="Ctrl+Shift+v" aria-hidden="true">Ctrl+Shift+v</kbd><span class="visually-hidden">Ctrl+Shift+v</span> by right-clicking the terminal, navigating to <span style="font-family:monospace">Options &gt; Keys</span>, and checking the “Ctrl+Shift+letter shortcuts” box.</p>
@@ -443,8 +495,8 @@ $ # This is a comment that is not executed by the shell</pre>
 <p>It is possible to use command-line completion by pressing <kbd title="Tab" aria-hidden="true">Tab</kbd><span class="visually-hidden">Tab</span>. One useful application is auto-completing filenames and paths. For example, imagine you have a file called <code>a-very-long-file-name-that-is-tedious-to-type-out.txt</code> in a directory, and you need to type the path to that file. If you know that no other file in that directory starts with <code>a-very-</code>, you can simply type something like <code>/c/file/path/a-very-</code> and press <kbd title="Tab" aria-hidden="true">Tab</kbd><span class="visually-hidden">Tab</span>, and the terminal will fill in the rest of the name!</p>
 </section>
 </section>
-<section id="bash-commands" class="level2" data-number="A.3">
-<h2 data-number="A.3" class="anchored" data-anchor-id="bash-commands"><span class="header-section-number">A.3</span> Bash commands</h2>
+<section id="bash-commands" class="level2" data-number="A.4">
+<h2 data-number="A.4" class="anchored" data-anchor-id="bash-commands"><span class="header-section-number">A.4</span> Bash commands</h2>
 <p>The remainder of this chapter introduces basic Bash commands used throughout the tutorial to list and manipulate files and directories. You need to be familiar with these commands to understand the examples and exercises, although you do not necessarily need to use them yourself. File Explorer and a text editor can also be used to navigate directories and create or edit files. However, becoming comfortable with basic shell commands makes many of these tasks faster and will also make using Git from the command line more natural.</p>
 <p>The commands are introduced through common tasks, with a focus on basic uses of the commands, mostly without using options.</p>
 <p>Documentation for some commands can be accessed by typing <code>command-name --help</code> in the terminal. Documentation for CMD, PowerShell, and Bash commands in general is available from many sources, for example <a href="https://ss64.com/" target="_blank">here</a>.</p>
@@ -565,8 +617,8 @@ $ rm -rf rm-test</pre>
 <p>Note that using the <code>-f</code> option is optional. Using the <code>-r</code> option alone is usually sufficient to delete directories and their contents.</p>
 </section>
 </section>
-<section id="exercises" class="level2" data-number="A.4">
-<h2 data-number="A.4" class="anchored" data-anchor-id="exercises"><span class="header-section-number">A.4</span> Exercises</h2>
+<section id="exercises" class="level2" data-number="A.5">
+<h2 data-number="A.5" class="anchored" data-anchor-id="exercises"><span class="header-section-number">A.5</span> Exercises</h2>
 <section id="exercise-1---practice-basic-commands" class="level3">
 <h3 class="anchored" data-anchor-id="exercise-1---practice-basic-commands">Exercise 1 - Practice basic commands</h3>
 <p>In this exercise, you will practice using the basic commands introduced so far in this chapter.</p>
