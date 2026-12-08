@@ -14,7 +14,7 @@ If you have previously used Git and have already configured some of these settin
 
 ### Change the core editor
 
-Git for Windows includes the Vim text editor. If you installed Git for Windows using the default options for a fresh installation, Vim is the default text editor used by Git. Git uses Vim for writing commit messages and other text. Vim can be difficult to use if you are unfamiliar with it, so we recommend choosing a simpler text editor. The only thing we will explain about Vim is how to exit it if you open it by accident: press `<Esc>` to make sure you are in normal mode, type `:q!`, and press `<Enter>`. This quits Vim and discards any unsaved changes.
+Git for Windows includes the Vim text editor. If you installed Git for Windows using the default options for a fresh installation, Vim is the default text editor used by Git. Git uses its configured text editor for writing commit messages and other text. Vim can be difficult to use if you are unfamiliar with it, so we recommend choosing a simpler text editor. The only thing we will explain about Vim is how to exit it if you open it by accident: press `<Esc>` to make sure you are in normal mode, type `:q!`, and press `<Enter>`. This quits Vim and discards any unsaved changes.
 
 This tutorial is aimed at Windows users, so Notepad is a sensible choice of text editor. If you have already configured Git to use a text editor that you are comfortable with, you can continue using it.
 

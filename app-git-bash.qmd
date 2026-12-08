@@ -45,7 +45,7 @@ To open Git Bash:
 
 Throughout this tutorial, we will use Git Bash, not Git CMD, Git GUI, Windows Command Prompt or PowerShell. Although you may also be able to run Git commands in some of these environments, they do not necessarily provide the same commands and features as Git Bash.
 
-When you open Git Bash, a terminal window will open that looks something like this:
+When you open Git Bash, you will see a terminal window that looks something like this:
 
 ```{.terminal}
 username@computer-id MINGW64 ~
