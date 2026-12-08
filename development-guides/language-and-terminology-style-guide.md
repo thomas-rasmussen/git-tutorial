@@ -133,9 +133,9 @@ Avoid implying that a commit contains only the changes made since its parent com
 | Branch | Describe an established branch as a movable reference to a commit, with a history determined by following parent relationships from that commit. An unborn branch has no commit yet. |
 | `HEAD` | Describe initially as identifying the current commit if that is sufficient. When explaining references, distinguish its normal symbolic form from detached HEAD and an unborn branch where relevant. |
 | Detached HEAD state | The state in which `HEAD` points directly to a commit rather than to a branch reference. |
-| Revision expression | An expression such as `HEAD^` or `main~2` that Git evaluates to identify an object. Do not describe the expression itself as a reference. |
+| Revision expression | An expression such as `HEAD^` or `master~2` that Git evaluates to identify an object. Do not describe the expression itself as a reference. |
 
-Use *on the `main` branch* rather than *in the `main` branch* when referring to branch membership or the branch on which work is performed. Prefer *switch to a branch* when discussing `git switch`.
+Use *on the `master` branch* rather than *in the `master` branch* when referring to branch membership or the branch on which work is performed. Prefer *switch to a branch* when discussing `git switch`.
 
 A reference *points to* an object or another reference. A reader can *identify* or *specify* a commit using its ID, an appropriate reference name or a revision expression. These expressions are not competing synonyms in all contexts. Distinguish a reference name from an expression derived from it: `HEAD` is a reference, whereas `HEAD^` identifies a parent commit by evaluation. See [gitrevisions](https://git-scm.com/docs/gitrevisions) for the underlying syntax.
 
@@ -243,15 +243,15 @@ Use inline code for literal technical material and ordinary prose typography for
 |---|---|
 | Commands and executable names | `git status`, `git` |
 | Command options and syntax placeholders | `--oneline`, `<commit>` |
-| Configuration variables and literal values | `user.name`, `main` |
+| Configuration variables and literal values | `user.name`, `master` |
 | Filenames, paths and patterns | `file1.txt`, `.git/refs/heads/`, `*.pdf` |
-| Concrete reference names | `main`, `origin/main`, `HEAD` |
+| Concrete reference names | `master`, `origin/master`, `HEAD` |
 | Actual commit IDs and revision expressions | `a1b2c3d`, `HEAD^` |
-| Literal output and markers discussed in prose | `On branch main`, `??` |
+| Literal output and markers discussed in prose | `On branch master`, `??` |
 | Technical concepts | working tree, staging area, branch |
 | Newly introduced conceptual terms | *symbolic reference* |
 
-Use typography to distinguish literal material from its conceptual meaning. For example, a branch is an ordinary term, while `main` is a literal branch name. Git is the software, while `git` is the command.
+Use typography to distinguish literal material from its conceptual meaning. For example, a branch is an ordinary term, while `master` is a literal branch name. Git is the software, while `git` is the command.
 
 Preserve literal spelling, capitalization, punctuation and meaningful whitespace when quoting technical material. Apply the same semantic distinctions in HTML tables and other visual elements using their relevant source conventions. See the [table style guide](table-style-guide.md), [diagram style guide](diagram-style-guide.md), [preformatted illustrations style guide](preformatted-illustrations-style-guide.md) and [terminal output formatting style guide](terminal-output-formatting-style-guide.md).
 

@@ -38,7 +38,7 @@ Git for Windows version 2.51.0 is used as the reference version for the examples
 
 macOS users should be able to follow the tutorial with few or no adjustments, since the default shell on macOS is Zsh (or Bash on older versions of macOS), and the Bash commands used in this tutorial generally work in both shells. Linux users should also be able to follow the tutorial but are expected to make any necessary adjustments to their environment.
 
-Throughout this tutorial, we assume that the initial branch created by `git init` is named `main`. When installing Git for Windows, you can ensure this by selecting "Override the default branch name for new repositories" and specifying `main`. If your initial branch has a different name, you can either use that name instead of `main` in the examples or configure Git to use `main` by running `git config set --global init.defaultBranch main`.
+Throughout this tutorial, we assume that you have accepted the default installation options when installing Git for Windows and that the initial branch in repositories created using `git init` is named `master`. If your existing Git installation uses a different initial branch name, such as `main`, you do not need to change your configuration. You can instead use that branch name when following examples and exercises involving repositories you initialize yourself.
 
 You do not need any prior experience working from the terminal. If you have no such experience, start by going through @sec-git-bash.
 

@@ -78,8 +78,8 @@ Use semantic HTML figures for tutorial diagrams rather than Markdown image synta
 ```{=html}
 <figure class="tutorial-figure">
   <img src="diagrams/part1-ch06-02.drawio.svg"
-       alt="A linear history of three commits with the main reference pointing to C3.">
-  <figcaption>The branch reference <code>main</code> points to commit C3.</figcaption>
+       alt="A linear history of three commits with the master reference pointing to C3.">
+  <figcaption>The branch reference <code>master</code> points to commit C3.</figcaption>
 </figure>
 ```
 ````
@@ -98,7 +98,7 @@ Do not repeat shared alignment, margins, maximum width or aspect-ratio styling i
 - Use `alt` text to convey the important contents and relationships to a reader who cannot see the image. Do not merely repeat a caption or describe colours and shapes without their meaning.
 - For an exercise, provide the same information as the diagram in the alternative text, without adding reasoning or worked solutions not present in the image.
 - Omit the caption where it would be redundant or is intentionally unnecessary; still supply meaningful alternative text for an informative diagram.
-- Use HTML inline markup such as `<code>main</code>` within captions, not Markdown backticks. Escape literal HTML-sensitive characters.
+- Use HTML inline markup such as `<code>master</code>` within captions, not Markdown backticks. Escape literal HTML-sensitive characters.
 
 For the design and export of the diagram itself, follow the diagram style guide. Existing older diagrams may retain their original graphical design until the relevant chapter or appendix review; the shared embedding convention is independent of that migration.
 

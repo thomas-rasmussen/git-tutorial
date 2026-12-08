@@ -37,7 +37,7 @@ Use the following colors as the standard palette. Hexadecimal values are intende
 
 | Reference | Fill | Border | Text and arrow |
 |---|---|---|---|
-| Central branch, e.g. `main` | `#DBEAFE` | `#93C5FD` | `#1D4ED8` |
+| Central branch, e.g. `master` | `#DBEAFE` | `#93C5FD` | `#1D4ED8` |
 | Development branch, e.g. `feature` | `#CCFBF1` | `#5EEAD4` | `#0F766E` |
 | `HEAD` | `#FEF3C7` | `#FCD34D` | `#92400E` |
 
@@ -95,7 +95,7 @@ Keep comparable elements the same size within a diagram. Maintain consistent pad
 
 ### Divergent histories
 
-- Represent the first-parent history of the central branch (usually `main`) along the primary horizontal axis.
+- Represent the first-parent history of the central branch (e.g. `master`) along the primary horizontal axis.
 - Place divergent development histories on separate horizontal levels below that axis.
 - Represent common ancestors only once. Connect divergent histories back to their common parent with direct diagonal arrows.
 - Where practical, align sibling commits vertically, particularly when they share the same parent. The layout represents the topology of the commit graph, not a time scale. There is no need to encode the precise chronological order of independent commits.
@@ -108,7 +108,7 @@ Keep comparable elements the same size within a diagram. Maintain consistent pad
 - Represent a branch reference by a rounded, colored rectangle containing its name in bold monospace text.
 - Draw a direct arrow from the reference box to the commit it points to. The arrow uses the same dark color as the reference label.
 - Place the central branch reference above its commit and development branch references below their commits, wherever the layout permits.
-- If two references point to the same commit, show both arrows terminating at the same commit circle. For `main` and `feature`, use opposite sides of the circle rather than placing both boxes above it with crossing or diagonal arrows.
+- If two references point to the same commit, show both arrows terminating at the same commit circle. For `master` and `feature`, use opposite sides of the circle rather than placing both boxes above it with crossing or diagonal arrows.
 - If several references need to be displayed on the same side, adapt the placement to avoid overlap while keeping the targets unambiguous.
 
 ### HEAD
@@ -142,7 +142,7 @@ Use a Before/After diagram when comparing two repository states makes the effect
 
 - Use two equally sized, light-grey panels with identical styling and headings `Before` and `After`.
 - Position Before on the left and After on the right.
-- Add short subtitles only where they clarify the states (e.g. "Current branch: main", "Current branch: feature").
+- Add short subtitles only where they clarify the states (e.g. "Current branch: master", "Current branch: feature").
 - Keep all unchanged elements in exactly the same relative positions in both panels. Reserve room in the Before panel for elements that will appear in the After panel. Leave empty space in the After panel where elements have disappeared.
 - Do not independently recenter or rearrange the commit history in either panel. Readers should be able to identify the effect of the command by comparing the two states.
 - When a reference changes its target, reposition its box as needed to maintain the established alignment with its target. Preserve all unchanged reference relationships.
@@ -177,7 +177,7 @@ Diagrams illustrating file contents use a related visual style but do not requir
 
 For the merge-conflict example in Chapter 6, use three panels arranged from left to right:
 
-1. **Current branch** (`main`).
+1. **Current branch** (`master`).
 2. **Working tree**, with the subtitle "After the attempted merge".
 3. **Branch being merged** (`feature`).
 
@@ -190,7 +190,7 @@ Use continuous rectangular line backgrounds rather than separate rounded, border
 | Content | Background | Text |
 |---|---|---|
 | Unchanged file content | `#FFFFFF` | `#1E293B` |
-| Conflicting content from `main` | `#DBEAFE` | `#1D4ED8` |
+| Conflicting content from `master` | `#DBEAFE` | `#1D4ED8` |
 | Conflicting content from `feature` | `#CCFBF1` | `#0F766E` |
 | Conflict markers | `#F1F5F9` | `#64748B` |
 
@@ -204,7 +204,7 @@ Using branch-associated colors for conflicting file contents is a deliberate exc
 - Avoid annotations that merely restate a visible arrow or relationship (e.g. "The branch points to C3").
 - Use a concise annotation when it introduces a useful concept that is not otherwise obvious (e.g. "Common ancestor").
 - Use figure captions to convey the main point of the diagram. Keep the diagram and the caption complementary rather than repetitive.
-- Ensure alternative text describes the relevant relationships or state change, not just the colors and shapes. For example: "Before and after switching to feature. HEAD points to main before the switch and to feature afterwards. Both branches point to C2 in both states."
+- Ensure alternative text describes the relevant relationships or state change, not just the colors and shapes. For example: "Before and after switching to feature. HEAD points to master before the switch and to feature afterwards. Both branches point to C2 in both states."
 - Keep terminology, branch names, commit identifiers and commands consistent with the surrounding tutorial text.
 
 ### Embedding diagrams in the tutorial

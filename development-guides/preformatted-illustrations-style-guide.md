@@ -32,7 +32,7 @@ Use fenced terminal code blocks for ordinary transcripts.
 ````markdown
 ```{.terminal}
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean
 ```
 ````

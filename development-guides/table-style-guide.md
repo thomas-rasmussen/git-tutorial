@@ -78,7 +78,7 @@ Use ordinary prose typography for explanations and semantic inline HTML for lite
 | --- | --- |
 | Git or shell command | `<code>git status</code>` |
 | Option | `<code>--staged</code>` |
-| Reference | `<code>origin/main</code>` |
+| Reference | `<code>origin/master</code>` |
 | Path or filename | `<code>.gitignore</code>` |
 | Keyboard shortcut | `<kbd>Ctrl+p</kbd>` |
 

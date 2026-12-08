@@ -174,7 +174,7 @@ Consider the following factors where relevant.
 
 Establish the prerequisites assumed by the tutorial without silently introducing additional assumptions that compensate for deficiencies in the instructional material.
 
-For example, configure the default initial branch as `main` in an isolated verification environment when this is an established prerequisite of the tutorial. Do not modify the instructional commands to compensate for an incorrectly configured verification environment.
+For example, configure the initial branch name in an isolated verification environment to match the tutorial's stated prerequisite when necessary for the behavior being verified. This verifies the instructional sequence, not the unmodified installation defaults. Do not modify the instructional commands to compensate for an incorrectly configured verification environment.
 
 Testing Git on another operating system may provide sufficient assurance of ordinary Git behavior but may not establish platform-specific filesystem behavior, Git Bash behavior or exact terminal output.
 

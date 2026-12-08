@@ -77,17 +77,17 @@ For example:
 
 ```text
 $ git log --oneline --all
-3a91b24 (HEAD -> main, origin/main) Update file.txt
+3a91b24 (HEAD -> master, origin/master) Update file.txt
 7c82d13 (tag: v1.0, feature) Add file.txt
 ```
 
-Format the abbreviated commit IDs in yellow. Format `HEAD` in bold cyan, `main` and `feature` in bold green, `origin/main` in bold red, and `tag: v1.0` in bold yellow. Format the parentheses, commas, and arrows in yellow using `fmt-git-ref-punctuation`. Leave the commit messages and separating spaces unformatted.
+Format the abbreviated commit IDs in yellow. Format `HEAD` in bold cyan, `master` and `feature` in bold green, `origin/master` in bold red, and `tag: v1.0` in bold yellow. Format the parentheses, commas, and arrows in yellow using `fmt-git-ref-punctuation`. Leave the commit messages and separating spaces unformatted.
 
 Additional conventions:
 
 - In the standard multi-line format, apply `fmt-git-commit-id` to the entire `commit <id>` portion of the header, including the word `commit`. In the one-line format, apply it only to the commit ID.
 - Apply the same formatting to full and abbreviated commit IDs in these formats.
-- Colour only the actual `HEAD` decoration in cyan. The arrow following `HEAD` is always yellow and is not bold. This also applies to arrows between remote-tracking references, such as `origin/HEAD -> origin/main`, when displayed as a reference decoration.
+- Colour only the actual `HEAD` decoration in cyan. The arrow following `HEAD` is always yellow and is not bold. This also applies to arrows between remote-tracking references, such as `origin/HEAD -> origin/master`, when displayed as a reference decoration.
 - A detached HEAD decoration, `(HEAD)`, follows the same rules without an arrow or branch name.
 - A remote-tracking reference such as `origin/HEAD` is formatted as a remote-tracking reference, not as the local `HEAD` decoration.
 - Include the `tag:` prefix and the tag name in the tag class; the surrounding punctuation uses the punctuation class.
@@ -129,7 +129,7 @@ All these classes use normal font weight. The conventions below are based on rep
 
 ```text
 $ git status
-On branch main
+On branch master
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
         modified:   file1.txt
@@ -190,13 +190,13 @@ When short status output includes branch information (e.g. `git status -sb`), re
 
 | Example header | Formatting |
 | --- | --- |
-| `## main` | Local branch name only |
-| `## main...origin/main` | Local and upstream branch names |
-| `## main...origin/main [ahead 2]` | Branch names and ahead count |
-| `## main...origin/main [behind 3]` | Branch names and behind count |
-| `## main...origin/main [ahead 2, behind 3]` | Branch names and both counts |
-| `## main...origin/main [gone]` | Branch names only |
-| `## No commits yet on main` | Local branch name only |
+| `## master` | Local branch name only |
+| `## master...origin/master` | Local and upstream branch names |
+| `## master...origin/master [ahead 2]` | Branch names and ahead count |
+| `## master...origin/master [behind 3]` | Branch names and behind count |
+| `## master...origin/master [ahead 2, behind 3]` | Branch names and both counts |
+| `## master...origin/master [gone]` | Branch names only |
+| `## No commits yet on master` | Local branch name only |
 | `## HEAD (no branch)` | Entire `HEAD (no branch)` expression |
 
 Use `fmt-git-status-local-branch` for the local branch name and `fmt-git-status-remote-branch` for the upstream branch name. Use `fmt-git-status-ahead` and `fmt-git-status-behind` for the respective numeric commit counts, not the words `ahead` and `behind`. Use `fmt-git-status-detached` for `HEAD (no branch)`.
@@ -273,12 +273,12 @@ All three classes use normal font weight. The rules below are based on represent
 ```text
 $ git branch -a
   feature
-* main
+* master
   remotes/origin/feature
-  remotes/origin/main
+  remotes/origin/master
 ```
 
-Format `main` in green, the remote-tracking branch names in red, and leave the inactive local branch, current-branch marker `*`, and indentation unformatted. If a remote symbolic reference is displayed as `remotes/origin/HEAD -> origin/main`, format the reference name in red and leave the separator and target unformatted unless the target is independently highlighted in the illustrated output.
+Format `master` in green, the remote-tracking branch names in red, and leave the inactive local branch, current-branch marker `*`, and indentation unformatted. If a remote symbolic reference is displayed as `remotes/origin/HEAD -> origin/master`, format the reference name in red and leave the separator and target unformatted unless the target is independently highlighted in the illustrated output.
 
 Do not use the reference decoration classes from Section 3.1 for branch listings. A local branch name in a commit history decoration is bold green, whereas an inactive local branch in an ordinary branch listing is unformatted.
 
@@ -288,7 +288,7 @@ Leave branch creation, switching, and deletion messages unformatted. Do not colo
 
 Support ordinary `git branch`, `--list`, `-a`/`--all`, `-r`/`--remotes`, and `-v`/`--verbose` (including double verbose and combinations of listing options). In a remote-only listing, remote-tracking branch names lack the `remotes/` prefix. In an all-branches listing, use that prefix to identify remote-tracking entries; a current-branch marker takes precedence. An inactive local branch with an identical prefix is ambiguous in plain text and may require manual formatting. In a local-only listing, a slash in a name is not evidence that the branch is remote-tracking.
 
-The current detached HEAD entry, for example `(HEAD detached at v1.0)` or `(HEAD detached from v1.0)`, uses the current-branch class for the entire parenthesised expression. In verbose listings, leave the alignment padding, commit IDs, tracking counts and commit subjects unformatted. Git's `-vv` output can include an upstream name within square brackets: for example `[origin/main: ahead 2, behind 1]`. Use `fmt-git-branch-upstream` for the upstream name only, leaving brackets, colon, separating space and tracking information in the default style. The remote symbolic-reference target also remains unformatted.
+The current detached HEAD entry, for example `(HEAD detached at v1.0)` or `(HEAD detached from v1.0)`, uses the current-branch class for the entire parenthesised expression. In verbose listings, leave the alignment padding, commit IDs, tracking counts and commit subjects unformatted. Git's `-vv` output can include an upstream name within square brackets: for example `[origin/master: ahead 2, behind 1]`. Use `fmt-git-branch-upstream` for the upstream name only, leaving brackets, colon, separating space and tracking information in the default style. The remote symbolic-reference target also remains unformatted.
 
 A bracketed commit subject can resemble an upstream annotation. In double-verbose local entries, recognise the verified tracking suffixes (`ahead`, `behind`, both counts, or `gone`) or a known remote prefix (`origin/`, `upstream/`, or `refs/remotes/`). Without these cues, leave bracketed text unformatted. These are conservative heuristics, not proof of the underlying branch relationships. Do not interpret bracketed subjects in remote entries or single-verbose listings as upstream information.
 
@@ -367,7 +367,7 @@ When illustrating the full Git Bash prompt, apply the following conventions:
 All four classes use normal font weight.
 
 ```text
-username@computer-id MINGW64 ~/my-project (main)
+username@computer-id MINGW64 ~/my-project (master)
 $ git status
 ```
 
@@ -506,7 +506,7 @@ Use fenced code blocks with the `terminal` class for ordinary terminal transcrip
 ````markdown
 ```{.terminal}
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean
 ```
 ````
@@ -722,6 +722,6 @@ The final source audit at commit [`b3e665d`](https://github.com/thomas-rasmussen
 
 The subsequent changes migrated 17 text editor illustrations and two directory structure illustrations ([`47ad4cb`](https://github.com/thomas-rasmussen/git-tutorial/commit/47ad4cb05a6a19f2f0fa1340f88e8b70c6d862fa)), replaced the diff schematic with an editable draw.io diagram and canonical SVG ([`51ba495`](https://github.com/thomas-rasmussen/git-tutorial/commit/51ba49564046c9c329d85fd6e22fe62258687a21), [`bc52e34`](https://github.com/thomas-rasmussen/git-tutorial/commit/bc52e34bfede184c782197b7022b0113cf10ecd9)), and improved terminal contrast ([`9ca0993`](https://github.com/thomas-rasmussen/git-tutorial/commit/9ca0993d514cc717e1ce84b56b5533f0bc323888)). All 43 semantic foreground classes met the adopted 4.5:1 minimum at that palette revision.
 
-One issue remains deferred to the substantive review of the remotes chapter: its old draft contains an incomplete `git show origin/main` transcript and graph segments without recorded colours. These remain uncoloured where their context is insufficient; resolve them during the chapter review rather than inventing a commit ID or colour assignment. Other incomplete examples in that chapter are outside the formatting migration.
+One issue remains deferred to the substantive review of the remotes chapter: its old draft contains an incomplete `git show origin/master` transcript and graph segments without recorded colours. These remain uncoloured where their context is insufficient; resolve them during the chapter review rather than inventing a commit ID or colour assignment. Other incomplete examples in that chapter are outside the formatting migration.
 
 The regression suite contained 173 cases at the end of the implementation. The author verified the Windows/Quarto environment and reviewed the migrated terminal blocks and illustrations. The final book render and review of the adjusted palette and generated files are separate from implementation verification.

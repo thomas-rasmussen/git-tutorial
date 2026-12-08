@@ -210,7 +210,7 @@ Do not require knowledge of a programming language or specialized domain merely 
 
 ### 7.4. Commands and reader actions
 
-Follow the terminal command style guide. Use the tutorial's supported Git and Git Bash environment and the configuration assumptions in the Preface, including `main` as the default initial branch where a repository is initialized. Do not assume shell skills before they are introduced in the Git Bash appendix. Use ordinary user-facing Git commands and shell constructs that the reader is expected to know. Avoid advanced Bash tools and constructs merely to shorten setup.
+Follow the terminal command style guide. Use the tutorial's supported Git and Git Bash environment and the configuration assumptions in the Preface, including the stated initial branch naming assumption for locally initialized repositories. Do not assume shell skills before they are introduced in the Git Bash appendix. Use ordinary user-facing Git commands and shell constructs that the reader is expected to know. Avoid advanced Bash tools and constructs merely to shorten setup.
 
 Make it clear which commands are intended to be executed and which are abstract syntax descriptions or illustrative alternatives. An alternative command must not silently change the state assumed by subsequent demonstrations.
 

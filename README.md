@@ -11,7 +11,7 @@ Part I covers the fundamentals of Git. Part II contains standalone chapters on a
 The tutorial assumes the following setup:
 
 - [Git for Windows](https://gitforwindows.org/), including Git Bash, with Git version 2.46.0 or newer. Readers using macOS or Linux should also be able to follow the tutorial using Git 2.46.0 or newer, with appropriate adjustments to their environment.
-- Default Git configuration unless otherwise stated, with `main` as the initial branch name for new Git repositories.
+- Default Git configuration unless otherwise stated, with `master` as the initial branch name for locally initialized repositories. Readers using a different initial branch name can adapt the local examples without changing their Git configuration.
 
 Git for Windows 2.51.0 is the reference version for examples and terminal output. Readers with a suitable existing installation can check their Git version using `git --version` and do not need to install a different version to follow the tutorial if it meets the minimum requirement. Minor differences in terminal output between versions are expected. For new installations, we recommend the latest stable release of Git for Windows.
 
@@ -111,7 +111,7 @@ Use fenced terminal code blocks for ordinary transcripts. Write the commands and
 ````markdown
 ```{.terminal}
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean
 ```
 ````

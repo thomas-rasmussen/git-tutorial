@@ -26,7 +26,7 @@ Place options before positional arguments whenever the command syntax permits it
 
 | Preferred | Avoid |
 | --- | --- |
-| `git log --oneline main` | `git log main --oneline` |
+| `git log --oneline master` | `git log master --oneline` |
 | `git diff --staged file.txt` | `git diff file.txt --staged` |
 | `git rm -r directory` | `git rm directory -r` |
 
