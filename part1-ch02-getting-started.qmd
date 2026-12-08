@@ -7,14 +7,18 @@ We assume that you are familiar with using Git Bash to work from the terminal. I
 
 ## Basic configuration of Git {#sec-getting-started-basic-config}
 
-Before getting started, we need to configure a few basic Git settings using the `git config` command. Here, we will simply show which commands to use. For a more detailed explanation of Git configuration, see @sec-configuration-of-git.
+Before we start working with Git repositories, we will configure a few basic Git settings using the `git config` command. Here, we will simply show which commands to use. For a more detailed explanation of Git configuration, see @sec-configuration-of-git.
+
+If you have previously used Git and have already configured some of these settings, you can skip the corresponding steps if you wish to retain your existing configuration.
 
 
 ### Change the core editor
 
-Git for Windows includes the Vim text editor, and Vim is the default text editor in a typical Git for Windows installation. Git uses Vim for writing commit messages and other text. Vim can be difficult to use if you are unfamiliar with it, so we recommend choosing a simpler text editor. The only thing we will explain about Vim is how to exit it if you open it by accident: press `<Esc>` to make sure you are in normal mode, type `:q!`, and press `<Enter>`. This quits Vim and discards any unsaved changes.
+Git for Windows includes the Vim text editor. If you installed Git for Windows using the default options for a fresh installation, Vim is the default text editor used by Git. Git uses Vim for writing commit messages and other text. Vim can be difficult to use if you are unfamiliar with it, so we recommend choosing a simpler text editor. The only thing we will explain about Vim is how to exit it if you open it by accident: press `<Esc>` to make sure you are in normal mode, type `:q!`, and press `<Enter>`. This quits Vim and discards any unsaved changes.
 
-This tutorial is aimed at Windows users, so Notepad is a sensible choice of text editor. To configure Git to use Notepad, which comes pre-installed with Windows, run:
+This tutorial is aimed at Windows users, so Notepad is a sensible choice of text editor. If you have already configured Git to use a text editor that you are comfortable with, you can continue using it.
+
+To configure Git to use Notepad, which comes pre-installed with Windows, run:
 
 ```{.terminal}
 $ git config set --global core.editor notepad

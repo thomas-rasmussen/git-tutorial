@@ -13,7 +13,9 @@ The tutorial assumes the following setup:
 - [Git for Windows](https://gitforwindows.org/), including Git Bash, with Git version 2.46.0 or newer. Readers using macOS or Linux should also be able to follow the tutorial using Git 2.46.0 or newer, with appropriate adjustments to their environment.
 - Default Git configuration unless otherwise stated, with `master` as the initial branch name for locally initialized repositories. Readers using a different initial branch name can adapt the local examples without changing their Git configuration.
 
-Git for Windows 2.51.0 is the reference version for examples and terminal output. Readers with a suitable existing installation can check their Git version using `git --version` and do not need to install a different version to follow the tutorial if it meets the minimum requirement. Minor differences in terminal output between versions are expected. For new installations, we recommend the latest stable release of Git for Windows.
+Git for Windows 2.51.0 is the reference version for examples and terminal output. Readers with a suitable existing installation do not need to install a different version to follow the tutorial. Minor differences in terminal output between versions are expected. For new installations, we recommend the latest stable release of Git for Windows.
+
+See the [installation and setup instructions](https://thomas-rasmussen.github.io/git-tutorial/app-git-bash.html#sec-git-bash-installation) for instructions on installing Git for Windows, opening Git Bash, and checking your Git version.
 
 A GitHub account and the [GitHub CLI](https://cli.github.com/) are also required to follow the chapter on GitHub. We recommend the latest stable release of the GitHub CLI. Neither is required for the rest of the tutorial.
 

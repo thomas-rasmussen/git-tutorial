@@ -30,15 +30,15 @@ The tutorial is structured in two parts. Part I introduces Git and covers all th
 
 This tutorial assumes that you are using a Windows machine with Git for Windows installed. Git for Windows includes Git Bash, a Bash environment for Windows. Throughout this tutorial, we will use Git Bash rather than other command-line environments such as PowerShell or Command Prompt.
 
-If you do not already have Git for Windows installed, we recommend installing the latest stable version. See the start of @sec-git-bash for a download link.
+This tutorial requires Git version 2.46.0 or newer. If you already have Git for Windows installed, including Git Bash, and your Git version meets this requirement, you do not need to install a different version to follow the tutorial.
 
-This tutorial requires Git version 2.46.0 or newer. If you already have Git for Windows installed, open Git Bash and check your Git version by running `git --version`. If your version meets this requirement, you do not need to install a different version to follow the tutorial.
+If you need to install Git for Windows, we recommend installing the latest stable version. See @sec-git-bash-installation for instructions on installing Git for Windows, opening Git Bash, and checking your Git version.
 
 Git for Windows version 2.51.0 is used as the reference version for the examples and terminal output in this tutorial. If you are using a different version, you may notice minor differences in the output of some commands. Unless otherwise stated, the tutorial assumes that Git uses its default configuration.
 
 macOS users should be able to follow the tutorial with few or no adjustments, since the default shell on macOS is Zsh (or Bash on older versions of macOS), and the Bash commands used in this tutorial generally work in both shells. Linux users should also be able to follow the tutorial but are expected to make any necessary adjustments to their environment.
 
-Throughout this tutorial, we assume that you have accepted the default installation options when installing Git for Windows and that the initial branch in repositories created using `git init` is named `master`. If your existing Git installation uses a different initial branch name, such as `main`, you do not need to change your configuration. You can instead use that branch name when following examples and exercises involving repositories you initialize yourself.
+The examples in this tutorial assume that Git for Windows was installed using the default installation options and that the initial branch in repositories created using `git init` is named `master`. If your existing Git installation uses a different initial branch name, such as `main`, you do not need to change your configuration. You can instead use that branch name when following examples and exercises involving repositories you initialize yourself.
 
 You do not need any prior experience working from the terminal. If you have no such experience, start by going through @sec-git-bash.
 
