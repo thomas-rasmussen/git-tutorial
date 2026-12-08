@@ -28,8 +28,8 @@
         <mxCell id="cs1qv8frjC0pd9fUSjkl-10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="cs1qv8frjC0pd9fUSjkl-9" target="cs1qv8frjC0pd9fUSjkl-7">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="cs1qv8frjC0pd9fUSjkl-9" value="&lt;font face=&quot;Verdana&quot;&gt;main&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
-          <mxGeometry x="282.5" y="100" width="55" height="20" as="geometry" />
+        <mxCell id="cs1qv8frjC0pd9fUSjkl-9" value="&lt;font face=&quot;Verdana&quot;&gt;master&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="282" y="100" width="56" height="20" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

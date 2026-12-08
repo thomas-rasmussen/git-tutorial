@@ -22,7 +22,7 @@
         <mxCell id="cNbdXw_13w0qkYhl-aA4-21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="cNbdXw_13w0qkYhl-aA4-20" target="cNbdXw_13w0qkYhl-aA4-16">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="cNbdXw_13w0qkYhl-aA4-20" value="main" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+        <mxCell id="cNbdXw_13w0qkYhl-aA4-20" value="master" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
           <mxGeometry x="180" y="60" width="80" height="40" as="geometry" />
         </mxCell>
       </root>

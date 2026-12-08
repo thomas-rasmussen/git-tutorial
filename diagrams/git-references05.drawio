@@ -22,8 +22,8 @@
         <mxCell id="pFfNIrmjRuzDoa1yudcY-20" edge="1" parent="1" source="pFfNIrmjRuzDoa1yudcY-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" target="pFfNIrmjRuzDoa1yudcY-19" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="pFfNIrmjRuzDoa1yudcY-21" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="main" vertex="1">
-          <mxGeometry height="20" width="40" x="240" y="120" as="geometry" />
+        <mxCell id="pFfNIrmjRuzDoa1yudcY-21" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="master" vertex="1">
+          <mxGeometry height="20" width="56" x="232" y="120" as="geometry" />
         </mxCell>
         <mxCell id="pFfNIrmjRuzDoa1yudcY-28" edge="1" parent="1" source="pFfNIrmjRuzDoa1yudcY-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;fillColor=#dae8fc;strokeColor=#6c8ebf;" target="pFfNIrmjRuzDoa1yudcY-25" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -58,8 +58,8 @@
         <mxCell id="pFfNIrmjRuzDoa1yudcY-35" edge="1" parent="1" source="pFfNIrmjRuzDoa1yudcY-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" target="pFfNIrmjRuzDoa1yudcY-34" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="pFfNIrmjRuzDoa1yudcY-36" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="main" vertex="1">
-          <mxGeometry height="20" width="40" x="240" y="320" as="geometry" />
+        <mxCell id="pFfNIrmjRuzDoa1yudcY-36" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="master" vertex="1">
+          <mxGeometry height="20" width="56" x="232" y="320" as="geometry" />
         </mxCell>
         <mxCell id="pFfNIrmjRuzDoa1yudcY-39" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;b&gt;After deleting dev&lt;/b&gt;" vertex="1">
           <mxGeometry height="30" width="240" x="80" y="280" as="geometry" />

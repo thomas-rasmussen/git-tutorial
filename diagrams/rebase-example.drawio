@@ -51,7 +51,7 @@
         <mxCell id="tKujftIVL1QvBRuxEXtX-17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="tKujftIVL1QvBRuxEXtX-15" target="tKujftIVL1QvBRuxEXtX-2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="tKujftIVL1QvBRuxEXtX-15" value="main" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+        <mxCell id="tKujftIVL1QvBRuxEXtX-15" value="master" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
           <mxGeometry x="320" y="380" width="120" height="40" as="geometry" />
         </mxCell>
         <mxCell id="tKujftIVL1QvBRuxEXtX-19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="tKujftIVL1QvBRuxEXtX-18" target="tKujftIVL1QvBRuxEXtX-6">
@@ -63,7 +63,7 @@
         <mxCell id="tKujftIVL1QvBRuxEXtX-26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="tKujftIVL1QvBRuxEXtX-20" target="tKujftIVL1QvBRuxEXtX-10">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="tKujftIVL1QvBRuxEXtX-20" value="main" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+        <mxCell id="tKujftIVL1QvBRuxEXtX-20" value="master" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
           <mxGeometry x="320" y="700" width="120" height="40" as="geometry" />
         </mxCell>
         <mxCell id="tKujftIVL1QvBRuxEXtX-23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="tKujftIVL1QvBRuxEXtX-22" target="tKujftIVL1QvBRuxEXtX-14">

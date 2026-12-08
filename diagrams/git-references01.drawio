@@ -22,8 +22,8 @@
         <mxCell id="joD9X1xc3vj8PKFsQ-Ad-27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" edge="1" parent="1" source="joD9X1xc3vj8PKFsQ-Ad-18" target="joD9X1xc3vj8PKFsQ-Ad-5">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="joD9X1xc3vj8PKFsQ-Ad-18" value="main" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
-          <mxGeometry x="240" y="120" width="40" height="20" as="geometry" />
+        <mxCell id="joD9X1xc3vj8PKFsQ-Ad-18" value="master" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="232" y="120" width="56" height="20" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
