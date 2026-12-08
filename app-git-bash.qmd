@@ -1,8 +1,51 @@
 # Git Bash {#sec-git-bash}
 
-Git Bash is a Bash emulation that allows you to use Git from the command line. It is part of [Git for Windows](https://gitforwindows.org/){target="_blank"}, which is a set of tools for Windows users, including a Bash emulator and a Git installation, among other things. Git Bash allows Windows users to run `git` commands in the same way as they would in Linux and Unix environments. Besides the full set of Git core commands, Git Bash is also packaged with additional basic Bash shell commands that can be useful.
+Git Bash is part of [Git for Windows](https://gitforwindows.org/){target="_blank"} and provides a Bash environment for Windows. In Git Bash, you can run Git commands as well as many of the command-line tools commonly available on macOS and Linux.
 
-When you run Git Bash, a terminal window will open that looks something like this:
+In this appendix, we will explain how to install Git for Windows, how to start Git Bash, and how to work from the terminal. No previous experience working from the terminal is required.
+
+
+## Installing Git for Windows and starting Git Bash {#sec-git-bash-installation}
+
+If you already have Git for Windows installed, you do not necessarily need to install a newer version to follow this tutorial. If you are unsure whether Git for Windows is installed, open the Windows Start menu and search for Git Bash. If you find Git Bash, skip the installation instructions below and proceed to @sec-git-bash-opening.
+
+If you have Git installed through another application but do not have Git Bash, we recommend installing Git for Windows as described below.
+
+
+### Installing Git for Windows
+
+Download the latest stable version of Git for Windows from the [official download page](https://git-scm.com/install/windows){target="_blank"}.
+
+Under "Standalone Installer", select the installer appropriate for your computer:
+
+- Git for Windows/x64 Setup for computers with a 64-bit Intel or AMD processor.
+- Git for Windows/ARM64 Setup for computers with an ARM64 processor.
+
+If you are unsure which installer to download, you can find your system type under Settings > System > About in Windows.
+
+Once you have downloaded the installer, follow these steps:
+
+1. Open the downloaded file to start the installation.
+2. Proceed through the installation wizard by clicking **Next** without changing the preselected options.
+3. Click **Install** when prompted.
+4. Click **Finish** when the installation is complete.
+
+During the installation, you will be presented with several options concerning how Git and Git Bash should be configured. If this is your first installation of Git for Windows, we recommend accepting all the default options. You are not expected to understand these options at this point, and you can change the relevant settings later if needed.
+
+If you are upgrading an existing installation of Git for Windows, the preselected options may reflect choices you made during a previous installation rather than the defaults of a fresh installation. You can generally retain these choices, although you may notice some differences between your Git environment and the one used in this tutorial.
+
+
+### Opening Git Bash {#sec-git-bash-opening}
+
+To open Git Bash:
+
+1. Open the Windows Start menu.
+2. Search for Git Bash.
+3. Open the application named Git Bash.
+
+Throughout this tutorial, we will use Git Bash, not Git CMD, Git GUI, Windows Command Prompt or PowerShell. Although you may also be able to run Git commands in some of these environments, they do not necessarily provide the same commands and features as Git Bash.
+
+When you open Git Bash, a terminal window will open that looks something like this:
 
 ```{.terminal}
 username@computer-id MINGW64 ~
@@ -11,11 +54,31 @@ $
 
 Let's break down what we see in the terminal:
 
-- `username@computer-id`: an ID based on the name of the logged-in user and the name of the device running Git Bash.
+- `username@computer-id`: the name of the logged-in user and the name of the computer running Git Bash.
 
-- `MINGW64`: indicates that Git Bash is running in the 64-bit MinGW environment provided by Git for Windows. This is technical information that we do not need to worry about here.
+- `MINGW64`: indicates which environment Git Bash is running in. Depending on your version of Git for Windows and the type of computer you are using, you may see a different name, such as `UCRT64` or `CLANGARM64`. This is technical information that we do not need to worry about here.
 
-- The `~` at the end of the first line, shown in yellow, represents the current working directory (more on this later). When you open Git Bash, the current working directory is typically your home directory, shown as `~`. The tilde (`~`) is a special character in Bash that represents the user's home directory.
+- `~`: represents your current working directory (more on this later). When you open Git Bash from the Windows Start menu using the default installation settings, the current working directory is typically your home directory, represented by the tilde (`~`).
+
+- `$`: indicates that you can enter a command. You type your commands after this character.
+
+
+### Checking the Git version
+
+To check which version of Git you have installed, type `git --version` in Git Bash and press {{< kbd Enter>}}. Do not type the `$` character shown in the examples in this tutorial.
+
+```{.terminal}
+$ git --version
+git version 2.51.0.windows.1
+```
+
+The version number displayed on your computer may differ from the one shown here. In this example, the Git version is 2.51.0, and the `.windows.1` suffix identifies a particular release of Git for Windows.
+
+This tutorial requires Git version 2.46.0 or newer. If your version meets this requirement, you do not need to install a different version to follow the tutorial.
+
+If your Git version is older than 2.46.0, close Git Bash and upgrade Git for Windows by following the installation instructions above. Once the installation is complete, open Git Bash again and repeat the version check.
+
+You are now ready to start learning how to work from the terminal.
 
 
 ## Terminology
