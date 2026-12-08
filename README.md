@@ -10,11 +10,12 @@ Part I covers the fundamentals of Git. Part II contains standalone chapters on a
 
 The tutorial assumes the following setup:
 
-- [Git](https://git-scm.com/) version 2.51.0 or newer.
-- [Git for Windows](https://gitforwindows.org/), including Git Bash, as the primary environment used in the examples. Readers using macOS or Linux should also be able to follow the tutorial, with minor adjustments where necessary.
-- `main` as the default initial branch name for new Git repositories.
+- [Git for Windows](https://gitforwindows.org/), including Git Bash, with Git version 2.46.0 or newer. Readers using macOS or Linux should also be able to follow the tutorial using Git 2.46.0 or newer, with appropriate adjustments to their environment.
+- Default Git configuration unless otherwise stated, with `main` as the initial branch name for new Git repositories.
 
-A GitHub account and the [GitHub CLI](https://cli.github.com/) are also required to follow the chapter on GitHub. They are not required for the rest of the tutorial.
+Git for Windows 2.51.0 is the reference version for examples and terminal output. Readers with a suitable existing installation can check their Git version using `git --version` and do not need to install a different version to follow the tutorial if it meets the minimum requirement. Minor differences in terminal output between versions are expected. For new installations, we recommend the latest stable release of Git for Windows.
+
+A GitHub account and the [GitHub CLI](https://cli.github.com/) are also required to follow the chapter on GitHub. We recommend the latest stable release of the GitHub CLI. Neither is required for the rest of the tutorial.
 
 See the [Preface](https://thomas-rasmussen.github.io/git-tutorial/) and the [Git Bash appendix](https://thomas-rasmussen.github.io/git-tutorial/app-git-bash.html) for further details.
 

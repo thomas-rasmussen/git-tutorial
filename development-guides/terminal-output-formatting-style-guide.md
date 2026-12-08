@@ -18,6 +18,8 @@ The guide applies to terminal blocks in the main text, examples, exercises, hint
 - Use semantic CSS classes for ordinary terminal output, including manually formatted output. Use general-purpose classes only when no appropriate semantic class exists or when a deliberate exception is needed.
 - Prefer automatic formatting where it can be applied reliably. Retain manual formatting where the information required to determine the correct formatting is not available in the transcript or where automatic formatting would be disproportionately complex.
 - Technical correctness and the learning objectives of the tutorial take precedence over visual fidelity to a particular terminal.
+- Git terminal transcripts should generally be representative of the reference Git version and configuration assumptions established in the [Preface](../index.qmd). Minor differences in output across supported versions do not require individual explanations or alternative transcripts.
+- Align existing transcripts with the reference version during ordinary chapter reviews where appropriate. Investigate differences that affect the meaning of the output or the reader's ability to follow the tutorial, following the [technical verification guide](technical-verification-guide.md).
 
 ## 2. Terminal appearance and formatting classes
 

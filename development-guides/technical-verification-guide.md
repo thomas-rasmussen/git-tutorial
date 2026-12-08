@@ -147,7 +147,16 @@ Combine verification methods when doing so provides meaningful additional assura
 
 Distinguish between the environment assumed by the tutorial and the environment available for practical verification.
 
-The supported environment and general configuration assumptions are established in the Preface and the [README](../README.md). Consult these sources rather than assuming that previously established version requirements and configuration conventions remain unchanged.
+The [Preface](../index.qmd) establishes the minimum required Git version, the reference version for examples and terminal output, and the general configuration and environment assumptions. The [README](../README.md) summarizes these requirements. Consult the Preface rather than assuming that previously established requirements remain unchanged.
+
+Distinguish the following when establishing compatibility and reporting verification:
+
+- The minimum required version establishes the functionality readers must have available. Verify new or changed version-dependent functionality against this requirement and reassess the requirement when necessary.
+- The reference version provides a consistent basis for instructional examples and terminal output. Prefer it for practical verification where available and relevant.
+- The recommended version for new installations may differ from the reference version. It is not a requirement for readers with an otherwise suitable existing installation.
+- The actual verification version and environment determine what practical tests establish. Tests on a newer version do not by themselves establish compatibility with the minimum version.
+
+Use the default behavior of Git in the reference environment, except for explicit tutorial prerequisites and configuration changes introduced in the material. Do not silently introduce settings that alter the behavior being taught.
 
 Use verification environments that are suitable for the behavior being investigated. Exact correspondence with the tutorial's supported environment is not necessary when environmental differences do not materially affect the results.
 
@@ -317,6 +326,8 @@ Do not revise terminal transcripts merely to reproduce values obtained during ve
 However, ensure that such values are internally consistent wherever they are used to represent the same technical information within an example, exercise or associated illustration.
 
 For example, if an operation is shown as moving a branch to a particular commit, the resulting commit ID must correspond to the ID previously used to represent that commit in the tutorial. It need not correspond to the ID generated during practical verification.
+
+Prefer terminal output representative of the reference Git version established in the Preface. Minor differences in wording, formatting, advice messages or available interactive options between supported versions do not, in themselves, require changes or explanations. Bring existing transcripts into alignment with the reference version during ordinary chapter reviews where appropriate; do not undertake a separate migration merely to reproduce incidental differences.
 
 Investigate differences arising from software versions, configuration, operating systems or other environmental factors when they affect the technical meaning of the output, the reader's ability to follow the instructions or the outcome of an operation.
 
