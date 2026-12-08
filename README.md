@@ -169,6 +169,12 @@ The repository contains guides that establish conventions for authoring, maintai
 
 When revising the tutorial, edit the source files rather than the generated files in `docs/`. Regenerate any affected diagrams in `diagrams/`, render the tutorial, review the resulting changes, and commit the updated sources and rendered files as appropriate. Do not copy changes from `docs/` into the source files as part of the ordinary authoring workflow; the source files and source assets are authoritative.
 
+## Development planning
+
+Planned development work, outstanding tasks and questions requiring further consideration are tracked using [GitHub Issues](https://github.com/thomas-rasmussen/git-tutorial/issues).
+
+Inline TODO comments in source files may be used for localized development notes, particularly while drafting or revising material. Broader development tasks and tasks deferred to future development should be recorded as GitHub issues.
+
 ## License
 
 The tutorial is made available under the [CC0 1.0 Universal](LICENSE) public domain dedication. Third-party material referenced or reproduced in the tutorial may be subject to its own terms.

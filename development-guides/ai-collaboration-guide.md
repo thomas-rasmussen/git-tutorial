@@ -350,6 +350,25 @@ When implementing authorized changes, the AI assistant should:
 
 The default in cases of uncertainty must be to preserve the existing state of the repository and consult the author rather than act on an assumption.
 
+### 11.7. Tracking development work
+
+GitHub Issues serves as the central location for tracking planned development work, outstanding problems and questions requiring further consideration.
+
+The AI assistant should:
+
+- Consult relevant existing issues when beginning development work or reviewing material.
+- Identify substantive problems, potential improvements and unresolved questions that warrant further consideration but fall outside the scope of the current task.
+- Recommend recording such items as GitHub issues when their resolution is deferred.
+- Consider whether an existing issue already covers the identified item before recommending the creation of a new issue.
+- Recommend updating relevant issues when discussions or development work materially change their scope, objectives or status.
+- Recommend closing issues when their objectives have been satisfactorily fulfilled.
+
+Not every observation or suggestion warrants a GitHub issue. Exercise judgment and avoid creating issues for minor, speculative or low-value improvements that are unlikely to justify further development work.
+
+Localized TODO comments may be used in source files during active development. Substantive tasks deferred to future development should generally be tracked using GitHub Issues.
+
+Creating, modifying and closing GitHub issues is subject to the authorization requirements established in section 11.6.
+
 ## 12. Respect for authorship
 
 The author retains responsibility for the tutorial's content, scope, pedagogical approach and development.
