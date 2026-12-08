@@ -351,10 +351,10 @@ $ cd ~/example-getting-started
 <span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/example-getting-started</span>
 $ git init
 Initialized empty Git repository in C:/Users/username/example-getting-started/.git/
-<span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/example-getting-started</span> <span class="fmt-bash-prompt-branch">(main)</span>
+<span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/example-getting-started</span> <span class="fmt-bash-prompt-branch">(master)</span>
 $ ls -A
 <span class="fmt-bash-ls-directory">.git</span>/</pre>
-<p>As shown in the output of <code>git init</code>, this creates a hidden subdirectory named <code>.git</code>, which contains the Git repository’s internal data. Notice that the terminal prompt now ends with <code>(main)</code>. This is Git Bash telling us that we are in a Git repository and on the <code>main</code> branch. Depending on your Git installation, the name might be <code>master</code> instead of <code>main</code>. We will talk more about branches in <a href="part1-ch06-branching-and-merging.html" class="quarto-xref"><span>Chapter 6</span></a>.</p>
+<p>As shown in the output of <code>git init</code>, this creates a hidden subdirectory named <code>.git</code>, which contains the Git repository’s internal data. Notice that the terminal prompt now ends with <code>(master)</code>. This is Git Bash telling us that we are in a Git repository and on the <code>master</code> branch. Depending on your Git configuration, the branch might have a different name, such as <code>main</code>. We will talk more about branches in <a href="part1-ch06-branching-and-merging.html" class="quarto-xref"><span>Chapter 6</span></a>.</p>
 </section>
 <section id="clone-an-existing-git-repository" class="level3">
 <h3 class="anchored" data-anchor-id="clone-an-existing-git-repository">Clone an existing Git repository</h3>
@@ -378,9 +378,9 @@ $ git clone https://github.com/thomas-rasmussen/git-tutorial.git</pre>
 <section id="checking-the-state-of-files" class="level2" data-number="2.4">
 <h2 data-number="2.4" class="anchored" data-anchor-id="checking-the-state-of-files"><span class="header-section-number">2.4</span> Checking the state of files</h2>
 <p>The main command for checking the state of files is <code>git status</code>. If we run this command in the empty <code>example-getting-started</code> repository created earlier, we see the following output:</p>
-<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/example-getting-started</span> <span class="fmt-bash-prompt-branch">(main)</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/example-getting-started</span> <span class="fmt-bash-prompt-branch">(master)</span>
 $ git status
-On branch main
+On branch master
 
 No commits yet
 
@@ -391,11 +391,11 @@ nothing to commit (create/copy files and use "git add" to track)</pre>
 <h2 data-number="2.5" class="anchored" data-anchor-id="adding-changes-to-the-staging-area"><span class="header-section-number">2.5</span> Adding changes to the staging area</h2>
 <p>To add changes to the staging area, we use the <code>git add</code> command. The staging area represents the snapshot that will be recorded in the next commit, including the unchanged files from the previous commit. When we use <code>git add</code>, Git updates this snapshot to reflect the current contents of the specified files in the working tree. This can include adding new files, updating existing files, or recording the deletion of files. The staging area is also commonly called the <em>index</em> in Git’s documentation. Throughout this tutorial, we will generally use the term <em>staging area</em>.</p>
 <p>Continuing our example, we first create a file in the working tree:</p>
-<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/example-getting-started</span> <span class="fmt-bash-prompt-branch">(main)</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/example-getting-started</span> <span class="fmt-bash-prompt-branch">(master)</span>
 $ echo "Contents of file1.txt" &gt; file1.txt</pre>
 <p>We now have an untracked file in our repository. If we run <code>git status</code> again, we see the following output:</p>
 <pre class="terminal">$ git status
-On branch main
+On branch master
 
 No commits yet
 
@@ -411,7 +411,7 @@ warning: in the working copy of 'file1.txt', LF will be replaced by CRLF the nex
 <p>Depending on your Git configuration, you may see a warning about line endings when staging a file. This is related to differences in how Windows and other operating systems represent line endings in text files. The warning does not prevent us from staging the file, and we do not need to examine the details here.</p>
 <p>The file <code>file1.txt</code> is now tracked, with its contents staged for the next commit. Let’s run <code>git status</code> again:</p>
 <pre class="terminal">$ git status
-On branch main
+On branch master
 
 No commits yet
 
@@ -423,19 +423,19 @@ Changes to be committed:
 <section id="committing-files-to-the-repository" class="level2" data-number="2.6">
 <h2 data-number="2.6" class="anchored" data-anchor-id="committing-files-to-the-repository"><span class="header-section-number">2.6</span> Committing files to the repository</h2>
 <p>We have now seen how to add changes to the staging area using <code>git add</code>. To commit changes in the staging area to the repository, use <code>git commit</code>. This creates a new commit in the repository using the snapshot recorded in the staging area. Continuing our example:</p>
-<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/example-getting-started</span> <span class="fmt-bash-prompt-branch">(main)</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/example-getting-started</span> <span class="fmt-bash-prompt-branch">(master)</span>
 $ git commit</pre>
 <p>After running the command, Git opens the configured text editor, where you can write a commit message. A commit message should briefly describe the changes made in the commit. Writing clear and descriptive commit messages makes it easier to understand the history of a project and identify when particular changes were made. After writing the message, save the file and exit the editor. This is why we configured Git’s text editor earlier in the chapter.</p>
 <p>Alternatively, you can use the <code>-m</code> option to write a commit message directly without opening a text editor:</p>
 <pre class="terminal">$ git commit -m "Add file1.txt"</pre>
 <p>After creating the commit, <code>git commit</code> displays output similar to the following:</p>
-<pre class="terminal">[main (root-commit) 5daad2bc] Add file1.txt
+<pre class="terminal">[master (root-commit) 5daad2bc] Add file1.txt
  1 file changed, 1 insertion(+)
  create mode 100644 file1.txt</pre>
 <p>The output confirms that the commit was created and that it contains changes to <code>file1.txt</code>.</p>
 <p>After committing <code>file1.txt</code> to the repository, <code>file1.txt</code> goes back to being unmodified, since the file now matches the version recorded in the latest commit. We can check this by running <code>git status</code> again:</p>
 <pre class="terminal">$ git status
-On branch main
+On branch master
 nothing to commit, working tree clean</pre>
 </section>
 <section id="removing-files-from-the-repository" class="level2" data-number="2.7">
@@ -446,7 +446,7 @@ nothing to commit, working tree clean</pre>
 rm 'tmp.txt'</pre>
 <p>If we then ran <code>git status</code>, we would see output similar to the following:</p>
 <pre class="terminal">$ git status
-On branch main
+On branch master
 Changes to be committed:
   (use "git restore --staged &lt;file&gt;..." to unstage)
         <span class="fmt-git-status-staged">deleted:    tmp.txt</span></pre>
@@ -458,10 +458,10 @@ Changes to be committed:
 <section id="viewing-differences" class="level2" data-number="2.8">
 <h2 data-number="2.8" class="anchored" data-anchor-id="viewing-differences"><span class="header-section-number">2.8</span> Viewing differences</h2>
 <p>Returning to our running example, we now have a commit in our example repository. Let’s make some additional changes to <code>file1.txt</code>:</p>
-<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/example-getting-started</span> <span class="fmt-bash-prompt-branch">(main)</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/example-getting-started</span> <span class="fmt-bash-prompt-branch">(master)</span>
 $ echo "New changes" &gt;&gt; file1.txt
 $ git status
-On branch main
+On branch master
 Changes not staged for commit:
   (use "git add &lt;file&gt;..." to update what will be committed)
   (use "git restore &lt;file&gt;..." to discard changes in working directory)
@@ -486,9 +486,9 @@ $ git commit -m "Add changes to file1.txt"</pre>
 <section id="viewing-the-commit-log" class="level2" data-number="2.9">
 <h2 data-number="2.9" class="anchored" data-anchor-id="viewing-the-commit-log"><span class="header-section-number">2.9</span> Viewing the commit log</h2>
 <p>We have now created two commits in our example. To view the repository’s commit history, we use <code>git log</code>:</p>
-<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/example-getting-started</span> <span class="fmt-bash-prompt-branch">(main)</span>
+<pre class="terminal"><span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/example-getting-started</span> <span class="fmt-bash-prompt-branch">(master)</span>
 $ git log
-<span class="fmt-git-commit-id">commit 91860202c61448c4c72ca70709a6e843b51d6a0c</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span>
+<span class="fmt-git-commit-id">commit 91860202c61448c4c72ca70709a6e843b51d6a0c</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span>
 Author: Your Name &lt;your@email.com&gt;
 Date:   &lt;Date and time of commit&gt;
 
@@ -611,7 +611,7 @@ $ git init</pre>
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ echo "Contents of file1.txt" &gt; file1.txt
 $ git status
-On branch main
+On branch master
 
 No commits yet
 
@@ -640,7 +640,7 @@ nothing added to commit but untracked files present (use "git add" to track)</pr
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ git add file1.txt
 $ git status
-On branch main
+On branch master
 
 No commits yet
 
@@ -667,7 +667,7 @@ Changes to be committed:
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ git commit -m "Add file1.txt"
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean</pre>
 <p>The file is now unmodified because it matches the version recorded in the commit.</p>
 </div>
@@ -690,7 +690,7 @@ nothing to commit, working tree clean</pre>
 <p>The file is currently tracked and unmodified. Next, we make some changes to the file:</p>
 <pre class="terminal">$ echo "More changes" &gt;&gt; file1.txt
 $ git status
-On branch main
+On branch master
 Changes not staged for commit:
   (use "git add &lt;file&gt;..." to update what will be committed)
   (use "git restore &lt;file&gt;..." to discard changes in working directory)
@@ -700,14 +700,14 @@ no changes added to commit (use "git add" and/or "git commit -a")</pre>
 <p>The file is now modified: it contains changes that have not yet been staged. Next we add the changes to the staging area:</p>
 <pre class="terminal">$ git add file1.txt
 $ git status
-On branch main
+On branch master
 Changes to be committed:
   (use "git restore --staged &lt;file&gt;..." to unstage)
         <span class="fmt-git-status-staged">modified:   file1.txt</span></pre>
 <p>The file is now staged. Finally, we commit the changes:</p>
 <pre class="terminal">$ git commit -m "Update file1.txt"
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean</pre>
 <p>After committing the changes, <code>file1.txt</code> goes back to being unmodified.</p>
 </div>
@@ -736,14 +736,14 @@ $ git commit -m "Add file2.txt"</pre>
 <pre class="terminal">$ git rm file2.txt
 rm 'file2.txt'
 $ git status
-On branch main
+On branch master
 Changes to be committed:
   (use "git restore --staged &lt;file&gt;..." to unstage)
         <span class="fmt-git-status-staged">deleted:    file2.txt</span></pre>
 <p>The deletion has been staged but has not yet been committed. Finally, we commit the deletion and check the state of the repository:</p>
 <pre class="terminal">$ git commit -m "Remove file2.txt"
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean</pre>
 <p>The deletion has now been recorded in a commit, and the working tree is clean.</p>
 </div>
@@ -790,7 +790,7 @@ $ echo "Contents of file3.txt" &gt; file3.txt</pre>
 <p><b>2. Display a shorter version of the <code>git status</code> output.</b></p>
 <p>Running <code>git status</code> at this point produces the following output:</p>
 <pre class="terminal">$ git status
-On branch main
+On branch master
 Changes to be committed:
   (use "git restore --staged &lt;file&gt;..." to unstage)
         <span class="fmt-git-status-staged">new file:   file2.txt</span>
@@ -898,7 +898,7 @@ $ git init
 $ echo "data/large-dataset.txt" &gt; .gitignore
 $ git add .
 $ git status
-On branch main
+On branch master
 
 No commits yet
 

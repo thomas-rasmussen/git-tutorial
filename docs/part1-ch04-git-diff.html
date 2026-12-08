@@ -552,7 +552,7 @@ $ git commit -m "Completely change content of file1.txt"</pre>
 <span class="fmt-git-diff-addition">+Completely change contents in third commit</span></pre>
 <p>We can also use <code>git log --oneline</code> to find the abbreviated commit IDs of the commits in the repository, then use these to compare the first and third commits:</p>
 <pre class="terminal">$ git log --oneline
-<span class="fmt-git-commit-id">1fdab67</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Completely change content of file1.txt
+<span class="fmt-git-commit-id">1fdab67</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Completely change content of file1.txt
 <span class="fmt-git-commit-id">d481959</span> Add line to file1.txt
 <span class="fmt-git-commit-id">a41cc0a</span> Add file1.txt
 $ git diff a41cc0a 1fdab67
@@ -735,7 +735,7 @@ $ git commit -m "Add second line to file1.txt"</pre>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ git log --oneline
-<span class="fmt-git-commit-id">d01e4ee</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add second line to file1.txt
+<span class="fmt-git-commit-id">d01e4ee</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add second line to file1.txt
 <span class="fmt-git-commit-id">81b3aa2</span> Add file3.txt
 <span class="fmt-git-commit-id">fa1357c</span> Add file1.txt and file2.txt
 $ git diff fa1357c d01e4ee
@@ -902,7 +902,7 @@ $ git add .
 $ git commit -m "Add more content to file1.txt and file2.txt"</pre>
 <p>The repository now contains three commits:</p>
 <pre class="terminal">$ git log --oneline
-<span class="fmt-git-commit-id">d42df25</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add more content to file1.txt and file2.txt
+<span class="fmt-git-commit-id">d42df25</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add more content to file1.txt and file2.txt
 <span class="fmt-git-commit-id">19c0e5f</span> Add content to file1.txt and file2.txt and remove file3.txt
 <span class="fmt-git-commit-id">55cef4f</span> Add files</pre>
 <p>Use an appropriate invocation of <code>git diff</code> to see the changes introduced in the current commit.</p>

@@ -331,18 +331,18 @@ ul.task-list li input[type="checkbox"] {
   <img src="diagrams/part1-ch06-01.drawio.svg" alt="Three commits connected by arrows pointing to their parent commits." class="figure-img">
   <figcaption>A simple linear commit history. The arrows point from a commit to its parent commit.</figcaption>
 </figure>
-<p>When we create the first commit in a new Git repository, it becomes the first commit on the default branch. Throughout this tutorial, this branch is named <code>main</code>. You have already seen the name of this branch in the output of commands such as <code>git status</code> and <code>git log</code>.</p>
+<p>When we create the first commit in a new Git repository, it becomes the first commit on the default branch. In the repositories we initialize locally in this tutorial, we assume that this branch is named <code>master</code>. You have already seen the name of this branch in the output of commands such as <code>git status</code> and <code>git log</code>.</p>
 <p>A branch in Git is essentially a reference that points to the last commit on that branch. A <em>Git reference</em> is a name that points to an object in the repository or to another reference. In the case of a branch, the reference points to a commit. Git can determine the history of a branch by following the parent relationships between commits, starting at the commit that the branch points to. Since the branch reference can be updated to point to a different commit, branches are often described as <em>movable pointers</em> to commits.</p>
-<p>For example, if we created the three commits illustrated above on the <code>main</code> branch, the branch would point to commit C3.</p>
+<p>For example, if we created the three commits illustrated above on the <code>master</code> branch, the branch would point to commit C3.</p>
 <figure class="tutorial-figure figure">
-  <img src="diagrams/part1-ch06-02.drawio.svg" alt="A linear history of three commits with the main reference pointing to C3." class="figure-img">
-  <figcaption>The branch reference <code>main</code> points to commit C3.</figcaption>
+  <img src="diagrams/part1-ch06-02.drawio.svg" alt="A linear history of three commits with the master reference pointing to C3." class="figure-img">
+  <figcaption>The branch reference <code>master</code> points to commit C3.</figcaption>
 </figure>
-<p>There is nothing technically special about a branch named <code>main</code>. However, it is common to use this branch to represent the main version of a project.</p>
+<p>There is nothing technically special about a branch named <code>master</code>. However, it is common to use this branch to represent the main version of a project.</p>
 </section>
 <section id="creating-and-listing-branches" class="level3">
 <h3 class="anchored" data-anchor-id="creating-and-listing-branches">Creating and listing branches</h3>
-<p>Let’s create a new repository with two commits on the <code>main</code> branch. In the first commit, we will add a file named <code>file1.txt</code>, and in the second commit, we will add another line of text to the file.</p>
+<p>Let’s create a new repository with two commits on the <code>master</code> branch. In the first commit, we will add a file named <code>file1.txt</code>, and in the second commit, we will add another line of text to the file.</p>
 <pre class="terminal">$ mkdir ~/example-branching
 $ cd ~/example-branching
 $ git init
@@ -353,20 +353,20 @@ $ echo "Line 2" &gt;&gt; file1.txt
 $ git add file1.txt
 $ git commit -m "Update file1.txt"
 $ git branch
-* <span class="fmt-git-branch-current">main</span></pre>
-<p>When we use <code>git branch</code> without any arguments, Git lists the local branches in the repository. The asterisk indicates which branch we are currently on. At this point, there is only one branch, <code>main</code>.</p>
-<p>Suppose we want to make changes to <code>file1.txt</code> without affecting the version of the file recorded on the <code>main</code> branch. We can create a new branch named <code>feature</code> using <code>git branch feature</code>:</p>
+* <span class="fmt-git-branch-current">master</span></pre>
+<p>When we use <code>git branch</code> without any arguments, Git lists the local branches in the repository. The asterisk indicates which branch we are currently on. At this point, there is only one branch, <code>master</code>.</p>
+<p>Suppose we want to make changes to <code>file1.txt</code> without affecting the version of the file recorded on the <code>master</code> branch. We can create a new branch named <code>feature</code> using <code>git branch feature</code>:</p>
 <pre class="terminal">$ git branch feature
 $ git branch
   feature
-* <span class="fmt-git-branch-current">main</span></pre>
-<p>When we create a branch using <code>git branch &lt;branch&gt;</code>, Git creates a branch reference pointing to the current commit. In our example, both <code>main</code> and <code>feature</code> therefore point to the second commit in the repository.</p>
+* <span class="fmt-git-branch-current">master</span></pre>
+<p>When we create a branch using <code>git branch &lt;branch&gt;</code>, Git creates a branch reference pointing to the current commit. In our example, both <code>master</code> and <code>feature</code> therefore point to the second commit in the repository.</p>
 <figure class="tutorial-figure figure">
-  <img src="diagrams/part1-ch06-03.drawio.svg" alt="Before and after creating feature, showing main and feature pointing to the same commit C2." class="figure-img">
-  <figcaption>Creating <code>feature</code> adds a branch reference pointing to the same commit as <code>main</code>.</figcaption>
+  <img src="diagrams/part1-ch06-03.drawio.svg" alt="Before and after creating feature, showing master and feature pointing to the same commit C2." class="figure-img">
+  <figcaption>Creating <code>feature</code> adds a branch reference pointing to the same commit as <code>master</code>.</figcaption>
 </figure>
 <p>At this point, the histories of the two branches are identical. A commit can be part of the history of multiple branches; it does not belong exclusively to the branch on which it was created.</p>
-<p>Notice that we are still on the <code>main</code> branch. Creating a branch using <code>git branch</code> does not switch us to the new branch, nor does it create or copy any commits. This is why creating a branch is such a fast operation in Git, even in repositories with extensive commit histories.</p>
+<p>Notice that we are still on the <code>master</code> branch. Creating a branch using <code>git branch</code> does not switch us to the new branch, nor does it create or copy any commits. This is why creating a branch is such a fast operation in Git, even in repositories with extensive commit histories.</p>
 <p>We can also use <code>git branch &lt;branch&gt; &lt;commit&gt;</code> to create a branch pointing to a specified commit rather than the current commit. In our example repository, <code>git branch old-version HEAD^</code> would create a branch named <code>old-version</code> pointing to the first commit. We will not run this command in the example.</p>
 </section>
 <section id="switching-branches" class="level3">
@@ -377,10 +377,10 @@ $ git branch
 Switched to branch 'feature'
 $ git branch
 * <span class="fmt-git-branch-current">feature</span>
-  main</pre>
+  master</pre>
 <p>Git has updated <code>HEAD</code> to point to the reference for the <code>feature</code> branch. Neither of the branch references has changed.</p>
 <figure class="tutorial-figure figure">
-  <img src="diagrams/part1-ch06-04.drawio.svg" alt="Before and after switching branches, showing HEAD moving from main to feature while both branch references continue to point to C2." class="figure-img">
+  <img src="diagrams/part1-ch06-04.drawio.svg" alt="Before and after switching branches, showing HEAD moving from master to feature while both branch references continue to point to C2." class="figure-img">
   <figcaption>Switching branches changes which branch reference <code>HEAD</code> points to.</figcaption>
 </figure>
 <p>When we switch branches, Git also updates the contents of the staging area and the working tree as needed. If we have no uncommitted changes, Git ensures that the staging area and the tracked files in the working tree reflect the snapshot recorded in the current commit after switching branches. In this example, both branches point to the same commit, so the contents of the files do not change when we switch to the <code>feature</code> branch.</p>
@@ -392,49 +392,49 @@ $ git branch
 <pre class="terminal">$ echo "Feature content" &gt;&gt; file1.txt
 $ git add file1.txt
 $ git commit -m "Add feature content"</pre>
-<p>When we create a commit while working on a branch, Git updates the reference for that branch to point to the newly created commit. In this case, Git updates the <code>feature</code> reference. The <code>main</code> reference remains unchanged and continues to point to the second commit in the repository. <code>HEAD</code> still points to the <code>feature</code> reference and therefore identifies the newly created commit.</p>
+<p>When we create a commit while working on a branch, Git updates the reference for that branch to point to the newly created commit. In this case, Git updates the <code>feature</code> reference. The <code>master</code> reference remains unchanged and continues to point to the second commit in the repository. <code>HEAD</code> still points to the <code>feature</code> reference and therefore identifies the newly created commit.</p>
 <figure class="tutorial-figure figure">
-  <img src="diagrams/part1-ch06-05.drawio.svg" alt="Three commits with main pointing to C2, feature pointing to the new commit C3, and HEAD pointing to feature." class="figure-img">
-  <figcaption>Creating commit C3 on <code>feature</code> advances the <code>feature</code> reference but not the <code>main</code> reference.</figcaption>
+  <img src="diagrams/part1-ch06-05.drawio.svg" alt="Three commits with master pointing to C2, feature pointing to the new commit C3, and HEAD pointing to feature." class="figure-img">
+  <figcaption>Creating commit C3 on <code>feature</code> advances the <code>feature</code> reference but not the <code>master</code> reference.</figcaption>
 </figure>
-<p>Let’s examine the contents of <code>file1.txt</code> before and after switching back to the <code>main</code> branch:</p>
+<p>Let’s examine the contents of <code>file1.txt</code> before and after switching back to the <code>master</code> branch:</p>
 <pre class="terminal">$ cat file1.txt
 Line 1
 Line 2
 Feature content
-$ git switch main
-Switched to branch 'main'
+$ git switch master
+Switched to branch 'master'
 $ cat file1.txt
 Line 1
 Line 2</pre>
-<p>As we can see, the contents of <code>file1.txt</code> change when we switch branches. While we are on the <code>feature</code> branch, the working tree contains the updated version of the file. When we switch back to <code>main</code>, Git restores the version of the file recorded in the commit that <code>main</code> points to. The commit containing the updated version of the file still exists in the repository, and we can restore this version to the working tree by switching back to <code>feature</code>.</p>
-<p>If we were to create another commit on <code>main</code> at this point, the <code>main</code> branch would advance independently of <code>feature</code>, and the histories of the two branches would diverge. We will see an example of this when we learn how to merge diverging branches.</p>
+<p>As we can see, the contents of <code>file1.txt</code> change when we switch branches. While we are on the <code>feature</code> branch, the working tree contains the updated version of the file. When we switch back to <code>master</code>, Git restores the version of the file recorded in the commit that <code>master</code> points to. The commit containing the updated version of the file still exists in the repository, and we can restore this version to the working tree by switching back to <code>feature</code>.</p>
+<p>If we were to create another commit on <code>master</code> at this point, the <code>master</code> branch would advance independently of <code>feature</code>, and the histories of the two branches would diverge. We will see an example of this when we learn how to merge diverging branches.</p>
 </section>
 <section id="switching-branches-with-uncommitted-changes" class="level3">
 <h3 class="anchored" data-anchor-id="switching-branches-with-uncommitted-changes">Switching branches with uncommitted changes</h3>
 <p>So far, we have only switched branches when there were no uncommitted changes. However, we may also want to switch branches when we have staged or unstaged changes.</p>
 <p>If Git can switch branches without overwriting our uncommitted changes, it will generally allow us to switch and retain those changes. However, if switching branches would overwrite our changes, Git will normally refuse to switch branches.</p>
-<p>To illustrate this, let’s append a line to <code>file1.txt</code> while we are on <code>main</code>, without staging or committing the change. Let’s then try to switch to <code>feature</code>:</p>
+<p>To illustrate this, let’s append a line to <code>file1.txt</code> while we are on <code>master</code>, without staging or committing the change. Let’s then try to switch to <code>feature</code>:</p>
 <pre class="terminal">$ echo "Uncommitted content" &gt;&gt; file1.txt
 $ git switch feature
 error: Your local changes to the following files would be overwritten by checkout:
 	file1.txt
 Please commit your changes or stash them before you switch branches.
 Aborting</pre>
-<p>Git refuses to switch branches because updating <code>file1.txt</code> to the version on the <code>feature</code> branch would interfere with our uncommitted change. We are still on <code>main</code>, and our uncommitted change remains in the working tree.</p>
-<p>Since we only made this change to illustrate what happens when we try to switch branches, we can discard it using <code>git restore file1.txt</code>, as introduced in <a href="part1-ch05-undoing-changes.html" class="quarto-xref"><span>Chapter 5</span></a>. We can then switch to <code>feature</code> and back to <code>main</code>:</p>
+<p>Git refuses to switch branches because updating <code>file1.txt</code> to the version on the <code>feature</code> branch would interfere with our uncommitted change. We are still on <code>master</code>, and our uncommitted change remains in the working tree.</p>
+<p>Since we only made this change to illustrate what happens when we try to switch branches, we can discard it using <code>git restore file1.txt</code>, as introduced in <a href="part1-ch05-undoing-changes.html" class="quarto-xref"><span>Chapter 5</span></a>. We can then switch to <code>feature</code> and back to <code>master</code>:</p>
 <pre class="terminal">$ git restore file1.txt
 $ git switch feature
 Switched to branch 'feature'
-$ git switch main
-Switched to branch 'main'</pre>
+$ git switch master
+Switched to branch 'master'</pre>
 <p>In practice, it is often easier to work with branches if we commit our changes or otherwise deal with them before switching branches. Use <code>git status</code> to check the state of the working tree and staging area if you are unsure. Git also provides the <code>git stash</code> command for temporarily setting aside uncommitted changes, but we will not cover this command in the tutorial.</p>
 </section>
 <section id="using-branch-names-to-identify-commits" class="level3">
 <h3 class="anchored" data-anchor-id="using-branch-names-to-identify-commits">Using branch names to identify commits</h3>
-<p>Since a branch reference points to a commit, we can use a branch name instead of a commit ID when we need to identify a commit in a Git command. For example, we can use <code>git show feature</code> to inspect the commit that <code>feature</code> points to, and <code>git log main</code> to display the history leading up to the commit that <code>main</code> points to, regardless of which branch we are currently on.</p>
+<p>Since a branch reference points to a commit, we can use a branch name instead of a commit ID when we need to identify a commit in a Git command. For example, we can use <code>git show feature</code> to inspect the commit that <code>feature</code> points to, and <code>git log master</code> to display the history leading up to the commit that <code>master</code> points to, regardless of which branch we are currently on.</p>
 <p>Similarly, we can use the <code>git diff</code> command introduced in <a href="part1-ch04-git-diff.html" class="quarto-xref"><span>Chapter 4</span></a> to compare the snapshots recorded in the commits that two branches point to. In our example, we can compare these snapshots using the following command:</p>
-<pre class="terminal">$ git diff main feature
+<pre class="terminal">$ git diff master feature
 <span class="fmt-git-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
 <span class="fmt-git-diff-metadata">index c82de6a..c8c098d 100644</span>
 <span class="fmt-git-diff-markers">--- a/file1.txt</span>
@@ -443,64 +443,64 @@ Switched to branch 'main'</pre>
  Line 1
  Line 2
 <span class="fmt-git-diff-addition">+Feature content</span></pre>
-<p>The output shows the changes that would be required to transform the snapshot in the commit that <code>main</code> points to into the snapshot in the commit that <code>feature</code> points to. Notice that we can inspect the history of a branch or compare the snapshot in the commit that it points to with another snapshot without switching to that branch.</p>
-<p>Just as we can use expressions such as <code>HEAD^</code> to identify commits relative to the current commit, we can use similar expressions with branch references. For example, <code>main^</code> identifies the first parent of the commit that <code>main</code> points to.</p>
+<p>The output shows the changes that would be required to transform the snapshot in the commit that <code>master</code> points to into the snapshot in the commit that <code>feature</code> points to. Notice that we can inspect the history of a branch or compare the snapshot in the commit that it points to with another snapshot without switching to that branch.</p>
+<p>Just as we can use expressions such as <code>HEAD^</code> to identify commits relative to the current commit, we can use similar expressions with branch references. For example, <code>master^</code> identifies the first parent of the commit that <code>master</code> points to.</p>
 <p>Git references, including branch references and <code>HEAD</code>, are explained in more detail in <a href="app-git-references.html" class="quarto-xref"><span>Appendix D</span></a>.</p>
 </section>
 </section>
 <section id="inspecting-the-commit-histories-of-branches" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="inspecting-the-commit-histories-of-branches"><span class="header-section-number">6.2</span> Inspecting the commit histories of branches</h2>
 <p>In <a href="part1-ch03-inspecting-the-commit-history.html" class="quarto-xref"><span>Chapter 3</span></a>, we learned how to use <code>git log</code> to display the commit history. By default, <code>git log</code> displays the history leading up to the current commit. This means that commits that are only part of the histories of other branches are not displayed.</p>
-<p>Let’s examine the commit history in our example repository while we are on the <code>main</code> branch:</p>
+<p>Let’s examine the commit history in our example repository while we are on the <code>master</code> branch:</p>
 <pre class="terminal">$ git log --oneline
-<span class="fmt-git-commit-id">9033b65</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
+<span class="fmt-git-commit-id">9033b65</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
 <span class="fmt-git-commit-id">7a908b6</span> Add file1.txt</pre>
-<p>Notice that the output does not show the commit that we created on <code>feature</code>. This commit is not part of the history of <code>main</code>.</p>
+<p>Notice that the output does not show the commit that we created on <code>feature</code>. This commit is not part of the history of <code>master</code>.</p>
 <p>We can use the <code>--all</code> option to include the histories of all branches in the output, rather than just the history of the current branch. If we use this option in our example, we get the following output:</p>
 <pre class="terminal">$ git log --oneline --all
 <span class="fmt-git-commit-id">e0fcdc2</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> Add feature content
-<span class="fmt-git-commit-id">9033b65</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
+<span class="fmt-git-commit-id">9033b65</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
 <span class="fmt-git-commit-id">7a908b6</span> Add file1.txt</pre>
-<p>The output now also includes the commit that we created on <code>feature</code>. The branch names in parentheses indicate which commits the branch references point to. Furthermore, <code>HEAD -&gt; main</code> indicates that <code>HEAD</code> points to the <code>main</code> reference, so we are currently on the <code>main</code> branch.</p>
+<p>The output now also includes the commit that we created on <code>feature</code>. The branch names in parentheses indicate which commits the branch references point to. Furthermore, <code>HEAD -&gt; master</code> indicates that <code>HEAD</code> points to the <code>master</code> reference, so we are currently on the <code>master</code> branch.</p>
 <p>When working with multiple branches, the commit history may no longer be linear. We can use the <code>--graph</code> option to show a graphical representation of the relationships between commits in the terminal. It is often useful to combine this option with <code>--oneline</code> and <code>--all</code>:</p>
 <pre class="terminal">$ git log --oneline --all --graph
 * <span class="fmt-git-commit-id">e0fcdc2</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> Add feature content
-* <span class="fmt-git-commit-id">9033b65</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
+* <span class="fmt-git-commit-id">9033b65</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
 * <span class="fmt-git-commit-id">7a908b6</span> Add file1.txt</pre>
 <p>In the graphical representation, each asterisk represents a commit, and the arrangement of the asterisks and the lines connecting them illustrate the parent relationships between commits. In our example, the history is still linear, so the asterisks are displayed in a single column without connecting lines. Later in this chapter, we will see how the graphical representation helps us interpret non-linear commit histories.</p>
 <p>Throughout the remainder of this tutorial, we will often use <code>git log --oneline --all --graph</code> to examine the commit histories of multiple branches.</p>
 </section>
 <section id="merging-branches" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="merging-branches"><span class="header-section-number">6.3</span> Merging branches</h2>
-<p>Once we have developed and tested changes on a separate branch, we may want to integrate those changes into another branch. We can do this using the <code>git merge</code> command. Although we will merge branches into <code>main</code> in the examples in this chapter, there is nothing special about <code>main</code> in this context.</p>
-<p>To merge one branch into another, we first switch to the branch into which we want to integrate the changes. We then use <code>git merge &lt;branch&gt;</code>, where <code>&lt;branch&gt;</code> is the name of the branch whose changes we want to integrate into the current branch. For example, to merge <code>feature</code> into <code>main</code>, we would use <code>git switch main</code> followed by <code>git merge feature</code>.</p>
+<p>Once we have developed and tested changes on a separate branch, we may want to integrate those changes into another branch. We can do this using the <code>git merge</code> command. Although we will merge branches into <code>master</code> in the examples in this chapter, there is nothing special about <code>master</code> in this context.</p>
+<p>To merge one branch into another, we first switch to the branch into which we want to integrate the changes. We then use <code>git merge &lt;branch&gt;</code>, where <code>&lt;branch&gt;</code> is the name of the branch whose changes we want to integrate into the current branch. For example, to merge <code>feature</code> into <code>master</code>, we would use <code>git switch master</code> followed by <code>git merge feature</code>.</p>
 <p>When we merge branches, Git attempts to integrate their commit histories automatically. The outcome depends on the relationship between the commits that the two branches point to. If the current commit is an ancestor of the commit that the branch being merged points to, Git can perform a <em>fast-forward merge</em>. If the histories of the two branches have diverged, Git normally needs to create a <em>merge commit</em>. In some cases, Git cannot combine all changes automatically, and we must resolve merge conflicts before concluding the merge. If all the commits in the history of the branch being merged are already part of the history of the current branch, there is nothing to merge.</p>
 <p>Merging a branch into the current branch does not automatically delete the branch being merged. In practice, it is generally advisable to deal with any uncommitted changes before merging branches. In the following examples, we will always start a merge with no uncommitted changes.</p>
 <section id="fast-forward-merges" class="level3">
 <h3 class="anchored" data-anchor-id="fast-forward-merges">Fast-forward merges</h3>
-<p>Let’s continue with the <code>example-branching</code> repository we created earlier. Recall that we have created one additional commit on <code>feature</code> but no additional commits on <code>main</code> since creating the <code>feature</code> branch. We are now satisfied with the change we made on <code>feature</code> and want to integrate it into <code>main</code>.</p>
-<p>Since we are already on <code>main</code>, we can simply use <code>git merge feature</code>:</p>
+<p>Let’s continue with the <code>example-branching</code> repository we created earlier. Recall that we have created one additional commit on <code>feature</code> but no additional commits on <code>master</code> since creating the <code>feature</code> branch. We are now satisfied with the change we made on <code>feature</code> and want to integrate it into <code>master</code>.</p>
+<p>Since we are already on <code>master</code>, we can simply use <code>git merge feature</code>:</p>
 <pre class="terminal">$ git merge feature
 Updating 9033b65..e0fcdc2
 Fast-forward
  file1.txt | 1 <span class="fmt-git-diff-addition">+</span>
  1 file changed, 1 insertion(+)
 $ git log --oneline --all --graph
-* <span class="fmt-git-commit-id">e0fcdc2</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> Add feature content
+* <span class="fmt-git-commit-id">e0fcdc2</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> Add feature content
 * <span class="fmt-git-commit-id">9033b65</span> Update file1.txt
 * <span class="fmt-git-commit-id">7a908b6</span> Add file1.txt
 $ cat file1.txt
 Line 1
 Line 2
 Feature content</pre>
-<p>The output from <code>git merge</code> includes the phrase <code>Fast-forward</code>. This type of merge is possible because the commit that <code>main</code> pointed to before the merge is an ancestor of the commit that <code>feature</code> points to. In other words, we can reach the former commit by following the parent relationships from the latter.</p>
-<p>Since all the commits in the history of <code>main</code> before the merge were already part of the history of <code>feature</code>, Git could integrate the histories of the two branches simply by moving the <code>main</code> reference to the commit that <code>feature</code> points to. Git also updates the staging area and working tree to reflect the snapshot in this commit.</p>
+<p>The output from <code>git merge</code> includes the phrase <code>Fast-forward</code>. This type of merge is possible because the commit that <code>master</code> pointed to before the merge is an ancestor of the commit that <code>feature</code> points to. In other words, we can reach the former commit by following the parent relationships from the latter.</p>
+<p>Since all the commits in the history of <code>master</code> before the merge were already part of the history of <code>feature</code>, Git could integrate the histories of the two branches simply by moving the <code>master</code> reference to the commit that <code>feature</code> points to. Git also updates the staging area and working tree to reflect the snapshot in this commit.</p>
 <figure class="tutorial-figure figure">
-  <img src="diagrams/part1-ch06-06.drawio.svg" alt="Before and after a fast-forward merge, with main advancing from C2 to C3 and feature staying at C3." class="figure-img">
-  <figcaption>A fast-forward merge advances the <code>main</code> reference to C3 without creating a new commit.</figcaption>
+  <img src="diagrams/part1-ch06-06.drawio.svg" alt="Before and after a fast-forward merge, with master advancing from C2 to C3 and feature staying at C3." class="figure-img">
+  <figcaption>A fast-forward merge advances the <code>master</code> reference to C3 without creating a new commit.</figcaption>
 </figure>
 <p>Notice that a fast-forward merge does not create a new commit. The two branches now point to the same commit and therefore have identical histories. The working tree contains the updated version of <code>file1.txt</code> that we committed on <code>feature</code>.</p>
-<p>If we try to merge <code>feature</code> into <code>main</code> again, Git informs us that <code>main</code> is already up to date:</p>
+<p>If we try to merge <code>feature</code> into <code>master</code> again, Git informs us that <code>master</code> is already up to date:</p>
 <pre class="terminal">$ git merge feature
 Already up to date.</pre>
 <p>This is also the outcome if all the commits in the history of the branch being merged are already part of the history of the current branch, even if the two branches point to different commits.</p>
@@ -519,28 +519,28 @@ $ git switch -c update-file2
 $ echo "More content" &gt;&gt; file2.txt
 $ git add file2.txt
 $ git commit -m "Update file2.txt"</pre>
-<p>While working on <code>update-file2</code>, suppose we discover a bug in <code>file1.txt</code>. We want to fix this bug on <code>main</code> independently of the changes we are developing on <code>update-file2</code>. We can switch back to <code>main</code>, make the change, and create a commit:</p>
-<pre class="terminal">$ git switch main
+<p>While working on <code>update-file2</code>, suppose we discover a bug in <code>file1.txt</code>. We want to fix this bug on <code>master</code> independently of the changes we are developing on <code>update-file2</code>. We can switch back to <code>master</code>, make the change, and create a commit:</p>
+<pre class="terminal">$ git switch master
 $ echo "Bug fix" &gt;&gt; file1.txt
 $ git add file1.txt
 $ git commit -m "Fix bug in file1.txt"
 $ git log --oneline --all --graph
-* <span class="fmt-git-commit-id">5cea921</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Fix bug in file1.txt
+* <span class="fmt-git-commit-id">5cea921</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Fix bug in file1.txt
 <span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">f1efd73</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">update-file2</span><span class="fmt-git-ref-punctuation">)</span> Update file2.txt
 <span class="fmt-git-graph-line-1">|/</span>  
 * <span class="fmt-git-commit-id">61fb409</span> Add two files</pre>
 <p>The histories of the two branches have now diverged. The history of each branch contains a commit that is not part of the history of the other branch. In the graphical representation of the commit history, we can see that the two most recent commits share the same parent commit.</p>
 <figure class="tutorial-figure figure">
-  <img src="diagrams/part1-ch06-07.drawio.svg" alt="Two commits on different branches, both pointing to the common ancestor C1. HEAD points to main." class="figure-img">
+  <img src="diagrams/part1-ch06-07.drawio.svg" alt="Two commits on different branches, both pointing to the common ancestor C1. HEAD points to master." class="figure-img">
   <figcaption>The two branches have diverged. Commit C1 is the common ancestor from which they diverged.</figcaption>
 </figure>
-<p>Suppose we are now satisfied with the change to <code>file2.txt</code> and want to integrate it into <code>main</code>. As we are already on <code>main</code>, we can use <code>git merge update-file2</code>:</p>
+<p>Suppose we are now satisfied with the change to <code>file2.txt</code> and want to integrate it into <code>master</code>. As we are already on <code>master</code>, we can use <code>git merge update-file2</code>:</p>
 <pre class="terminal">$ git merge update-file2
 Merge made by the 'ort' strategy.
  file2.txt | 1 <span class="fmt-git-diff-addition">+</span>
  1 file changed, 1 insertion(+)
 $ git log --oneline --all --graph
-*   <span class="fmt-git-commit-id">29ecaa1</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'update-file2'
+*   <span class="fmt-git-commit-id">29ecaa1</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'update-file2'
 <span class="fmt-git-graph-line-1">|</span><span class="fmt-git-graph-line-2">\</span>  
 <span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">f1efd73</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">update-file2</span><span class="fmt-git-ref-punctuation">)</span> Update file2.txt
 * <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">5cea921</span> Fix bug in file1.txt
@@ -553,14 +553,14 @@ $ cat file2.txt
 Original content
 More content</pre>
 <p>When Git needs to create a merge commit and can combine the changes automatically, it normally opens the configured text editor and prompts us to enter a commit message. In this example, we accept the suggested commit message, <code>Merge branch 'update-file2'</code>, by leaving the message unchanged and closing the editor.</p>
-<p>This time, Git does not perform a fast-forward merge. Instead, it creates a new commit that combines the changes made on the two branches. To determine how to combine these changes, Git performs a <em>three-way merge</em>. In this example, Git considers the snapshots in three commits: the common ancestor from which the histories of the two branches diverged and the commits that <code>main</code> and <code>update-file2</code> pointed to before the merge.</p>
+<p>This time, Git does not perform a fast-forward merge. Instead, it creates a new commit that combines the changes made on the two branches. To determine how to combine these changes, Git performs a <em>three-way merge</em>. In this example, Git considers the snapshots in three commits: the common ancestor from which the histories of the two branches diverged and the commits that <code>master</code> and <code>update-file2</code> pointed to before the merge.</p>
 <p>If Git compared only the two snapshots being merged, it could determine how they differ, but not which changes were introduced on each branch. By comparing each of these snapshots with the snapshot in the common ancestor, Git can determine how the files have changed on each branch and attempt to combine these changes.</p>
-<p>The resulting commit is referred to as a <em>merge commit</em>. Unlike the other commits we have created so far, this commit has two parent commits: the commits that <code>main</code> and <code>update-file2</code> pointed to before the merge. The <code>main</code> reference now points to the merge commit, while the <code>update-file2</code> reference remains unchanged.</p>
+<p>The resulting commit is referred to as a <em>merge commit</em>. Unlike the other commits we have created so far, this commit has two parent commits: the commits that <code>master</code> and <code>update-file2</code> pointed to before the merge. The <code>master</code> reference now points to the merge commit, while the <code>update-file2</code> reference remains unchanged.</p>
 <figure class="tutorial-figure figure">
   <img src="diagrams/part1-ch06-08.drawio.svg" alt="Before and after merging diverging branches, with the new merge commit C4 pointing to both previous branch tips as parents." class="figure-img">
   <figcaption>Merging the diverging branches creates a merge commit (C4) with two parent commits.</figcaption>
 </figure>
-<p>In the graphical representation of the commit history, we can see two lines connecting the merge commit to its parent commits. Thus, the histories of both branches before the merge are now part of the history of <code>main</code>. By examining the contents of the files, we can also see that the snapshot in the merge commit includes both the bug fix in <code>file1.txt</code> and the additional content in <code>file2.txt</code>.</p>
+<p>In the graphical representation of the commit history, we can see two lines connecting the merge commit to its parent commits. Thus, the histories of both branches before the merge are now part of the history of <code>master</code>. By examining the contents of the files, we can also see that the snapshot in the merge commit includes both the bug fix in <code>file1.txt</code> and the additional content in <code>file2.txt</code>.</p>
 <p>In the output from <code>git merge</code>, Git reports that it used the <code>ort</code> merge strategy. This is the default merge strategy in recent versions of Git when merging two branches that require a three-way merge. We will not go into the details of how merge strategies work in this tutorial.</p>
 </section>
 <section id="merge-conflicts" class="level3">
@@ -578,24 +578,24 @@ $ git switch -c feature
 $ echo "Feature content" &gt;&gt; file.txt
 $ git add file.txt
 $ git commit -m "Add feature content"
-$ git switch main
-$ echo "Main content" &gt;&gt; file.txt
+$ git switch master
+$ echo "Master content" &gt;&gt; file.txt
 $ git add file.txt
-$ git commit -m "Add main content"
+$ git commit -m "Add master content"
 $ git log --oneline --all --graph
-* <span class="fmt-git-commit-id">1c96926</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add main content
-<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">a2afba0</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> Add feature content
+* <span class="fmt-git-commit-id">d393e02</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add master content
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">6aea1e0</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> Add feature content
 <span class="fmt-git-graph-line-1">|/</span>  
-* <span class="fmt-git-commit-id">2c808b1</span> Add file.txt</pre>
-<p>The two branches have diverged, as in the previous example. However, this time we have made changes at the same location in the same file on both branches. Let’s try to merge <code>feature</code> into <code>main</code>:</p>
+* <span class="fmt-git-commit-id">6067162</span> Add file.txt</pre>
+<p>The two branches have diverged, as in the previous example. However, this time we have made changes at the same location in the same file on both branches. Let’s try to merge <code>feature</code> into <code>master</code>:</p>
 <pre class="terminal">$ git merge feature
 Auto-merging file.txt
 CONFLICT (content): Merge conflict in file.txt
 Automatic merge failed; fix conflicts and then commit the result.</pre>
-<p>Git informs us that there is a merge conflict in <code>file.txt</code>. If we want to proceed with the merge, we must resolve the conflict before creating the merge commit. Although Git reports that the automatic merge failed, the repository is not in the same state as before we ran <code>git merge</code>. A merge is now in progress, but no merge commit has been created yet. The <code>main</code> and <code>feature</code> branch references still point to the same commits as before we attempted the merge.</p>
+<p>Git informs us that there is a merge conflict in <code>file.txt</code>. If we want to proceed with the merge, we must resolve the conflict before creating the merge commit. Although Git reports that the automatic merge failed, the repository is not in the same state as before we ran <code>git merge</code>. A merge is now in progress, but no merge commit has been created yet. The <code>master</code> and <code>feature</code> branch references still point to the same commits as before we attempted the merge.</p>
 <p>Let’s examine the state of the repository using <code>git status</code>:</p>
 <pre class="terminal">$ git status
-On branch main
+On branch master
 You have unmerged paths.
   (fix conflicts and run "git commit")
   (use "git merge --abort" to abort the merge)
@@ -611,12 +611,12 @@ no changes added to commit (use "git add" and/or "git commit -a")</pre>
 <p>We can abort a merge that is in progress using <code>git merge --abort</code>. Let’s abort the merge in our example and examine the state of the repository and the contents of <code>file.txt</code>:</p>
 <pre class="terminal">$ git merge --abort
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean
 $ cat file.txt
 Original content
-Main content</pre>
-<p>Since we had no uncommitted changes before starting the merge, Git has restored the working tree and staging area to the state they were in before we attempted the merge. We are still on <code>main</code>, and the histories of the two branches have not changed.</p>
+Master content</pre>
+<p>Since we had no uncommitted changes before starting the merge, Git has restored the working tree and staging area to the state they were in before we attempted the merge. We are still on <code>master</code>, and the histories of the two branches have not changed.</p>
 <p>Aborting the merge does not prevent us from merging the branches later. Let’s attempt the merge again so that we can examine and resolve the conflict:</p>
 <pre class="terminal">$ git merge feature
 Auto-merging file.txt
@@ -629,7 +629,7 @@ Automatic merge failed; fix conflicts and then commit the result.</pre>
 <pre class="terminal">$ cat file.txt
 Original content
 &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
-Main content
+Master content
 =======
 Feature content
 &gt;&gt;&gt;&gt;&gt;&gt;&gt; feature</pre>
@@ -646,7 +646,7 @@ Feature content
 <tbody>
 <tr class="odd">
 <td><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code></td>
-<td>Marks the beginning of the conflicting content from the current branch (<code>main</code> in this example).</td>
+<td>Marks the beginning of the conflicting content from the current branch (<code>master</code> in this example).</td>
 </tr>
 <tr class="even">
 <td><code>=======</code></td>
@@ -672,18 +672,18 @@ Feature content
   <div class="text-editor-header">file.txt</div>
   <div class="text-editor-body">
 <pre>Original content
-Main content
+Master content
 Feature content</pre>
   </div>
 </div>
 <p>Save the file and close Notepad. We can check the contents of the file using <code>cat</code> and then use <code>git add file.txt</code> to stage the resolved version of the file and thereby mark the conflict as resolved:</p>
 <pre class="terminal">$ cat file.txt
 Original content
-Main content
+Master content
 Feature content
 $ git add file.txt
 $ git status
-On branch main
+On branch master
 All conflicts fixed but you are still merging.
   (use "git commit" to conclude merge)
 
@@ -692,17 +692,17 @@ Changes to be committed:
 <p>Notice that <code>git status</code> now reports that all conflicts have been fixed but that we are still merging. If there had been conflicts in multiple files, we would have needed to resolve the conflicts in each file and stage the resolved versions before concluding the merge. Git does not check whether we have resolved the conflict correctly. It is our responsibility to examine the result and, when working with code, test whether the merged version works as intended.</p>
 <p>Once we have resolved all conflicts and staged the resolved versions of the files, we can use <code>git commit</code> to conclude the merge. Git opens the configured text editor with a suggested merge commit message. As in the previous example, we will accept the suggested commit message. Let’s examine the resulting commit history and the contents of the file:</p>
 <pre class="terminal">$ git commit
-[main 62fa29f] Merge branch 'feature'
+[master 4029ee0] Merge branch 'feature'
 $ git log --oneline --all --graph
-*   <span class="fmt-git-commit-id">62fa29f</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'feature'
+*   <span class="fmt-git-commit-id">4029ee0</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'feature'
 <span class="fmt-git-graph-line-1">|</span><span class="fmt-git-graph-line-2">\</span>  
-<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">a2afba0</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> Add feature content
-* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">1c96926</span> Add main content
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">6aea1e0</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> Add feature content
+* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">d393e02</span> Add master content
 <span class="fmt-git-graph-line-2">|/</span>  
-* <span class="fmt-git-commit-id">2c808b1</span> Add file.txt
+* <span class="fmt-git-commit-id">6067162</span> Add file.txt
 $ cat file.txt
 Original content
-Main content
+Master content
 Feature content</pre>
 <p>As in the previous example of merging diverging branches, we have created a merge commit with two parent commits. The difference is that we had to resolve a conflict manually before we could create the merge commit. The snapshot in the merge commit contains the version of <code>file.txt</code> that we staged after resolving the conflict.</p>
 <p>In practice, Git may be able to merge the changes to some files automatically while encountering conflicts in others. Git automatically stages the successfully merged versions of files. We must resolve any remaining conflicts manually and stage the resolved versions of the affected files. <code>git status</code> is useful for keeping track of which conflicts remain unresolved and when we are ready to create the merge commit.</p>
@@ -712,40 +712,40 @@ Feature content</pre>
 <section id="deleting-and-renaming-branches" class="level2" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="deleting-and-renaming-branches"><span class="header-section-number">6.4</span> Deleting and renaming branches</h2>
 <p>Once we have finished developing changes on a branch and merged it into another branch, we may no longer need it. We can delete it using <code>git branch -d &lt;branch&gt;</code>.</p>
-<p>Let’s continue with the <code>example-merge-conflict</code> repository. We have merged <code>feature</code> into <code>main</code> and no longer need the <code>feature</code> branch. While on <code>main</code>, we can delete <code>feature</code> and examine the remaining branches and the commit history:</p>
+<p>Let’s continue with the <code>example-merge-conflict</code> repository. We have merged <code>feature</code> into <code>master</code> and no longer need the <code>feature</code> branch. While on <code>master</code>, we can delete <code>feature</code> and examine the remaining branches and the commit history:</p>
 <pre class="terminal">$ git branch -d feature
-Deleted branch feature (was a2afba0).
+Deleted branch feature (was 6aea1e0).
 $ git branch
-* <span class="fmt-git-branch-current">main</span>
+* <span class="fmt-git-branch-current">master</span>
 $ git log --oneline --all --graph
-*   <span class="fmt-git-commit-id">62fa29f</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'feature'
+*   <span class="fmt-git-commit-id">4029ee0</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'feature'
 <span class="fmt-git-graph-line-1">|</span><span class="fmt-git-graph-line-2">\</span>  
-<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">a2afba0</span> Add feature content
-* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">1c96926</span> Add main content
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">6aea1e0</span> Add feature content
+* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">d393e02</span> Add master content
 <span class="fmt-git-graph-line-2">|/</span>  
-* <span class="fmt-git-commit-id">2c808b1</span> Add file.txt</pre>
-<p>Notice that deleting <code>feature</code> has not removed any commits from the history of <code>main</code>. Git has simply removed the <code>feature</code> reference. All the commits that were part of the history of <code>feature</code> remain reachable through the parent relationships of the merge commit and therefore remain part of the history of <code>main</code>.</p>
+* <span class="fmt-git-commit-id">6067162</span> Add file.txt</pre>
+<p>Notice that deleting <code>feature</code> has not removed any commits from the history of <code>master</code>. Git has simply removed the <code>feature</code> reference. All the commits that were part of the history of <code>feature</code> remain reachable through the parent relationships of the merge commit and therefore remain part of the history of <code>master</code>.</p>
 <figure class="tutorial-figure figure">
   <img src="diagrams/part1-ch06-10.drawio.svg" alt="Before and after deleting feature, showing the same four commits and the removal of the feature reference." class="figure-img">
-  <figcaption>Deleting the merged <code>feature</code> branch removes the branch reference without changing the commit history of <code>main</code>.</figcaption>
+  <figcaption>Deleting the merged <code>feature</code> branch removes the branch reference without changing the commit history of <code>master</code>.</figcaption>
 </figure>
 <p>The same applies when we delete a branch after a fast-forward merge: the commits remain part of the history of the branch into which we merged it. We cannot delete the branch we are currently on, so we first need to switch to another branch.</p>
 <p>To help prevent us from accidentally losing access to commits, Git checks whether a branch has been fully merged before allowing us to delete it using <code>git branch -d</code>. By default, Git checks whether all commits in the history of the branch being deleted are part of the history of the current branch. Git does not check the histories of all the other branches in the repository. Consequently, Git may refuse to delete a branch even if it has been fully merged into another branch. In this situation, we can switch to the branch into which it has been merged and then delete it.</p>
-<p>Let’s now examine what happens when we try to delete a branch that has not been merged into any other branch. Create and switch to a new branch named <code>experiment</code>, create a file named <code>experiment.txt</code>, and commit it. Suppose we then decide that we no longer want to pursue the experiment. We switch back to <code>main</code> and try to delete <code>experiment</code>:</p>
+<p>Let’s now examine what happens when we try to delete a branch that has not been merged into any other branch. Create and switch to a new branch named <code>experiment</code>, create a file named <code>experiment.txt</code>, and commit it. Suppose we then decide that we no longer want to pursue the experiment. We switch back to <code>master</code> and try to delete <code>experiment</code>:</p>
 <pre class="terminal">$ git switch -c experiment
 $ echo "Experimental content" &gt; experiment.txt
 $ git add experiment.txt
 $ git commit -m "Add experimental file"
-$ git switch main
+$ git switch master
 $ git branch -d experiment
 error: the branch 'experiment' is not fully merged
 hint: If you are sure you want to delete it, run 'git branch -D experiment'
 hint: Disable this message with "git config advice.forceDeleteBranch false"</pre>
-<p>Git refuses to delete the branch because the commit we created on <code>experiment</code> has not been merged into <code>main</code>. If we are certain that we no longer need the branch or the unmerged commits in its history, we can use <code>git branch -D &lt;branch&gt;</code> to forcibly delete it:</p>
+<p>Git refuses to delete the branch because the commit we created on <code>experiment</code> has not been merged into <code>master</code>. If we are certain that we no longer need the branch or the unmerged commits in its history, we can use <code>git branch -D &lt;branch&gt;</code> to forcibly delete it:</p>
 <pre class="terminal">$ git branch -D experiment
 Deleted branch experiment (was eb251b0).
 $ git branch
-* <span class="fmt-git-branch-current">main</span></pre>
+* <span class="fmt-git-branch-current">master</span></pre>
 <p>Be careful when using the <code>-D</code> option. If the commit that the deleted branch pointed to cannot be reached from any remaining reference, it may become difficult to find again. In <a href="part2-git-reflog.html" class="quarto-xref"><span>Chapter 11</span></a>, we will see how we can often recover such commits.</p>
 <p>We can also change the name of a branch without changing its commit history. We can use <code>git branch -m &lt;old-name&gt; &lt;new-name&gt;</code> to rename an existing branch, or <code>git branch -m &lt;new-name&gt;</code> to rename the current branch.</p>
 </section>
@@ -856,16 +856,16 @@ $ git commit -m "Add file1.txt"
 $ git branch draft
 $ git branch
   draft
-* <span class="fmt-git-branch-current">main</span></pre>
-<p>We are still on <code>main</code>, as indicated by the asterisk. Both branch references point to the commit with the message “Add file1.txt”. Creating the branch has neither created a new commit nor changed <code>HEAD</code>.</p>
+* <span class="fmt-git-branch-current">master</span></pre>
+<p>We are still on <code>master</code>, as indicated by the asterisk. Both branch references point to the commit with the message “Add file1.txt”. Creating the branch has neither created a new commit nor changed <code>HEAD</code>.</p>
 </div>
 </div>
 </div>
 <p><b>Step 2.</b></p>
-<p>Switch to <code>draft</code>, append the line <code>Line 2</code> to <code>file1.txt</code>, stage the change, and create a commit with the message “Add second line”. Switch back to <code>main</code> and examine the contents of the file. Compare the output of <code>git log --oneline</code> with that of <code>git log --oneline --all --graph</code>.</p>
+<p>Switch to <code>draft</code>, append the line <code>Line 2</code> to <code>file1.txt</code>, stage the change, and create a commit with the message “Add second line”. Switch back to <code>master</code> and examine the contents of the file. Compare the output of <code>git log --oneline</code> with that of <code>git log --oneline --all --graph</code>.</p>
 <ul>
 <li>Which branch reference was updated when you created the commit?</li>
-<li>What are the contents of <code>file1.txt</code> after switching to <code>main</code>?</li>
+<li>What are the contents of <code>file1.txt</code> after switching to <code>master</code>?</li>
 <li>Why do the two <code>git log</code> commands display different numbers of commits?</li>
 </ul>
 <div class="callout callout-style-default callout-note no-icon callout-titled" title="Solution">
@@ -884,20 +884,20 @@ $ git branch
 $ echo "Line 2" &gt;&gt; file1.txt
 $ git add file1.txt
 $ git commit -m "Add second line"
-$ git switch main
+$ git switch master
 $ cat file1.txt
 Line 1
 $ git log --oneline
-<span class="fmt-git-commit-id">9df8d80</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt
+<span class="fmt-git-commit-id">9df8d80</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt
 $ git log --oneline --all --graph
 * <span class="fmt-git-commit-id">ba34c99</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">draft</span><span class="fmt-git-ref-punctuation">)</span> Add second line
-* <span class="fmt-git-commit-id">9df8d80</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt</pre>
-<p>The <code>draft</code> reference was updated when we created the commit, while the <code>main</code> reference remained unchanged. After switching back to <code>main</code>, <code>file1.txt</code> contains only the line <code>Line 1</code>. The first <code>git log</code> command displays the history of the current branch, while the second command also includes the commit that is unique to the history of <code>draft</code>.</p>
+* <span class="fmt-git-commit-id">9df8d80</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt</pre>
+<p>The <code>draft</code> reference was updated when we created the commit, while the <code>master</code> reference remained unchanged. After switching back to <code>master</code>, <code>file1.txt</code> contains only the line <code>Line 1</code>. The first <code>git log</code> command displays the history of the current branch, while the second command also includes the commit that is unique to the history of <code>draft</code>.</p>
 </div>
 </div>
 </div>
 <p><b>Step 3.</b></p>
-<p>While on <code>main</code>, create a file named <code>file2.txt</code> containing the line <code>Separate content</code>. Stage the new file and create a commit with the message “Add file2.txt”. Display a graphical representation of the commit histories of both branches. Use <code>git diff</code> with the branch names to compare the snapshots in the commits that <code>main</code> and <code>draft</code> point to, treating the former as the original version and the latter as the modified version.</p>
+<p>While on <code>master</code>, create a file named <code>file2.txt</code> containing the line <code>Separate content</code>. Stage the new file and create a commit with the message “Add file2.txt”. Display a graphical representation of the commit histories of both branches. Use <code>git diff</code> with the branch names to compare the snapshots in the commits that <code>master</code> and <code>draft</code> point to, treating the former as the original version and the latter as the modified version.</p>
 <ul>
 <li>Which commits are unique to the history of each branch?</li>
 <li>How many commits are common to the histories of the two branches?</li>
@@ -919,11 +919,11 @@ $ git log --oneline --all --graph
 $ git add file2.txt
 $ git commit -m "Add file2.txt"
 $ git log --oneline --all --graph
-* <span class="fmt-git-commit-id">4fe8a1a</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file2.txt
+* <span class="fmt-git-commit-id">4fe8a1a</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add file2.txt
 <span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">ba34c99</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">draft</span><span class="fmt-git-ref-punctuation">)</span> Add second line
 <span class="fmt-git-graph-line-1">|/</span>  
 * <span class="fmt-git-commit-id">9df8d80</span> Add file1.txt
-$ git diff main draft
+$ git diff master draft
 <span class="fmt-git-diff-file-header">diff --git a/file1.txt b/file1.txt</span>
 <span class="fmt-git-diff-metadata">index 3be9c81..c82de6a 100644</span>
 <span class="fmt-git-diff-markers">--- a/file1.txt</span>
@@ -938,14 +938,14 @@ $ git diff main draft
 <span class="fmt-git-diff-markers">+++ /dev/null</span>
 <span class="fmt-git-diff-hunk-header">@@ -1 +0,0 @@</span>
 <span class="fmt-git-diff-deletion">-Separate content</span></pre>
-<p>The commit with the message “Add file2.txt” is unique to the history of <code>main</code>, while the commit with the message “Add second line” is unique to the history of <code>draft</code>. The initial commit is common to the histories of the two branches.</p>
-<p>Since <code>git diff main draft</code> compares the snapshots in the commits that <code>main</code> and <code>draft</code> point to, the diff describes the changes needed to transform the first snapshot into the second. This includes deleting <code>file2.txt</code>, since that file does not exist in the snapshot on <code>draft</code>. However, this does not mean that merging <code>draft</code> into <code>main</code> would delete the file.</p>
-<p>This example illustrates why Git needs to consider the snapshot in the common ancestor when merging diverging branches. By comparing only the snapshots in the commits that <code>main</code> and <code>draft</code> point to, Git cannot determine whether <code>file2.txt</code> was added on <code>main</code> or deleted on <code>draft</code>. Since <code>file2.txt</code> does not exist in the snapshot in the common ancestor, Git can determine that the file was added on <code>main</code> rather than deleted on <code>draft</code>. The file should therefore be retained when merging the branches.</p>
+<p>The commit with the message “Add file2.txt” is unique to the history of <code>master</code>, while the commit with the message “Add second line” is unique to the history of <code>draft</code>. The initial commit is common to the histories of the two branches.</p>
+<p>Since <code>git diff master draft</code> compares the snapshots in the commits that <code>master</code> and <code>draft</code> point to, the diff describes the changes needed to transform the first snapshot into the second. This includes deleting <code>file2.txt</code>, since that file does not exist in the snapshot on <code>draft</code>. However, this does not mean that merging <code>draft</code> into <code>master</code> would delete the file.</p>
+<p>This example illustrates why Git needs to consider the snapshot in the common ancestor when merging diverging branches. By comparing only the snapshots in the commits that <code>master</code> and <code>draft</code> point to, Git cannot determine whether <code>file2.txt</code> was added on <code>master</code> or deleted on <code>draft</code>. Since <code>file2.txt</code> does not exist in the snapshot in the common ancestor, Git can determine that the file was added on <code>master</code> rather than deleted on <code>draft</code>. The file should therefore be retained when merging the branches.</p>
 </div>
 </div>
 </div>
 <p><b>Step 4.</b></p>
-<p>Without switching branches, create a branch named <code>old-version</code> pointing to the initial commit of the repository. You can identify this commit using its commit ID or relative to <code>main</code>. List the branches and display the graphical commit history.</p>
+<p>Without switching branches, create a branch named <code>old-version</code> pointing to the initial commit of the repository. You can identify this commit using its commit ID or relative to <code>master</code>. List the branches and display the graphical commit history.</p>
 <ul>
 <li>Has creating the branch changed the current commit?</li>
 <li>Which branch reference points to the initial commit?</li>
@@ -962,17 +962,17 @@ $ git diff main draft
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre class="terminal">$ git branch old-version main^
+<pre class="terminal">$ git branch old-version master^
 $ git branch
   draft
-* <span class="fmt-git-branch-current">main</span>
+* <span class="fmt-git-branch-current">master</span>
   old-version
 $ git log --oneline --all --graph
-* <span class="fmt-git-commit-id">4fe8a1a</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file2.txt
+* <span class="fmt-git-commit-id">4fe8a1a</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add file2.txt
 <span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">ba34c99</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">draft</span><span class="fmt-git-ref-punctuation">)</span> Add second line
 <span class="fmt-git-graph-line-1">|/</span>  
 * <span class="fmt-git-commit-id">9df8d80</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">old-version</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt</pre>
-<p>The initial commit is the parent of the commit that <code>main</code> points to, so we can identify it using <code>main^</code>. Only <code>old-version</code> points directly to the initial commit, although that commit is part of the history of all three branches. Neither <code>HEAD</code> nor the current commit has changed.</p>
+<p>The initial commit is the parent of the commit that <code>master</code> points to, so we can identify it using <code>master^</code>. Only <code>old-version</code> points directly to the initial commit, although that commit is part of the history of all three branches. Neither <code>HEAD</code> nor the current commit has changed.</p>
 </div>
 </div>
 </div>
@@ -981,10 +981,10 @@ $ git log --oneline --all --graph
 <h3 class="anchored" data-anchor-id="exercise-2---merging-and-deleting-branches">Exercise 2 - Merging and deleting branches</h3>
 <p>The purpose of this exercise is to perform different types of merges and examine what happens to the commit histories when we merge and delete branches.</p>
 <p><b>Step 1.</b></p>
-<p>Create a repository named <code>ex02-branching</code> in your home directory. Create a file named <code>file1.txt</code> containing the line <code>Original content</code> and commit it with the message “Add file1.txt”. Create and switch to a branch named <code>topic</code>, append the line <code>Topic content</code> to the file, and commit the change with the message “Update file1.txt”. Switch back to <code>main</code> and merge <code>topic</code> into <code>main</code>. Examine the graphical commit history before and after deleting the <code>topic</code> branch.</p>
+<p>Create a repository named <code>ex02-branching</code> in your home directory. Create a file named <code>file1.txt</code> containing the line <code>Original content</code> and commit it with the message “Add file1.txt”. Create and switch to a branch named <code>topic</code>, append the line <code>Topic content</code> to the file, and commit the change with the message “Update file1.txt”. Switch back to <code>master</code> and merge <code>topic</code> into <code>master</code>. Examine the graphical commit history before and after deleting the <code>topic</code> branch.</p>
 <ul>
 <li>What type of merge did Git perform, and why?</li>
-<li>How many commits are there in the history of <code>main</code> after merging and deleting <code>topic</code>?</li>
+<li>How many commits are there in the history of <code>master</code> after merging and deleting <code>topic</code>?</li>
 </ul>
 <div class="callout callout-style-default callout-note no-icon callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
@@ -1008,27 +1008,27 @@ $ git switch -c topic
 $ echo "Topic content" &gt;&gt; file1.txt
 $ git add file1.txt
 $ git commit -m "Update file1.txt"
-$ git switch main
-Switched to branch 'main'
+$ git switch master
+Switched to branch 'master'
 $ git merge topic
-Updating aa2dd63..0782780
+Updating 11fc56e..5745863
 Fast-forward
  file1.txt | 1 <span class="fmt-git-diff-addition">+</span>
  1 file changed, 1 insertion(+)
 $ git log --oneline --all --graph
-* <span class="fmt-git-commit-id">0782780</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-local">topic</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
-* <span class="fmt-git-commit-id">aa2dd63</span> Add file1.txt
+* <span class="fmt-git-commit-id">5745863</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-local">topic</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
+* <span class="fmt-git-commit-id">11fc56e</span> Add file1.txt
 $ git branch -d topic
-Deleted branch topic (was 0782780).
+Deleted branch topic (was 5745863).
 $ git log --oneline --all --graph
-* <span class="fmt-git-commit-id">0782780</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
-* <span class="fmt-git-commit-id">aa2dd63</span> Add file1.txt</pre>
-<p>Git performs a fast-forward merge because the commit that <code>main</code> pointed to before the merge is the parent of the commit that we created on <code>topic</code>. Git does not need to create a new commit; the <code>main</code> reference is simply advanced to the commit that <code>topic</code> pointed to. The history of <code>main</code> contains two commits, both of which remain part of its history after deleting <code>topic</code>.</p>
+* <span class="fmt-git-commit-id">5745863</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Update file1.txt
+* <span class="fmt-git-commit-id">11fc56e</span> Add file1.txt</pre>
+<p>Git performs a fast-forward merge because the commit that <code>master</code> pointed to before the merge is the parent of the commit that we created on <code>topic</code>. Git does not need to create a new commit; the <code>master</code> reference is simply advanced to the commit that <code>topic</code> pointed to. The history of <code>master</code> contains two commits, both of which remain part of its history after deleting <code>topic</code>.</p>
 </div>
 </div>
 </div>
 <p><b>Step 2.</b></p>
-<p>Create and switch to a branch named <code>task-a</code>. Create a file named <code>file2.txt</code> containing the line <code>Content A</code> and commit it with the message “Add file2.txt”. Switch back to <code>main</code>, create a file named <code>file3.txt</code> containing the line <code>Content B</code>, and commit it with the message “Add file3.txt”. Examine the graphical commit history.</p>
+<p>Create and switch to a branch named <code>task-a</code>. Create a file named <code>file2.txt</code> containing the line <code>Content A</code> and commit it with the message “Add file2.txt”. Switch back to <code>master</code>, create a file named <code>file3.txt</code> containing the line <code>Content B</code>, and commit it with the message “Add file3.txt”. Examine the graphical commit history.</p>
 <ul>
 <li>Have the histories of the two branches diverged?</li>
 <li>From which commit have the histories of the two branches diverged?</li>
@@ -1049,32 +1049,32 @@ $ git log --oneline --all --graph
 $ echo "Content A" &gt; file2.txt
 $ git add file2.txt
 $ git commit -m "Add file2.txt"
-$ git switch main
+$ git switch master
 $ echo "Content B" &gt; file3.txt
 $ git add file3.txt
 $ git commit -m "Add file3.txt"
 $ git log --oneline --all --graph
-* <span class="fmt-git-commit-id">1e08be7</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file3.txt
-<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">4ed01ed</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">task-a</span><span class="fmt-git-ref-punctuation">)</span> Add file2.txt
+* <span class="fmt-git-commit-id">0ce4ed0</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add file3.txt
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">21a3cdf</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">task-a</span><span class="fmt-git-ref-punctuation">)</span> Add file2.txt
 <span class="fmt-git-graph-line-1">|/</span>  
-* <span class="fmt-git-commit-id">0782780</span> Update file1.txt
-* <span class="fmt-git-commit-id">aa2dd63</span> Add file1.txt</pre>
+* <span class="fmt-git-commit-id">5745863</span> Update file1.txt
+* <span class="fmt-git-commit-id">11fc56e</span> Add file1.txt</pre>
 <p>The histories of the branches have diverged because each contains a commit that is not part of the history of the other branch. They diverged from the commit with the message “Update file1.txt”.</p>
 </div>
 </div>
 </div>
 <p><b>Step 3.</b></p>
-<p>Switch to the <code>task-a</code> branch and merge <code>main</code> into <code>task-a</code>. Examine the graphical commit history and the contents of <code>file2.txt</code> and <code>file3.txt</code>.</p>
+<p>Switch to the <code>task-a</code> branch and merge <code>master</code> into <code>task-a</code>. Examine the graphical commit history and the contents of <code>file2.txt</code> and <code>file3.txt</code>.</p>
 <ul>
 <li>Why was a fast-forward merge not possible?</li>
 <li>Which branch reference was updated when Git created the merge commit?</li>
 <li>How many parents does the merge commit have?</li>
 </ul>
-<p>Next, switch back to <code>main</code> and merge <code>task-a</code> into <code>main</code>. Examine the graphical commit history before and after deleting <code>task-a</code>.</p>
+<p>Next, switch back to <code>master</code> and merge <code>task-a</code> into <code>master</code>. Examine the graphical commit history before and after deleting <code>task-a</code>.</p>
 <ul>
 <li>What type of merge did Git perform this time, and why?</li>
-<li>How many commits are there now in the history of <code>main</code>?</li>
-<li>Did deleting <code>task-a</code> remove any commits from the history of <code>main</code>?</li>
+<li>How many commits are there now in the history of <code>master</code>?</li>
+<li>Did deleting <code>task-a</code> remove any commits from the history of <code>master</code>?</li>
 </ul>
 <div class="callout callout-style-default callout-note no-icon callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
@@ -1088,61 +1088,61 @@ $ git log --oneline --all --graph
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Switch to <code>task-a</code> and merge <code>main</code> into it. Accept the suggested commit message when Git opens the configured text editor.</p>
+<p>Switch to <code>task-a</code> and merge <code>master</code> into it. Accept the suggested commit message when Git opens the configured text editor.</p>
 <pre class="terminal">$ git switch task-a
 Switched to branch 'task-a'
-$ git merge main
+$ git merge master
 Merge made by the 'ort' strategy.
  file3.txt | 1 <span class="fmt-git-diff-addition">+</span>
  1 file changed, 1 insertion(+)
  create mode 100644 file3.txt
 $ git log --oneline --all --graph
-*   <span class="fmt-git-commit-id">47685c2</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">task-a</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'main' into task-a
+*   <span class="fmt-git-commit-id">6b23edf</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">task-a</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'master' into task-a
 <span class="fmt-git-graph-line-1">|</span><span class="fmt-git-graph-line-2">\</span>  
-<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">1e08be7</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file3.txt
-* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">4ed01ed</span> Add file2.txt
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">0ce4ed0</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add file3.txt
+* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">21a3cdf</span> Add file2.txt
 <span class="fmt-git-graph-line-2">|/</span>  
-* <span class="fmt-git-commit-id">0782780</span> Update file1.txt
-* <span class="fmt-git-commit-id">aa2dd63</span> Add file1.txt
+* <span class="fmt-git-commit-id">5745863</span> Update file1.txt
+* <span class="fmt-git-commit-id">11fc56e</span> Add file1.txt
 $ cat file2.txt
 Content A
 $ cat file3.txt
 Content B</pre>
-<p>Since neither of the commits that the two branches pointed to before the merge is an ancestor of the other, a fast-forward merge is not possible. Git therefore performs a three-way merge and creates a merge commit with two parent commits. Because we are on <code>task-a</code> when performing the merge, Git updates the <code>task-a</code> reference to point to the merge commit. The <code>main</code> reference remains unchanged. The working tree now contains both <code>file2.txt</code> and <code>file3.txt</code>.</p>
-<p>Switch back to <code>main</code>, merge <code>task-a</code> into <code>main</code>, and delete <code>task-a</code>:</p>
-<pre class="terminal">$ git switch main
-Switched to branch 'main'
+<p>Since neither of the commits that the two branches pointed to before the merge is an ancestor of the other, a fast-forward merge is not possible. Git therefore performs a three-way merge and creates a merge commit with two parent commits. Because we are on <code>task-a</code> when performing the merge, Git updates the <code>task-a</code> reference to point to the merge commit. The <code>master</code> reference remains unchanged. The working tree now contains both <code>file2.txt</code> and <code>file3.txt</code>.</p>
+<p>Switch back to <code>master</code>, merge <code>task-a</code> into <code>master</code>, and delete <code>task-a</code>:</p>
+<pre class="terminal">$ git switch master
+Switched to branch 'master'
 $ git merge task-a
-Updating 1e08be7..47685c2
+Updating 0ce4ed0..6b23edf
 Fast-forward
  file2.txt | 1 <span class="fmt-git-diff-addition">+</span>
  1 file changed, 1 insertion(+)
  create mode 100644 file2.txt
 $ git log --oneline --all --graph
-*   <span class="fmt-git-commit-id">47685c2</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-local">task-a</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'main' into task-a
+*   <span class="fmt-git-commit-id">6b23edf</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-local">task-a</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'master' into task-a
 <span class="fmt-git-graph-line-1">|</span><span class="fmt-git-graph-line-2">\</span>  
-<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">1e08be7</span> Add file3.txt
-* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">4ed01ed</span> Add file2.txt
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">0ce4ed0</span> Add file3.txt
+* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">21a3cdf</span> Add file2.txt
 <span class="fmt-git-graph-line-2">|/</span>  
-* <span class="fmt-git-commit-id">0782780</span> Update file1.txt
-* <span class="fmt-git-commit-id">aa2dd63</span> Add file1.txt
+* <span class="fmt-git-commit-id">5745863</span> Update file1.txt
+* <span class="fmt-git-commit-id">11fc56e</span> Add file1.txt
 $ git branch -d task-a
-Deleted branch task-a (was 47685c2).
+Deleted branch task-a (was 6b23edf).
 $ git log --oneline --all --graph
-*   <span class="fmt-git-commit-id">47685c2</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'main' into task-a
+*   <span class="fmt-git-commit-id">6b23edf</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'master' into task-a
 <span class="fmt-git-graph-line-1">|</span><span class="fmt-git-graph-line-2">\</span>  
-<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">1e08be7</span> Add file3.txt
-* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">4ed01ed</span> Add file2.txt
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">0ce4ed0</span> Add file3.txt
+* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">21a3cdf</span> Add file2.txt
 <span class="fmt-git-graph-line-2">|/</span>  
-* <span class="fmt-git-commit-id">0782780</span> Update file1.txt
-* <span class="fmt-git-commit-id">aa2dd63</span> Add file1.txt</pre>
-<p>Git performs a fast-forward merge because the commit that <code>main</code> pointed to before the merge is a parent of the merge commit that we created on <code>task-a</code>. Git can therefore simply advance the <code>main</code> reference to this merge commit without creating another commit. Notice that a fast-forward merge does not require the commit history to be linear.</p>
-<p>There are now five commits in the history of <code>main</code>, including the merge commit. All five remain part of its history after deleting <code>task-a</code>.</p>
+* <span class="fmt-git-commit-id">5745863</span> Update file1.txt
+* <span class="fmt-git-commit-id">11fc56e</span> Add file1.txt</pre>
+<p>Git performs a fast-forward merge because the commit that <code>master</code> pointed to before the merge is a parent of the merge commit that we created on <code>task-a</code>. Git can therefore simply advance the <code>master</code> reference to this merge commit without creating another commit. Notice that a fast-forward merge does not require the commit history to be linear.</p>
+<p>There are now five commits in the history of <code>master</code>, including the merge commit. All five remain part of its history after deleting <code>task-a</code>.</p>
 </div>
 </div>
 </div>
 <p><b>Step 4.</b></p>
-<p>Create and switch to a branch named <code>alternative</code>. Create a file named <code>file4.txt</code> containing the line <code>Alternative content</code> and commit it with the message “Add file4.txt”. Switch to <code>main</code> and try to delete <code>alternative</code> using <code>git branch -d</code>.</p>
+<p>Create and switch to a branch named <code>alternative</code>. Create a file named <code>file4.txt</code> containing the line <code>Alternative content</code> and commit it with the message “Add file4.txt”. Switch to <code>master</code> and try to delete <code>alternative</code> using <code>git branch -d</code>.</p>
 <ul>
 <li>Why does Git refuse to delete the branch?</li>
 <li>Suppose that we no longer need the commit we created on <code>alternative</code>. How can we forcibly delete the branch?</li>
@@ -1163,16 +1163,16 @@ $ git log --oneline --all --graph
 $ echo "Alternative content" &gt; file4.txt
 $ git add file4.txt
 $ git commit -m "Add file4.txt"
-$ git switch main
+$ git switch master
 $ git branch -d alternative
 error: the branch 'alternative' is not fully merged
 hint: If you are sure you want to delete it, run 'git branch -D alternative'
 hint: Disable this message with "git config advice.forceDeleteBranch false"</pre>
-<p>Git refuses to delete the branch because the commit we created on <code>alternative</code> is not part of the history of <code>main</code>. Since we do not need this commit, we can forcibly delete the branch:</p>
+<p>Git refuses to delete the branch because the commit we created on <code>alternative</code> is not part of the history of <code>master</code>. Since we do not need this commit, we can forcibly delete the branch:</p>
 <pre class="terminal">$ git branch -D alternative
 Deleted branch alternative (was 28d95f0).
 $ git branch
-* <span class="fmt-git-branch-current">main</span></pre>
+* <span class="fmt-git-branch-current">master</span></pre>
 </div>
 </div>
 </div>
@@ -1182,7 +1182,7 @@ $ git branch
 <p>The purpose of this exercise is to practise aborting a merge and resolving a merge conflict.</p>
 <p><b>Step 1.</b></p>
 <p>Create a new repository named <code>ex03-branching</code> in your home directory. Create a file named <code>file.txt</code> containing the line <code>Title: Original</code> and commit it with the message “Add title”.</p>
-<p>Create and switch to a branch named <code>edit-title</code>. Replace the contents of <code>file.txt</code> with the line <code>Title: Git</code> and commit the change with the message “Revise title on edit-title”. Switch back to <code>main</code>, replace the contents of <code>file.txt</code> with the line <code>Title: Tutorial</code>, and commit the change with the message “Revise title on main”. Try to merge <code>edit-title</code> into <code>main</code>.</p>
+<p>Create and switch to a branch named <code>edit-title</code>. Replace the contents of <code>file.txt</code> with the line <code>Title: Git</code> and commit the change with the message “Revise title on edit-title”. Switch back to <code>master</code>, replace the contents of <code>file.txt</code> with the line <code>Title: Tutorial</code>, and commit the change with the message “Revise title on master”. Try to merge <code>edit-title</code> into <code>master</code>.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1205,10 +1205,10 @@ $ git switch -c edit-title
 $ echo "Title: Git" &gt; file.txt
 $ git add file.txt
 $ git commit -m "Revise title on edit-title"
-$ git switch main
+$ git switch master
 $ echo "Title: Tutorial" &gt; file.txt
 $ git add file.txt
-$ git commit -m "Revise title on main"
+$ git commit -m "Revise title on master"
 $ git merge edit-title
 Auto-merging file.txt
 CONFLICT (content): Merge conflict in file.txt
@@ -1236,7 +1236,7 @@ Automatic merge failed; fix conflicts and then commit the result.</pre>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ git status
-On branch main
+On branch master
 You have unmerged paths.
   (fix conflicts and run "git commit")
   (use "git merge --abort" to abort the merge)
@@ -1254,11 +1254,11 @@ Title: Git
 &gt;&gt;&gt;&gt;&gt;&gt;&gt; edit-title
 $ git merge --abort
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean
 $ cat file.txt
 Title: Tutorial</pre>
-<p>The content between the first and second conflict markers comes from <code>main</code>, while the content between the second and third markers comes from <code>edit-title</code>. After aborting the merge, the working tree again contains the version of the file recorded in the commit that <code>main</code> points to. The commit history has not changed.</p>
+<p>The content between the first and second conflict markers comes from <code>master</code>, while the content between the second and third markers comes from <code>edit-title</code>. After aborting the merge, the working tree again contains the version of the file recorded in the commit that <code>master</code> points to. The commit history has not changed.</p>
 </div>
 </div>
 </div>
@@ -1289,23 +1289,23 @@ Automatic merge failed; fix conflicts and then commit the result.</pre>
 Title: Git tutorial
 $ git add file.txt
 $ git status
-On branch main
+On branch master
 All conflicts fixed but you are still merging.
   (use "git commit" to conclude merge)
 
 Changes to be committed:
 	<span class="fmt-git-status-staged">modified:   file.txt</span>
 $ git commit
-[main 2c00468] Merge branch 'edit-title'
+[master be2a0cf] Merge branch 'edit-title'
 $ git log --oneline --all --graph
-*   <span class="fmt-git-commit-id">2c00468</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'edit-title'
+*   <span class="fmt-git-commit-id">be2a0cf</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'edit-title'
 <span class="fmt-git-graph-line-1">|</span><span class="fmt-git-graph-line-2">\</span>  
-<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">a384e3c</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">edit-title</span><span class="fmt-git-ref-punctuation">)</span> Revise title on edit-title
-* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">babce28</span> Revise title on main
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">7aa889c</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">edit-title</span><span class="fmt-git-ref-punctuation">)</span> Revise title on edit-title
+* <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">9a64800</span> Revise title on master
 <span class="fmt-git-graph-line-2">|/</span>  
-* <span class="fmt-git-commit-id">12e1e43</span> Add title
+* <span class="fmt-git-commit-id">a880e43</span> Add title
 $ git branch -d edit-title
-Deleted branch edit-title (was a384e3c).</pre>
+Deleted branch edit-title (was 7aa889c).</pre>
 <p>The resolved version is different from both versions shown between the conflict markers. When resolving a conflict, we are not restricted to choosing between the versions shown by Git. The merge commit has two parents, just as when we merge diverging branches without encountering conflicts.</p>
 </div>
 </div>
@@ -1316,7 +1316,7 @@ Deleted branch edit-title (was a384e3c).</pre>
 <p>In this exercise, you will practise working on two tasks independently. Try to complete the exercise without referring to the solution.</p>
 <p>Create a repository named <code>ex04-branching</code> in your home directory. Add a file named <code>notes.txt</code> containing the line <code>Project notes</code> and commit it with the message “Add notes”.</p>
 <p>Suppose you want to work on two different tasks. Create a separate branch for each task, using the initial commit as the starting point for both branches. On the first branch, create a file named <code>task-a.txt</code> containing the line <code>First task</code> and commit the file. On the second branch, create a file named <code>task-b.txt</code> containing the line <code>Second task</code> and commit the file. Before merging, make sure that neither branch’s history contains the commit you created for the other task.</p>
-<p>Once you are satisfied with the changes on both branches, integrate them into <code>main</code> and delete the branches you no longer need. Examine the contents of the working tree and the commit history to verify that the changes made for both tasks have been integrated into <code>main</code>.</p>
+<p>Once you are satisfied with the changes on both branches, integrate them into <code>master</code> and delete the branches you no longer need. Examine the contents of the working tree and the commit history to verify that the changes made for both tasks have been integrated into <code>master</code>.</p>
 <ul>
 <li>What type of merge does Git perform when you merge the first branch? What about the second branch?</li>
 <li>Can you still find the commits you created on the two branches after deleting the branches?</li>
@@ -1344,17 +1344,17 @@ $ git switch -c task-a
 $ echo "First task" &gt; task-a.txt
 $ git add task-a.txt
 $ git commit -m "Add first task"
-$ git switch main
+$ git switch master
 $ git switch -c task-b
 $ echo "Second task" &gt; task-b.txt
 $ git add task-b.txt
 $ git commit -m "Add second task"
-$ git switch main
+$ git switch master
 $ git log --oneline --all --graph
 * <span class="fmt-git-commit-id">8dfe988</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">task-b</span><span class="fmt-git-ref-punctuation">)</span> Add second task
 <span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">f587748</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">task-a</span><span class="fmt-git-ref-punctuation">)</span> Add first task
 <span class="fmt-git-graph-line-1">|/</span>  
-* <span class="fmt-git-commit-id">74d9583</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add notes
+* <span class="fmt-git-commit-id">74d9583</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add notes
 $ git merge task-a
 Updating 74d9583..f587748
 Fast-forward
@@ -1367,7 +1367,7 @@ Merge made by the 'ort' strategy.
  1 file changed, 1 insertion(+)
  create mode 100644 task-b.txt
 $ git log --oneline --all --graph
-*   <span class="fmt-git-commit-id">b1210fc</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'task-b'
+*   <span class="fmt-git-commit-id">b1210fc</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'task-b'
 <span class="fmt-git-graph-line-1">|</span><span class="fmt-git-graph-line-2">\</span>  
 <span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">8dfe988</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">task-b</span><span class="fmt-git-ref-punctuation">)</span> Add second task
 * <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">f587748</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">task-a</span><span class="fmt-git-ref-punctuation">)</span> Add first task
@@ -1378,7 +1378,7 @@ Deleted branch task-a (was f587748).
 $ git branch -d task-b
 Deleted branch task-b (was 8dfe988).
 $ git log --oneline --all --graph
-*   <span class="fmt-git-commit-id">b1210fc</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'task-b'
+*   <span class="fmt-git-commit-id">b1210fc</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Merge branch 'task-b'
 <span class="fmt-git-graph-line-1">|</span><span class="fmt-git-graph-line-2">\</span>  
 <span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">8dfe988</span> Add second task
 * <span class="fmt-git-graph-line-2">|</span> <span class="fmt-git-commit-id">f587748</span> Add first task
@@ -1389,9 +1389,9 @@ First task
 $ cat task-b.txt
 Second task
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean</pre>
-<p>The first merge is a fast-forward merge because <code>main</code> still points to the initial commit when we perform the merge. The second merge creates a merge commit because, after the first merge, the histories of <code>main</code> and <code>task-b</code> have diverged. Both task files are present in the working tree, and the graphical representation of the commit history shows that the commits that introduced them remain part of the history of <code>main</code> after deleting the branches. The repository has no uncommitted changes.</p>
+<p>The first merge is a fast-forward merge because <code>master</code> still points to the initial commit when we perform the merge. The second merge creates a merge commit because, after the first merge, the histories of <code>master</code> and <code>task-b</code> have diverged. Both task files are present in the working tree, and the graphical representation of the commit history shows that the commits that introduced them remain part of the history of <code>master</code> after deleting the branches. The repository has no uncommitted changes.</p>
 </div>
 </div>
 </div>

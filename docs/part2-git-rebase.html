@@ -311,7 +311,7 @@ ul.task-list li input[type="checkbox"] {
 <p>The commit history of a Git repository is not always pretty. If you commit often you might have a lot of small “WIP”, bug fix, typo, and refactor commits. Furthermore, if you use a branching workflow, as introduced in <a href="part1-ch06-branching-and-merging.html" class="quarto-xref"><span>Chapter 6</span></a> (which you definitely should), you might also have a lot of merge commits which makes the commit history even more complicated. Ideally, we would like a simple linear commit history, where each commit is a meaningful change. It is impossible to get everything right in the first try, so what other tools does Git provide to help us with this? This is where rebasing comes into play. Rebasing allows you to rewrite the history of commits in a repository, by reapplying commits on top of another starting point, editing them while you do so. Rebasing has a reputation for being magical hocus pocus that beginners should stay away from, but it is an essential tool to manage a repository, especially when collaborating with others.</p>
 <div style="display: grid; grid-template-columns: 60% 40%">
 <div style="grid-column: 1">
-<p>Let’s start by illustrating how rebasing works. Imagine you have a repository with a main branch, from which you make a feature branch with a couple of commits. While working on the feature branch, a commit (C2) is made to the main branch (maybe you switched to the main branch and did the commit, then switched back to the <code>feature</code> branch, or maybe someone did the commit on a remote and you pulled the changes into your local clone). When the feature is done, you would normally merge the changes back into the main branch with a merge commit. Using rebasing we could instead replay the commits on the feature branch directly onto the main branch, which would avoid the merge commit altogether, keeping a nice linear commit history. The end result is the same, i.e.&nbsp;the state of the files in C5 and C4’ is identical, but the rebased version of the commit history is linear and clean, while the standard method of using a merge commit, creates an unnecessarily complicated commit history. Note that while the state of files in C5 and C4’ is the same, the commits are not identical as indicated. They are the results of different commit histories.</p>
+<p>Let’s start by illustrating how rebasing works. Imagine you have a repository with a branch named <code>master</code>, from which you make a feature branch with a couple of commits. While working on the feature branch, a commit (C2) is made to the <code>master</code> branch (maybe you switched to the <code>master</code> branch and did the commit, then switched back to the <code>feature</code> branch, or maybe someone did the commit on a remote and you pulled the changes into your local clone). When the feature is done, you would normally merge the changes back into the <code>master</code> branch with a merge commit. Using rebasing we could instead replay the commits on the feature branch directly onto the <code>master</code> branch, which would avoid the merge commit altogether, keeping a nice linear commit history. The end result is the same, i.e.&nbsp;the state of the files in C5 and C4’ is identical, but the rebased version of the commit history is linear and clean, while the standard method of using a merge commit, creates an unnecessarily complicated commit history. Note that while the state of files in C5 and C4’ is the same, the commits are not identical as indicated. They are the results of different commit histories.</p>
 <p>Going into a bit more details, the way rebasing work is:</p>
 <ol type="1">
 <li><p>The common ancestor of the two branches (the one you are on, and the one you want to rebase onto) is found. In the above example this is C1.</p></li>
@@ -322,14 +322,14 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div style="grid-column: 2">
 <figure class="tutorial-figure figure">
-<img src="diagrams/rebase-illustration.drawio.svg" alt="Comparison of merging divergent branches with a merge commit and replaying feature commits onto main using rebase." class="figure-img">
+<img src="diagrams/rebase-illustration.drawio.svg" alt="Comparison of merging divergent branches with a merge commit and replaying feature commits onto master using rebase." class="figure-img">
 <figcaption>
 Illustration of rebasing
 </figcaption>
 </figure>
 </div>
 </div>
-<p>After rebasing we can now do a simple fast-forward merge to incorporate the changes from <code>feature</code> into <code>main</code>.</p>
+<p>After rebasing we can now do a simple fast-forward merge to incorporate the changes from <code>feature</code> into <code>master</code>.</p>
 <p>As noted above, it is important to stress that rebasing changes the commit history. In this example, C3 and C4 was originally applied onto C1, but after the rebase they are applied to C2, which at the very minimum will change the parent commit in the metadata of the commit object, and thus will result in new checksums.</p>
 <section id="example" class="level2" data-number="10.1">
 <h2 data-number="10.1" class="anchored" data-anchor-id="example"><span class="header-section-number">10.1</span> Example</h2>
@@ -347,33 +347,33 @@ $ git commit -m "C3"
 $ touch file4.txt
 $ git add .
 $ git commit -m "C4"
-$ git switch main
+$ git switch master
 $ touch file2.txt
 $ git add .
 $ git commit -m "C2"
 $ git log --oneline --all --graph
-* <span class="fmt-git-commit-id">26806c3</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> C2
+* <span class="fmt-git-commit-id">26806c3</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> C2
 <span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">3aa6d72</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> C4
 <span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">1e8657b</span> C3
 <span class="fmt-git-graph-line-1">|/</span>
 * <span class="fmt-git-commit-id">7639344</span> C1</pre>
-<p>As in the illustration in the start of the chapter, we want to rebase the commits on <code>feature</code> onto <code>main</code>. To do this we can use the <code>git rebase</code> command. Using the form <code>git rebase &lt;branch&gt;</code> Git will rebase the active branch (the branch HEAD is pointing to) onto <code>&lt;branch&gt;</code>:</p>
+<p>As in the illustration in the start of the chapter, we want to rebase the commits on <code>feature</code> onto <code>master</code>. To do this we can use the <code>git rebase</code> command. Using the form <code>git rebase &lt;branch&gt;</code> Git will rebase the active branch (the branch HEAD is pointing to) onto <code>&lt;branch&gt;</code>:</p>
 <pre class="terminal">$ git switch feature
-$ git rebase main</pre>
-<p>In this simple example, Git will successfully rebase the commits on <code>feature</code> onto <code>main</code> without any additional input. Let’s look at the commit history after the rebase:</p>
+$ git rebase master</pre>
+<p>In this simple example, Git will successfully rebase the commits on <code>feature</code> onto <code>master</code> without any additional input. Let’s look at the commit history after the rebase:</p>
 <pre class="terminal">$ git log --oneline --all --graph
 * <span class="fmt-git-commit-id">d5843e4</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> C4
 * <span class="fmt-git-commit-id">ffd1adb</span> C3
-* <span class="fmt-git-commit-id">26806c3</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> C2
+* <span class="fmt-git-commit-id">26806c3</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> C2
 * <span class="fmt-git-commit-id">7639344</span> C1</pre>
 <p>As expected we can see that the commit ID of the C3 and C4 commit has changed, while the commit ID of C1 and C2 has stayed the same.</p>
 <figure class="tutorial-figure figure">
-  <img src="diagrams/rebase-example.drawio.svg" alt="Before and after rebasing feature onto main: the replayed commits have new commit IDs." class="figure-img">
+  <img src="diagrams/rebase-example.drawio.svg" alt="Before and after rebasing feature onto master: the replayed commits have new commit IDs." class="figure-img">
 </figure>
 </section>
 <section id="interactive-rebasing" class="level2" data-number="10.2">
 <h2 data-number="10.2" class="anchored" data-anchor-id="interactive-rebasing"><span class="header-section-number">10.2</span> Interactive rebasing</h2>
-<p>So far we have talked about (standard) Git rebasing. As you have seen, rebasing can be used to replay commits from one branch onto another branch. But rebasing is way more flexible than than just doing that. Using the <code>-i</code> flag, we can do interactive rebasing, which gives us more options. For example, we can split or combine commits while rebasing. Let see how this look like in practice. Imagine that we have implemented a feature in a series of commits in a feature branch that we want to merge into the main branch:</p>
+<p>So far we have talked about (standard) Git rebasing. As you have seen, rebasing can be used to replay commits from one branch onto another branch. But rebasing is way more flexible than than just doing that. Using the <code>-i</code> flag, we can do interactive rebasing, which gives us more options. For example, we can split or combine commits while rebasing. Let see how this look like in practice. Imagine that we have implemented a feature in a series of commits in a feature branch that we want to merge into the <code>master</code> branch:</p>
 <pre class="terminal">$ mkdir ~/rebase-squash
 $ cd ~/rebase-squash
 $ git init
@@ -392,9 +392,9 @@ $ git log --oneline
 <span class="fmt-git-commit-id">321b893</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">add-new-feature</span><span class="fmt-git-ref-punctuation">)</span> Refactor to make more efficient
 <span class="fmt-git-commit-id">83f522f</span> Fix bug
 <span class="fmt-git-commit-id">86adade</span> First draft of implementation
-<span class="fmt-git-commit-id">dc71be8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Initial commit</pre>
-<p>We could simply do a fast-forward merge to integrate the changes from <code>feature</code> into <code>main</code>, but as is almost always the case, the individual commits on the feature branch are not that interesting in themselves, and are a product of trial and error while developing the feature. In a perfect world we would have been able to implement the entire feature in a single commit without having to fix any bugs or inefficient code. We can rewrite the history of the development of the feature by squashing the three commits on the feature branch into a single commit using interactive rebasing:</p>
-<pre class="terminal">$ git rebase -i main</pre>
+<span class="fmt-git-commit-id">dc71be8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Initial commit</pre>
+<p>We could simply do a fast-forward merge to integrate the changes from <code>feature</code> into <code>master</code>, but as is almost always the case, the individual commits on the feature branch are not that interesting in themselves, and are a product of trial and error while developing the feature. In a perfect world we would have been able to implement the entire feature in a single commit without having to fix any bugs or inefficient code. We can rewrite the history of the development of the feature by squashing the three commits on the feature branch into a single commit using interactive rebasing:</p>
+<pre class="terminal">$ git rebase -i master</pre>
 <p>This command opens a file in your file editor that looks like this:</p>
 <div class="text-editor">
   <div class="text-editor-header">git-rebase-todo</div>
@@ -434,7 +434,7 @@ pick 321b893 # Refactor to make more efficient
 #</pre>
   </div>
 </div>
-<p>The file starts by listing the commits that are to be rebased and in what order they will be applied to the main branch. As stated near the bottom of the file, we can actually reorder the commits to replay them in a different order. Furthermore, we are informed of different actions we can do while applying each commit. By default, the “pick” option is chosen, which will simply apply the patch of changes in the commit. The option we are looking for here is the “squash” option, which will meld a commit into the previous commit. So to combine the three commits into a single commit we can edit the file to look like this:</p>
+<p>The file starts by listing the commits that are to be rebased and in what order they will be applied to the <code>master</code> branch. As stated near the bottom of the file, we can actually reorder the commits to replay them in a different order. Furthermore, we are informed of different actions we can do while applying each commit. By default, the “pick” option is chosen, which will simply apply the patch of changes in the commit. The option we are looking for here is the “squash” option, which will meld a commit into the previous commit. So to combine the three commits into a single commit we can edit the file to look like this:</p>
 <div class="text-editor">
   <div class="text-editor-header">git-rebase-todo</div>
   <div class="text-editor-body">
@@ -487,8 +487,8 @@ Refactor to make more efficient
 <p>Again, we save and close the file. Git now does the rebasing, and we are done. Let’s look at the commit history again:</p>
 <pre class="terminal">$ git log --oneline
 <span class="fmt-git-commit-id">3df4aa8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">add-new-feature</span><span class="fmt-git-ref-punctuation">)</span> Implement feature
-<span class="fmt-git-commit-id">dc71be8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Initial commit</pre>
-<p>We have now rewritten the history of commits, so that it looks like we implemented the feature perfectly in a single commit, and we can do a simple fast-forward merge to integrate the changes into the main branch.</p>
+<span class="fmt-git-commit-id">dc71be8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Initial commit</pre>
+<p>We have now rewritten the history of commits, so that it looks like we implemented the feature perfectly in a single commit, and we can do a simple fast-forward merge to integrate the changes into the <code>master</code> branch.</p>
 <p>As you might be able to grasp at this point, you can rewrite your commit history entirely as you see fit. Replaying commits from one branch to another, and squashing commits are some of the most common uses of rebasing, but this is, as always, only scraping the surface of what you can do with rebasing.</p>
 </section>
 <section id="handling-merge-conflicts-while-rebasing" class="level2" data-number="10.3">
@@ -502,55 +502,55 @@ Refactor to make more efficient
 <pre class="terminal">$ mkdir ~/rebase-merge-conflict
 $ cd ~/rebase-merge-conflict
 $ git init
-$ echo "First commit on main branch" &gt; file.txt
+$ echo "First commit on master branch" &gt; file.txt
 $ git add .
-$ git commit -m "First commit on main branch"
+$ git commit -m "First commit on master branch"
 $ git switch -c feature
 $ echo "Commit on feature branch" &gt;&gt; file.txt
 $ git commit -am "Commit on feature branch"
-$ git switch main
-$ echo "Second commit on main branch" &gt;&gt; file.txt
-$ git commit -am "Second commit on main branch"
+$ git switch master
+$ echo "Second commit on master branch" &gt;&gt; file.txt
+$ git commit -am "Second commit on master branch"
 $ git log --oneline --all --graph
-* <span class="fmt-git-commit-id">b744d7b</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Second commit on main branch
-<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">6f7e6de</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> Commit on feature branch
+* <span class="fmt-git-commit-id">0327372</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Second commit on master branch
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">d8d1667</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> Commit on feature branch
 <span class="fmt-git-graph-line-1">|/</span>
-* <span class="fmt-git-commit-id">87d57f0</span> First commit on main branch</pre>
-<p>We want to rebase the <code>feature</code> branch onto the <code>main</code> branch, but when we try to do this we get the following feedback from Git:</p>
+* <span class="fmt-git-commit-id">8a5b4e4</span> First commit on master branch</pre>
+<p>We want to rebase the <code>feature</code> branch onto the <code>master</code> branch, but when we try to do this we get the following feedback from Git:</p>
 <pre class="terminal">$ git switch feature
-$ git rebase main
+$ git rebase master
 Auto-merging file.txt
 CONFLICT (content): Merge conflict in file.txt
-error: could not apply 6f7e6de... Commit on feature branch
+error: could not apply d8d1667... Commit on feature branch
 hint: Resolve all conflicts manually, mark them as resolved with
 hint: "git add/rm &lt;conflicted_files&gt;", then run "git rebase --continue".
 hint: You can instead skip this commit: run "git rebase --skip".
 hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
 hint: Disable this message with "git config set advice.mergeConflict false"
-Could not apply 6f7e6de... # Commit on feature branch</pre>
+Could not apply d8d1667... # Commit on feature branch</pre>
 <p>Git helpfully informs us that we have a merge conflict in file.txt. Normally, you would open file.txt in a text editor and resolve the conflict, but here we will just remake the file in the terminal, including the changes from both branches:</p>
 <pre class="terminal">$ cat file.txt
-First commit on main branch
+First commit on master branch
 &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
-Second commit on main branch
+Second commit on master branch
 =======
 Commit on feature branch
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; 6f7e6de (Commit on feature branch)
-$ echo "First commit on main branch" &gt; file.txt
-$ echo "Second commit on main branch" &gt;&gt; file.txt
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; d8d1667 (Commit on feature branch)
+$ echo "First commit on master branch" &gt; file.txt
+$ echo "Second commit on master branch" &gt;&gt; file.txt
 $ echo "Commit on feature branch" &gt;&gt; file.txt
 $ cat file.txt
-First commit on main branch
-Second commit on main branch
+First commit on master branch
+Second commit on master branch
 Commit on feature branch</pre>
 <p>We can now use <code>git add</code> and continue the rebase with <code>git rebase --continue</code> as instructed:</p>
 <pre class="terminal">$ git add .
 $ git rebase --continue</pre>
 <p>This will finalize the rebase, and Git opens a file for us to edit the commit message for the rebased commit, which we simply keep as “Commit on feature branch”. The commit history now looks as following:</p>
 <pre class="terminal">$ git log --oneline --all --graph
-* <span class="fmt-git-commit-id">a0daf9d</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> Commit on feature branch
-* <span class="fmt-git-commit-id">b744d7b</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Second commit on main branch
-* <span class="fmt-git-commit-id">87d57f0</span> First commit on main branch</pre>
+* <span class="fmt-git-commit-id">11d68e4</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> Commit on feature branch
+* <span class="fmt-git-commit-id">0327372</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Second commit on master branch
+* <span class="fmt-git-commit-id">8a5b4e4</span> First commit on master branch</pre>
 <p>Which is also illustrated in the diagram below:</p>
 <figure class="tutorial-figure figure">
   <img src="diagrams/rebase-merge-conflict-example-after-rebase.drawio.svg" alt="Commit history after completing the rebase and resolving the conflict." class="figure-img">
@@ -585,7 +585,7 @@ $ git commit -am "C3"
 $ echo "Fourth commit" &gt;&gt; file.txt
 $ git commit -am "C4"
 $ git log --oneline
-<span class="fmt-git-commit-id">553f5f8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> C4
+<span class="fmt-git-commit-id">553f5f8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> C4
 <span class="fmt-git-commit-id">a889fc6</span> C3
 <span class="fmt-git-commit-id">fecaef5</span> C2
 <span class="fmt-git-commit-id">1c94325</span> C1
@@ -607,7 +607,7 @@ pick 553f5f8 # C4</pre>
 </div>
 <p>Next Git will prompt us to make a commit message, which we set to “C2 and C3”. If we look at the commit history, now it looks like this:</p>
 <pre class="terminal">$ git log --oneline
-<span class="fmt-git-commit-id">fa7b717</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> C4
+<span class="fmt-git-commit-id">fa7b717</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> C4
 <span class="fmt-git-commit-id">ec510fc</span> C2 and C3
 <span class="fmt-git-commit-id">1c94325</span> C1
 $ cat file.txt
@@ -634,7 +634,7 @@ Fourth commit</pre>
 <h2 data-number="10.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">10.7</span> Exercises</h2>
 <section id="exercise-1---squashing-all-commits" class="level3">
 <h3 class="anchored" data-anchor-id="exercise-1---squashing-all-commits">Exercise 1 - Squashing all commits</h3>
-<p>Use the following commands to set up a repository with 3 commits on the <code>main</code> branch:</p>
+<p>Use the following commands to set up a repository with 3 commits on the <code>master</code> branch:</p>
 <pre class="terminal">$ mkdir ~/ex-rebase-squash
 $ cd ~/ex-rebase-squash
 $ git init
@@ -676,7 +676,7 @@ $ git commit -am "Third commit"</pre>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ git log --oneline
-<span class="fmt-git-commit-id">6882f38</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Third commit
+<span class="fmt-git-commit-id">6882f38</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Third commit
 <span class="fmt-git-commit-id">c06bb27</span> Second commit
 <span class="fmt-git-commit-id">ad2c6c5</span> First commit
 $ cat file.txt
@@ -687,7 +687,7 @@ Content of third commit</pre>
 </div>
 </div>
 <p><b>Step 2 - Squash all commits</b></p>
-<p>Rebase all the commits on <code>main</code> into a single commit. Note, that using the command <code>git rebase -i ad2c6c5</code> will not work, since this would not rebase all the commit on <code>main</code>, only the second and third commit (onto the first commit). If you use this approach and try to use the squash option on the second commit (the first line in the git-rebase-todo file) to meld it into the first commit, Git will tell you that you can not do that. You will need to look at the documentation for a flag that can help with rebasing the <strong>root</strong> commit on a branch.</p>
+<p>Rebase all the commits on <code>master</code> into a single commit. Note, that using the command <code>git rebase -i ad2c6c5</code> will not work, since this would not rebase all the commit on <code>master</code>, only the second and third commit (onto the first commit). If you use this approach and try to use the squash option on the second commit (the first line in the git-rebase-todo file) to meld it into the first commit, Git will tell you that you can not do that. You will need to look at the documentation for a flag that can help with rebasing the <strong>root</strong> commit on a branch.</p>
 <div class="callout callout-style-default callout-tip no-icon callout-titled" title="Hint">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -716,7 +716,7 @@ Content of third commit</pre>
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Run the following command to interactively rebase all the commits, including the root commit, on the <code>main</code> branch:</p>
+<p>Run the following command to interactively rebase all the commits, including the root commit, on the <code>master</code> branch:</p>
 <pre class="terminal">$ git rebase -i --root</pre>
 <p>Edit the git-rebase-todo file to meld the second and third commit into the first:</p>
 <div class="text-editor">
@@ -746,7 +746,7 @@ squash 6882f38 # Third commit</pre>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ git log --oneline
-<span class="fmt-git-commit-id">b082fad</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Squashed commit
+<span class="fmt-git-commit-id">b082fad</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Squashed commit
 $ cat file.txt
 Content of first commit
 Content of second commit
@@ -758,7 +758,7 @@ Content of third commit</pre>
 </section>
 <section id="exercise-2---resolve-multiple-merge-conflicts-during-rebase" class="level3">
 <h3 class="anchored" data-anchor-id="exercise-2---resolve-multiple-merge-conflicts-during-rebase">Exercise 2 - Resolve multiple merge conflicts during rebase</h3>
-<p>Create the following repository where a README and some base code for a project is created and edited on the <code>main</code> branch, while at the same time, a feature is being implemented in the <code>implement-feature</code> branch:</p>
+<p>Create the following repository where a README and some base code for a project is created and edited on the <code>master</code> branch, while at the same time, a feature is being implemented in the <code>implement-feature</code> branch:</p>
 <pre class="terminal">$ mkdir ~/ex-rebase-merge-conflicts
 $ cd ~/ex-rebase-merge-conflicts
 $ git init
@@ -773,11 +773,11 @@ $ git add .
 $ git commit -m "Implement feature"
 $ echo "This project now includes this awesome feature" &gt;&gt; README.txt
 $ git commit -am "Add info on feature in README"
-$ git switch main
+$ git switch master
 $ echo "Updated base code for project" &gt; basecode.txt
 $ echo "Updated project README" &gt; README.txt
 $ git commit -am "Update base code and README"</pre>
-<p>The goal of this exercise is to rebase <code>implement-feature</code> onto main, squashing the two commits in the process, while handling merge conflicts.</p>
+<p>The goal of this exercise is to rebase <code>implement-feature</code> onto <code>master</code>, squashing the two commits in the process, while handling merge conflicts.</p>
 <p><b>Step 1 - Get an overview of the commit log</b></p>
 <p>Print the commit log of the repository to get an overview of the history of the project. Make sure to include the commits on all branches, summarize the content of each commit in one line, and add a graphical representation of the commit history</p>
 <div class="callout callout-style-default callout-tip no-icon callout-titled" title="Hint">
@@ -792,7 +792,7 @@ $ git commit -am "Update base code and README"</pre>
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>If you have followed the instructions above you are currently on the <code>main</code> branch. If you run <code>git log</code> you will only see commits that are reachable by following the parent commits from the tip of the <code>main</code> branch, i.e.&nbsp;you will not see the commits on the feature branch. You need to use a flag to ensure that parent commits from the tip of <strong>all</strong> branches are included. Use <code>git log --help</code> to find documentation on how to use <code>git log</code>, and also look for flags that can summarize the content of each commit to <strong>oneline</strong> and add a <strong>graph</strong>ical representation of the commit history.</p>
+<p>If you have followed the instructions above you are currently on the <code>master</code> branch. If you run <code>git log</code> you will only see commits that are reachable by following the parent commits from the tip of the <code>master</code> branch, i.e.&nbsp;you will not see the commits on the feature branch. You need to use a flag to ensure that parent commits from the tip of <strong>all</strong> branches are included. Use <code>git log --help</code> to find documentation on how to use <code>git log</code>, and also look for flags that can summarize the content of each commit to <strong>oneline</strong> and add a <strong>graph</strong>ical representation of the commit history.</p>
 </div>
 </div>
 </div>
@@ -809,7 +809,7 @@ $ git commit -am "Update base code and README"</pre>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ git log --oneline --all --graph
-* <span class="fmt-git-commit-id">cb32850</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Update base code and README
+* <span class="fmt-git-commit-id">cb32850</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Update base code and README
 <span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">03baf98</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">implement-feature</span><span class="fmt-git-ref-punctuation">)</span> Add info on feature in README
 <span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">2cbc9bf</span> Implement feature
 <span class="fmt-git-graph-line-1">|/</span>
@@ -818,7 +818,7 @@ $ git commit -am "Update base code and README"</pre>
 </div>
 </div>
 <p><b>Step 2 - Initiate rebase</b></p>
-<p>Initiate an interactive rebase of <code>implement-feature</code> onto <code>main</code> squashing the two commits on <code>implement-feature</code> in the process. Do not attempt to complete the rebase at this point; you will handle the merge conflict in the next step.</p>
+<p>Initiate an interactive rebase of <code>implement-feature</code> onto <code>master</code> squashing the two commits on <code>implement-feature</code> in the process. Do not attempt to complete the rebase at this point; you will handle the merge conflict in the next step.</p>
 <div class="callout callout-style-default callout-tip no-icon callout-titled" title="Hint">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -831,7 +831,7 @@ $ git commit -am "Update base code and README"</pre>
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>If you followed the above steps to create the repository, the active branch is <code>main</code>. You need to switch to <code>implement-feature</code> before starting the rebase.</p>
+<p>If you followed the above steps to create the repository, the active branch is <code>master</code>. You need to switch to <code>implement-feature</code> before starting the rebase.</p>
 </div>
 </div>
 </div>
@@ -849,7 +849,7 @@ $ git commit -am "Update base code and README"</pre>
 <div class="callout-body-container callout-body">
 <p>Run the followig commands to initiaze the rebase:</p>
 <pre class="terminal">$ git switch implement-feature
-$ git rebase -i main</pre>
+$ git rebase -i master</pre>
 <p>Git will open a file in a file editor, prompting you how to handle each commit in the rebase. Edit the file to meld the second commit into the first:</p>
 <div class="text-editor">
   <div class="text-editor-header">git-rebase-todo</div>
@@ -878,12 +878,12 @@ squash 03baf98 # Add info on feature in README</pre>
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>On the tip of the <code>main</code> branch, in the commit <code>cb32850</code> (onto which we are rebasing), the content of basecode.txt is the line “Updated base code for project”. The <code>implement-feature</code> branch branched off from <code>main</code> at the previous commit <code>3bb821e</code>, where the content of basecode.txt was the line “Some base code for project”. The patch of changes from <code>2cbc9bf</code> is basically saying “Append the line ‘New code needed to implement feature’ to basecode.txt which contains the line ‘Some base code for project’. But this does not correspond with the actual content of basecode.txt in <code>cb32850</code> which is”Updated base code for project”, which causes the merge conflict.</p>
+<p>On the tip of the <code>master</code> branch, in the commit <code>cb32850</code> (onto which we are rebasing), the content of basecode.txt is the line “Updated base code for project”. The <code>implement-feature</code> branch branched off from <code>master</code> at the previous commit <code>3bb821e</code>, where the content of basecode.txt was the line “Some base code for project”. The patch of changes from <code>2cbc9bf</code> is basically saying “Append the line ‘New code needed to implement feature’ to basecode.txt which contains the line ‘Some base code for project’. But this does not correspond with the actual content of basecode.txt in <code>cb32850</code> which is”Updated base code for project”, which causes the merge conflict.</p>
 </div>
 </div>
 </div>
 <ol start="2" type="1">
-<li>Edit the content of basecode.txt to remove the added conflict markers and resolve the conflict: keep the line “Updated base code for project” from the <code>main</code> branch version of basecode.txt, and the “New code needed to implement feature” from the <code>implement-feature</code> branch.</li>
+<li>Edit the content of basecode.txt to remove the added conflict markers and resolve the conflict: keep the line “Updated base code for project” from the <code>master</code> branch version of basecode.txt, and the “New code needed to implement feature” from the <code>implement-feature</code> branch.</li>
 </ol>
 <div class="callout callout-style-default callout-note no-icon callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
@@ -971,7 +971,7 @@ $ git rebase --continue</pre>
 </div>
 </div>
 <ol start="2" type="1">
-<li>Edit the content of README.txt to remove the added conflict markers and resolve the conflict: keep the line “Updated project README” from the <code>main</code> branch version of README.txt, and the “This project now includes this awesome feature” from the <code>implement-feature</code> branch.</li>
+<li>Edit the content of README.txt to remove the added conflict markers and resolve the conflict: keep the line “Updated project README” from the <code>master</code> branch version of README.txt, and the “This project now includes this awesome feature” from the <code>implement-feature</code> branch.</li>
 </ol>
 <div class="callout callout-style-default callout-note no-icon callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
@@ -1053,19 +1053,19 @@ $ git rebase --continue</pre>
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ git log --oneline --all --graph
 * <span class="fmt-git-commit-id">603e19f</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">implement-feature</span><span class="fmt-git-ref-punctuation">)</span> Implement feature
-* <span class="fmt-git-commit-id">cb32850</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Update base code and README
+* <span class="fmt-git-commit-id">cb32850</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Update base code and README
 * <span class="fmt-git-commit-id">3bb821e</span> Initial commit</pre>
-<p>We rebased <code>implement-feature</code> onto the <code>main</code> branch, so the two commit on the <code>main</code> branch, <code>3bb821e</code> and <code>cb32850</code> are unchanged. The two commits on the <code>implement-feature</code> branch have been replayed onto <code>main</code> and have also been squashed, both resulting in the new combined commit having a new commit ID, <code>603e19f</code>.</p>
+<p>We rebased <code>implement-feature</code> onto the <code>master</code> branch, so the two commit on the <code>master</code> branch, <code>3bb821e</code> and <code>cb32850</code> are unchanged. The two commits on the <code>implement-feature</code> branch have been replayed onto <code>master</code> and have also been squashed, both resulting in the new combined commit having a new commit ID, <code>603e19f</code>.</p>
 </div>
 </div>
 </div>
-<p>We have now rebased (and cleaned) the commits on <code>implement-feature</code> onto <code>main</code> and can incorporate the changes into <code>main</code> with a simple fast-forward merge. We end the exercise by cleaning up:</p>
+<p>We have now rebased (and cleaned) the commits on <code>implement-feature</code> onto <code>master</code> and can incorporate the changes into <code>master</code> with a simple fast-forward merge. We end the exercise by cleaning up:</p>
 <pre class="terminal">$ cd
 $ rm -rf ex-rebase-merge-conflicts</pre>
 </section>
 <section id="exercise-3---reorder-commits" class="level3">
 <h3 class="anchored" data-anchor-id="exercise-3---reorder-commits">Exercise 3 - Reorder commits</h3>
-<p>Run the following commands to create a repository with two commits on <code>main</code>:</p>
+<p>Run the following commands to create a repository with two commits on <code>master</code>:</p>
 <pre class="terminal">$ mkdir ex-rebase-reorder
 $ cd ex-rebase-reorder
 $ git init
@@ -1076,11 +1076,11 @@ $ echo "Project README" &gt; README.txt
 $ git add .
 $ git commit -m "Add README"
 $ git log --oneline
-<span class="fmt-git-commit-id">b93c2a0</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add README
+<span class="fmt-git-commit-id">b93c2a0</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add README
 <span class="fmt-git-commit-id">5e8e19d</span> Add feature</pre>
 <p>In our eagerness to start the project we jumped directly into implementing a feature, and then subsequently remembered to add a README to the project. Rewrite the history of the project, so that the README is added as the first commit and then the feature is implemented in the second commit.</p>
 <p><b>Step 1 - Reorder the commits</b></p>
-<p>Use interactive rebasing to reorder the commits on <code>main</code>.</p>
+<p>Use interactive rebasing to reorder the commits on <code>master</code>.</p>
 <div class="callout callout-style-default callout-tip no-icon callout-titled" title="Hint 2">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1093,7 +1093,7 @@ $ git log --oneline
 </div>
 <div id="callout-19" class="callout-19-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>You need to rebase the all the commits on <code>main</code>, including the root commit. See exercise 1, on for help on how to do this.</p>
+<p>You need to rebase the all the commits on <code>master</code>, including the root commit. See exercise 1, on for help on how to do this.</p>
 </div>
 </div>
 </div>
@@ -1109,7 +1109,7 @@ $ git log --oneline
 </div>
 <div id="callout-20" class="callout-20-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Run the following command to rebase all the commits on <code>main</code> including the root commit:</p>
+<p>Run the following command to rebase all the commits on <code>master</code> including the root commit:</p>
 <pre class="terminal">$ git rebase -i --root</pre>
 <p>In the git-rebase-todo file that is opened, reorder the commits, to apply the second commit <code>b93c2a0</code> first:</p>
 <div class="text-editor">
@@ -1137,7 +1137,7 @@ pick 5e8e19d # Add feature</pre>
 <div id="callout-21" class="callout-21-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ git log --oneline
-<span class="fmt-git-commit-id">50f0523</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add feature
+<span class="fmt-git-commit-id">50f0523</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add feature
 <span class="fmt-git-commit-id">0bdde57</span> Add README</pre>
 <p>The commit ID for both commits have changed. This is because we have rewritten the history. The patch of changes implementing the feature is now done first, in the empty repository, not on top of the repository where the README already exists. Likewise, the patch of changes adding the README is now done on top of the commit that has already added the feature, also changing the commit ID.</p>
 </div>
@@ -1161,7 +1161,7 @@ $ touch feature2.txt
 $ git add .
 $ git commit -m "Add feature1 and feature2"
 $ git log --oneline
-<span class="fmt-git-commit-id">d7c6a64</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add feature1 and feature2
+<span class="fmt-git-commit-id">d7c6a64</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add feature1 and feature2
 <span class="fmt-git-commit-id">06b1273</span> Initial commit</pre>
 <p>We decide that adding both features in the same commit is not ideal, and we want to split the commit into two, one for each implementation of a feature. The question is how, which we will explore here.</p>
 <p><b>Step 1 - Search the documentation</b></p>
@@ -1212,7 +1212,7 @@ $ git status
 Last command done (1 command done):
    edit d7c6a64 # Add feature1 and feature2
 No commands remaining.
-You are currently editing a commit while rebasing branch 'main' on '06b1273'.
+You are currently editing a commit while rebasing branch 'master' on '06b1273'.
   (use "git commit --amend" to amend the current commit)
   (use "git rebase --continue" once you are satisfied with your changes)
 
@@ -1228,7 +1228,7 @@ $ git commit -m "Add feature2"</pre>
 <p>Finally, we continue the rebase and print the commit log:</p>
 <pre class="terminal">$ git rebase --continue
 $ git log --oneline
-<span class="fmt-git-commit-id">f81244f</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add feature2.txt
+<span class="fmt-git-commit-id">f81244f</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add feature2.txt
 <span class="fmt-git-commit-id">2423455</span> Add feature1
 <span class="fmt-git-commit-id">06b1273</span> Initial commit</pre>
 </div>
@@ -1250,7 +1250,7 @@ $ git commit -am "Second commit"
 $ echo "Third commit" &gt;&gt; file.txt
 $ git commit -am "Third commit"
 $ git log --oneline
-<span class="fmt-git-commit-id">8993eb8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Third commit
+<span class="fmt-git-commit-id">8993eb8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Third commit
 <span class="fmt-git-commit-id">1dd5e36</span> Second commit
 <span class="fmt-git-commit-id">cd2c018</span> First commit</pre>
 <p><b>Step 1 - Rebase commits</b></p>
@@ -1301,7 +1301,7 @@ $ git log --oneline
 <div class="callout-body-container callout-body">
 <p>Run the following command:</p>
 <pre class="terminal">$ git rebase -i cd2c018</pre>
-<p>This will rebase all commits on the main branch (the branch HEAD is pointing to) after cd2c018 (the first commit) onto that commit.</p>
+<p>This will rebase all commits on the <code>master</code> branch (the branch HEAD is pointing to) after cd2c018 (the first commit) onto that commit.</p>
 <p>In the file that opens in your file editor, edit the second line to squash the third commit into the second commit:</p>
 <div class="text-editor">
   <div class="text-editor-header">git-rebase-todo</div>
@@ -1318,7 +1318,7 @@ squash 8993eb8 # Third commit</pre>
   </div>
 </div>
 <pre class="terminal">$ git log --oneline
-<span class="fmt-git-commit-id">947a6fc</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Second and third commit
+<span class="fmt-git-commit-id">947a6fc</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Second and third commit
 <span class="fmt-git-commit-id">cd2c018</span> First commit</pre>
 </div>
 </div>
@@ -1338,8 +1338,8 @@ squash 8993eb8 # Third commit</pre>
 <div id="callout-27" class="callout-27-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ git reflog
-<span class="fmt-git-commit-id">947a6fc</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> HEAD@{0}: rebase (finish): returning to refs/heads/main
-<span class="fmt-git-commit-id">947a6fc</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> HEAD@{1}: rebase (squash): Second and third commit
+<span class="fmt-git-commit-id">947a6fc</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> HEAD@{0}: rebase (finish): returning to refs/heads/master
+<span class="fmt-git-commit-id">947a6fc</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> HEAD@{1}: rebase (squash): Second and third commit
 <span class="fmt-git-commit-id">1dd5e36</span> HEAD@{2}: rebase (start): checkout cd2c018
 <span class="fmt-git-commit-id">8993eb8</span> HEAD@{3}: commit: Third commit
 <span class="fmt-git-commit-id">1dd5e36</span> HEAD@{4}: commit: Second commit
@@ -1347,7 +1347,7 @@ squash 8993eb8 # Third commit</pre>
 <p>We can see from the log that the old “Third commit” ID is 8993eb8. We can now use <code>git reset --hard</code> to restore the repository to the state before the rebase:</p>
 <pre class="terminal">$ git reset --hard 8993eb8
 $ git log --oneline
-<span class="fmt-git-commit-id">8993eb8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Third commit
+<span class="fmt-git-commit-id">8993eb8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Third commit
 <span class="fmt-git-commit-id">1dd5e36</span> Second commit
 <span class="fmt-git-commit-id">cd2c018</span> First commit</pre>
 </div>

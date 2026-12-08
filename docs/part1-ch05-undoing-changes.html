@@ -323,7 +323,7 @@ $ echo "Contents" &gt; file1.txt
 $ git add file1.txt
 $ git commit -m "Add file.txt"
 $ git log --oneline
-<span class="fmt-git-commit-id">1d38fb6</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file.txt
+<span class="fmt-git-commit-id">1d38fb6</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add file.txt
 $ cat file1.txt
 Contents</pre>
 <p>Now we stage additional changes to <code>file1.txt</code> and use <code>git commit --amend</code>:</p>
@@ -331,7 +331,7 @@ Contents</pre>
 $ git add file1.txt
 $ git commit --amend -m "Add file1.txt"
 $ git log --oneline
-<span class="fmt-git-commit-id">32c7f65</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt
+<span class="fmt-git-commit-id">32c7f65</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt
 $ cat file1.txt
 Updated contents</pre>
 <p>Notice that the current commit has been replaced with a new commit with a different commit ID. Here we used the <code>-m</code> option to specify the new commit message directly. If you amend the commit without specifying <code>-m</code>, Git opens a text editor with the existing commit message already filled in. You can then change it if you want to.</p>
@@ -366,21 +366,21 @@ Contents of first commit</pre>
 <p>If we use <code>git restore</code> with the <code>--staged</code> option, Git will restore the file in the staging area instead of the working tree. When <code>--staged</code> is used, the default restore source is <code>HEAD</code>, which is equivalent to specifying the option <code>--source=HEAD</code>.</p>
 <p>Let’s illustrate this by continuing the previous example. First, we check the status of our repository and then stage some changes to <code>file1.txt</code>:</p>
 <pre class="terminal">$ git log --oneline
-<span class="fmt-git-commit-id">4827a13</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt
+<span class="fmt-git-commit-id">4827a13</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean
 $ echo "New staged changes" &gt;&gt; file1.txt
 $ git add file1.txt
 $ git status
-On branch main
+On branch master
 Changes to be committed:
   (use "git restore --staged &lt;file&gt;..." to unstage)
         <span class="fmt-git-status-staged">modified:   file1.txt</span></pre>
 <p>Next, we unstage the changes by replacing the staged version of <code>file1.txt</code> with the version from <code>HEAD</code>:</p>
 <pre class="terminal">$ git restore --staged file1.txt
 $ git status
-On branch main
+On branch master
 Changes not staged for commit:
   (use "git add &lt;file&gt;..." to update what will be committed)
   (use "git restore &lt;file&gt;..." to discard changes in working directory)
@@ -407,7 +407,7 @@ $ git add file1.txt
 $ git commit -m "Third commit"</pre>
 <p>We can restore the version of <code>file1.txt</code> from the first commit by identifying its commit ID and specifying it using the <code>--source</code> option with <code>git restore</code>:</p>
 <pre class="terminal">$ git log --oneline
-<span class="fmt-git-commit-id">926eed2</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Third commit
+<span class="fmt-git-commit-id">926eed2</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Third commit
 <span class="fmt-git-commit-id">98ea03d</span> Second commit
 <span class="fmt-git-commit-id">6910c18</span> First commit
 $ cat file1.txt
@@ -416,7 +416,7 @@ $ git restore --source=6910c18 file1.txt
 $ cat file1.txt
 Contents in first commit
 $ git status
-On branch main
+On branch master
 Changes not staged for commit:
   (use "git add &lt;file&gt;..." to update what will be committed)
   (use "git restore &lt;file&gt;..." to discard changes in working directory)
@@ -426,7 +426,7 @@ no changes added to commit (use "git add" and/or "git commit -a")</pre>
 <p>We could stage this change using <code>git add</code>. Alternatively, we can restore the earlier version directly into the staging area using <code>--staged</code>:</p>
 <pre class="terminal">$ git restore --staged --source=6910c18 file1.txt
 $ git status
-On branch main
+On branch master
 Changes to be committed:
   (use "git restore --staged &lt;file&gt;..." to unstage)
         <span class="fmt-git-status-staged">modified:   file1.txt</span></pre>
@@ -440,7 +440,7 @@ Changes to be committed:
 $ cat file1.txt
 Contents in third commit
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean</pre>
 <p>As demonstrated here, using the <code>--worktree</code> and <code>--staged</code> options allows us to restore files in the working tree and staging area either separately or simultaneously.</p>
 </section>
@@ -459,20 +459,20 @@ $ echo "Contents of second commit" &gt; file1.txt
 $ git add file1.txt
 $ git commit -m "Second commit"
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean
 
 $ git log --oneline
-<span class="fmt-git-commit-id">0411b50</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Second commit
+<span class="fmt-git-commit-id">0411b50</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Second commit
 <span class="fmt-git-commit-id">f1aedfd</span> First commit</pre>
 <p>Now we use <code>git reset HEAD^</code> to change the current commit to the parent of <code>HEAD</code>, which is the first commit in our example:</p>
 <pre class="terminal">$ git reset HEAD^
 Unstaged changes after reset:
 M       file1.txt
 $ git log --oneline
-<span class="fmt-git-commit-id">f1aedfd</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> First commit
+<span class="fmt-git-commit-id">f1aedfd</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> First commit
 $ git status
-On branch main
+On branch master
 Changes not staged for commit:
   (use "git add &lt;file&gt;..." to update what will be committed)
   (use "git restore &lt;file&gt;..." to discard changes in working directory)
@@ -556,10 +556,10 @@ $ git commit -m "Add file1.txt"</pre>
 <pre class="terminal">$ echo "Contents" &gt; file1.txt
 $ git add file1.txt
 $ git log --oneline
-<span class="fmt-git-commit-id">86b78d9</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt
+<span class="fmt-git-commit-id">86b78d9</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt
 $ git commit --amend -m "Add file1.txt"
 $ git log --oneline
-<span class="fmt-git-commit-id">8d1a459</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt</pre>
+<span class="fmt-git-commit-id">8d1a459</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt</pre>
 <p>The commit ID has changed because amending the commit replaces it with a new commit.</p>
 </div>
 </div>
@@ -650,7 +650,7 @@ $ cat file.txt
 Contents in second commit
 Add change in working tree
 $ git status
-On branch main
+On branch master
 Changes not staged for commit:
   (use "git add &lt;file&gt;..." to update what will be committed)
   (use "git restore &lt;file&gt;..." to discard changes in working directory)
@@ -662,7 +662,7 @@ $ git restore file.txt
 $ cat file.txt
 Contents in second commit
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean</pre>
 </div>
 </div>
@@ -689,7 +689,7 @@ Contents in second commit
 Staged change
 
 $ git status
-On branch main
+On branch master
 Changes to be committed:
   (use "git restore --staged &lt;file&gt;..." to unstage)
         <span class="fmt-git-status-staged">modified:   file.txt</span>
@@ -699,7 +699,7 @@ $ cat file.txt
 Contents in second commit
 Staged change
 $ git status
-On branch main
+On branch master
 Changes not staged for commit:
   (use "git add &lt;file&gt;..." to update what will be committed)
   (use "git restore &lt;file&gt;..." to discard changes in working directory)
@@ -743,12 +743,12 @@ no changes added to commit (use "git add" and/or "git commit -a")</pre>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ git log --oneline
-<span class="fmt-git-commit-id">0d2e21e</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Second commit
+<span class="fmt-git-commit-id">0d2e21e</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Second commit
 <span class="fmt-git-commit-id">28f4517</span> First commit
 $ cat file.txt
 Contents in first commit
 $ git status
-On branch main
+On branch master
 Changes to be committed:
   (use "git restore --staged &lt;file&gt;..." to unstage)
         <span class="fmt-git-status-staged">modified:   file.txt</span>
@@ -815,9 +815,9 @@ $ git commit -m "Make experimental changes to file.txt"</pre>
 <div class="callout-body-container callout-body">
 <p>We have made the first commit the current commit and reset both the working tree and staging area to match it. We expect <code>git log --oneline</code> to show only the first commit and the working tree and staging area to match that commit. We also expect the contents of <code>file.txt</code> to be the line <code>Original contents</code>.</p>
 <pre class="terminal">$ git log --oneline
-<span class="fmt-git-commit-id">aa35b38</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file.txt
+<span class="fmt-git-commit-id">aa35b38</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add file.txt
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean
 
 $ cat file.txt

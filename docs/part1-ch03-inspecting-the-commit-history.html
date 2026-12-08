@@ -338,7 +338,7 @@ $ git add file.txt
 $ git commit -m "Second commit"</pre>
 <p>Running <code>git log</code> now produces output similar to the following:</p>
 <pre class="terminal">$ git log
-<span class="fmt-git-commit-id">commit bd1a5e136e4acd10d16fe0e4a6199dc42b7abbed</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span>
+<span class="fmt-git-commit-id">commit bd1a5e136e4acd10d16fe0e4a6199dc42b7abbed</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span>
 Author: Your Name &lt;your@email.com&gt;
 Date:   &lt;Date and time of commit&gt;
 
@@ -352,7 +352,7 @@ Date:   &lt;Date and time of commit&gt;
 <p>By default, <code>git log</code> shows the history leading up to the current commit, starting with that commit and working backwards through its history. For each commit, Git displays the full commit ID, the author’s name and email address, the date of the commit, and the commit message. The output also shows <code>HEAD</code>, which normally refers to the current branch and therefore identifies the currently checked-out commit. We will explain this in greater detail later in the tutorial.</p>
 <p>The default output of <code>git log</code> is quite verbose, and we are often interested only in the commit IDs and messages. We can use the <code>--oneline</code> option to show this information more concisely:</p>
 <pre class="terminal">$ git log --oneline
-<span class="fmt-git-commit-id">bd1a5e1</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Second commit
+<span class="fmt-git-commit-id">bd1a5e1</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Second commit
 <span class="fmt-git-commit-id">ad3facc</span> First commit</pre>
 <p>Notice that <code>git log --oneline</code> displays abbreviated commit IDs, rather than the full 40-character IDs. Git automatically chooses an abbreviation length sufficient to distinguish objects in the repository. These abbreviated IDs can also be used to refer to commits in Git commands.</p>
 </section>
@@ -360,7 +360,7 @@ Date:   &lt;Date and time of commit&gt;
 <h2 data-number="3.4" class="anchored" data-anchor-id="inspecting-individual-commits-with-git-show"><span class="header-section-number">3.4</span> Inspecting individual commits with <code>git show</code></h2>
 <p>We can use <code>git show &lt;commit-id&gt;</code> to inspect an individual commit. For example, we can use <code>git log --oneline</code> to find the ID of the first commit and then inspect it using <code>git show</code>:</p>
 <pre class="terminal">$ git log --oneline
-<span class="fmt-git-commit-id">bd1a5e1</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Second commit
+<span class="fmt-git-commit-id">bd1a5e1</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Second commit
 <span class="fmt-git-commit-id">ad3facc</span> First commit
 $ git show ad3facc
 <span class="fmt-git-commit-id">commit ad3facc8ab413488c4195b6c39b6bd8ce89d1a40</span>
@@ -463,7 +463,7 @@ $ git commit -m "abc"</pre>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ git log --oneline
-<span class="fmt-git-commit-id">68823cd</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> abc
+<span class="fmt-git-commit-id">68823cd</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> abc
 <span class="fmt-git-commit-id">2ebb3e0</span> Add file1.txt</pre>
 </div>
 </div>
@@ -581,7 +581,7 @@ Date:   &lt;Date and time of commit&gt;
 <div class="callout-body-container callout-body">
 <p>One solution is to use <code>-&lt;number&gt;</code>, where <code>&lt;number&gt;</code> specifies the maximum number of commits to display.</p>
 <pre class="terminal">$ git log --oneline -1
-<span class="fmt-git-commit-id">68823cd</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> abc</pre>
+<span class="fmt-git-commit-id">68823cd</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> abc</pre>
 </div>
 </div>
 </div>

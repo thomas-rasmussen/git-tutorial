@@ -365,6 +365,7 @@ $ git remote -v
 origin  https://github.com/your-user-name/init-on-github.git (fetch)
 origin  https://github.com/your-user-name/init-on-github.git (push)</pre>
 <p>In the terminal commands above, replace <code>your-user-name</code> with your GitHub username.</p>
+<p>Notice that the initial branch in this repository is named <code>main</code>, rather than <code>master</code> as in our locally initialized examples. GitHub has its own setting for the default branch name, independent of the local Git configuration. By default, GitHub uses <code>main</code>. The examples involving repositories initialized on GitHub assume this setting.</p>
 </section>
 <section id="upload-an-existing-local-repository" class="level3">
 <h3 class="anchored" data-anchor-id="upload-an-existing-local-repository">Upload an existing local repository</h3>
@@ -378,10 +379,11 @@ $ git commit -m "Initial commit"</pre>
 <p>To upload the repository to GitHub, we use <code>gh repo create</code> with the <code>--source</code> option to specify the local repository. We can use <code>--push</code> to push the local commits to GitHub and <code>--remote</code> to specify the name for the remote:</p>
 <pre class="terminal">$ gh repo create init-local-repo --public --source=. --remote=origin --push
 $ git log --oneline
-<span class="fmt-git-commit-id">f662630</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/main</span><span class="fmt-git-ref-punctuation">)</span> Initial commit
+<span class="fmt-git-commit-id">f662630</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/master</span><span class="fmt-git-ref-punctuation">)</span> Initial commit
 $ git remote -v
 origin  https://github.com/your-user-name/init-local-repo (fetch)
 origin  https://github.com/your-user-name/init-local-repo (push)</pre>
+<p>Notice that the branch in this example is still named <code>master</code>. Publishing an existing local repository does not automatically rename its branches.</p>
 </section>
 </section>
 <section id="deleting-a-repository-on-github" class="level2" data-number="8.4">

@@ -315,7 +315,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 data-number="11.2" class="anchored" data-anchor-id="recovering-commits-using-the-reflog"><span class="header-section-number">11.2</span> Recovering commits using the reflog</h2>
 <p>When a commit becomes unreachable, we can no longer find it using <code>git log --all</code>, because this command only displays commits reachable from existing references. To recover a lost commit, we therefore need another way to identify it.</p>
 <p>Fortunately, Git maintains <em>reference logs</em>, or <em>reflogs</em>, which record changes to references over time. These logs allow us to see which commits references have pointed to in the past. We can inspect reflogs using the <code>git reflog</code> command, which displays the reflog of <code>HEAD</code> by default. Reflogs are maintained locally and are not shared when pushing or fetching changes.</p>
-<p>Let’s see how we can use the reflog to recover a commit that becomes unreachable when a branch is deleted. We will create a repository with the history illustrated above: two commits on <code>main</code> and an additional commit on <code>feature</code>. We will then switch back to <code>main</code> and delete the <code>feature</code> branch. Because <code>feature</code> contains a commit that has not been merged into <code>main</code>, Git will refuse to delete it using <code>git branch -d</code>. We therefore use <code>git branch -D</code> to force its deletion:</p>
+<p>Let’s see how we can use the reflog to recover a commit that becomes unreachable when a branch is deleted. We will create a repository with the history illustrated above: two commits on <code>master</code> and an additional commit on <code>feature</code>. We will then switch back to <code>master</code> and delete the <code>feature</code> branch. Because <code>feature</code> contains a commit that has not been merged into <code>master</code>, Git will refuse to delete it using <code>git branch -d</code>. We therefore use <code>git branch -D</code> to force its deletion:</p>
 <pre class="terminal">$ mkdir ~/reflog-example
 $ cd ~/reflog-example
 $ git init
@@ -327,18 +327,18 @@ $ git commit -am "C2"
 $ git switch -c feature
 $ echo "Content of C3" &gt;&gt; file.txt
 $ git commit -am "C3"
-$ git switch main
+$ git switch master
 $ git branch -D feature
 Deleted branch feature (was b2d535d).
 $ git log --oneline --all
-<span class="fmt-git-commit-id">6891983</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> C2
+<span class="fmt-git-commit-id">6891983</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> C2
 <span class="fmt-git-commit-id">a961cba</span> C1</pre>
 <p>When deleting a branch, Git displays the commit ID of its tip. However, this information may no longer be available when we later discover that the branch contained commits we wanted to keep. Fortunately, we can use <code>git reflog</code> to locate the lost commit:</p>
 <pre class="terminal">$ git reflog
-<span class="fmt-git-commit-id">6891983</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> HEAD@{0}: checkout: moving from feature to main
+<span class="fmt-git-commit-id">6891983</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> HEAD@{0}: checkout: moving from feature to master
 <span class="fmt-git-commit-id">b2d535d</span> HEAD@{1}: commit: C3
-<span class="fmt-git-commit-id">6891983</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> HEAD@{2}: checkout: moving from main to feature
-<span class="fmt-git-commit-id">6891983</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> HEAD@{3}: commit: C2
+<span class="fmt-git-commit-id">6891983</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> HEAD@{2}: checkout: moving from master to feature
+<span class="fmt-git-commit-id">6891983</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> HEAD@{3}: commit: C2
 <span class="fmt-git-commit-id">a961cba</span> HEAD@{4}: commit (initial): C1</pre>
 <p>Each entry in the reflog shows a commit ID, a reflog entry identifier such as <code>HEAD@{1}</code>, and a description of the operation that was performed. The entries are listed in reverse chronological order, with the most recent entry at the top. The notation <code>HEAD@{0}</code> refers to the current position of <code>HEAD</code>, while <code>HEAD@{1}</code> refers to its previous position, <code>HEAD@{2}</code> to the position before that, and so on.</p>
 <p>From the entry <code>HEAD@{1}</code>, we can see that <code>HEAD</code> previously pointed to commit C3, whose abbreviated commit ID is <code>b2d535d</code>. Although we have deleted the <code>feature</code> branch, this information is still available because the reflog of <code>HEAD</code> is maintained independently of the branch.</p>
@@ -346,7 +346,7 @@ $ git log --oneline --all
 <pre class="terminal">$ git branch feature b2d535d
 $ git log --oneline --all
 <span class="fmt-git-commit-id">b2d535d</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> C3
-<span class="fmt-git-commit-id">6891983</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> C2
+<span class="fmt-git-commit-id">6891983</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> C2
 <span class="fmt-git-commit-id">a961cba</span> C1</pre>
 <p>The <code>feature</code> branch has now been restored, and commit C3 is once again reachable.</p>
 </section>
@@ -359,7 +359,7 @@ $ git log --oneline --all
 <section id="recover-an-undone-commit" class="level3">
 <h3 class="anchored" data-anchor-id="recover-an-undone-commit">Recover an undone commit</h3>
 <p>In <a href="part1-ch05-undoing-changes.html" class="quarto-xref"><span>Chapter 5</span></a>, we showed how <code>git reset</code> can move a branch to an earlier commit. In this exercise, you will recover a commit that becomes unreachable after such a reset.</p>
-<p>Use the following commands to set up a repository with two commits on <code>main</code>:</p>
+<p>Use the following commands to set up a repository with two commits on <code>master</code>:</p>
 <pre class="terminal">$ mkdir ~/ex-reflog-recover-undo
 $ cd ~/ex-reflog-recover-undo
 $ git init
@@ -401,14 +401,14 @@ $ git commit -am "Second commit"</pre>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre class="terminal">$ git log --oneline --all
-<span class="fmt-git-commit-id">d3e3264</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> First commit
+<span class="fmt-git-commit-id">d3e3264</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> First commit
 $ git reflog
-<span class="fmt-git-commit-id">d3e3264</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> HEAD@{0}: reset: moving to HEAD^
+<span class="fmt-git-commit-id">d3e3264</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> HEAD@{0}: reset: moving to HEAD^
 <span class="fmt-git-commit-id">9071636</span> HEAD@{1}: commit: Second commit
-<span class="fmt-git-commit-id">d3e3264</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> HEAD@{2}: commit (initial): First commit
+<span class="fmt-git-commit-id">d3e3264</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> HEAD@{2}: commit (initial): First commit
 $ git reset --hard 9071636
 $ git log --oneline
-<span class="fmt-git-commit-id">9071636</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Second commit
+<span class="fmt-git-commit-id">9071636</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Second commit
 <span class="fmt-git-commit-id">d3e3264</span> First commit</pre>
 </div>
 </div>
