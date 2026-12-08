@@ -199,7 +199,7 @@ Now that you have set up the project structure, initialize a Git repository in `
 ```{.terminal}
 $ git init
 $ git status
-On branch main
+On branch master
 
 No commits yet
 
@@ -238,7 +238,7 @@ Afterwards, run `git status -u` to see the status of the files. The `-u` flag en
 $ touch scripts/clean-data.R scripts/analyses.R
 $ touch data/clean-data.rds output/analyses.pdf
 $ git status -u
-On branch main
+On branch master
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
         data/clean-data.rds
@@ -279,7 +279,7 @@ $ git rm --cached data/clean-data.rds
 $ echo "data/*.rds" >> .gitignore
 $ git add .
 $ git status
-On branch main
+On branch master
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
         modified:   .gitignore

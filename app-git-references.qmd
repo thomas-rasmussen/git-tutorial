@@ -1,6 +1,6 @@
 # Git references {#sec-git-references}
 
-Throughout this tutorial, we have used names such as `main`, `origin/main`, and `HEAD` to identify commits without having to specify their commit IDs. These names are examples of Git references. In this appendix, we will take a closer look at what Git references are and how they work. This will help us better understand what happens when we perform some of the Git operations introduced throughout the tutorial.
+Throughout this tutorial, we have used names such as `master`, `origin/master`, and `HEAD` to identify commits without having to specify their commit IDs. These names are examples of Git references. In this appendix, we will take a closer look at what Git references are and how they work. This will help us better understand what happens when we perform some of the Git operations introduced throughout the tutorial.
 
 This appendix assumes that the reader is familiar with branches and remote repositories, which were introduced in @sec-branching-and-merging and @sec-remotes.
 
@@ -11,21 +11,21 @@ Git identifies the objects stored in a Git repository using object IDs. Througho
 
 A Git reference is a name that points to either a Git object or another reference. Git references allow us to identify objects without having to specify their object IDs. Most of the references that we have encountered throughout this tutorial are used to identify commits.
 
-For example, the branch name `main` is a reference that points to the last commit on the `main` branch. When we use `main` instead of a commit ID in a Git command, Git determines which commit the reference points to.
+For example, the branch name `master` is a reference that points to the last commit on the `master` branch. When we use `master` instead of a commit ID in a Git command, Git determines which commit the reference points to.
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/git-references01.drawio.svg" alt="The branch main points to commit C3.">
-  <figcaption>The branch reference <code>main</code> points to commit C3</figcaption>
+  <img src="diagrams/git-references01.drawio.svg" alt="The branch master points to commit C3.">
+  <figcaption>The branch reference <code>master</code> points to commit C3</figcaption>
 </figure>
 ```
 
 An important distinction between objects and references is that a reference can be changed to point to a different object without modifying either object. Furthermore, several references can point to the same object.
 
-Git can store references as individual files in the `.git/refs/` directory. For example, the branch reference `main` may be stored in a file named `.git/refs/heads/main`. We can examine the contents of this file using `cat`:
+Git can store references as individual files in the `.git/refs/` directory. For example, the branch reference `master` may be stored in a file named `.git/refs/heads/master`. We can examine the contents of this file using `cat`:
 
 ```{.terminal}
-$ cat .git/refs/heads/main
+$ cat .git/refs/heads/master
 af340cf8c95f55df3ab4cce9c102e01393631634
 ```
 
@@ -47,10 +47,10 @@ If we examined the references in this repository using `git show-ref`, we would 
 ```{.terminal}
 $ git show-ref
 11bdc34a7e8c4b3b3467f3d982607cf1f6420498 refs/heads/dev
-af340cf8c95f55df3ab4cce9c102e01393631634 refs/heads/main
+af340cf8c95f55df3ab4cce9c102e01393631634 refs/heads/master
 ```
 
-Each line of the output contains an object ID followed by the full name of the corresponding reference. In this example, the branch references `dev` and `main` point to two different commits. Note that the output contains the full names of the references, `refs/heads/dev` and `refs/heads/main`, rather than the shorter names `dev` and `main` that we normally use when working with branches. The commit ID associated with `refs/heads/main` is the same as the one that we previously obtained by examining the contents of the `.git/refs/heads/main` file.
+Each line of the output contains an object ID followed by the full name of the corresponding reference. In this example, the branch references `dev` and `master` point to two different commits. Note that the output contains the full names of the references, `refs/heads/dev` and `refs/heads/master`, rather than the shorter names `dev` and `master` that we normally use when working with branches. The commit ID associated with `refs/heads/master` is the same as the one that we previously obtained by examining the contents of the `.git/refs/heads/master` file.
 
 As we will see in the following sections, the prefixes in the full names of many references indicate the type of reference.
 
@@ -59,11 +59,11 @@ As we will see in the following sections, the prefixes in the full names of many
 
 When we work with branches in Git, it may be tempting to think of each branch as a separate collection of commits. However, a branch is essentially a reference that points to the last commit on the branch. This commit is also referred to as the *tip* of the branch. Since a branch reference can be updated to point to another commit, branches in Git are often described as *movable pointers* to commits. Git can determine the history of the branch by following the parent relationships between commits, starting at the commit that the branch reference points to.
 
-The full name of a branch reference consists of the prefix `refs/heads/` followed by the name of the branch. For example, the full name of the reference for the `main` branch is `refs/heads/main`.
+The full name of a branch reference consists of the prefix `refs/heads/` followed by the name of the branch. For example, the full name of the reference for the `master` branch is `refs/heads/master`.
 
 When we create a new branch, Git creates a new branch reference that points to an existing commit. No commits are created or copied as a result of creating the branch. This is why creating a branch in Git is a very fast operation, even in repositories with an extensive commit history.
 
-Suppose that we have a repository containing a branch named `main` whose history consists of three commits. If we create a new branch named `dev` at the last commit on the `main` branch, both branch references will initially point to the same commit.
+Suppose that we have a repository containing a branch named `master` whose history consists of three commits. If we create a new branch named `dev` at the last commit on the `master` branch, both branch references will initially point to the same commit.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -72,11 +72,11 @@ Suppose that we have a repository containing a branch named `main` whose history
 </figure>
 ```
 
-If we subsequently switch to the `dev` branch and create a new commit, Git updates the `dev` reference to point to the newly created commit. The `main` reference remains unchanged.
+If we subsequently switch to the `dev` branch and create a new commit, Git updates the `dev` reference to point to the newly created commit. The `master` reference remains unchanged.
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/git-references04.drawio.svg" alt="A new commit on dev advances that branch reference while main remains unchanged.">
+  <img src="diagrams/git-references04.drawio.svg" alt="A new commit on dev advances that branch reference while master remains unchanged.">
   <figcaption>Creating a commit on the <code>dev</code> branch</figcaption>
 </figure>
 ```
@@ -85,7 +85,7 @@ A branch reference can also be moved to an existing commit. For example, this ha
 
 The distinction between a branch reference and the commits that constitute the history of the branch is also important when deleting branches. When we delete a branch, Git removes the branch reference, but it does not immediately remove any of the commits that were part of the history of the branch.
 
-Suppose that we switch back to the `main` branch and forcibly delete the `dev` branch in the example above.
+Suppose that we switch back to the `master` branch and forcibly delete the `dev` branch in the example above.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -105,7 +105,7 @@ Throughout this tutorial, we have used `HEAD` to identify the current commit. Ho
 
 A reference that points to another reference rather than directly to a Git object is called a *symbolic reference*.
 
-For example, if we are currently on the `main` branch, `HEAD` points to the branch reference `refs/heads/main`, which in turn points to a commit. Consequently, `HEAD` identifies the current commit indirectly through the branch reference.
+For example, if we are currently on the `master` branch, `HEAD` points to the branch reference `refs/heads/master`, which in turn points to a commit. Consequently, `HEAD` identifies the current commit indirectly through the branch reference.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -114,14 +114,14 @@ For example, if we are currently on the `main` branch, `HEAD` points to the bran
 </figure>
 ```
 
-We can inspect the `HEAD` reference by displaying the contents of the `.git/HEAD` file. For example, if we are currently on the `main` branch, the contents of this file will typically be as follows:
+We can inspect the `HEAD` reference by displaying the contents of the `.git/HEAD` file. For example, if we are currently on the `master` branch, the contents of this file will typically be as follows:
 
 ```{.terminal}
 $ cat .git/HEAD
-ref: refs/heads/main
+ref: refs/heads/master
 ```
 
-The prefix `ref:` indicates that `HEAD` is a symbolic reference, and `refs/heads/main` is the full name of the reference that it points to.
+The prefix `ref:` indicates that `HEAD` is a symbolic reference, and `refs/heads/master` is the full name of the reference that it points to.
 
 We can also include `HEAD` in the output of `git show-ref` by using the `--head` option. However, unlike the contents of the `.git/HEAD` file, the output of `git show-ref --head` does not reveal whether `HEAD` identifies the current commit directly or indirectly. For `HEAD`, it only shows the ID of the current commit.
 
@@ -129,10 +129,10 @@ We can also include `HEAD` in the output of `git show-ref` by using the `--head`
 $ git show-ref --head
 af340cf8c95f55df3ab4cce9c102e01393631634 HEAD
 11bdc34a7e8c4b3b3467f3d982607cf1f6420498 refs/heads/dev
-af340cf8c95f55df3ab4cce9c102e01393631634 refs/heads/main
+af340cf8c95f55df3ab4cce9c102e01393631634 refs/heads/master
 ```
 
-The output shows that `HEAD` and `refs/heads/main` identify the same commit, but it does not reveal the relationship between the two references.
+The output shows that `HEAD` and `refs/heads/master` identify the same commit, but it does not reveal the relationship between the two references.
 
 Understanding this relationship between `HEAD` and branch references helps explain what happens when we switch branches and create commits.
 
@@ -193,13 +193,13 @@ If we wish to continue working from a commit created in a detached HEAD state, w
 
 ## Remote-tracking branches
 
-Like local branch references, remote-tracking branch references point to commits. However, a remote-tracking branch records the last known state of a branch in a remote repository. For example, the remote-tracking branch `origin/main` records the last known state of the `main` branch in the remote repository associated with `origin`.
+Like local branch references, remote-tracking branch references point to commits. However, a remote-tracking branch records the last known state of a branch in a remote repository. For example, the remote-tracking branch `origin/master` records the last known state of the `master` branch in the remote repository associated with `origin`.
 
-The full name of a remote-tracking branch reference consists of the prefix `refs/remotes/` followed by the name of the remote-tracking branch. For example, the full name of the reference for `origin/main` is `refs/remotes/origin/main`.
+The full name of a remote-tracking branch reference consists of the prefix `refs/remotes/` followed by the name of the remote-tracking branch. For example, the full name of the reference for `origin/master` is `refs/remotes/origin/master`.
 
-It is important to distinguish between the `main` branch in the remote repository and the remote-tracking branch `origin/main` in the local repository. Both the `origin/main` reference and the commit that it points to are stored in the local repository. Consequently, changes to the `main` branch in the remote repository are not necessarily reflected in `origin/main`.
+It is important to distinguish between the `master` branch in the remote repository and the remote-tracking branch `origin/master` in the local repository. Both the `origin/master` reference and the commit that it points to are stored in the local repository. Consequently, changes to the `master` branch in the remote repository are not necessarily reflected in `origin/master`.
 
-Suppose that we have cloned a remote repository whose default branch is `main`. The history of the `main` branch consists of three commits. Immediately after cloning the repository, the `main` branch and the remote-tracking branch `origin/main` in the local repository point to the same commit. If a new commit is subsequently created on the `main` branch in the remote repository, neither of these references in the local repository will be automatically updated.
+Suppose that we have cloned a remote repository whose default branch is `master`. The history of the `master` branch consists of three commits. Immediately after cloning the repository, the `master` branch and the remote-tracking branch `origin/master` in the local repository point to the same commit. If a new commit is subsequently created on the `master` branch in the remote repository, neither of these references in the local repository will be automatically updated.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -208,11 +208,11 @@ Suppose that we have cloned a remote repository whose default branch is `main`. 
 </figure>
 ```
 
-When we fetch changes from the remote repository using `git fetch`, Git retrieves the new commit and updates the remote-tracking branch reference `origin/main` to point to it. However, the `main` branch in the local repository remains unchanged.
+When we fetch changes from the remote repository using `git fetch`, Git retrieves the new commit and updates the remote-tracking branch reference `origin/master` to point to it. However, the `master` branch in the local repository remains unchanged.
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/git-references12.drawio.svg" alt="Fetching changes updates the remote-tracking branch in the local repository without advancing its main branch.">
+  <img src="diagrams/git-references12.drawio.svg" alt="Fetching changes updates the remote-tracking branch in the local repository without advancing its master branch.">
   <figcaption>Updating a remote-tracking branch</figcaption>
 </figure>
 ```
@@ -228,7 +228,7 @@ The full name of a tag reference consists of the prefix `refs/tags/` followed by
 
 The main difference between branch references and tag references is that a branch reference is typically moved to point to different commits as we work on a branch, whereas a tag reference is intended to continue pointing to the same object.
 
-For example, suppose that we create a tag named `v1.0` that identifies the last commit on the `main` branch. If we subsequently create a new commit on the `main` branch, Git updates the `main` reference to point to the newly created commit, but the tag continues to identify the same commit as before.
+For example, suppose that we create a tag named `v1.0` that identifies the last commit on the `master` branch. If we subsequently create a new commit on the `master` branch, Git updates the `master` reference to point to the newly created commit, but the tag continues to identify the same commit as before.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -259,7 +259,7 @@ Throughout this tutorial, we have used both commit IDs and Git references to ide
 
 Although we have primarily used these expressions in combination with `HEAD`, we can also use them in combination with other references, such as branch references and tags.
 
-For example, the following table shows different ways of identifying commits using the `main` branch reference.
+For example, the following table shows different ways of identifying commits using the `master` branch reference.
 
 ```{=html}
 <div class="tutorial-table-container">
@@ -272,24 +272,24 @@ For example, the following table shows different ways of identifying commits usi
   </thead>
   <tbody>
     <tr>
-      <td><code>main</code></td>
-      <td>The last commit on the <code>main</code> branch.</td>
+      <td><code>master</code></td>
+      <td>The last commit on the <code>master</code> branch.</td>
     </tr>
     <tr>
-      <td><code>main^</code></td>
-      <td>The first parent of the commit that <code>main</code> points to.</td>
+      <td><code>master^</code></td>
+      <td>The first parent of the commit that <code>master</code> points to.</td>
     </tr>
     <tr>
-      <td><code>main~1</code></td>
-      <td>The first parent of the commit that <code>main</code> points to.</td>
+      <td><code>master~1</code></td>
+      <td>The first parent of the commit that <code>master</code> points to.</td>
     </tr>
     <tr>
-      <td><code>main~2</code></td>
-      <td>The commit reached by following the first parent twice from the commit that <code>main</code> points to.</td>
+      <td><code>master~2</code></td>
+      <td>The commit reached by following the first parent twice from the commit that <code>master</code> points to.</td>
     </tr>
     <tr>
-      <td><code>main~3</code></td>
-      <td>The commit reached by following the first parent three times from the commit that <code>main</code> points to.</td>
+      <td><code>master~3</code></td>
+      <td>The commit reached by following the first parent three times from the commit that <code>master</code> points to.</td>
     </tr>
   </tbody>
 </table>
@@ -298,16 +298,16 @@ For example, the following table shows different ways of identifying commits usi
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/git-references15.drawio.svg" alt="A commit history illustrating how commits are identified relative to main by following parent relationships.">
-  <figcaption>Identifying commits using the <code>main</code> branch reference</figcaption>
+  <img src="diagrams/git-references15.drawio.svg" alt="A commit history illustrating how commits are identified relative to master by following parent relationships.">
+  <figcaption>Identifying commits using the <code>master</code> branch reference</figcaption>
 </figure>
 ```
 
-It is useful to distinguish between references, such as `main` and `HEAD`, and expressions that use these references, such as `main^` and `HEAD~2`. These expressions are not themselves references but are evaluated by Git to identify particular commits.
+It is useful to distinguish between references, such as `master` and `HEAD`, and expressions that use these references, such as `master^` and `HEAD~2`. These expressions are not themselves references but are evaluated by Git to identify particular commits.
 
-For example, when we use `main~2` in a Git command, Git first determines which commit the `main` reference points to and then follows the first parent twice to identify the requested commit.
+For example, when we use `master~2` in a Git command, Git first determines which commit the `master` reference points to and then follows the first parent twice to identify the requested commit.
 
-When a Git command accepts a commit ID as an argument, we can generally use one of these expressions instead. For example, we can use `git diff main~2 main` to compare the versions of files in the commits identified by `main~2` and `main`.
+When a Git command accepts a commit ID as an argument, we can generally use one of these expressions instead. For example, we can use `git diff master~2 master` to compare the versions of files in the commits identified by `master~2` and `master`.
 
 Git supports many other expressions for identifying commits. We can find a more comprehensive description of these expressions in the manual page accessed using `git help revisions`.
 
@@ -343,8 +343,8 @@ The following table shows examples of the short and full names of the references
   <tbody>
     <tr>
       <td>Branch</td>
-      <td><code>main</code></td>
-      <td><code>refs/heads/main</code></td>
+      <td><code>master</code></td>
+      <td><code>refs/heads/master</code></td>
       <td>A commit</td>
     </tr>
     <tr>
@@ -355,8 +355,8 @@ The following table shows examples of the short and full names of the references
     </tr>
     <tr>
       <td>Remote-tracking branch</td>
-      <td><code>origin/main</code></td>
-      <td><code>refs/remotes/origin/main</code></td>
+      <td><code>origin/master</code></td>
+      <td><code>refs/remotes/origin/master</code></td>
       <td>A commit</td>
     </tr>
     <tr>
@@ -378,7 +378,7 @@ The following table shows examples of the short and full names of the references
 
 We have also used `git show-ref` to display references and their associated object IDs and examined the contents of the `.git/HEAD` file to determine whether `HEAD` points to a branch reference or directly to the current commit.
 
-Git references can also be used in expressions such as `HEAD^` and `main~2` to identify commits relative to those identified by the references.
+Git references can also be used in expressions such as `HEAD^` and `master~2` to identify commits relative to those identified by the references.
 
 
 ## Exercises
@@ -412,12 +412,12 @@ Use `git show-ref` and `cat .git/HEAD` to examine the references in the reposito
 
 ```{.terminal}
 $ git show-ref
-00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
+00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/master
 $ cat .git/HEAD
-ref: refs/heads/main
+ref: refs/heads/master
 ```
 
-After we have created the first commit, the repository contains the branch reference `refs/heads/main`, which points to the newly created commit. Furthermore, `HEAD` is a symbolic reference that points to `refs/heads/main` and thereby identifies the current commit indirectly.
+After we have created the first commit, the repository contains the branch reference `refs/heads/master`, which points to the newly created commit. Furthermore, `HEAD` is a symbolic reference that points to `refs/heads/master` and thereby identifies the current commit indirectly.
 
 :::
 
@@ -437,12 +437,12 @@ Create a new branch named `dev` without switching to it. Use the same commands a
 $ git branch dev
 $ git show-ref
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/dev
-00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
+00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/master
 $ cat .git/HEAD
-ref: refs/heads/main
+ref: refs/heads/master
 ```
 
-Git has created a new branch reference named `refs/heads/dev`. Both `refs/heads/main` and `refs/heads/dev` point to the same commit. `HEAD` remains unchanged and continues to point to `refs/heads/main`.
+Git has created a new branch reference named `refs/heads/dev`. Both `refs/heads/master` and `refs/heads/dev` point to the same commit. `HEAD` remains unchanged and continues to point to `refs/heads/master`.
 
 :::
 
@@ -460,12 +460,12 @@ Switch to the `dev` branch and examine the references in the repository again.
 $ git switch dev
 $ git show-ref
 00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/dev
-00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
+00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/master
 $ cat .git/HEAD
 ref: refs/heads/dev
 ```
 
-Neither of the branch references has changed, but `HEAD` now points to `refs/heads/dev` rather than `refs/heads/main`.
+Neither of the branch references has changed, but `HEAD` now points to `refs/heads/dev` rather than `refs/heads/master`.
 
 Although `HEAD` has changed, the current commit has not changed because both branch references point to the same commit.
 
@@ -491,12 +491,12 @@ $ git add file1.txt
 $ git commit -m "Add second line to file1.txt"
 $ git show-ref
 39dba37a7107bae24cfe8fb0c301219f3e344697 refs/heads/dev
-00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
+00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/master
 $ cat .git/HEAD
 ref: refs/heads/dev
 ```
 
-Git has updated the `refs/heads/dev` reference to point to the newly created commit. The `refs/heads/main` reference remains unchanged.
+Git has updated the `refs/heads/dev` reference to point to the newly created commit. The `refs/heads/master` reference remains unchanged.
 
 `HEAD` continues to point to `refs/heads/dev`. Consequently, although `HEAD` itself has not changed, the current commit has changed because `refs/heads/dev` now points to a different commit.
 
@@ -526,10 +526,10 @@ We can then show the commit history and examine the references:
 <pre class="terminal">$ git log --oneline
 <span class="fmt-git-commit-id">9a47ffd</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">dev</span><span class="fmt-git-ref-punctuation">)</span> Add third line to file1.txt
 <span class="fmt-git-commit-id">39dba37</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-tag">tag: v1.0</span><span class="fmt-git-ref-punctuation">)</span> Add second line to file1.txt
-<span class="fmt-git-commit-id">00f39e8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt
+<span class="fmt-git-commit-id">00f39e8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt
 $ git show-ref
 9a47ffdd6cfa4e668aeb67a01e5d8b321a250a0f refs/heads/dev
-00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
+00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/master
 39dba37a7107bae24cfe8fb0c301219f3e344697 refs/tags/v1.0
 $ cat .git/HEAD
 ref: refs/heads/dev</pre>
@@ -554,7 +554,7 @@ Use `git switch --detach v1.0` to switch to the commit that the `v1.0` tag point
 $ git switch --detach v1.0
 $ git show-ref
 9a47ffdd6cfa4e668aeb67a01e5d8b321a250a0f refs/heads/dev
-00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
+00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/master
 39dba37a7107bae24cfe8fb0c301219f3e344697 refs/tags/v1.0
 $ cat .git/HEAD
 39dba37a7107bae24cfe8fb0c301219f3e344697
@@ -584,10 +584,10 @@ $ git log --oneline --all --graph
 <span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">9a47ffd</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">dev</span><span class="fmt-git-ref-punctuation">)</span> Add third line to file1.txt
 <span class="fmt-git-graph-line-1">|/</span>
 * <span class="fmt-git-commit-id">39dba37</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-tag">tag: v1.0</span><span class="fmt-git-ref-punctuation">)</span> Add second line to file1.txt
-* <span class="fmt-git-commit-id">00f39e8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt
+* <span class="fmt-git-commit-id">00f39e8</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Add file1.txt
 $ git show-ref
 9a47ffdd6cfa4e668aeb67a01e5d8b321a250a0f refs/heads/dev
-00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
+00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/master
 39dba37a7107bae24cfe8fb0c301219f3e344697 refs/tags/v1.0
 $ cat .git/HEAD
 5e6c63b3d95e644dd1077027e11a9a626cf5e6d3</pre>
@@ -614,7 +614,7 @@ $ git switch -c feature
 $ git show-ref
 9a47ffdd6cfa4e668aeb67a01e5d8b321a250a0f refs/heads/dev
 5e6c63b3d95e644dd1077027e11a9a626cf5e6d3 refs/heads/feature
-00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/main
+00f39e85b413657f6f74c7b28461e29eea45a218 refs/heads/master
 39dba37a7107bae24cfe8fb0c301219f3e344697 refs/tags/v1.0
 $ cat .git/HEAD
 ref: refs/heads/feature
@@ -635,7 +635,7 @@ The following figure illustrates the commits and references in a Git repository.
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/git-references-ex02.drawio.svg" alt="Commit graph: C2 has parent C1; C3 and C6 have parent C2; C4 has parent C3; C5 has parent C4; C7 has parent C6. The references v1.0, main, origin/main and dev point to C3, C4, C5 and C7 respectively. HEAD points to dev.">
+  <img src="diagrams/git-references-ex02.drawio.svg" alt="Commit graph: C2 has parent C1; C3 and C6 have parent C2; C4 has parent C3; C5 has parent C4; C7 has parent C6. The references v1.0, master, origin/master and dev point to C3, C4, C5 and C7 respectively. HEAD points to dev.">
 </figure>
 ```
 
@@ -650,11 +650,11 @@ The current branch is `dev`, and the current commit is C7. `HEAD` identifies the
 :::
    
 
-2. Which references would change if we switched to the `main` branch? Which commit would then be the current commit?
+2. Which references would change if we switched to the `master` branch? Which commit would then be the current commit?
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-Git would update `HEAD` to point to the `main` branch reference rather than the `dev` branch reference. All the other references would remain unchanged.
+Git would update `HEAD` to point to the `master` branch reference rather than the `dev` branch reference. All the other references would remain unchanged.
 
 The current commit would then be C4.
 
@@ -670,13 +670,13 @@ Because `HEAD` identifies the current commit indirectly through the `dev` branch
 
 :::
 
-4. Suppose that we switched to the `main` branch and performed a fast-forward merge of `origin/main` into `main`. Which references would change? Would any new commit objects be created?
+4. Suppose that we switched to the `master` branch and performed a fast-forward merge of `origin/master` into `master`. Which references would change? Would any new commit objects be created?
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-Git would update `HEAD` to point to the `main` branch reference when we switched to the `main` branch.
+Git would update `HEAD` to point to the `master` branch reference when we switched to the `master` branch.
 
-When we subsequently performed the fast-forward merge, Git would update the `main` branch reference to point to C5 rather than C4. No other references would change as a result of the merge.
+When we subsequently performed the fast-forward merge, Git would update the `master` branch reference to point to C5 rather than C4. No other references would change as a result of the merge.
 
 No new commit objects would be created, since a fast-forward merge moves the reference for the current branch to an existing commit.
 
@@ -692,21 +692,21 @@ Although C7 would no longer be part of the history of the `dev` branch, the comm
 
 :::
 
-6. Suppose that we switched to the `main` branch and forcibly deleted the `dev` branch. Which references would change or be removed? Would any commit objects be immediately removed from the repository?
+6. Suppose that we switched to the `master` branch and forcibly deleted the `dev` branch. Which references would change or be removed? Would any commit objects be immediately removed from the repository?
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-Git would update `HEAD` to point to the `main` branch reference when we switched to the `main` branch. Git would then remove the `dev` branch reference when we deleted the branch.
+Git would update `HEAD` to point to the `master` branch reference when we switched to the `master` branch. Git would then remove the `dev` branch reference when we deleted the branch.
 
 Although commits C6 and C7 would no longer be part of the history of any branch, neither commit object would immediately be removed from the repository.
 
 :::
 
-7. Does the remote-tracking branch `origin/main` tell us with certainty which commit the `main` branch in the remote repository currently points to? Explain your answer.
+7. Does the remote-tracking branch `origin/master` tell us with certainty which commit the `master` branch in the remote repository currently points to? Explain your answer.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-No. The remote-tracking branch `origin/main` records the last known state of the `main` branch in the remote repository. Changes may have been made to the `main` branch in the remote repository without the `origin/main` reference having been updated.
+No. The remote-tracking branch `origin/master` records the last known state of the `master` branch in the remote repository. Changes may have been made to the `master` branch in the remote repository without the `origin/master` reference having been updated.
 
 :::
 
@@ -720,17 +720,17 @@ The current commit would then be C3, and the repository would be in a detached H
 
 :::
 
-9. Which commits are identified by the expressions `main^`, `dev~2`, `origin/main~2`, and `HEAD^`?
+9. Which commits are identified by the expressions `master^`, `dev~2`, `origin/master~2`, and `HEAD^`?
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
 The expressions identify the following commits:
 
-- `main^` identifies C3.
+- `master^` identifies C3.
 
 - `dev~2` identifies C2.
 
-- `origin/main~2` identifies C3.
+- `origin/master~2` identifies C3.
 
 - `HEAD^` identifies C6.
 

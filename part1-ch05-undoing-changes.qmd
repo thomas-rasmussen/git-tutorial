@@ -21,7 +21,7 @@ $ echo "Contents" > file1.txt
 $ git add file1.txt
 $ git commit -m "Add file.txt"
 $ git log --oneline
-1d38fb6 (HEAD -> main) Add file.txt
+1d38fb6 (HEAD -> master) Add file.txt
 $ cat file1.txt
 Contents
 ```
@@ -33,7 +33,7 @@ $ echo "Updated contents" > file1.txt
 $ git add file1.txt
 $ git commit --amend -m "Add file1.txt"
 $ git log --oneline
-32c7f65 (HEAD -> main) Add file1.txt
+32c7f65 (HEAD -> master) Add file1.txt
 $ cat file1.txt
 Updated contents
 ```
@@ -88,14 +88,14 @@ Let's illustrate this by continuing the previous example. First, we check the st
 
 ```{.terminal}
 $ git log --oneline
-4827a13 (HEAD -> main) Add file1.txt
+4827a13 (HEAD -> master) Add file1.txt
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean
 $ echo "New staged changes" >> file1.txt
 $ git add file1.txt
 $ git status
-On branch main
+On branch master
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
         modified:   file1.txt
@@ -106,7 +106,7 @@ Next, we unstage the changes by replacing the staged version of `file1.txt` with
 ```{.terminal}
 $ git restore --staged file1.txt
 $ git status
-On branch main
+On branch master
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
@@ -143,7 +143,7 @@ We can restore the version of `file1.txt` from the first commit by identifying i
 
 ```{.terminal}
 $ git log --oneline
-926eed2 (HEAD -> main) Third commit
+926eed2 (HEAD -> master) Third commit
 98ea03d Second commit
 6910c18 First commit
 $ cat file1.txt
@@ -152,7 +152,7 @@ $ git restore --source=6910c18 file1.txt
 $ cat file1.txt
 Contents in first commit
 $ git status
-On branch main
+On branch master
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
@@ -166,7 +166,7 @@ We could stage this change using `git add`. Alternatively, we can restore the ea
 ```{.terminal}
 $ git restore --staged --source=6910c18 file1.txt
 $ git status
-On branch main
+On branch master
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
         modified:   file1.txt
@@ -186,7 +186,7 @@ $ git restore --worktree --staged --source=HEAD file1.txt
 $ cat file1.txt
 Contents in third commit
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean
 ```
 
@@ -210,11 +210,11 @@ $ echo "Contents of second commit" > file1.txt
 $ git add file1.txt
 $ git commit -m "Second commit"
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean
 
 $ git log --oneline
-0411b50 (HEAD -> main) Second commit
+0411b50 (HEAD -> master) Second commit
 f1aedfd First commit
 ```
 
@@ -225,9 +225,9 @@ $ git reset HEAD^
 Unstaged changes after reset:
 M       file1.txt
 $ git log --oneline
-f1aedfd (HEAD -> main) First commit
+f1aedfd (HEAD -> master) First commit
 $ git status
-On branch main
+On branch master
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
@@ -319,10 +319,10 @@ Change the line in `file1.txt` from `Draft of contents` to `Contents`, stage the
 $ echo "Contents" > file1.txt
 $ git add file1.txt
 $ git log --oneline
-86b78d9 (HEAD -> main) Add file1.txt
+86b78d9 (HEAD -> master) Add file1.txt
 $ git commit --amend -m "Add file1.txt"
 $ git log --oneline
-8d1a459 (HEAD -> main) Add file1.txt
+8d1a459 (HEAD -> master) Add file1.txt
 ```
 
 The commit ID has changed because amending the commit replaces it with a new commit.
@@ -392,7 +392,7 @@ $ cat file.txt
 Contents in second commit
 Add change in working tree
 $ git status
-On branch main
+On branch master
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
@@ -404,7 +404,7 @@ $ git restore file.txt
 $ cat file.txt
 Contents in second commit
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean
 ```
 
@@ -426,7 +426,7 @@ Contents in second commit
 Staged change
 
 $ git status
-On branch main
+On branch master
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
         modified:   file.txt
@@ -436,7 +436,7 @@ $ cat file.txt
 Contents in second commit
 Staged change
 $ git status
-On branch main
+On branch master
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
@@ -469,12 +469,12 @@ Use `git log --oneline` and `git status` to inspect the state of the repository.
 
 ```{.terminal}
 $ git log --oneline
-0d2e21e (HEAD -> main) Second commit
+0d2e21e (HEAD -> master) Second commit
 28f4517 First commit
 $ cat file.txt
 Contents in first commit
 $ git status
-On branch main
+On branch master
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
         modified:   file.txt
@@ -539,9 +539,9 @@ We have made the first commit the current commit and reset both the working tree
 
 ```{.terminal}
 $ git log --oneline
-aa35b38 (HEAD -> main) Add file.txt
+aa35b38 (HEAD -> master) Add file.txt
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean
 
 $ cat file.txt

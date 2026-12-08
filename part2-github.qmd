@@ -85,6 +85,8 @@ origin  https://github.com/your-user-name/init-on-github.git (push)
 
 In the terminal commands above, replace `your-user-name` with your GitHub username.
 
+Notice that the initial branch in this repository is named `main`, rather than `master` as in our locally initialized examples. GitHub has its own setting for the default branch name, independent of the local Git configuration. By default, GitHub uses `main`. The examples involving repositories initialized on GitHub assume this setting.
+
 
 ### Upload an existing local repository
 
@@ -104,11 +106,13 @@ To upload the repository to GitHub, we use `gh repo create` with the `--source` 
 ```{.terminal}
 $ gh repo create init-local-repo --public --source=. --remote=origin --push
 $ git log --oneline
-f662630 (HEAD -> main, origin/main) Initial commit
+f662630 (HEAD -> master, origin/master) Initial commit
 $ git remote -v
 origin  https://github.com/your-user-name/init-local-repo (fetch)
 origin  https://github.com/your-user-name/init-local-repo (push)
 ```
+
+Notice that the branch in this example is still named `master`. Publishing an existing local repository does not automatically rename its branches.
 
 
 ## Deleting a repository on GitHub

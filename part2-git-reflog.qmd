@@ -25,7 +25,7 @@ When a commit becomes unreachable, we can no longer find it using `git log --all
 
 Fortunately, Git maintains *reference logs*, or *reflogs*, which record changes to references over time. These logs allow us to see which commits references have pointed to in the past. We can inspect reflogs using the `git reflog` command, which displays the reflog of `HEAD` by default. Reflogs are maintained locally and are not shared when pushing or fetching changes.
 
-Let's see how we can use the reflog to recover a commit that becomes unreachable when a branch is deleted. We will create a repository with the history illustrated above: two commits on `main` and an additional commit on `feature`. We will then switch back to `main` and delete the `feature` branch. Because `feature` contains a commit that has not been merged into `main`, Git will refuse to delete it using `git branch -d`. We therefore use `git branch -D` to force its deletion:
+Let's see how we can use the reflog to recover a commit that becomes unreachable when a branch is deleted. We will create a repository with the history illustrated above: two commits on `master` and an additional commit on `feature`. We will then switch back to `master` and delete the `feature` branch. Because `feature` contains a commit that has not been merged into `master`, Git will refuse to delete it using `git branch -d`. We therefore use `git branch -D` to force its deletion:
 
 ```{.terminal}
 $ mkdir ~/reflog-example
@@ -39,11 +39,11 @@ $ git commit -am "C2"
 $ git switch -c feature
 $ echo "Content of C3" >> file.txt
 $ git commit -am "C3"
-$ git switch main
+$ git switch master
 $ git branch -D feature
 Deleted branch feature (was b2d535d).
 $ git log --oneline --all
-6891983 (HEAD -> main) C2
+6891983 (HEAD -> master) C2
 a961cba C1
 ```
 
@@ -51,10 +51,10 @@ When deleting a branch, Git displays the commit ID of its tip. However, this inf
 
 ```{.terminal}
 $ git reflog
-6891983 (HEAD -> main) HEAD@{0}: checkout: moving from feature to main
+6891983 (HEAD -> master) HEAD@{0}: checkout: moving from feature to master
 b2d535d HEAD@{1}: commit: C3
-6891983 (HEAD -> main) HEAD@{2}: checkout: moving from main to feature
-6891983 (HEAD -> main) HEAD@{3}: commit: C2
+6891983 (HEAD -> master) HEAD@{2}: checkout: moving from master to feature
+6891983 (HEAD -> master) HEAD@{3}: commit: C2
 a961cba HEAD@{4}: commit (initial): C1
 ```
 
@@ -67,7 +67,7 @@ We can now restore the `feature` branch by creating a new branch pointing to the
 <pre class="terminal">$ git branch feature b2d535d
 $ git log --oneline --all
 <span class="fmt-git-commit-id">b2d535d</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> C3
-<span class="fmt-git-commit-id">6891983</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">main</span><span class="fmt-git-ref-punctuation">)</span> C2
+<span class="fmt-git-commit-id">6891983</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> C2
 <span class="fmt-git-commit-id">a961cba</span> C1</pre>
 
 The `feature` branch has now been restored, and commit C3 is once again reachable.
@@ -84,7 +84,7 @@ Deleting a branch or resetting a branch to an earlier commit can make commits un
 
 In @sec-undoing-changes, we showed how `git reset` can move a branch to an earlier commit. In this exercise, you will recover a commit that becomes unreachable after such a reset.
 
-Use the following commands to set up a repository with two commits on `main`:
+Use the following commands to set up a repository with two commits on `master`:
 
 ```{.terminal}
 $ mkdir ~/ex-reflog-recover-undo
@@ -117,14 +117,14 @@ Use `git log --all` to verify that the second commit is no longer reachable. The
 
 ```{.terminal}
 $ git log --oneline --all
-d3e3264 (HEAD -> main) First commit
+d3e3264 (HEAD -> master) First commit
 $ git reflog
-d3e3264 (HEAD -> main) HEAD@{0}: reset: moving to HEAD^
+d3e3264 (HEAD -> master) HEAD@{0}: reset: moving to HEAD^
 9071636 HEAD@{1}: commit: Second commit
-d3e3264 (HEAD -> main) HEAD@{2}: commit (initial): First commit
+d3e3264 (HEAD -> master) HEAD@{2}: commit (initial): First commit
 $ git reset --hard 9071636
 $ git log --oneline
-9071636 (HEAD -> main) Second commit
+9071636 (HEAD -> master) Second commit
 d3e3264 First commit
 ```
 

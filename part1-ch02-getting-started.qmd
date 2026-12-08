@@ -51,11 +51,11 @@ $ cd ~/example-getting-started
 <span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/example-getting-started</span>
 $ git init
 Initialized empty Git repository in C:/Users/username/example-getting-started/.git/
-<span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/example-getting-started</span> <span class="fmt-bash-prompt-branch">(main)</span>
+<span class="fmt-bash-prompt-user-host">username@computer-id</span> <span class="fmt-bash-prompt-environment">MINGW64</span> <span class="fmt-bash-prompt-cwd">~/example-getting-started</span> <span class="fmt-bash-prompt-branch">(master)</span>
 $ ls -A
 <span class="fmt-bash-ls-directory">.git</span>/</pre>
 
-As shown in the output of `git init`, this creates a hidden subdirectory named `.git`, which contains the Git repository's internal data. Notice that the terminal prompt now ends with `(main)`. This is Git Bash telling us that we are in a Git repository and on the `main` branch. Depending on your Git installation, the name might be `master` instead of `main`. We will talk more about branches in @sec-branching-and-merging. 
+As shown in the output of `git init`, this creates a hidden subdirectory named `.git`, which contains the Git repository's internal data. Notice that the terminal prompt now ends with `(master)`. This is Git Bash telling us that we are in a Git repository and on the `master` branch. Depending on your Git configuration, the branch might have a different name, such as `main`. We will talk more about branches in @sec-branching-and-merging. 
 
 
 ### Clone an existing Git repository
@@ -93,9 +93,9 @@ A file can also have both staged and unstaged changes if we modify it again afte
 The main command for checking the state of files is `git status`. If we run this command in the empty `example-getting-started` repository created earlier, we see the following output:
 
 ```{.terminal}
-username@computer-id MINGW64 ~/example-getting-started (main)
+username@computer-id MINGW64 ~/example-getting-started (master)
 $ git status
-On branch main
+On branch master
 
 No commits yet
 
@@ -112,7 +112,7 @@ To add changes to the staging area, we use the `git add` command. The staging ar
 Continuing our example, we first create a file in the working tree:
 
 ```{.terminal}
-username@computer-id MINGW64 ~/example-getting-started (main)
+username@computer-id MINGW64 ~/example-getting-started (master)
 $ echo "Contents of file1.txt" > file1.txt
 ```
 
@@ -120,7 +120,7 @@ We now have an untracked file in our repository. If we run `git status` again, w
 
 ```{.terminal}
 $ git status
-On branch main
+On branch master
 
 No commits yet
 
@@ -146,7 +146,7 @@ The file `file1.txt` is now tracked, with its contents staged for the next commi
 
 ```{.terminal}
 $ git status
-On branch main
+On branch master
 
 No commits yet
 
@@ -163,7 +163,7 @@ The output confirms that `file1.txt` is staged and will be included in the next 
 We have now seen how to add changes to the staging area using `git add`. To commit changes in the staging area to the repository, use `git commit`. This creates a new commit in the repository using the snapshot recorded in the staging area. Continuing our example:
 
 ```{.terminal}
-username@computer-id MINGW64 ~/example-getting-started (main)
+username@computer-id MINGW64 ~/example-getting-started (master)
 $ git commit
 ```
 
@@ -178,7 +178,7 @@ $ git commit -m "Add file1.txt"
 After creating the commit, `git commit` displays output similar to the following:
 
 ```{.terminal}
-[main (root-commit) 5daad2bc] Add file1.txt
+[master (root-commit) 5daad2bc] Add file1.txt
  1 file changed, 1 insertion(+)
  create mode 100644 file1.txt
 ```
@@ -189,7 +189,7 @@ After committing `file1.txt` to the repository, `file1.txt` goes back to being u
 
 ```{.terminal}
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean
 ```
 
@@ -209,7 +209,7 @@ If we then ran `git status`, we would see output similar to the following:
 
 ```{.terminal}
 $ git status
-On branch main
+On branch master
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
         deleted:    tmp.txt
@@ -231,10 +231,10 @@ This would stage the removal of `tmp.txt` from the repository while keeping the 
 Returning to our running example, we now have a commit in our example repository. Let's make some additional changes to `file1.txt`:
 
 ```{.terminal}
-username@computer-id MINGW64 ~/example-getting-started (main)
+username@computer-id MINGW64 ~/example-getting-started (master)
 $ echo "New changes" >> file1.txt
 $ git status
-On branch main
+On branch master
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
@@ -273,9 +273,9 @@ $ git commit -m "Add changes to file1.txt"
 We have now created two commits in our example. To view the repository's commit history, we use `git log`:
 
 ```{.terminal}
-username@computer-id MINGW64 ~/example-getting-started (main)
+username@computer-id MINGW64 ~/example-getting-started (master)
 $ git log
-commit 91860202c61448c4c72ca70709a6e843b51d6a0c (HEAD -> main)
+commit 91860202c61448c4c72ca70709a6e843b51d6a0c (HEAD -> master)
 Author: Your Name <your@email.com>
 Date:   <Date and time of commit>
 
@@ -386,7 +386,7 @@ Use `echo` and the `>` redirection operator to save the string in `file1.txt`.
 ```{.terminal}
 $ echo "Contents of file1.txt" > file1.txt
 $ git status
-On branch main
+On branch master
 
 No commits yet
 
@@ -410,7 +410,7 @@ Add `file1.txt` to the staging area. After adding it, consider the state of the 
 ```{.terminal}
 $ git add file1.txt
 $ git status
-On branch main
+On branch master
 
 No commits yet
 
@@ -432,7 +432,7 @@ Commit the staged file to the repository. In what state is `file1.txt` after the
 ```{.terminal}
 $ git commit -m "Add file1.txt"
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean
 ```
 
@@ -451,7 +451,7 @@ The file is currently tracked and unmodified. Next, we make some changes to the 
 ```{.terminal}
 $ echo "More changes" >> file1.txt
 $ git status
-On branch main
+On branch master
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
@@ -465,7 +465,7 @@ The file is now modified: it contains changes that have not yet been staged. Nex
 ```{.terminal}
 $ git add file1.txt
 $ git status
-On branch main
+On branch master
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
         modified:   file1.txt
@@ -476,7 +476,7 @@ The file is now staged. Finally, we commit the changes:
 ```{.terminal}
 $ git commit -m "Update file1.txt"
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean
 ```
 
@@ -506,7 +506,7 @@ Next, we remove the file using `git rm` and inspect the state of the repository:
 $ git rm file2.txt
 rm 'file2.txt'
 $ git status
-On branch main
+On branch master
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
         deleted:    file2.txt
@@ -517,7 +517,7 @@ The deletion has been staged but has not yet been committed. Finally, we commit 
 ```{.terminal}
 $ git commit -m "Remove file2.txt"
 $ git status
-On branch main
+On branch master
 nothing to commit, working tree clean
 ```
 
@@ -566,7 +566,7 @@ Running `git status` at this point produces the following output:
 
 ```{.terminal}
 $ git status
-On branch main
+On branch master
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
         new file:   file2.txt
@@ -654,7 +654,7 @@ $ git init
 $ echo "data/large-dataset.txt" > .gitignore
 $ git add .
 $ git status
-On branch main
+On branch master
 
 No commits yet
 

@@ -55,7 +55,7 @@ Running `git log` now produces output similar to the following:
 
 ```{.terminal}
 $ git log
-commit bd1a5e136e4acd10d16fe0e4a6199dc42b7abbed (HEAD -> main)
+commit bd1a5e136e4acd10d16fe0e4a6199dc42b7abbed (HEAD -> master)
 Author: Your Name <your@email.com>
 Date:   <Date and time of commit>
 
@@ -74,7 +74,7 @@ The default output of `git log` is quite verbose, and we are often interested on
 
 ```{.terminal}
 $ git log --oneline
-bd1a5e1 (HEAD -> main) Second commit
+bd1a5e1 (HEAD -> master) Second commit
 ad3facc First commit
 ```
 
@@ -87,7 +87,7 @@ We can use `git show <commit-id>` to inspect an individual commit. For example, 
 
 ```{.terminal}
 $ git log --oneline
-bd1a5e1 (HEAD -> main) Second commit
+bd1a5e1 (HEAD -> master) Second commit
 ad3facc First commit
 $ git show ad3facc
 commit ad3facc8ab413488c4195b6c39b6bd8ce89d1a40
@@ -198,7 +198,7 @@ Display a concise commit history in the terminal.
 
 ```{.terminal}
 $ git log --oneline
-68823cd (HEAD -> main) abc
+68823cd (HEAD -> master) abc
 2ebb3e0 Add file1.txt
 ```
 
@@ -271,7 +271,7 @@ One solution is to use `-<number>`, where `<number>` specifies the maximum numbe
 
 ```{.terminal}
 $ git log --oneline -1
-68823cd (HEAD -> main) abc
+68823cd (HEAD -> master) abc
 ```
 
 :::

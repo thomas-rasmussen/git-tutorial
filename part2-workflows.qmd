@@ -29,7 +29,7 @@ A workflow is a set of guidelines, not a rigid set of rules. The requirements of
 
 ## The simplest possible workflow
 
-The simplest possible Git workflow is to work directly on the `main` branch of a local repository, making commits whenever you want to save a new version of your work. There is no need to create additional branches or use remote repositories.
+The simplest possible Git workflow is to work directly on the `master` branch of a local repository, making commits whenever you want to save a new version of your work. There is no need to create additional branches or use remote repositories.
 
 For example, imagine that you maintain a text document containing work-related notes. You would like to use Git to keep track of changes so that you can recover earlier versions of your notes if you accidentally delete or modify them. In this case, you could simply initialize a Git repository and make a new commit whenever you update the document.
 
@@ -37,26 +37,26 @@ This workflow provides the basic benefits of version control without introducing
 
 ## Centralized workflow
 
-The centralized workflow is based on using a shared remote repository as the central location for a project. Each collaborator has their own local clone of the repository, where they work on their local `main` branch.
+The centralized workflow is based on using a shared remote repository as the central location for a project. Each collaborator has their own local clone of the repository, where they work on their local `master` branch.
 
-In a centralized workflow, collaborators commit changes on their local `main` branches and push them to the central repository to share their work. Before pushing, they may need to integrate changes made by other collaborators, potentially resolving merge conflicts in the process.
+In a centralized workflow, collaborators commit changes on their local `master` branches and push them to the central repository to share their work. Before pushing, they may need to integrate changes made by other collaborators, potentially resolving merge conflicts in the process.
 
 The centralized workflow is relatively simple because everyone develops changes on their local version of the same branch. It can work well for small teams where changes are straightforward and collaborators coordinate their work.
 
-However, it also has limitations. Because development takes place directly on `main`, collaborators must take care not to push unfinished or untested changes to the central repository. Furthermore, collaborators may need to coordinate their work carefully to avoid interfering with each other's changes.
+However, it also has limitations. Because development takes place directly on `master`, collaborators must take care not to push unfinished or untested changes to the central repository. Furthermore, collaborators may need to coordinate their work carefully to avoid interfering with each other's changes.
 
 
 ## Feature branch workflow
 
-In a feature branch workflow, development takes place on separate branches, called *feature branches*, rather than directly on `main`. When collaborating with others, a shared central repository can be used to exchange changes on these branches.
+In a feature branch workflow, development takes place on separate branches, called *feature branches*, rather than directly on `master`. When collaborating with others, a shared central repository can be used to exchange changes on these branches.
 
-When a developer wants to implement a new feature, fix a bug, or make some other change, they create a new branch for that task. Development takes place on this branch, leaving `main` unaffected. Once the work is completed, the feature branch is typically merged into `main`, after which it can be deleted.
+When a developer wants to implement a new feature, fix a bug, or make some other change, they create a new branch for that task. Development takes place on this branch, leaving `master` unaffected. Once the work is completed, the feature branch is typically merged into `master`, after which it can be deleted.
 
-An important advantage of this workflow is that unfinished changes can be developed independently, while `main` can be reserved for completed and working versions of the project.
+An important advantage of this workflow is that unfinished changes can be developed independently, while `master` can be reserved for completed and working versions of the project.
 
 Feature branches also facilitate collaboration. Different developers can work on separate tasks simultaneously, and branches can be pushed to the central repository so that other collaborators can inspect and review the changes before they are integrated. On hosting services such as GitHub, this process can be organized using *pull requests*, which are described in more detail in @sec-introduction-to-github.
 
-The feature branch workflow is particularly useful for projects where multiple changes are developed simultaneously, or where it is important to review or test changes before integrating them into `main`. However, using feature branches does not eliminate merge conflicts, and maintaining many branches can introduce additional complexity.
+The feature branch workflow is particularly useful for projects where multiple changes are developed simultaneously, or where it is important to review or test changes before integrating them into `master`. However, using feature branches does not eliminate merge conflicts, and maintaining many branches can introduce additional complexity.
 
 ## Forking workflow
 
@@ -126,11 +126,11 @@ Imagine that you and a colleague are developing code for data management and sta
 
 You have created a bare Git repository in a shared network directory to serve as the central remote repository. Both of you have your own local clones of this repository.
 
-You want to ensure that the `main` branch always contains working code, even if the project is not yet complete, while allowing both of you to work independently.
+You want to ensure that the `master` branch always contains working code, even if the project is not yet complete, while allowing both of you to work independently.
 
 1. Which of the workflows introduced in this chapter would you choose for this project? Explain your reasoning.
 
-2. Describe how you and your colleague would organize work using this workflow. Which branches would you use, and how would you integrate your changes into `main`?
+2. Describe how you and your colleague would organize work using this workflow. Which branches would you use, and how would you integrate your changes into `master`?
 
 3. Would introducing an additional development branch, such as `dev`, offer any advantages? Do you think it would be necessary?
 
@@ -140,14 +140,14 @@ You want to ensure that the `main` branch always contains working code, even if 
 
 For questions 2 and 3, we assume that the collaborators have chosen a feature branch workflow.
 
-1. A feature branch workflow would be an appropriate choice because it allows both collaborators to work independently without introducing unfinished changes into `main`. However, a centralized workflow could also be appropriate, particularly if the collaborators coordinate their work closely and changes are relatively small.
+1. A feature branch workflow would be an appropriate choice because it allows both collaborators to work independently without introducing unfinished changes into `master`. However, a centralized workflow could also be appropriate, particularly if the collaborators coordinate their work closely and changes are relatively small.
 
-2. Each collaborator could create a separate feature branch for their work. Once the changes are completed, the feature branch could be merged into `main`, and the updated `main` branch pushed to the central repository. The other collaborator could then retrieve the changes from the central repository and integrate them into their own local branch.
+2. Each collaborator could create a separate feature branch for their work. Once the changes are completed, the feature branch could be merged into `master`, and the updated `master` branch pushed to the central repository. The other collaborator could then retrieve the changes from the central repository and integrate them into their own local branch.
 
-3. An additional `dev` branch could be useful if the collaborators wanted to maintain a stable version of the code in `main`, while using `dev` to integrate changes that were still being tested or revised. Changes could then be integrated into `main` at important project milestones, such as the completion of a first draft or a new set of analyses. However, this additional separation would not necessarily be needed for the project.
+3. An additional `dev` branch could be useful if the collaborators wanted to maintain a stable version of the code in `master`, while using `dev` to integrate changes that were still being tested or revised. Changes could then be integrated into `master` at important project milestones, such as the completion of a first draft or a new set of analyses. However, this additional separation would not necessarily be needed for the project.
 
-4. If you developed the project on your own, both the simplest possible workflow and a feature branch workflow could be appropriate. You could commit directly to `main` without using a remote, or use feature branches to keep unfinished changes separate from `main`. In either case, you could also use a remote repository as a backup.
+4. If you developed the project on your own, both the simplest possible workflow and a feature branch workflow could be appropriate. You could commit directly to `master` without using a remote, or use feature branches to keep unfinished changes separate from `master`. In either case, you could also use a remote repository as a backup.
 
-    If a colleague later joined the project, you would need a shared remote repository to facilitate collaboration. If you were already using a remote for backup, it could also serve as the central repository. You could then continue using a feature branch workflow or adopt one if you had previously worked directly on `main`. Alternatively, a centralized workflow might be sufficient for a small project involving only two collaborators.
+    If a colleague later joined the project, you would need a shared remote repository to facilitate collaboration. If you were already using a remote for backup, it could also serve as the central repository. You could then continue using a feature branch workflow or adopt one if you had previously worked directly on `master`. Alternatively, a centralized workflow might be sufficient for a small project involving only two collaborators.
 
 :::
