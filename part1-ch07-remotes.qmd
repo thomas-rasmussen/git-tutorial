@@ -925,7 +925,478 @@ The following table summarizes the different deletion operations:
 
 This concludes our running example. We have seen how collaborators can exchange commits, integrate divergent histories, and work together on a development branch using Git alone. How a team chooses to organize its branches, decide when changes are ready to be integrated, and coordinate access to a shared repository is a matter of its workflow, which we will discuss in Part II.
 
-<!-- Stage 2.4: Add independent examples on rewriting private and shared history, forced pushes conceptually, git revert, and multiple remotes here. Stage 2.6: Replace the remaining original exercise draft and add the chapter summary. The remaining original draft has been retained temporarily; its command sequences are independent of the revised running example. -->
+## Rewriting shared history
+
+In @sec-undoing-changes, we learned how to amend the current commit using `git commit --amend` and how to undo commits using `git reset`. These operations can change the history of the current branch. Such changes are often referred to as *rewriting history*.
+
+Rewriting history can be useful when working on changes that have not yet been shared with other collaborators. However, if collaborators have already retrieved commits and based their work on them, rewriting the shared history can cause problems. To understand why, let us consider another example.
+
+### Rewriting private history
+
+We will create three new repositories, again with Alice and Bob collaborating through a central repository. This example is independent of the previous running example. Begin by creating the central bare repository and Alice's local repository:
+
+```{.terminal}
+$ mkdir -p ~/example02-remotes/remotes/project.git
+$ cd ~/example02-remotes/remotes/project.git
+$ git init --bare
+Initialized empty Git repository in ~/example02-remotes/remotes/project.git/
+$ mkdir -p ~/example02-remotes/alice/project
+$ cd ~/example02-remotes/alice/project
+$ git init
+Initialized empty Git repository in ~/example02-remotes/alice/project/.git/
+$ echo "# Project" > README.md
+$ echo "Project notes" > notes.txt
+$ git add .
+$ git commit -m "Add project files"
+[master (root-commit) 1486f51] Add project files
+ 2 files changed, 2 insertions(+)
+ create mode 100644 README.md
+ create mode 100644 notes.txt
+$ echo "Publish the draft on Friday." >> notes.txt
+$ git add notes.txt
+$ git commit -m "Add publication plan"
+[master adc0cf9] Add publication plan
+ 1 file changed, 1 insertion(+)
+```
+
+Suppose Alice realizes that the message of her second commit would be clearer if it indicated that the publication plan is for the draft. She can correct it by amending the commit:
+
+```{.terminal}
+$ git commit --amend -m "Add draft publication plan"
+[master f647ea1] Add draft publication plan
+ Date: Wed Dec 9 12:00:00 2026 +0000
+ 1 file changed, 1 insertion(+)
+$ git log --oneline
+f647ea1 (HEAD -> master) Add draft publication plan
+1486f51 Add project files
+```
+
+Although Alice only changed the commit message, Git created a replacement commit with a different commit ID. The original commit and the replacement commit have the same parent and contain the same snapshot of the project files. However, the original commit is no longer part of the history of `master`.
+
+<!-- Stage 2.5: Before and after amending the private commit. Show original C2 and replacement C2' sharing parent C1; master moves to C2'. -->
+
+This is not a problem for other collaborators because Alice has not yet shared the original commit. We can now publish the history containing the replacement commit:
+
+```{.terminal}
+$ git remote add origin ~/example02-remotes/remotes/project.git
+$ git push -u origin master
+To ~/example02-remotes/remotes/project.git
+ * [new branch]      master -> master
+branch 'master' set up to track 'origin/master'.
+```
+
+### Rewriting history that collaborators depend on
+
+Now suppose Bob joins the project. Let us clone the central repository and make a commit on Bob's local `master` branch, without pushing it yet:
+
+```{.terminal}
+$ mkdir ~/example02-remotes/bob
+$ cd ~/example02-remotes/bob
+$ git clone ~/example02-remotes/remotes/project.git
+Cloning into 'project'...
+done.
+$ cd project
+$ echo "Documentation for contributors." >> README.md
+$ git add README.md
+$ git commit -m "Describe project documentation"
+[master 64d4e32] Describe project documentation
+ 1 file changed, 1 insertion(+)
+$ git log --oneline
+64d4e32 (HEAD -> master) Describe project documentation
+f647ea1 (origin/master, origin/HEAD) Add draft publication plan
+1486f51 Add project files
+```
+
+Bob's new commit has the commit that Alice published as its parent. The history of Bob's branch therefore includes that specific commit, not merely the changes it introduced.
+
+<!-- Stage 2.5: Three repository panels after Bob commits. Alice and remote master at C2', Bob master at C3 with C2' as its parent; Bob origin/master at C2'. -->
+
+Suppose Alice decides to change the message of her second commit again. Unlike the previous time she amended it, the commit is now part of the shared history. We will deliberately amend it to illustrate the problem:
+
+```{.terminal}
+$ cd ~/example02-remotes/alice/project
+$ git commit --amend -m "Plan publication"
+[master f0b414a] Plan publication
+ Date: Wed Dec 9 12:00:00 2026 +0000
+ 1 file changed, 1 insertion(+)
+```
+
+Let us inspect the commit history in Alice's repository:
+
+<pre class="terminal">$ git log --oneline --all --graph
+* <span class="fmt-git-commit-id">f0b414a</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> Plan publication
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">f647ea1</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-remote">origin/master</span><span class="fmt-git-ref-punctuation">)</span> Add draft publication plan
+<span class="fmt-git-graph-line-1">|/</span>  
+* <span class="fmt-git-commit-id">1486f51</span> Add project files</pre>
+
+The histories of Alice's local branch `master` and its upstream `origin/master` have diverged. The amended commit has the same parent as the published commit, but it does not have the published commit as an ancestor. Amending the commit locally has not changed either the central repository or Bob's repository.
+
+<!-- Stage 2.5: Alice has replacement C2''; remote and Bob retain C2'; Bob master at C3. -->
+
+If Alice tries to push her amended commit, Git rejects the push:
+
+```{.terminal}
+$ git push
+To ~/example02-remotes/remotes/project.git
+ ! [rejected]        master -> master (non-fast-forward)
+error: failed to push some refs to '~/example02-remotes/remotes/project.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+```
+
+As we learned in the previous example, Git normally requires a fast-forward update when pushing to an existing branch. Replacing the shared commit with the amended commit would remove the shared commit from the history of the remote branch, so the push is rejected.
+
+Notice that this problem occurs even though Bob has not pushed any new commits. The non-fast-forward restriction does not depend on whether other collaborators have already created commits based on the shared history. Git cannot know which commits collaborators have retrieved or based their work on.
+
+### Forced pushes
+
+It is possible to ask Git to allow a non-fast-forward update when pushing. This is called a *forced push* (or *force push*). The remote repository may impose additional restrictions that prevent such an update.
+
+Suppose Alice were to force the remote `master` branch to point to her amended commit. The resulting history of that branch would no longer contain the published commit on which Bob based his work.
+
+<!-- Stage 2.5: Hypothetical forced update. Central master and Alice master/origin/master at C2''; Bob master at C3 with parent C2'. Do not imply Bob's repository changes before fetching. -->
+
+If Bob then fetched from the central repository, his remote-tracking branch `origin/master` would be updated to point to the amended commit. However, his own `master` branch would still contain the original published commit and the commit he based on it.
+
+<!-- Stage 2.5: Bob after hypothetical fetch, origin/master at C2'', local master at C3, histories diverge at C1. -->
+
+Bob would need to reconcile his work with the rewritten history before he could push to the remote branch without replacing Alice's history again. Depending on the changes and how the history was rewritten, this can be considerably more complicated than integrating independent contributions in the usual way. A forced push can also remove commits made by other collaborators from the history of the remote branch if those commits are not ancestors of the commit being pushed.
+
+A forced push does not rewrite the commit histories in other collaborators' local repositories. It changes the reference in the remote repository; the consequences arise when those collaborators subsequently try to exchange and integrate changes.
+
+As a general rule, avoid rewriting commit history that other people may have based their work on unless the affected collaborators understand the consequences and have agreed on how to handle them. This does not mean that we should never rewrite history or that it is always inappropriate to rewrite the history of a published branch. For example, it may be reasonable to rewrite a personal development branch in a remote repository if nobody else is relying on its existing history.
+
+We will not perform a forced push in this example. In the chapter on rebasing in Part II, we will discuss why we might deliberately rewrite history and how to use forced pushes responsibly.
+
+### Restoring the shared history locally
+
+Let us return to the actual state of Alice's repository, in which her attempted push was rejected. The `master` branch in the central repository has not changed, so Alice can abandon her second amendment and return her local branch to the shared commit.
+
+Before doing so, we check the status of her repository and compare the two snapshots:
+
+```{.terminal}
+$ git status
+On branch master
+Your branch and 'origin/master' have diverged,
+and have 1 and 1 different commits each, respectively.
+  (use "git pull" if you want to integrate the remote branch with yours)
+
+nothing to commit, working tree clean
+$ git diff master origin/master
+```
+
+There are no uncommitted changes, and the empty diff confirms that the two commits contain identical snapshots. In this example, we know that the only change we are abandoning is the amended commit message.
+
+We can use `git reset --hard` to move Alice's local branch back to the shared commit and set the staging area and working tree to match it:
+
+```{.terminal}
+$ git reset --hard origin/master
+HEAD is now at f647ea1 Add draft publication plan
+```
+
+Be careful when using `git reset --hard`: it can discard uncommitted changes and abandon local commits. This is not a general solution to a rejected push. We use it here because we have deliberately created an unwanted local replacement commit, know exactly which commit we want to return to, and have checked that the working tree and staging area contain no changes we need to preserve.
+
+The central repository was never changed by Alice's second amendment. Bob can therefore publish his commit normally, without needing to change his own history:
+
+```{.terminal}
+$ cd ~/example02-remotes/bob/project
+$ git push
+To ~/example02-remotes/remotes/project.git
+   f647ea1..64d4e32  master -> master
+$ cd ~/example02-remotes/alice/project
+$ git pull --ff-only
+From ~/example02-remotes/remotes/project
+   f647ea1..64d4e32  master     -> origin/master
+Updating f647ea1..64d4e32
+Fast-forward
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+```
+
+<!-- The following reference decorations include origin/HEAD, which Git 2.51.0 normally creates when fetching. The command sequence was verified using Git 2.47.3, which did not create origin/HEAD in Alice's repository. Verify the reference-version output during final review. -->
+
+```{.terminal}
+$ git log --oneline
+64d4e32 (HEAD -> master, origin/master, origin/HEAD) Describe project documentation
+f647ea1 Add draft publication plan
+1486f51 Add project files
+```
+
+Alice and Bob now have synchronized histories again. Both the shared publication plan commit and Bob's later contribution are part of the history of `master` in all three repositories.
+
+## Reverting commits
+
+Sometimes we discover that changes we have already shared with other collaborators are undesirable. We may want to undo the changes introduced by a particular commit without rewriting the history that other people depend on.
+
+We can do this using `git revert <commit>`. In its ordinary use with a single non-merge commit, Git attempts to reverse the changes introduced by the specified commit and records the result in a new commit on the current branch. The commit we revert remains part of the commit history, as do the other existing commits.
+
+Let us continue the previous example. Suppose Alice and Bob agree that the planned Friday publication should no longer be included in the project notes. They want to undo the change that introduced the publication plan, but they want to preserve Bob's subsequent addition to `README.md`.
+
+### Reverting an earlier commit
+
+The publication plan was added in commit `f647ea1`, which is the parent of the current commit in Alice's repository. We can identify the commit using either its commit ID or the relative reference `HEAD^`. We use the latter in this example so that the command works even though your commit IDs will differ.
+
+Let us revert the commit in Alice's repository:
+
+```{.terminal}
+$ git revert --no-edit HEAD^
+[master 66f5d86] Revert "Add draft publication plan"
+ Date: Wed Dec 9 12:00:00 2026 +0000
+ 1 file changed, 1 deletion(-)
+```
+
+The `--no-edit` option tells Git to use its suggested commit message without opening the configured text editor. Git has created a new commit whose message indicates which commit was reverted.
+
+Let us inspect the history and the changes introduced by the new commit:
+
+```{.terminal}
+$ git log --oneline
+66f5d86 (HEAD -> master) Revert "Add draft publication plan"
+64d4e32 (origin/master, origin/HEAD) Describe project documentation
+f647ea1 Add draft publication plan
+1486f51 Add project files
+$ git show --oneline HEAD
+66f5d86 (HEAD -> master) Revert "Add draft publication plan"
+diff --git a/notes.txt b/notes.txt
+index ea01c51..4c6140d 100644
+--- a/notes.txt
++++ b/notes.txt
+@@ -1,2 +1 @@
+ Project notes
+-Publish the draft on Friday.
+```
+
+The new commit removes the line of text that was added by commit `f647ea1`. All of the previous commits remain in the history of `master`, including the commit we have reverted.
+
+<!-- Stage 2.5: Before and after reverting C2' in linear history C1-C2'-C3; new C4 is a child of C3, C2' remains reachable. Distinguish reverted commit from new revert commit without new branch colors. -->
+
+Importantly, reverting the publication plan commit does not restore the entire project to its state before that commit. We can verify this by inspecting the contents of both files:
+
+```{.terminal}
+$ cat README.md
+# Project
+Documentation for contributors.
+$ cat notes.txt
+Project notes
+```
+
+The unwanted line has been removed from `notes.txt`, but Bob's later change to `README.md` is still present.
+
+When subsequent changes overlap with the changes that Git is trying to reverse, a revert can result in conflicts. In that case, we need to resolve the conflicts before completing the revert, or abort the operation using `git revert --abort`. We will not explore this situation in the example.
+
+### Sharing the revert commit
+
+Since the revert commit is a descendant of the commit that the `master` branch in the central repository points to, Alice can push it normally:
+
+```{.terminal}
+$ git push
+To ~/example02-remotes/remotes/project.git
+   64d4e32..66f5d86  master -> master
+```
+
+Bob can integrate the change into his repository in the usual way:
+
+```{.terminal}
+$ cd ~/example02-remotes/bob/project
+$ git pull --ff-only
+From ~/example02-remotes/remotes/project
+   64d4e32..66f5d86  master     -> origin/master
+Updating 64d4e32..66f5d86
+Fast-forward
+ notes.txt | 1 -
+ 1 file changed, 1 deletion(-)
+$ git status
+On branch master
+Your branch is up to date with 'origin/master'.
+
+nothing to commit, working tree clean
+```
+
+Both collaborators have now undone the unwanted change without rewriting the shared history. Neither collaborator needed to amend or abandon any previously shared commits.
+
+### Choosing how to undo committed changes
+
+The following table compares the operations for modifying or undoing committed changes that we have learned so far. The appropriate operation depends on what we want to achieve and whether others may depend on the existing history.
+
+<div class="tutorial-table-container">
+<table class="tutorial-table">
+<thead>
+<tr>
+<th>Command</th>
+<th>Effect on the current branch</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git commit --amend</code></td>
+<td>Replaces the current commit with a new commit.</td>
+<td>Correct a commit message or include additional staged changes in a commit whose history can safely be rewritten.</td>
+</tr>
+<tr>
+<td><code>git reset &lt;commit&gt;</code></td>
+<td>Moves the current branch to the specified commit. The mode determines what happens to the staging area and working tree.</td>
+<td>Undo local commits when rewriting the history is appropriate.</td>
+</tr>
+<tr>
+<td><code>git revert &lt;commit&gt;</code></td>
+<td>Creates a new commit reversing the changes introduced by the specified commit in the ordinary conflict-free case.</td>
+<td>Undo committed changes while preserving existing history, especially when collaborating.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+Reverting is also useful in private history if we want to retain a record of what was done and why it was undone. Conversely, amending and resetting are useful operations when we have established that rewriting history is appropriate. The important distinction is whether we want to change the existing history of the branch or record a new change in that history.
+
+## Working with multiple remotes
+
+Until now, each local repository in our examples has had only one configured remote. However, a local repository can have several remotes, each with its own name, location, and corresponding remote-tracking branches.
+
+For example, we might use one remote repository to collaborate with others and another remote repository to keep a copy of the committed work we choose to publish there.
+
+Let us create a new local repository and two bare repositories to explore how this works. This example is independent of the previous examples.
+
+<!-- Stage 2.5: Directory structure for example03-remotes with a working repository and two bare repositories. -->
+
+```{.terminal}
+$ mkdir -p ~/example03-remotes/remotes/origin.git
+$ cd ~/example03-remotes/remotes/origin.git
+$ git init --bare
+Initialized empty Git repository in ~/example03-remotes/remotes/origin.git/
+$ mkdir -p ~/example03-remotes/remotes/backup.git
+$ cd ~/example03-remotes/remotes/backup.git
+$ git init --bare
+Initialized empty Git repository in ~/example03-remotes/remotes/backup.git/
+$ mkdir -p ~/example03-remotes/project
+$ cd ~/example03-remotes/project
+$ git init
+Initialized empty Git repository in ~/example03-remotes/project/.git/
+$ echo "# Project" > README.md
+$ git add README.md
+$ git commit -m "Add README"
+[master (root-commit) 005a2b1] Add README
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+```
+
+### Configuring and using multiple remotes
+
+We can add both bare repositories as remotes in the local repository, naming them `origin` and `backup`:
+
+```{.terminal}
+$ git remote add origin ~/example03-remotes/remotes/origin.git
+$ git remote add backup ~/example03-remotes/remotes/backup.git
+$ git remote -v
+backup	~/example03-remotes/remotes/backup.git (fetch)
+backup	~/example03-remotes/remotes/backup.git (push)
+origin	~/example03-remotes/remotes/origin.git (fetch)
+origin	~/example03-remotes/remotes/origin.git (push)
+```
+
+These remotes are independent of one another. We can exchange commits with either repository by specifying the appropriate remote name.
+
+Let us push the `master` branch to both remotes:
+
+```{.terminal}
+$ git push -u origin master
+To ~/example03-remotes/remotes/origin.git
+ * [new branch]      master -> master
+branch 'master' set up to track 'origin/master'.
+$ git push backup master
+To ~/example03-remotes/remotes/backup.git
+ * [new branch]      master -> master
+```
+
+Notice that we only use the `-u` option when pushing to `origin`. We want to configure `origin/master` as the upstream of the local `master` branch. Pushing to `backup` without `-u` does not change this relationship.
+
+We can inspect the resulting references in the local repository:
+
+<pre class="terminal">$ git log --oneline --all
+<span class="fmt-git-commit-id">005a2b1</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/master</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">backup/master</span><span class="fmt-git-ref-punctuation">)</span> Add README</pre>
+
+The remote-tracking branches `origin/master` and `backup/master` both exist and point to the same commit, as does the local branch `master`.
+
+<!-- Stage 2.5: Local repository connected to two bare repositories; all three master branches at C1, both remote-tracking branches at C1. -->
+
+### Updating remotes independently
+
+Let us add another line of text to `README.md`, commit the change, and push without specifying a remote or branch:
+
+```{.terminal}
+$ echo "Project documentation." >> README.md
+$ git add README.md
+$ git commit -m "Describe project"
+[master 2c7e09d] Describe project
+ 1 file changed, 1 insertion(+)
+$ git push
+To ~/example03-remotes/remotes/origin.git
+   005a2b1..2c7e09d  master -> master
+```
+
+Under the default configuration used in this example, Git pushes the local branch `master` to the corresponding branch in the remote associated with its upstream, `origin`. The branch in the other remote repository, `backup`, has not changed.
+
+<pre class="terminal">$ git log --oneline --all
+<span class="fmt-git-commit-id">2c7e09d</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/master</span><span class="fmt-git-ref-punctuation">)</span> Describe project
+<span class="fmt-git-commit-id">005a2b1</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-remote">backup/master</span><span class="fmt-git-ref-punctuation">)</span> Add README</pre>
+
+The two remote-tracking branches now point to different commits. The histories are not divergent: the branch in `backup` is one commit behind the branch in `origin`. Git does not automatically transfer changes between our configured remote repositories.
+
+<!-- Stage 2.5: After pushing C2 to origin; local master and origin/master at C2, backup/master and actual backup master at C1. -->
+
+To update the copy of the project in `backup`, we need to push to that remote separately:
+
+```{.terminal}
+$ git push backup master
+To ~/example03-remotes/remotes/backup.git
+   005a2b1..2c7e09d  master -> master
+```
+
+<pre class="terminal">$ git log --oneline --all
+<span class="fmt-git-commit-id">2c7e09d</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">origin/master</span><span class="fmt-git-ref-punctuation">,</span> <span class="fmt-git-ref-remote">backup/master</span><span class="fmt-git-ref-punctuation">)</span> Describe project
+<span class="fmt-git-commit-id">005a2b1</span> Add README</pre>
+
+We have now synchronized the two remote branches with the local branch.
+
+We can also fetch from each remote separately using `git fetch origin` and `git fetch backup`. Alternatively, we can fetch from all configured remotes in one operation using `git fetch --all`:
+
+```{.terminal}
+$ git fetch --all
+Fetching origin
+Fetching backup
+```
+
+Git has contacted both remotes. Neither remote branch has advanced since our last pushes, so there are no new commits to retrieve. Fetching from multiple remotes does not integrate changes into the local branch, change its configured upstream, or synchronize the remote repositories with each other.
+
+Depending on your Git version, fetching may also create the symbolic references `origin/HEAD` and `backup/HEAD` locally. As in the previous examples, these indicate the remote default branches.
+
+We can confirm that the local branch still has its original upstream configured:
+
+```{.terminal}
+$ git branch -vv
+* master 2c7e09d [origin/master] Describe project
+```
+
+### Managing remotes
+
+If the location of a remote repository changes, we can update the stored location using `git remote set-url <name> <url>`. For example, if the central repository is moved to another server, we can update the location associated with `origin` without having to rename the remote or clone the repository again. Changing the stored URL does not move the remote repository or transfer commits.
+
+If we no longer need to communicate with a remote, we can remove it from the local configuration using `git remote remove <name>`. Let us remove the `backup` remote:
+
+```{.terminal}
+$ git remote remove backup
+$ git remote -v
+origin	~/example03-remotes/remotes/origin.git (fetch)
+origin	~/example03-remotes/remotes/origin.git (push)
+```
+
+Removing the configured remote also removes its associated remote-tracking branches and remote configuration in this repository. It does not delete the remote repository itself or the commits and branches stored there. The upstream relationship of our local `master` branch remains unchanged because it is associated with `origin`, not `backup`.
+
+In this example, we have used a second remote to keep an additional copy of the committed work on `master`. A remote used in this way is not a complete backup: uncommitted changes, other branches and commits not pushed to it, and local configuration are not automatically copied. Furthermore, our two repositories are located on the same computer, so this example does not protect against loss of that computer.
+
+<!-- Stage 2.6: Add chapter summary and replace the remaining original exercise draft. The exercises below are retained temporarily and have not yet been aligned with the revised instructional material. -->
 
 ## Exercises
 
