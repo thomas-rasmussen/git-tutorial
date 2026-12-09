@@ -4,7 +4,12 @@ So far, we have primarily worked on projects in a single Git repository. However
 
 Remotes are particularly useful when collaborating on a project. A common approach is for collaborators to use a shared repository as the central repository for the project. Each collaborator works in their own local repository, shares their commits by *pushing* them to the central repository, and retrieves commits made by other collaborators by *fetching* them. The central repository is central because the collaborators have agreed to use it as such, not because Git assigns it a special status.
 
-<!-- Stage 2.5: Overview diagram of two collaborators exchanging commits with a central repository. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-01.drawio.svg" alt="Alice and Bob each have a working repository. Both exchange commits with the shared central bare repository, not directly with each other.">
+  <figcaption>Collaboration through a central repository.</figcaption>
+</figure>
+```
 
 Remotes are also useful when working alone, for example when working on a project from multiple computers or keeping a copy of committed work in another repository. A remote is not necessarily a complete backup of a local repository. Uncommitted changes, commits and branches that have not been pushed, and local configuration are not automatically transferred to the remote. A copy on the same computer will not protect us against the loss of that computer.
 
@@ -20,16 +25,14 @@ Suppose Alice has started a documentation project and wants to share her work wi
 
 Throughout this example, the repositories will be located in the following directories:
 
-<!-- Stage 2.5: Replace this provisional directory tree with the standard directory structure illustration. -->
-
-```text
-example01-remotes/
+```{=html}
+<pre class="directory-structure">example01-remotes/
 ├── alice/
 │   └── project/
 ├── bob/
 │   └── project/
 └── remotes/
-    └── project.git/
+    └── project.git/</pre>
 ```
 
 We will create these directories as we need them. Let us begin by creating Alice's repository and making two commits:
@@ -63,8 +66,6 @@ Alice now has a local repository containing the history of the project. Neither 
 The central repository will be used to exchange commits, not to edit project files directly. Consequently, it does not need a working tree.
 
 A repository without a working tree of its own is called a *bare repository*. In a repository with a working tree, Git normally stores its repository data in a subdirectory named `.git`. In a bare repository, this data is stored directly in the repository directory. The repository still stores commits and branch references even though there are no checked-out project files.
-
-<!-- Stage 2.5: Consider a compact comparison of a repository with a working tree and a bare repository. -->
 
 Bare repositories are commonly used as central repositories. By default, Git refuses pushes that update a checked-out branch in a non-bare repository, because changing that branch reference without corresponding changes to the working tree and staging area can leave them inconsistent with the current commit. This restriction does not prevent us from using an ordinary repository as a remote for fetching, for example.
 
@@ -117,8 +118,6 @@ To share the commits in Alice's repository, we can push the `master` branch to t
 
 The command `git push <remote> <branch>` can be used to push a local branch to a branch of the same name in the specified remote repository. Git transfers the necessary objects from the local repository and requests that the branch reference in the remote repository be updated to point to the same commit as the local branch.
 
-<!-- Stage 2.5: Repository states before the first push (Alice's two commits; empty central repository). -->
-
 Let us push Alice's `master` branch to `origin`:
 
 ```{.terminal}
@@ -153,7 +152,12 @@ It is important to distinguish between the following three references:
 
 After the successful push, all three references point to the same commit.
 
-<!-- Stage 2.5: Two repository panels illustrating local master, origin/master, and actual remote master after push. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-02.drawio.svg" alt="Alice's master and origin/master both point to C2 in her repository. The master branch in the central repository points to its copy of C2. Both histories contain C1 followed by C2.">
+  <figcaption>After the first push, all three branch references point to the same commit, C2, but are stored independently.</figcaption>
+</figure>
+```
 
 Even when they point to the same commit, these are independent references in two different repositories. Changes to `master` in the central repository are not automatically reflected in Alice's `origin/master`. Similarly, making a commit on Alice's local `master` branch does not automatically update either of the other references.
 
@@ -197,8 +201,6 @@ When cloning a repository, Git normally checks out the branch designated by the 
 
 The decoration `origin/HEAD` is a local symbolic reference indicating which remote-tracking branch corresponds to the remote repository's default branch. Here it refers to `origin/master`. It is not Bob's `HEAD`, nor does it provide live information about the remote repository. Depending on the Git version and how a remote is configured, this reference may also be created when fetching. We will not need to use it in the examples.
 
-<!-- Stage 2.5: Three repository panels after cloning; distinguish Alice and Bob's separate local references. -->
-
 Alice, Bob and the central repository now contain the same two commits. Alice and Bob each have their own working tree and can work independently. Neither collaborator needs to make changes directly in the central repository.
 
 ## Fetching and integrating changes
@@ -235,7 +237,12 @@ $ git log --oneline --all
 
 Neither `master` nor `origin/master` in Alice's repository has changed. Alice's repository does not yet contain Bob's new commit because it has not communicated with the central repository since Bob pushed it. In particular, Alice's remote-tracking branch `origin/master` now records outdated information.
 
-<!-- Stage 2.5: Three repository panels showing the stale remote-tracking reference in Alice's repository after Bob pushes. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-03.drawio.svg" alt="Alice has commits C1 and C2, with master and origin/master pointing to C2. The central repository and Bob's repository also contain C3, whose parent is C2. Their master branches point to C3, and Bob's origin/master points to C3.">
+  <figcaption>Alice's remote-tracking branch is out of date after Bob pushes C3.</figcaption>
+</figure>
+```
 
 We can retrieve commits and updated information about remote branches using `git fetch <remote>`. Under the usual configuration, fetching retrieves the objects needed for the histories of branches in the remote repository and updates the corresponding remote-tracking branches in the local repository.
 
@@ -266,7 +273,12 @@ Bob's commit is now present in Alice's repository, and `origin/master` points to
 
 If you are using an older version of Git, you may not see `origin/HEAD` in Alice's repository after fetching. This does not affect the operations we will perform.
 
-<!-- Stage 2.5: State after Alice fetches, before merging; show the new commit in Alice's repository but master and HEAD unchanged. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-04.drawio.svg" alt="Alice now has C1, C2 and C3. Her master still points to C2, but origin/master points to C3. The central repository is unchanged, with master at C3.">
+  <figcaption>Fetching retrieves C3 and updates <code>origin/master</code> without advancing Alice's <code>master</code> branch. Bob's repository is unchanged and is not shown.</figcaption>
+</figure>
+```
 
 ### Integrating changes
 
@@ -300,8 +312,6 @@ f21ac86 (HEAD -> master, origin/master, origin/HEAD) Update project notes
 ```
 
 Since Alice has not made any additional commits on `master`, Git performs a fast-forward merge. Her local `master` branch now points to the same commit as `origin/master`, and Bob's change is present in her working tree.
-
-<!-- Stage 2.5: Three repositories after Alice merges; all master references synchronized. -->
 
 Note that the merge took place entirely in Alice's local repository. Neither the central repository nor Bob's repository was changed by it.
 
@@ -367,8 +377,7 @@ We can use `git pull` to fetch commits and integrate the retrieved history into 
 
 The following options allow us to be explicit about how we want to integrate the retrieved history:
 
-<!-- Stage 2.5: Review table presentation and wording with the other chapter tables. -->
-
+```{=html}
 <div class="tutorial-table-container">
 <table class="tutorial-table">
 <thead>
@@ -389,6 +398,7 @@ The following options allow us to be explicit about how we want to integrate the
 </tbody>
 </table>
 </div>
+```
 
 Git also supports `git pull --rebase`, which uses rebasing rather than merging to integrate changes. We will discuss rebasing in @sec-git-rebase.
 
@@ -496,7 +506,12 @@ Bob's push succeeds. His new commit is a descendant of the commit that the `mast
 
 Alice and Bob have now made different commits based on the same parent commit. The `master` branch in the central repository points to Bob's new commit, but Alice's `master` branch points to her own new commit. Alice's `origin/master` still points to their common parent commit because she has not yet fetched Bob's commit.
 
-<!-- Stage 2.5: Three repository panels before Alice's attempted push; C5 and C6 share parent C4, Alice's origin/master is stale. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-05.drawio.svg" alt="Alice's master points to C5, whose parent is C4. Her origin/master points to C4. The central repository's master and Bob's master and origin/master point to C6, which also has C4 as its parent.">
+  <figcaption>The collaborators have made independent commits, C5 and C6. Earlier commits and symbolic HEAD references are omitted from this and the following diagrams of the running example.</figcaption>
+</figure>
+```
 
 ### Rejected pushes
 
@@ -522,8 +537,6 @@ For a push to update an existing branch in a remote repository normally, the com
 If Git allowed Alice's push, the `master` branch in the central repository would instead point to her new commit. Bob's new commit would no longer be part of the history of that branch. By default, Git does not allow such a non-fast-forward update when pushing to a branch.
 
 Recall that pushing does not merge histories in the remote repository. Alice needs to integrate the remote changes into her local history before she can push successfully.
-
-<!-- Stage 2.5: Illustrate the rejected non-fast-forward update; show the remote branch moving hypothetically to Alice's commit and excluding Bob's commit from its history. -->
 
 ### Retrieving and inspecting changes
 
@@ -574,8 +587,6 @@ Git now reports that Alice's `master` branch and its upstream have diverged. The
 
 The commit graph should look familiar from @sec-branching-and-merging. Alice's local `master` branch and her remote-tracking branch `origin/master` point to different commits that share the same parent.
 
-<!-- Stage 2.5: Alice's repository after fetching, showing both divergent commits and the current branch and remote-tracking references. -->
-
 Because Alice's repository now contains Bob's commit, she can inspect the changes it introduced without communicating with the remote again:
 
 ```{.terminal}
@@ -621,7 +632,12 @@ Since the histories have diverged, Git creates a merge commit rather than perfor
 
 The merge commit has two parents: Alice's commit `ebbe73c` and Bob's commit `a7f0124`. Its snapshot includes both collaborators' changes. Alice's `master` branch now points to the merge commit, but her `origin/master` still points to Bob's commit.
 
-<!-- Stage 2.5: Alice's repository after merging, before pushing; both parent histories preserved, origin/master unchanged. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-06.drawio.svg" alt="In Alice's repository, C5 and C6 share parent C4. The new merge commit M1 has C5 as its first parent and C6 as its second parent. Master points to M1, while origin/master still points to C6.">
+  <figcaption>The merge preserves both histories. Alice's <code>master</code> points to the merge commit M1, while <code>origin/master</code> remains unchanged until Alice pushes.</figcaption>
+</figure>
+```
 
 If collaborators make changes that Git cannot combine automatically, a merge conflict can occur. We can resolve it using the same procedure described in @sec-branching-and-merging. The fact that the changes were retrieved from a remote repository does not change the process of resolving a merge conflict.
 
@@ -659,8 +675,6 @@ nothing to commit, working tree clean
 
 Notice that Bob can integrate the merge commit using a fast-forward merge. Although the commit he retrieves is a merge commit, the histories of his local `master` branch and its upstream have not diverged: his previous commit is an ancestor of the merge commit.
 
-<!-- Stage 2.5: All three master branches at M1 after Bob pulls; show synchronized histories. -->
-
 The `master` branches in all three repositories now point to the merge commit, and both collaborators have the integrated changes in their working trees.
 
 When collaborating, it is useful to fetch regularly and inspect the state of the histories before deciding how to integrate changes and push our own work. Even if we fetch immediately before pushing, another collaborator may push in the meantime. Git's normal fast-forward restriction prevents us from inadvertently replacing their contributions. If a push is rejected because the remote branch has advanced, retrieve and integrate the new changes before trying to push again.
@@ -697,8 +711,6 @@ branch 'update-readme' set up to track 'origin/update-readme'.
 
 Git has created a branch named `update-readme` in the central repository and a corresponding remote-tracking branch in Alice's repository. The local branch `update-readme` now has `origin/update-readme` configured as its upstream. Alice can exchange commits on this branch without updating `master`.
 
-<!-- Stage 2.5: Alice publishes the development branch while master stays at M1 in all repositories. -->
-
 ### Working on a branch created by a collaborator
 
 Bob wants to contribute to the development branch. Let us return to Bob's repository and fetch from the central repository:
@@ -733,7 +745,12 @@ $ git branch -a
 
 The remote-tracking branch `origin/update-readme` now exists in Bob's repository, but there is no corresponding local branch named `update-readme`. Fetching a new branch from a remote does not automatically create a local branch that we can make commits on.
 
-<!-- Stage 2.5: Bob's repository after fetching the development branch; no local update-readme yet. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-07.drawio.svg" alt="In Bob's repository, master and origin/master point to M1. The remote-tracking branch origin/update-readme points to C7, whose parent is M1. There is no local update-readme branch.">
+  <figcaption>Fetching retrieves C7 and creates <code>origin/update-readme</code>, but does not create a corresponding local branch.</figcaption>
+</figure>
+```
 
 To work on the development branch, Bob can create a local branch that has `origin/update-readme` configured as its upstream. We can use `git switch --track <remote-tracking-branch>` to create and switch to such a branch:
 
@@ -805,8 +822,6 @@ To ~/example01-remotes/remotes/project.git
    2b7dadb..4d5181d  master -> master
 ```
 
-<!-- Stage 2.5: State after Alice merges and pushes master; remote master and update-readme both point to C8, Bob's master remains at M1. -->
-
 The changes on the development branch are now part of the history of `master` in the central repository.
 
 ### Deleting branches in remote repositories
@@ -857,7 +872,12 @@ From ~/example01-remotes/remotes/project
 
 Git has removed the stale remote-tracking branch `origin/update-readme`. It has also updated `origin/master` because Alice previously pushed the integrated changes to the central repository.
 
-<!-- Stage 2.5: Bob's repository after fetching with pruning; local update-readme retained, origin/update-readme absent, origin/master at C8 and master at M1. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-08.drawio.svg" alt="In Bob's repository, M1 is the parent of C7, which is the parent of C8. The local master points to M1, and local update-readme and origin/master point to C8. There is no origin/update-readme reference.">
+  <figcaption>Pruning removes the stale <code>origin/update-readme</code> reference, not Bob's local <code>update-readme</code> branch.</figcaption>
+</figure>
+```
 
 Let us inspect Bob's local branches and their upstream relationships:
 
@@ -898,6 +918,7 @@ Both collaborators are now back on `master`, and the three repositories have syn
 
 The following table summarizes the different deletion operations:
 
+```{=html}
 <div class="tutorial-table-container">
 <table class="tutorial-table">
 <thead>
@@ -922,6 +943,7 @@ The following table summarizes the different deletion operations:
 </tbody>
 </table>
 </div>
+```
 
 This concludes our running example. We have seen how collaborators can exchange commits, integrate divergent histories, and work together on a development branch using Git alone. How a team chooses to organize its branches, decide when changes are ready to be integrated, and coordinate access to a shared repository is a matter of its workflow, which we will discuss in Part II.
 
@@ -973,7 +995,12 @@ f647ea1 (HEAD -> master) Add draft publication plan
 
 Although Alice only changed the commit message, Git created a replacement commit with a different commit ID. The original commit and the replacement commit have the same parent and contain the same snapshot of the project files. However, the original commit is no longer part of the history of `master`.
 
-<!-- Stage 2.5: Before and after amending the private commit. Show original C2 and replacement C2' sharing parent C1; master moves to C2'. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-09.drawio.svg" alt="Before amending, master points to C2, whose parent is C1. After amending, master points to the replacement C2 prime, also with parent C1. The original C2 is absent from the new branch history.">
+  <figcaption>Amending C2 replaces it in the branch history with C2′. Only the history reachable from <code>master</code> is shown; the original commit is not necessarily deleted.</figcaption>
+</figure>
+```
 
 This is not a problem for other collaborators because Alice has not yet shared the original commit. We can now publish the history containing the replacement commit:
 
@@ -1009,8 +1036,6 @@ f647ea1 (origin/master, origin/HEAD) Add draft publication plan
 
 Bob's new commit has the commit that Alice published as its parent. The history of Bob's branch therefore includes that specific commit, not merely the changes it introduced.
 
-<!-- Stage 2.5: Three repository panels after Bob commits. Alice and remote master at C2', Bob master at C3 with C2' as its parent; Bob origin/master at C2'. -->
-
 Suppose Alice decides to change the message of her second commit again. Unlike the previous time she amended it, the commit is now part of the shared history. We will deliberately amend it to illustrate the problem:
 
 ```{.terminal}
@@ -1031,7 +1056,12 @@ Let us inspect the commit history in Alice's repository:
 
 The histories of Alice's local branch `master` and its upstream `origin/master` have diverged. The amended commit has the same parent as the published commit, but it does not have the published commit as an ancestor. Amending the commit locally has not changed either the central repository or Bob's repository.
 
-<!-- Stage 2.5: Alice has replacement C2''; remote and Bob retain C2'; Bob master at C3. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-10.drawio.svg" alt="Alice's master points to C2 double prime and origin/master points to C2 prime; both commits have parent C1. Central master remains at C2 prime. Bob's master points to C3, whose parent is C2 prime, and his origin/master points to C2 prime.">
+  <figcaption>Alice's second amendment changes only her local branch. Bob's work still depends on the published commit C2′.</figcaption>
+</figure>
+```
 
 If Alice tries to push her amended commit, Git rejects the push:
 
@@ -1056,11 +1086,14 @@ It is possible to ask Git to allow a non-fast-forward update when pushing. This 
 
 Suppose Alice were to force the remote `master` branch to point to her amended commit. The resulting history of that branch would no longer contain the published commit on which Bob based his work.
 
-<!-- Stage 2.5: Hypothetical forced update. Central master and Alice master/origin/master at C2''; Bob master at C3 with parent C2'. Do not imply Bob's repository changes before fetching. -->
-
 If Bob then fetched from the central repository, his remote-tracking branch `origin/master` would be updated to point to the amended commit. However, his own `master` branch would still contain the original published commit and the commit he based on it.
 
-<!-- Stage 2.5: Bob after hypothetical fetch, origin/master at C2'', local master at C3, histories diverge at C1. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-11.drawio.svg" alt="Hypothetical state of Bob's repository: master points to C3, whose parent is C2 prime. Origin/master points to C2 double prime. C2 prime and C2 double prime share parent C1.">
+  <figcaption>If Alice were to force the update and Bob subsequently fetched, Bob's local branch and its upstream would diverge. This state is hypothetical.</figcaption>
+</figure>
+```
 
 Bob would need to reconcile his work with the rewritten history before he could push to the remote branch without replacing Alice's history again. Depending on the changes and how the history was rewritten, this can be considerably more complicated than integrating independent contributions in the usual way. A forced push can also remove commits made by other collaborators from the history of the remote branch if those commits are not ancestors of the commit being pushed.
 
@@ -1170,7 +1203,12 @@ index ea01c51..4c6140d 100644
 
 The new commit removes the line of text that was added by commit `f647ea1`. All of the previous commits remain in the history of `master`, including the commit we have reverted.
 
-<!-- Stage 2.5: Before and after reverting C2' in linear history C1-C2'-C3; new C4 is a child of C3, C2' remains reachable. Distinguish reverted commit from new revert commit without new branch colors. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-12.drawio.svg" alt="Before reverting, master points to C3 in the history C1, C2 prime, C3. After reverting C2 prime, master points to C4, whose parent is C3. All three original commits remain in the history.">
+  <figcaption>Reverting the changes in C2′ adds C4 without replacing or removing any existing commit from the branch history.</figcaption>
+</figure>
+```
 
 Importantly, reverting the publication plan commit does not restore the entire project to its state before that commit. We can verify this by inspecting the contents of both files:
 
@@ -1220,6 +1258,7 @@ Both collaborators have now undone the unwanted change without rewriting the sha
 
 The following table compares the operations for modifying or undoing committed changes that we have learned so far. The appropriate operation depends on what we want to achieve and whether others may depend on the existing history.
 
+```{=html}
 <div class="tutorial-table-container">
 <table class="tutorial-table">
 <thead>
@@ -1248,6 +1287,7 @@ The following table compares the operations for modifying or undoing committed c
 </tbody>
 </table>
 </div>
+```
 
 Reverting is also useful in private history if we want to retain a record of what was done and why it was undone. Conversely, amending and resetting are useful operations when we have established that rewriting history is appropriate. The important distinction is whether we want to change the existing history of the branch or record a new change in that history.
 
@@ -1259,7 +1299,15 @@ For example, we might use one remote repository to collaborate with others and a
 
 Let us create a new local repository and two bare repositories to explore how this works. This example is independent of the previous examples.
 
-<!-- Stage 2.5: Directory structure for example03-remotes with a working repository and two bare repositories. -->
+The three repository directories will be organized as follows:
+
+```{=html}
+<pre class="directory-structure">example03-remotes/
+├── project/
+└── remotes/
+    ├── backup.git/
+    └── origin.git/</pre>
+```
 
 ```{.terminal}
 $ mkdir -p ~/example03-remotes/remotes/origin.git
@@ -1319,8 +1367,6 @@ We can inspect the resulting references in the local repository:
 
 The remote-tracking branches `origin/master` and `backup/master` both exist and point to the same commit, as does the local branch `master`.
 
-<!-- Stage 2.5: Local repository connected to two bare repositories; all three master branches at C1, both remote-tracking branches at C1. -->
-
 ### Updating remotes independently
 
 Let us add another line of text to `README.md`, commit the change, and push without specifying a remote or branch:
@@ -1344,7 +1390,12 @@ Under the default configuration used in this example, Git pushes the local branc
 
 The two remote-tracking branches now point to different commits. The histories are not divergent: the branch in `backup` is one commit behind the branch in `origin`. Git does not automatically transfer changes between our configured remote repositories.
 
-<!-- Stage 2.5: After pushing C2 to origin; local master and origin/master at C2, backup/master and actual backup master at C1. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-13.drawio.svg" alt="The local repository contains C1 and C2. Master and origin/master point to C2, but backup/master points to C1. The origin repository's master is at C2; the backup repository's master is at C1.">
+  <figcaption>Pushing to <code>origin</code> advances its branch without updating the branch in <code>backup</code>.</figcaption>
+</figure>
+```
 
 To update the copy of the project in `backup`, we need to push to that remote separately:
 
