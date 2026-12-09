@@ -40,10 +40,11 @@ Use the following colors as the standard palette. Hexadecimal values are intende
 | Central branch, e.g. `master` | `#DBEAFE` | `#93C5FD` | `#1D4ED8` |
 | Development branch, e.g. `feature` | `#CCFBF1` | `#5EEAD4` | `#0F766E` |
 | `HEAD` | `#FEF3C7` | `#FCD34D` | `#92400E` |
+| Remote-tracking branch, e.g. `origin/master` | `#EDE9FE` | `#C4B5FD` | `#6D28D9` |
 
 Use the same reference color consistently within a diagram and across diagrams belonging to the same example. Use the branch name as the primary means of identifying a branch. Do not assign a different color to every development branch merely to distinguish its name.
 
-The existing palette does not yet assign dedicated styles to remote-tracking branches, tags or other kinds of references. Extend the palette only where a new distinction has a pedagogical purpose; document the extension here rather than inventing unrelated colors in individual diagrams.
+The palette does not yet assign dedicated styles to tags or other kinds of references. Extend the palette only where a new distinction has a pedagogical purpose; document the extension here rather than inventing unrelated colors in individual diagrams.
 
 ## 3. Typography and geometry
 
@@ -111,6 +112,16 @@ Keep comparable elements the same size within a diagram. Maintain consistent pad
 - If two references point to the same commit, show both arrows terminating at the same commit circle. For `master` and `feature`, use opposite sides of the circle rather than placing both boxes above it with crossing or diagonal arrows.
 - If several references need to be displayed on the same side, adapt the placement to avoid overlap while keeping the targets unambiguous.
 
+### Remote-tracking branches
+
+- Use the dedicated purple style for all remote-tracking branch references, regardless of the name of the remote or of the corresponding branch. Use the purple text color for the reference arrow as well.
+- Draw a remote-tracking branch inside the panel of the local repository that stores it, with its arrow pointing to a commit in that same repository. Never draw the arrow to a commit in the actual remote repository.
+- Use the ordinary central or development branch style for the corresponding branch in the remote repository itself. The color distinguishes the kind of reference, not the repository in which it is stored.
+- Where practical, place remote-tracking references below the commit, opposite the local branch reference. Adjust placement when multiple references point to a commit; keep every arrow target unambiguous.
+- Show a stale remote-tracking branch at its actual local target until the relevant update or pruning operation occurs. Omit a deleted or pruned reference from the resulting state rather than treating it as a different kind of reference.
+- Omit symbolic remote default-branch references such as `origin/HEAD` when they are not relevant to the explanation. If shown, use the remote-tracking reference style and point the symbolic reference to its target reference, not directly to a commit.
+- These colors are specific to diagrams. Continue to follow the terminal output formatting guide for terminal transcripts.
+
 ### HEAD
 
 - Represent `HEAD` as an amber reference box of consistent size and style.
@@ -122,6 +133,14 @@ Keep comparable elements the same size within a diagram. Maintain consistent pad
 - In a detached HEAD illustration, draw `HEAD` directly to the commit it points to. This is a semantic exception to the attached-HEAD layout, not a new color convention.
 
 Do not include `HEAD` in every diagram by default. Include it when the current branch or current commit is relevant to the concept being illustrated.
+
+### Multiple repository diagrams
+
+- Use a separate, clearly titled panel for each repository whose state is relevant to the explanation. A commit with the same identifier represents the same commit in each repository, but its references belong to that repository alone.
+- Align common commit positions across repository panels when practical. Stack repository panels vertically when placing them side by side would make labels too small or histories too cramped.
+- Keep parent and reference arrows within their own repository panels. When illustrating communication rather than a commit history, use neutral operation arrows between repository panels; distinguish them from parent and reference arrows.
+- Show only the relevant repositories and references. When showing an excerpt of a longer commit graph, indicate in the caption or accompanying text that earlier commits or other references are omitted. Do not imply that omitted ancestors or references do not exist.
+- Clearly label hypothetical repository states, especially those illustrating the consequences of a forced push that is not actually performed in the example.
 
 ## 6. Merge commits
 
@@ -329,6 +348,6 @@ Before finalizing a diagram, check the following:
 
 ## 13. Maintaining this guide
 
-Treat this document as the reference for future diagram revisions. Extend it when new concepts require additional conventions, such as remote-tracking references, multiple repositories, fetch and push operations, or rebasing. Preserve the existing conventions unless a deliberate, documented change improves the visual language of the tutorial as a whole.
+Treat this document as the reference for future diagram revisions. Extend it when new concepts require additional conventions, such as tags or rebasing. Preserve the existing conventions unless a deliberate, documented change improves the visual language of the tutorial as a whole.
 
 When requesting diagram revisions, refer to `development-guides/diagram-style-guide.md` and the relevant reference diagrams. Use the written conventions as the authoritative starting point rather than reproducing incidental details of an older diagram.
