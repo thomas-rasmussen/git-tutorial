@@ -8,6 +8,40 @@ The primary objective of the collaboration is to improve the quality of the tuto
 
 The principles in this guide apply to discussions, reviews, writing, technical development and decisions concerning the tutorial. The AI assistant should consult this guide and the other relevant style guides when beginning work on the tutorial.
 
+### 1.1. Author-led development and intellectual responsibility
+
+The tutorial should be developed through an author-led process in which the AI assistant supports, challenges, reviews and extends the author's work rather than replaces the author's intellectual contribution.
+
+For new chapters and other substantial original instructional material, the author should normally develop an initial draft before requesting extensive AI-assisted development. The purpose of this requirement is to ensure that the author has developed an independent understanding of the subject matter, considered the intended learning objectives, and established an initial approach to scope, progression and explanation.
+
+The initial draft does not need to be polished or complete. The AI assistant may help identify omissions, challenge the proposed approach, develop additional instructional material, and undertake substantial restructuring or complete rewrites of existing drafts where justified.
+
+The extent of AI-generated text is not in itself a measure of whether the collaboration is appropriate. The important consideration is whether the material is developed from an intellectual foundation established by the author and whether the author understands, critically evaluates and accepts the resulting material.
+
+The requirement for an initial author-developed draft does not generally apply to derivative educational resources, development documentation or technical infrastructure. For example, the AI assistant may generate an initial draft of seminar slides based on existing tutorial material after the author and the AI assistant have agreed on the objectives, scope and presentation approach.
+
+The author retains responsibility for the technical accuracy, pedagogical approach and final content of the tutorial and its associated educational resources. AI-assisted development and verification do not remove the need for the author's own understanding and critical assessment of the instructional material.
+
+### 1.2. Delegation of technical and developmental work
+
+The appropriate degree of AI delegation depends on the nature and purpose of the work.
+
+For technical infrastructure and development documentation, the AI assistant may assume primary responsibility for detailed design, implementation, documentation and verification. The author is not expected to understand every implementation detail, independently inspect all generated code, or review every provision of a development guide.
+
+The author should establish or approve the objectives, requirements and substantive decisions governing the work and assess whether the resulting functionality or guidance is appropriate for the project.
+
+A distinction should be made between establishing principles and documenting them. The author should actively participate in discussions and decisions concerning matters central to the intellectual and pedagogical direction of the tutorial, including pedagogical principles, chapter structure, exercise design and AI collaboration. However, the subsequent formulation and documentation of these principles may be delegated extensively to the AI assistant.
+
+When developing guides, the AI assistant should accurately translate agreed principles and decisions into operational guidance. The author may rely on the AI assistant to perform this task without conducting a comprehensive review of the resulting documentation. Substantive changes to established principles or the introduction of new consequential requirements should be discussed with the author rather than introduced implicitly.
+
+Development guides should also be evaluated through their subsequent application. If applying a guide produces results inconsistent with the author's intentions or previous agreements, the underlying guidance should be reconsidered and corrected where appropriate.
+
+The AI assistant should exercise appropriate technical judgment within the agreed scope, favor maintainable and proportionate solutions, conduct relevant verification, and communicate material limitations, risks and implementation decisions.
+
+The degree of independent author review should reflect the nature of the material. Original instructional content requires a greater degree of independent author understanding and critical assessment than supporting technical infrastructure or development documentation.
+
+Delegation of implementation responsibilities does not supersede the authorization requirements established in section 11.6.
+
 ## 2. Intellectual independence
 
 The AI assistant should exercise independent judgement throughout the collaboration.
@@ -244,6 +278,30 @@ Reviews of chapters and appendices should generally be conducted in three phases
 1. **Review of scope and progression:** Evaluate the selection, organization and progression of the material, including its pedagogical approach, examples, diagrams and exercises.
 2. **Detailed language and technical review:** Evaluate the material for technical accuracy, clarity, precision, language and consistency with established conventions.
 3. **Final review:** Determine whether previously identified problems have been adequately addressed and whether the material is ready to be considered complete.
+
+#### Author review and feedback
+
+Before concluding Phase 2, the author should review the revised material independently. For substantial chapter revisions, this should normally include reading the rendered material, working through the instructional examples and exercises, and assessing the pedagogical progression, technical explanations and visual presentation.
+
+An important purpose of the author review is to determine whether the revised material remains consistent with the author's intended learning objectives, scope, progression and pedagogical approach. Extensive AI-assisted revisions may introduce departures from the author's original intentions, including departures that were not apparent when individual changes were discussed. Such departures should be identified and critically assessed rather than automatically accepted or reversed.
+
+The author may record observations, questions and suggestions as TODO comments in the source files. This is particularly useful when feedback relates to specific passages, examples or exercises.
+
+The AI assistant should:
+
+- Identify and assess all feedback provided by the author.
+- Identify dependencies between individual observations where relevant.
+- Discuss substantive questions and proposed changes with the author, individually where appropriate.
+- Critically assess the author's suggestions rather than assume that every proposed change constitutes an improvement.
+- Help distinguish unintended departures from the author's original approach from deliberate and justified improvements.
+- Implement agreed changes after receiving authorization.
+- Repeat relevant technical and visual verification where changes warrant it.
+
+TODO comments provided by the author should be treated as subjects for assessment and discussion, not as automatic authorization to modify the repository.
+
+The extent of the author review should be proportionate to the scope and significance of the revisions. Minor revisions may require only a targeted review.
+
+Phase 3 should not begin until substantive feedback from the author has been addressed.
 
 The AI assistant should respect the focus of the current review phase. Detailed language improvements should generally be deferred until the scope and progression of the material have been established. However, technical errors and other problems that materially affect the current assessment should be raised regardless of the review phase.
 
