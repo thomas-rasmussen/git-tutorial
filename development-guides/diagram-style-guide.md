@@ -2,7 +2,7 @@
 
 This guide defines the visual conventions for diagrams in the Git tutorial. It is intended for authors and maintainers, not as part of the tutorial itself. It complements the [visual design guide](visual-design-guide.md), which governs the choice of visual representation, shared design conventions and the presentation of figures in the rendered book.
 
-The conventions were established during the revision of the diagrams in Part I, Chapter 6, *Branching and merging*. Apply them when creating new diagrams or revising existing ones, including diagrams in the appendices and the chapters on remotes, workflows, rebasing and the reflog.
+The conventions were initially established during the revision of the diagrams in Part I, Chapter 6, *Branching and merging*, and extended during the Remote repositories chapter review. Apply them when creating new diagrams or revising existing ones, including diagrams in the appendices and the chapters on workflows, rebasing and the reflog. Adopt the revised commit representation in existing diagrams during their respective chapter or appendix reviews rather than undertaking an immediate tutorial-wide migration.
 
 The principal aim is to make Git concepts and operations easy to understand for beginners. Prefer a simple, accurate diagram over a visually elaborate one. Use the same visual element to represent the same concept throughout the tutorial.
 
@@ -48,14 +48,15 @@ The palette does not yet assign dedicated styles to tags or other kinds of refer
 
 ## 3. Typography and geometry
 
-The following are baseline design values in draw.io diagram units. They describe the agreed Chapter 6 previews, not fixed page dimensions. Adjust spacing and the canvas size to accommodate the content without changing the visual hierarchy. The existing Diagram 1 may retain its original dimensions and styling.
+The following are baseline design values in draw.io diagram units, not fixed page dimensions. Adjust spacing, commit shape dimensions and the canvas size to accommodate the content without changing the visual hierarchy. Preserve readable text and sufficient whitespace rather than forcing longer labels into dimensions designed for shorter ones.
 
 | Element | Font | Typical size | Weight |
 |---|---|---:|---|
 | Main diagram heading | Arial | 20 | Bold |
 | Panel heading | Arial | 18–20 | Bold |
 | Panel subtitle / annotation | Arial | 12–14 | Regular |
-| Commit label | Consolas | 17–18 | Bold |
+| Commit identifier | Consolas | 17–18 | Bold |
+| Commit message (subject line) | Arial | 12–14 | Regular |
 | Reference label | Consolas | 15–16 | Bold |
 | Git command above transition arrow | Consolas | 12–14 | Regular |
 | Filename | Consolas | 16 | Bold |
@@ -65,7 +66,7 @@ Use monospace fonts for Git commands, reference names, commit identifiers, filen
 
 | Element | Baseline geometry / stroke |
 |---|---|
-| Commit circle | Diameter approximately 46–54; border 1.6 |
+| Commit box | Rounded rectangle; white fill, slate border 1.6; size to fit identifier and subject, with consistent padding and modest corner radius |
 | Branch reference box | Approximately 100 × 32; border 1.3; corner radius 5 |
 | `HEAD` box | Approximately 92 × 32; same border and corners as branch boxes |
 | Longer branch name | Widen box to fit comfortably; do not reduce font excessively |
@@ -79,11 +80,15 @@ Keep comparable elements the same size within a diagram. Maintain consistent pad
 
 ### Commits
 
-- Represent every commit by a white circle with a grey border and a bold, dark monospace label (e.g. `C1`, `C2`, `C3`).
+- Represent every commit by a white rounded rectangle with the standard slate border and a bold, dark monospace identifier. Use this shape for both concrete and conceptual commit-history diagrams.
 - Use the same styling for initial commits, newly created commits, ordinary commits and merge commits.
 - Do not color a commit according to the branch on which it was created. A commit can be part of the histories of multiple branches.
 - Do not highlight a newly created commit merely because it is new; its appearance in the After panel conveys this information.
-- Use consistent commit identifiers throughout a sequence of diagrams illustrating the same repository. Follow the identifiers used in the chapter text.
+- In diagrams associated with concrete instructional examples, use the actual abbreviated commit IDs shown in the tutorial's terminal output. Use abstract identifiers such as `C1`, `C2` and `C3` in conceptual diagrams and hypothetical exercises that are not tied to particular example commits. A hypothetical state based on concrete example commits should retain their actual identifiers.
+- Include commit messages by default in concrete example diagrams. Display the exact subject line (the first line of the commit message) in smaller, regular-weight sans-serif text below the identifier, inside the same commit box. Keep the identifier visually primary. Wrap the subject at suitable word boundaries if necessary, without changing its wording. Include messages in conceptual diagrams when they materially help explain the concept; otherwise use identifiers alone.
+- Omit subject lines in concrete diagrams only when there is a pedagogical reason, such as when their repetition would make the relevant reference relationships difficult to read. Apply the choice consistently throughout a related sequence; prefer reorganizing the layout or omitting irrelevant earlier history to reducing text to an unreadable size.
+- Keep comparable commit boxes consistent in size within a figure and across closely related states where practical. Allow sufficient room for subjects and reference arrows, and keep arrows attached to the box boundaries.
+- Use consistent commit identifiers and subject lines throughout a sequence of diagrams and across repository panels. Match the terminal transcripts, surrounding text, captions and alternative text; the same identifier must represent the same commit. These are the example's recorded IDs, not values that a reader's independent execution must reproduce.
 
 ### Parent relationships
 
@@ -91,7 +96,7 @@ Keep comparable elements the same size within a diagram. Maintain consistent pad
 - Arrange earlier ancestors on the left and descendants farther to the right wherever possible.
 - Use straight horizontal arrows between commits on the same level and straight diagonal arrows between commits on different levels.
 - Use the neutral parent-arrow color `#475569` and a filled arrowhead. Do not color parent arrows by branch.
-- Connect arrows to the boundaries of commit circles. Do not let arrows run through the circles or text.
+- Connect arrows to the boundaries of commit boxes. Do not let arrows run through the boxes or text.
 - Introduce bends only when needed to avoid crossing or obscuring elements.
 
 ### Divergent histories
@@ -109,7 +114,7 @@ Keep comparable elements the same size within a diagram. Maintain consistent pad
 - Represent a branch reference by a rounded, colored rectangle containing its name in bold monospace text.
 - Draw a direct arrow from the reference box to the commit it points to. The arrow uses the same dark color as the reference label.
 - Place the central branch reference above its commit and development branch references below their commits, wherever the layout permits.
-- If two references point to the same commit, show both arrows terminating at the same commit circle. For `master` and `feature`, use opposite sides of the circle rather than placing both boxes above it with crossing or diagonal arrows.
+- If two references point to the same commit, show both arrows terminating at the same commit box. For `master` and `feature`, use opposite sides of the commit box rather than placing both reference boxes above it with crossing or diagonal arrows.
 - If several references need to be displayed on the same side, adapt the placement to avoid overlap while keeping the targets unambiguous.
 
 ### Remote-tracking branches
@@ -144,14 +149,14 @@ Do not include `HEAD` in every diagram by default. Include it when the current b
 
 ## 6. Merge commits
 
-- Use an ordinary white commit circle for a merge commit. Its defining graphical characteristic is that multiple parent arrows originate from it.
+- Use an ordinary white commit box for a merge commit. Its defining graphical characteristic is that multiple parent arrows originate from it.
 - For a two-parent merge into the central branch, place the merge commit to the right of the previous tip on the primary horizontal axis.
 - Draw a straight horizontal arrow to its first parent (the tip of the current branch before the merge) and a straight diagonal arrow to its second parent (the tip of the branch being merged), when using the standard two-level history layout.
 - For a merge into another branch, place the merge commit on that branch's history level and adapt the parent arrows to the actual topology.
 - Advance the current branch reference to the merge commit, leaving the other branch reference and all existing commits unchanged. `HEAD` continues to point to the current branch reference.
-- Do not add a special fill, border, shape or redundant "Merge commit" label. Introduce the term in the accompanying prose or caption instead.
+- Do not add a special fill, border, shape or redundant "Merge commit" label. Include the actual subject line in a concrete example under the same rules as for other commits, and introduce the term in the accompanying prose or caption instead.
 
-A fast-forward merge is illustrated by advancing the current branch reference to an existing commit without adding a commit circle or parent arrow.
+A fast-forward merge is illustrated by advancing the current branch reference to an existing commit without adding a commit box or parent arrow.
 
 ## 7. Before/After diagrams
 
@@ -271,7 +276,7 @@ Use the following settings for all SVG exports, whether generated by the export 
 | Appearance | Light (not Automatic) | `--svg-theme light` |
 | Include a copy of the diagram | Disabled | Omit `--embed-diagram` |
 
-Use a transparent canvas in the exported SVG. This does not mean removing the explicit white fills from commit circles, file cards or other diagram elements. Set Appearance to Light in the advanced SVG export settings so that the diagram retains its intended colors regardless of the browser's color scheme. Do not embed editable diagram data in SVGs: the separate `.drawio` source is the authoritative editable version.
+Use a transparent canvas in the exported SVG. This does not mean removing the explicit white fills from commit boxes, file cards or other diagram elements. Set Appearance to Light in the advanced SVG export settings so that the diagram retains its intended colors regardless of the browser's color scheme. Do not embed editable diagram data in SVGs: the separate `.drawio` source is the authoritative editable version.
 
 ### Automated export
 
@@ -311,7 +316,7 @@ Do not integrate the export script into Quarto rendering or require draw.io to r
 
 ## 11. Reference examples from Chapter 6
 
-The following designs are the baseline examples for the conventions in this guide. They refer to the finalized design decisions; the editable source and SVG exports should reflect those decisions after implementation.
+The following Chapter 6 designs illustrate the established conventions for topology, references, transitions and file contents. They predate the revised commit-box convention introduced during the Remote repositories chapter review. Until Chapter 6 is reviewed again, use the written conventions in Sections 3 and 4 rather than copying the older commit shapes, identifiers or message presentation.
 
 | Diagram | Subject | Main convention illustrated |
 |---|---|---|
@@ -333,7 +338,8 @@ Editable source: [part1-ch06.drawio](../diagrams/part1-ch06.drawio).
 Before finalizing a diagram, check the following:
 
 - [ ] The diagram has a clear pedagogical purpose and accurately represents Git behavior.
-- [ ] Commit circles are neutral and parent arrows point to the correct parents.
+- [ ] Commit boxes are neutral rounded rectangles and parent arrows point to the correct parents.
+- [ ] Concrete example commit IDs and subject lines match the terminal output; conceptual identifiers are used only where appropriate. Any omission of subject lines from concrete diagrams is justified and consistent within the sequence.
 - [ ] Branch references and HEAD point to the correct targets, using the established colors and positioning where applicable.
 - [ ] Divergent histories and merges preserve the actual commit topology.
 - [ ] The Before/After panels keep unchanged elements in the same positions and show only the intended state changes.
