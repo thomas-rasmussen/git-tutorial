@@ -1,6 +1,6 @@
 # Remote repositories {#sec-remotes}
 
-So far, we have primarily worked on projects in a single Git repository. However, we can also exchange commits between Git repositories. A *remote repository*, or simply a *remote*, is another repository that we access from our local repository. It can be located elsewhere on the same computer, on another computer on a network, or on a Git hosting service such as GitHub. (TODO: i like the phrasing "exchange commits" instead of "sharing changes", since it is more concrete. But I don't know if I have heard it before. Furthermore, is it actually accurate, or a justified simplification that still gives the reader a good mental model of what is happening. You can also share tags, and those are not commits. Also is it better or more accurate to use "share" instead of "exchange"? What is the most common terminology used?)
+So far, we have primarily worked on projects in a single Git repository. However, we can also exchange commits between Git repositories. A *remote repository*, or simply a *remote*, is another repository that we access from our local repository. It can be located elsewhere on the same computer, on another computer on a network, or on a Git hosting service such as GitHub.
 
 Remotes are particularly useful when collaborating on a project. A common approach is for collaborators to use a shared repository as the central repository for the project. Each collaborator works in their own local repository, shares their commits by *pushing* them to the central repository, and retrieves commits made by other collaborators by *fetching* them. Git does not assign this repository a special status; its central role is a matter of agreement between the collaborators.
 
@@ -11,13 +11,11 @@ Remotes are particularly useful when collaborating on a project. A common approa
 </figure>
 ```
 
-Remotes are also useful when working alone, for example when working on a project from multiple computers or keeping an additional copy of committed work (TODO: vague sentence? If you mean a remote can be used as a form of backup, this should be stated more clearly?). A remote is not a complete backup of a local repository, as we will discuss later in this chapter.
+Remotes are also useful when working alone, for example when working on a project from multiple computers or using a remote repository as a backup of committed work. However, a remote repository does not necessarily constitute a complete backup of a local repository, as we will discuss later in this chapter.
 
-In this chapter, we will simulate collaboration using repositories in different directories on our own computer. This allows us to explore how remotes work without relying on a hosting service or an internet connection. The same fundamental Git operations apply when we communicate with repositories hosted elsewhere. (TODO: it could also be explictly mentioned that we do this to avoid having to do real collaborations with other people, but in a real collaboration it would also be exactly the same)
+In this chapter, we will simulate collaboration using repositories in different directories on our own computer. This allows us to explore how remotes work without having to collaborate with other people, use a hosting service, or rely on an internet connection. The same fundamental Git operations apply when collaborating with other people using repositories hosted elsewhere.
 
-We will use two fictional collaborators, Alice and Bob, to distinguish the repositories in the examples. When following the examples, you will perform the operations of both collaborators by changing directories. You do not need to configure separate Git identities. (TODO: this assumes the reader is actually is also coding the examples and/or is expected to do so, which they might not be and which they are not required to. We should use "we" instead of "you" here?)
-
-The examples assume the Git configuration described in the Preface, including `master` as the initial branch in newly initialized repositories. Use fresh directories for each example. Your commit IDs and absolute paths will differ from those shown here. In the terminal output, the home directory is abbreviated as `~`, and routine progress messages are omitted. Commit graph ordering and some reference decorations and diagnostic messages may also differ between installations. (TODO: i feel like this entire paragraph should be removed. Each of these points are already, or should be, established, and is not something we want/should reiterate in the start of each chapter.)
+We will use two fictional collaborators, Alice and Bob, in our examples. We will perform the operations of both collaborators by switching between their respective repository directories.
 
 ## Setting up a central repository
 
@@ -35,7 +33,9 @@ Throughout this example, the repositories will be located in the following direc
     └── project.git/</pre>
 ```
 
-TODO: a beginner might be confused about the "project.git" name in the remotes subdirectory. I don't think we have explained the convention earlier? This is something that should be explained. Maybe this chapter is the right place, because it might be the first time this occurs?)
+Notice that the directory for the central repository is named `project.git`, whereas the directories for Alice's and Bob's repositories are both named `project`. We will explain the reason for this naming convention when we introduce bare repositories below.
+
+By convention, Git projects often contain a file named `README.md` describing the project. The `.md` extension indicates that the file is written in Markdown, a lightweight markup language for formatting text. For our purposes, we can treat it as an ordinary text file.
 
 We will create these directories as we need them. Let us begin by creating Alice's repository and making two commits:
 
@@ -61,8 +61,6 @@ $ git log --oneline
 6f352b9 Add README
 ```
 
-TODO: a small point. Most of the intended audience have not prior experience with .md files. I don't remember how much we have used README.md files elsewhere in the tutorial, but would it be better to use README.txt files instead? Update: i can see it is explained below. maybe that is good enough.
-
 Alice now has a local repository containing the history of the project. Neither Bob nor a central repository has a copy of these commits yet.
 
 ### Bare repositories
@@ -71,7 +69,11 @@ The central repository will be used to exchange commits, not to edit project fil
 
 A repository without a working tree of its own is called a *bare repository*. In a repository with a working tree, Git normally stores its repository data in a subdirectory named `.git`. In a bare repository, this data is stored directly in the repository directory. The repository still stores commits and branch references even though there are no checked-out project files.
 
-Bare repositories are commonly used as central repositories. By default, Git refuses pushes that update a checked-out branch in a non-bare repository, because changing that branch reference without corresponding changes to the working tree and staging area can leave them inconsistent with the current commit. This restriction does not prevent us from using an ordinary repository as a remote for fetching, for example. (TODO: i think this will be hard for a beginner to digest. Maybe it should be explained a little more. For example, if we imagine a central repository was not bare, and the master branch was checked out, we would not be able to push to that branch which would ofcourse be a huge problem. Likewise, the last sentence might also need some more details. For example, that we could still fetch directly from a collaborator if that was appropriate/possible.)
+Bare repositories are commonly used as central repositories. To understand why, imagine that we instead used a repository with a working tree as our central repository. If `master` were checked out in that repository, Git would, by default, refuse attempts to push to its `master` branch. This would prevent our collaborators from sharing commits on that branch through the central repository.
+
+The reason for this restriction is that updating the checked-out branch reference without also updating the working tree and staging area could leave them inconsistent with the current commit. By using a bare repository as our central repository, we avoid this problem.
+
+However, a remote repository does not have to be a bare repository. For example, if we have access to another collaborator's repository, we can fetch commits directly from that repository, even if it has a working tree.
 
 We can initialize a bare repository using `git init --bare`. Let us create an empty bare repository to use as the central repository for the project:
 
@@ -104,15 +106,15 @@ Let us add the central repository as a remote named `origin`:
 ```{.terminal}
 $ git remote add origin ~/example01-remotes/remotes/project.git
 $ git remote -v
-origin	~/example01-remotes/remotes/project.git (fetch)
-origin	~/example01-remotes/remotes/project.git (push)
+origin  ~/example01-remotes/remotes/project.git (fetch)
+origin  ~/example01-remotes/remotes/project.git (push)
 ```
 
-TODO: It looks like tabs are used after origin in the two last lines. For personal references, I would like to avoid using tabs at all. Would this be reasonable, or is there a reason for using tabs here?
+When we added the remote, we chose the name `origin` and specified the path to the central repository. We can now use the name `origin` in Git commands instead of specifying the full path to the repository.
 
-The `-v` option with `git remote` displays the locations associated with the configured remotes in addition to their names (TODO: this sentence is hard to understand, even for me. Does it relate to the next sentence or does it explain the paths in the two last lines of output? I think more details here are warrented). We can use the name `origin` in subsequent Git commands instead of specifying the full path. (TODO: the reader does not know why origin can be used now. Is it becauset it was used as <name>, or is it related to the explanation in the previous sentence.)
+By using the `-v` option with `git remote`, we can see not only the names of the configured remotes but also the locations of the repositories they refer to.
 
-We see separate entries for fetching and pushing, both referring to the same repository in this example. Git allows these locations to differ, but we will not explore such configurations in this chapter.
+The output shows separate locations for fetching and pushing. In our example, both refer to the same repository. Git allows us to configure different locations for these operations, but we will not explore such configurations in this tutorial.
 
 There is nothing inherently special about the name `origin`. It is the conventional name for the primary remote of a repository and is the name Git uses by default when cloning a repository.
 
@@ -167,17 +169,15 @@ After the successful push, all three references point to the same commit.
 
 Even when they point to the same commit, these are independent references in two different repositories. Changes to `master` in the central repository are not automatically reflected in Alice's `origin/master`. Similarly, making a commit on Alice's local `master` branch does not automatically update either of the other references.
 
-Git normally updates remote-tracking branches when fetching from their associated remotes or successfully pushing to the corresponding remote branches. We do not advance remote-tracking branches by making commits on them (TODO: this sentence feels awkward/incomplete. It should be expanded to say that they are updated automatically when we push or fetch to that branch in the remote, eg when we update our known state of the remote?). We will see why this distinction matters when Bob begins contributing to the project.
+Unlike local branches, which advance when we create commits on them, remote-tracking branches are normally updated automatically by Git when we fetch from the associated remote repository or successfully push to the corresponding remote branches. They therefore reflect our most recent information about the state of those branches in the remote repository.
+
+We will see why this distinction matters when Bob begins contributing to the project.
 
 For an optional, more detailed explanation of remote-tracking branches as Git references, see @sec-git-references.
 
-## Cloning a repository
+## Cloning the central repository
 
-TODO: we have already introduced cloning earlier in the tutorial. It feels awkward to include a section called "Cloning a repository" as if this is the first time we introduce this concept?
-
-Bob can obtain a local copy of the project by cloning the central repository.
-
-We have previously used `git init` to create new repositories. In contrast, `git clone <url>` creates a local repository from an existing repository, obtains its history and normally checks out the branch designated by the remote repository's `HEAD`.
+Bob can obtain a local copy of the project by cloning the central repository. We have previously used `git clone` to obtain a copy of an existing repository, but we can now examine in more detail what Git does when cloning a repository.
 
 Let us create Bob's local repository:
 
@@ -192,12 +192,14 @@ $ cd project
 
 The clone has a working tree, even though we cloned a bare repository. By default, Git derives the name of the new directory from the repository being cloned, omitting a trailing `.git` suffix in this case.
 
+We can also explicitly specify the name of the destination directory by providing an additional argument to `git clone`. For example, we could have used `git clone ~/example01-remotes/remotes/project.git my-project` to create the clone in a directory named `my-project` instead of `project`.
+
 Notice that we did not have to initialize the repository or manually configure a remote in Bob's repository. Git did both as part of cloning:
 
 ```{.terminal}
 $ git remote -v
-origin	~/example01-remotes/remotes/project.git (fetch)
-origin	~/example01-remotes/remotes/project.git (push)
+origin  ~/example01-remotes/remotes/project.git (fetch)
+origin  ~/example01-remotes/remotes/project.git (push)
 $ git log --oneline
 1dd7b67 (HEAD -> master, origin/master, origin/HEAD) Add project notes
 6f352b9 Add README
@@ -205,7 +207,7 @@ $ git log --oneline
 
 Git has configured the central repository as a remote named `origin`. It has also created the local branch `master` and the remote-tracking branch `origin/master`.
 
-When cloning a repository, Git normally checks out the branch designated by the remote repository's `HEAD`, regardless of the initial branch name configured for repositories we initialize ourselves. In this example, that branch is `master`. (TODO: is the point here, that if Alice had configured Git to use main as the default branch name, master would still be used here? If this is the point, I think this should be made more clearly.)
+When cloning a repository, Git normally checks out the default branch of the repository being cloned. In our example, this is `master`. Even if Bob had configured Git to use `main` as the initial branch name when initializing new repositories, Git would still check out `master` when cloning the central repository.
 
 The decoration `origin/HEAD` identifies a local symbolic reference, which is a reference pointing to another reference. Here it points to `origin/master`, indicating the remote repository's default branch at the time the symbolic reference was established. It is not Bob's `HEAD`, nor does it provide live information about the remote repository. Some Git versions also create this reference when fetching. We will not need to use it in the examples.
 
@@ -348,8 +350,6 @@ $ git branch -vv
 * master f21ac86 [origin/master] Update project notes
 ```
 
-TODO: there is a lot of switching back and forth between different directory. Maybe consider using `cd -`? This was included in earlier versions of the Git Bash appendix, but has later been removed? Use of `cd -` would be especially helpful doing live-coding to reduce typing out paths, even if tab-completion is used. Thoughts? On the other hand this is not in line with the later comment that readers might do other stuff inbetween stages of the running example?
-
 The annotation `[origin/master]` indicates that Bob's local `master` branch has `origin/master` configured as its upstream. Git established this relationship automatically when he cloned the central repository.
 
 We can establish an upstream relationship when pushing a branch by using the `-u` option (short for `--set-upstream`) with `git push`. Let us do this in Alice's repository:
@@ -363,9 +363,9 @@ $ git branch -vv
 * master f21ac86 [origin/master] Update project notes
 ```
 
-TODO: can you only set an upstream branch by pushing at the same time? If yes, is is then inappropriate to learn beginners you can only set an upstream branhc while pusing at the same time?
-
 The push did not change the remote branch because it already pointed to the same commit as Alice's `master` branch. However, Git configured `origin/master` as the upstream of Alice's local `master` branch.
+
+We can also configure an upstream branch without pushing. For example, we could have used `git branch --set-upstream-to=origin/master` to configure `origin/master` as the upstream of our current branch.
 
 With this configuration, we can use `git fetch` without specifying the remote. Git selects `origin` because it is the remote associated with the current branch's upstream. If no such remote has been configured for the current branch, Git normally uses `origin` if it exists. We can also use `git push` without specifying the remote and branch in this example. The default push behavior, known as `simple`, allows this because the current branch has an upstream on `origin` with the same branch name. Other push configurations are possible; we will use the default behavior throughout this chapter.
 
@@ -498,8 +498,6 @@ Your branch is ahead of 'origin/master' by 1 commit.
 nothing to commit, working tree clean
 ```
 
-TODO: the first cd command is unnecesary, since we are already in that directory, but consistently during this in the running example (if not already done), is probably a good idea to make sure the pwd is correct. The reader might have been running things in the meantime.
-
 Git reports that Alice's `master` branch is one commit ahead of its upstream, `origin/master`. Alice has made a commit that is not yet part of the history of the branch in the central repository.
 
 Meanwhile, Bob adds another note to `notes.txt`. Let us switch to Bob's repository, make the change, commit it, and push it:
@@ -544,7 +542,7 @@ hint: 'git pull' before pushing again.
 hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 ```
 
-TODO: in my terminal, the "!" and "error" line is colored red, and the hint lines are colored yellow. In the rendered tutorial they are grey (or the color that is called "white").
+<!-- Deferred: automatic terminal formatting limitation to be tracked in a separate issue. -->
 
 Git rejects the push because the `master` branch in the central repository contains a commit that is not part of the history of Alice's local `master` branch.
 
@@ -564,18 +562,20 @@ From ~/example01-remotes/remotes/project
    b9a703c..a7f0124  master     -> origin/master
 hint: Diverging branches can't be fast-forwarded, you need to either:
 hint:
-hint: 	git merge --no-ff
+hint:   git merge --no-ff
 hint:
 hint: or:
 hint:
-hint: 	git rebase
+hint:   git rebase
 hint:
 hint: Disable this message with "git config advice.diverging false"
 fatal: Not possible to fast-forward, aborting.
 ```
-TODO: again, the hint lines are colored yellow in my output, but are grey/white in the rendered tutorial.
+<!-- Deferred: automatic terminal formatting limitation to be tracked in a separate issue. -->
 
-Git successfully fetched Bob's commit and updated Alice's remote-tracking branch `origin/master`. However, Git could not integrate the two histories using a fast-forward merge and therefore stopped without changing Alice's local branch. (maybe pinpoint the exact lines of the output that tells us that the fetching was done. we have mentioned this before, but maybe it is worth reiterating?)
+Although the pull failed to integrate the histories, the fetch operation was successful. The first two lines of the output indicate that Git fetched Bob's commit from the central repository and advanced Alice's remote-tracking branch `origin/master` from `b9a703c` to `a7f0124`.
+
+However, because the two histories had diverged, Git could not integrate them using a fast-forward merge. Alice's local `master` branch and working tree therefore remain unchanged.
 
 The exact hints printed by Git may differ depending on your Git version. We do not need to use the commands suggested in the hints. We have already retrieved Bob's commit, and we can now inspect and integrate it using commands introduced earlier in the tutorial.
 
@@ -619,7 +619,7 @@ index b6cb42b..d58cfc3 100644
 +Review the introduction.
 ```
 
-TODO: above output is not colored in the rendered tutorial.
+<!-- Deferred: automatic terminal formatting limitation to be tracked in a separate issue. -->
 
 Here, we use the remote-tracking branch `origin/master` to identify Bob's commit. The `--oneline` option lets us display its abbreviated ID and commit message instead of the usual longer commit header.
 
@@ -649,7 +649,9 @@ Since the histories have diverged, Git creates a merge commit rather than perfor
 * <span class="fmt-git-commit-id">1dd7b67</span> Add project notes
 * <span class="fmt-git-commit-id">6f352b9</span> Add README</pre>
 
-The first parent of the merge commit is Alice's commit `ebbe73c`, and its second parent is Bob's commit `a7f0124`. Its snapshot includes both collaborators' changes. Alice's `master` branch now points to the merge commit, but her `origin/master` still points to Bob's commit. (TODO: should it be mentioned here, and in the below diagram that the remote is still also not updated)
+The first parent of the merge commit is Alice's commit `ebbe73c`, and its second parent is Bob's commit `a7f0124`. Its snapshot includes both collaborators' changes. Alice's `master` branch now points to the merge commit, but her `origin/master` still points to Bob's commit. The merge has not changed either the central repository or Bob's repository.
+
+<!-- Stage 2.12: expand the following diagram to include all three repositories. -->
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -672,7 +674,9 @@ To ~/example01-remotes/remotes/project.git
    a7f0124..2b7dadb  master -> master
 ```
 
-This time, the push succeeds. The commit that the remote `master` branch pointed to before the push is an ancestor of the merge commit. The remote branch can therefore advance to the merge commit without excluding any commits from its history. Alice's `origin/master` is also updated to point to the merge commit. (TODO: at this point there is still no diagram that shows the state of the remote. I think that would be useful. Thoughts?)
+This time, the push succeeds. The commit that the remote `master` branch pointed to before the push is an ancestor of the merge commit. The remote branch can therefore advance to the merge commit without excluding any commits from its history. Alice's `origin/master` is also updated to point to the merge commit. Bob's repository remains unchanged.
+
+<!-- Stage 2.12: add diagram after Alice pushes. -->
 
 Bob can now retrieve the integrated history. Let us return to his repository and pull:
 
@@ -698,17 +702,15 @@ The `master` branches in all three repositories now point to the merge commit, a
 
 When collaborating, it is useful to fetch regularly and inspect the state of the histories before deciding how to integrate changes and push our own work. Even if we fetch immediately before pushing, another collaborator may push in the meantime. Git's normal fast-forward restriction prevents us from inadvertently replacing their contributions. If a push is rejected because the remote branch has advanced, retrieve and integrate the new changes before trying to push again.
 
-TODO: at the very least, I think there should be a diagram at the end of the section that illustrates the state of all three repositories at this point.
+<!-- Stage 2.12: add diagram after Bob pulls. -->
 
 ## Working with branches in remote repositories
 
-Until now, Alice and Bob have worked directly on `master`. However, we can also publish and exchange commits on other branches. This allows collaborators to work together on changes without immediately incorporating them into the project's primary branch.
-
-TODO: publish, exchange, push, share etc. We are using many different terms in this chapter. Are some of the terms used interchangably? If yes, would it be beneficial to consistently use fewer terms?
+Until now, Alice and Bob have worked directly on `master`. However, we can also exchange commits on other branches. This allows collaborators to work together on changes without immediately incorporating them into the project's primary branch.
 
 Let us continue the running example. Alice and Bob have synchronized their `master` branches and want to work on additional changes to the documentation on a separate development branch named `update-readme`.
 
-### Publishing a branch
+### Pushing a new branch
 
 First, let us return to Alice's repository, create the development branch, make a change, and commit it:
 
@@ -723,7 +725,7 @@ $ git commit -m "Describe usage"
  1 file changed, 1 insertion(+)
 ```
 
-At this point, `update-readme` exists only in Alice's repository. She can publish it using `git push`, specifying the remote and the branch to push. We also use the `-u` option to configure the upstream:
+At this point, `update-readme` exists only in Alice's repository. She can push it to the central repository using `git push`, specifying the remote and the branch to push. We also use the `-u` option to configure the upstream:
 
 ```{.terminal}
 $ git push -u origin update-readme
@@ -740,12 +742,10 @@ Bob wants to contribute to the development branch. Let us return to Bob's reposi
 
 ```{.terminal}
 $ cd ~/example01-remotes/bob/project
-$ git fetch origin
+$ git fetch
 From ~/example01-remotes/remotes/project
  * [new branch]      update-readme -> origin/update-readme
 ```
-
-TODO: we have already established at this point that Bob can simply use "git fetch"?
 
 Git reports that there is a new branch in the central repository and creates the remote-tracking branch `origin/update-readme` in Bob's repository.
 
@@ -851,7 +851,7 @@ To ~/example01-remotes/remotes/project.git
 
 The changes on the development branch are now part of the history of `master` in the central repository.
 
-TODO: would it be worth it to add diagram at this point to illustrate the state of the repositories at the end of this section?
+<!-- Stage 2.12: add diagram showing all three repositories after integrating and pushing the development branch. -->
 
 ### Deleting branches in remote repositories
 
@@ -893,13 +893,11 @@ Bob still has a remote-tracking branch named `origin/update-readme`, even though
 Under the default configuration, fetching does not automatically remove remote-tracking branches whose corresponding branches have been deleted in the remote repository. We call such references *stale remote-tracking branches*. To remove them while fetching, we can use the `--prune` option:
 
 ```{.terminal}
-$ git fetch --prune origin
+$ git fetch --prune
 From ~/example01-remotes/remotes/project
  - [deleted]         (none)     -> origin/update-readme
    2b7dadb..4d5181d  master     -> origin/master
 ```
-
-TODO: again, we only have to use "git fetch --prune"?
 
 Git has removed the stale remote-tracking branch `origin/update-readme`. It has also updated `origin/master` because Alice previously pushed the integrated changes to the central repository.
 
@@ -947,38 +945,7 @@ nothing to commit, working tree clean
 
 Both collaborators are now back on `master`, and the three repositories have synchronized histories on that branch. The development branch has been deleted in each repository.
 
-The following table summarizes the different deletion operations:
-
-```{=html}
-<div class="tutorial-table-container">
-<table class="tutorial-table">
-<thead>
-<tr>
-<th scope="col">Command</th>
-<th scope="col">Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>git branch -d update-readme</code></td>
-<td>Deletes the local branch if Git's safety checks allow it. Does not delete the branch in the remote repository.</td>
-</tr>
-<tr>
-<td><code>git push --delete origin update-readme</code></td>
-<td>Deletes the branch in the remote repository and removes the corresponding remote-tracking branch in the repository from which we push. Does not delete local branches in the collaborators' repositories.</td>
-</tr>
-<tr>
-<td><code>git fetch --prune origin</code></td>
-<td>Fetches from the remote and removes stale remote-tracking branches in the local repository under the usual configuration. Does not delete local development branches or branches in the remote repository.</td>
-</tr>
-</tbody>
-</table>
-</div>
-```
-
-TODO: I don't know if I like this table. I don't think it adds much for the reader who just read the example, and as a general lookup table it feels to specific, using specific branch names from the example.
-
-This concludes our running example. We have seen how collaborators can exchange commits, integrate divergent histories, and work together on a development branch using Git alone. How a team chooses to organize its branches, decide when changes are ready to be integrated, and coordinate access to a shared repository is a matter of its workflow, which we will discuss in Part II. (TODO: add explicit reference to workflow chapter?)
+This concludes our running example. We have seen how collaborators can exchange commits, integrate divergent histories, and work together on a development branch using Git alone. How a team chooses to organize its branches, decide when changes are ready to be integrated, and coordinate collaboration is a matter of its workflow. We will discuss Git workflows in @sec-git-workflows.
 
 ## Rewriting shared history
 
@@ -1035,7 +1002,7 @@ Although Alice only changed the commit message, Git created a replacement commit
 </figure>
 ```
 
-This is not a problem for other collaborators because Alice has not yet shared the original commit. We can now publish the history containing the replacement commit:
+This is not a problem for other collaborators because Alice has not yet shared the original commit. We can now push the history containing the replacement commit:
 
 ```{.terminal}
 $ git remote add origin ~/example02-remotes/remotes/project.git
@@ -1067,7 +1034,7 @@ f647ea1 (origin/master, origin/HEAD) Add draft publication plan
 1486f51 Add project files
 ```
 
-Bob's new commit has the commit that Alice published as its parent. The history of Bob's branch therefore includes that specific commit, not merely the changes it introduced.
+Bob's new commit has the commit that Alice pushed as its parent. The history of Bob's branch therefore includes that specific commit, not merely the changes it introduced.
 
 Suppose Alice decides to change the message of her second commit again. Unlike the previous time she amended it, the commit is now part of the shared history. We will deliberately amend it to illustrate the problem:
 
@@ -1087,7 +1054,7 @@ Let us inspect the commit history in Alice's repository:
 <span class="fmt-git-graph-line-1">|/</span>  
 * <span class="fmt-git-commit-id">1486f51</span> Add project files</pre>
 
-The histories of Alice's local branch `master` and its upstream `origin/master` have diverged. The amended commit has the same parent as the published commit, but it does not have the published commit as an ancestor. Amending the commit locally has not changed either the central repository or Bob's repository.
+The histories of Alice's local branch `master` and its upstream `origin/master` have diverged. The amended commit has the same parent as the shared commit, but it does not have the shared commit as an ancestor. Amending the commit locally has not changed either the central repository or Bob's repository.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -1109,7 +1076,7 @@ hint: use 'git pull' before pushing again.
 hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 ```
 
-TODO: "!" and "error" lines in output should be red, but are grey/white in rendered tutorial. Hint lines are also grey, but should be yellow.
+<!-- Deferred: automatic terminal formatting limitation to be tracked in a separate issue. -->
 
 As we learned in the previous example, Git normally requires a fast-forward update when pushing to an existing branch. Replacing the shared commit with the amended commit would remove the shared commit from the history of the remote branch, so the push is rejected.
 
@@ -1119,9 +1086,9 @@ Notice that this problem occurs even though Bob has not pushed any new commits. 
 
 It is possible to ask Git to allow a non-fast-forward update when pushing. This is called a *forced push* (or *force push*). The remote repository may impose additional restrictions that prevent such an update.
 
-Suppose Alice were to force the remote `master` branch to point to her amended commit. The resulting history of that branch would no longer contain the published commit on which Bob based his work.
+Suppose Alice were to force the remote `master` branch to point to her amended commit. The resulting history of that branch would no longer contain the shared commit on which Bob based his work.
 
-If Bob then fetched from the central repository, his remote-tracking branch `origin/master` would be updated to point to the amended commit. However, his own `master` branch would still contain the original published commit and the commit he based on it.
+If Bob then fetched from the central repository, his remote-tracking branch `origin/master` would be updated to point to the amended commit. However, his own `master` branch would still contain the shared commit and his own subsequent commit.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -1134,7 +1101,7 @@ Bob would need to integrate the rewritten history before he could push without r
 
 A forced push does not rewrite the commit histories in other collaborators' local repositories. It changes the reference in the remote repository; the consequences arise when those collaborators subsequently try to exchange and integrate changes.
 
-As a general rule, avoid rewriting commit history that other people may have based their work on unless the affected collaborators understand the consequences and have agreed on how to handle them. This does not mean that we should never rewrite history or that it is always inappropriate to rewrite the history of a published branch. For example, it may be reasonable to rewrite a personal development branch in a remote repository if nobody else is relying on its existing history.
+As a general rule, avoid rewriting commit history that other people may have based their work on unless the affected collaborators understand the consequences and have agreed on how to handle them. This does not mean that we should never rewrite history or that it is always inappropriate to rewrite the history of a branch that has been pushed. For example, it may be reasonable to rewrite a personal development branch in a remote repository if nobody else is relying on its existing history.
 
 We will not perform a forced push in this example. In @sec-git-rebase, we will discuss why we might deliberately rewrite history and how to use forced pushes responsibly.
 
@@ -1164,7 +1131,7 @@ $ git reset --hard origin/master
 HEAD is now at f647ea1 Add draft publication plan
 ```
 
-The central repository was never changed by Alice's second amendment. Bob can therefore publish his commit normally, without needing to change his own history:
+The central repository was never changed by Alice's second amendment. Bob can therefore push his commit normally, without needing to change his own history:
 
 ```{.terminal}
 $ cd ~/example02-remotes/bob/project
@@ -1190,7 +1157,9 @@ f647ea1 Add draft publication plan
 1486f51 Add project files
 ```
 
-Alice and Bob now have synchronized histories again. Both the shared publication plan commit and Bob's later contribution are part of the history of `master` in all three repositories. (TODO: I feel like a diagram illustrating the states of the repositories at this point is warrented. Maybe we should consider adding commit IDs to the illustrations in the these exampels as well, since they are explicitly referenced in the examples? It would make it easier for the reader to retain an overview of the situation?)
+Alice and Bob now have synchronized histories again. Both the shared publication plan commit and Bob's later contribution are part of the history of `master` in all three repositories.
+
+<!-- Stage 2.12: add diagram showing restored shared history in all three repositories. -->
 
 ## Reverting commits
 
@@ -1234,7 +1203,7 @@ index ea01c51..4c6140d 100644
 -Publish the draft on Friday.
 ```
 
-TODO: diff output above is not colored in rendered tutorial.
+<!-- Deferred: automatic terminal formatting limitation to be tracked in a separate issue. -->
 
 The new commit removes the line of text that was added by commit `f647ea1`. All of the previous commits remain in the history of `master`, including the commit we have reverted.
 
@@ -1330,7 +1299,7 @@ Reverting is also useful in private history if we want to retain a record of wha
 
 Until now, each local repository in our examples has had only one configured remote. However, a local repository can have several remotes, each with its own name, location, and corresponding remote-tracking branches.
 
-For example, we might use one remote repository to collaborate with others and another remote repository to keep a copy of the committed work we choose to publish there. (TODO: the point of this copy shold be clear. I'm assuming it is used as a backup?)
+For example, we might use one remote repository to collaborate with others and another remote repository as a backup of our committed work.
 
 Let us create a new local repository and two bare repositories to explore how this works. This example is independent of the previous examples.
 
@@ -1344,18 +1313,16 @@ The three repository directories will be organized as follows:
     └── origin.git/</pre>
 ```
 
-TODO: it is clear from the above directory structure that the additional remote is used as a backup. It should be as well in the previous text.
-
 ```{.terminal}
 $ mkdir -p ~/example03-remotes/remotes/origin.git
 $ cd ~/example03-remotes/remotes/origin.git
 $ git init --bare
 Initialized empty Git repository in ~/example03-remotes/remotes/origin.git/
-$ mkdir -p ~/example03-remotes/remotes/backup.git
+$ mkdir ~/example03-remotes/remotes/backup.git
 $ cd ~/example03-remotes/remotes/backup.git
 $ git init --bare
 Initialized empty Git repository in ~/example03-remotes/remotes/backup.git/
-$ mkdir -p ~/example03-remotes/project
+$ mkdir ~/example03-remotes/project
 $ cd ~/example03-remotes/project
 $ git init
 Initialized empty Git repository in ~/example03-remotes/project/.git/
@@ -1367,8 +1334,6 @@ $ git commit -m "Add README"
  create mode 100644 README.md
 ```
 
-TODO: We do not need the -p option when creating the non-remote project folder?
-
 ### Configuring and using multiple remotes
 
 We can add both bare repositories as remotes in the local repository, naming them `origin` and `backup`:
@@ -1377,10 +1342,10 @@ We can add both bare repositories as remotes in the local repository, naming the
 $ git remote add origin ~/example03-remotes/remotes/origin.git
 $ git remote add backup ~/example03-remotes/remotes/backup.git
 $ git remote -v
-backup	~/example03-remotes/remotes/backup.git (fetch)
-backup	~/example03-remotes/remotes/backup.git (push)
-origin	~/example03-remotes/remotes/origin.git (fetch)
-origin	~/example03-remotes/remotes/origin.git (push)
+backup  ~/example03-remotes/remotes/backup.git (fetch)
+backup  ~/example03-remotes/remotes/backup.git (push)
+origin  ~/example03-remotes/remotes/origin.git (fetch)
+origin  ~/example03-remotes/remotes/origin.git (push)
 ```
 
 These remotes are independent of one another. We can exchange commits with either repository by specifying the appropriate remote name.
@@ -1478,8 +1443,8 @@ If we no longer need to communicate with a remote, we can remove it from the loc
 ```{.terminal}
 $ git remote remove backup
 $ git remote -v
-origin	~/example03-remotes/remotes/origin.git (fetch)
-origin	~/example03-remotes/remotes/origin.git (push)
+origin  ~/example03-remotes/remotes/origin.git (fetch)
+origin  ~/example03-remotes/remotes/origin.git (push)
 ```
 
 Removing the configured remote also removes its associated remote-tracking branches and remote configuration in this repository. It does not delete the remote repository itself or the commits and branches stored there. The upstream relationship of our local `master` branch remains unchanged because it is associated with `origin`, not `backup`.
@@ -1525,8 +1490,8 @@ The following table summarizes the main commands and options introduced in this 
       <td>Configure a remote.</td>
     </tr>
     <tr>
-      <td><code>git clone &lt;url&gt;</code></td>
-      <td>Create a local repository from an existing repository, normally configuring <code>origin</code> and checking out the remote's default branch.</td>
+      <td><code>git clone &lt;url&gt; [&lt;directory&gt;]</code></td>
+      <td>Create a local repository from an existing repository, optionally specifying its destination directory. Normally configure <code>origin</code> and check out the remote's default branch.</td>
     </tr>
     <tr>
       <td><code>git push &lt;remote&gt; &lt;branch&gt;</code></td>
@@ -1537,7 +1502,11 @@ The following table summarizes the main commands and options introduced in this 
       <td>Push the branch and configure its upstream on a successful or up-to-date push.</td>
     </tr>
     <tr>
-      <td><code>git fetch &lt;remote&gt;</code></td>
+      <td><code>git branch --set-upstream-to=&lt;remote-tracking-branch&gt;</code></td>
+      <td>Configure the upstream of the current local branch without pushing.</td>
+    </tr>
+    <tr>
+      <td><code>git fetch [&lt;remote&gt;]</code></td>
       <td>Retrieve commits and update the corresponding remote-tracking branches under the usual configuration.</td>
     </tr>
     <tr>
@@ -1565,12 +1534,16 @@ The following table summarizes the main commands and options introduced in this 
       <td>Create and switch to a local branch with the specified upstream.</td>
     </tr>
     <tr>
-      <td><code>git push --delete &lt;remote&gt; &lt;branch&gt;</code></td>
-      <td>Delete a branch in the remote repository.</td>
+      <td><code>git branch -d &lt;branch&gt;</code></td>
+      <td>Delete a local branch if Git's safety checks allow it; do not delete the branch in the remote repository.</td>
     </tr>
     <tr>
-      <td><code>git fetch --prune &lt;remote&gt;</code></td>
-      <td>Fetch and remove stale remote-tracking branches under the usual configuration.</td>
+      <td><code>git push --delete &lt;remote&gt; &lt;branch&gt;</code></td>
+      <td>Delete a branch in the remote repository, without deleting collaborators' local branches.</td>
+    </tr>
+    <tr>
+      <td><code>git fetch --prune [&lt;remote&gt;]</code></td>
+      <td>Fetch and remove stale remote-tracking branches under the usual configuration, without deleting local development branches.</td>
     </tr>
     <tr>
       <td><code>git revert &lt;commit&gt;</code></td>
@@ -1644,8 +1617,6 @@ $ git commit -m "Add data check"
 $ git push
 ```
 
-TODO: has the "git clone <path> <name>" invocation been introduced earlier? IF not, this is confusing. the reader will try to clone with "git clone <path>" which will create directory named shared.git
-
 Cloning configured the remote named `origin` and established `origin/master` as the upstream of the local `master` branch. Under the assumed default push configuration, the matching branch names and upstream relationship allow us to omit the remote and branch arguments.
 
 :::
@@ -1668,7 +1639,7 @@ On branch master
 Your branch is up to date with 'origin/master'.
 
 nothing to commit, working tree clean
-$ git fetch origin
+$ git fetch
 $ git status
 On branch master
 Your branch is behind 'origin/master' by 1 commit, and can be fast-forwarded.
@@ -1690,9 +1661,9 @@ $ git commit -m "Add summary task"
 $ git push
 ```
 
-TODO: here git merge is used to integrate the upstream changes. perfectly valid, but we have only/mainly used git pull --ff-only in this chapter. Streamline approach or present both approaches if not already done?
-
 Before fetching, the local branch and its remote-tracking upstream point to the same commit, so `git status` reports that the branch is up to date. It does not contact the central repository. Fetching updates `origin/master` and retrieves the new commit, but does not update `master` or the working tree. Merging integrates the change using a fast-forward merge.
+
+Because we have already fetched the changes, we can integrate them directly using `git merge origin/master`. If we had not wanted to inspect the retrieved changes before integrating them, we could instead have used `git pull --ff-only` to perform both operations with a single command.
 
 :::
 
@@ -1717,7 +1688,7 @@ All three `master` branches now point to the commit with the message "Add summar
 
 ### Exercise 2 - Resolving a collaborative merge conflict
 
-Alice and Bob are preparing a meeting schedule. Both change the date independently and one of them publishes the change before the other. The goal is to agree on a new date and preserve both collaborators' commit histories.
+Alice and Bob are preparing a meeting schedule. Both change the date independently and one of them pushes the change before the other. The goal is to agree on a new date and preserve both collaborators' commit histories.
 
 Set up the repositories and create the initial meeting schedule using the following commands:
 
@@ -1775,7 +1746,7 @@ error: failed to push some refs to '~/ex02-remotes/shared.git'
 Git also prints hints explaining the rejection. Bob's commit is not an ancestor of Alice's commit, so Alice's push cannot advance the remote branch while preserving its existing history.
 
 ```{.terminal}
-$ git fetch origin
+$ git fetch
 $ git status
 On branch master
 Your branch and 'origin/master' have diverged,
@@ -1888,7 +1859,7 @@ In Bob's repository, retrieve information about the new branch and list both loc
 
 ```{.terminal}
 $ cd ../bob
-$ git fetch origin
+$ git fetch
 $ git branch -a
 * master
   remotes/origin/HEAD -> origin/master
@@ -1901,7 +1872,7 @@ $ git commit -m "Describe input structure"
 $ git push
 ```
 
-Fetching creates `origin/document-input`, but no corresponding local branch. The switch command creates the local branch and establishes its upstream. The abbreviated push publishes the current development branch, not `master`.
+Fetching creates `origin/document-input`, but no corresponding local branch. The switch command creates the local branch and establishes its upstream. The abbreviated push pushes the current development branch, not `master`.
 
 :::
 
@@ -1944,7 +1915,7 @@ $ git branch -a
   remotes/origin/HEAD -> origin/master
   remotes/origin/document-input
   remotes/origin/master
-$ git fetch --prune origin
+$ git fetch --prune
 $ git branch -vv
 ```
 
@@ -2135,21 +2106,25 @@ $ git branch -vv
 * master 5914ab4 [origin/master] Add review note
 $ git remote remove archive
 $ git remote -v
-origin	~/ex05-remotes/shared.git (fetch)
-origin	~/ex05-remotes/shared.git (push)
+origin  ~/ex05-remotes/shared.git (fetch)
+origin  ~/ex05-remotes/shared.git (push)
 ```
 
-The upstream is still `origin/master`. Removing `archive` deletes its configuration and associated remote-tracking references from the local repository, not the archive repository itself. Its `master` branch still contains the two published commits. Uncommitted changes were never pushed, and an archive located on the same computer does not protect against the loss of that computer.
+The upstream is still `origin/master`. Removing `archive` deletes its configuration and associated remote-tracking references from the local repository, not the archive repository itself. Its `master` branch still contains the two commits that were pushed to it. Uncommitted changes were never pushed, and an archive located on the same computer does not protect against the loss of that computer.
 
 :::
 
 ### Exercise 6 - Understanding repository states
 
-TODO: I feel like it would be beneficial to add diagrams to this exercise.
+<!-- Stage 2.12: add initial-state diagram and four solution diagrams. -->
 
 Consider two collaborators, Alice and Bob, who use a central bare repository. Assume that both local `master` branches have `origin/master` configured as their upstream, both working trees are clean, and the default fetch and push behavior described in this chapter applies.
 
-Initially, each `master` branch and each `origin/master` reference points to commit C1. Alice creates commit C2, whose parent is C1, and pushes it successfully. Bob has not fetched since Alice's push.
+Initially, each `master` branch and each `origin/master` reference points to commit C1.
+
+<!-- Stage 2.12: initial-state diagram goes here, before Alice creates C2. -->
+
+Alice creates commit C2, whose parent is C1, and pushes it successfully. Bob has not fetched since Alice's push.
 
 Answer the following questions in order. Each question builds on the state described in the preceding question. No repository setup or commands are required.
 
@@ -2165,13 +2140,17 @@ Would `git status` in Bob's repository report that his branch is behind its upst
 
 Alice's `master` and `origin/master` point to C2, as does the central repository's `master`. Both of Bob's references still point to C1. His status report indicates that his branch is up to date with its upstream, because it compares two local references and does not contact the remote repository.
 
+<!-- Stage 2.12: add diagram for solution 1. -->
+
 :::
 
-<b>Question 2.</b> Bob runs `git fetch origin`. Which of the five references change? Does Bob's working tree now contain Alice's change? How does the status report change?
+<b>Question 2.</b> Bob runs `git fetch`. Which of the five references change? Does Bob's working tree now contain Alice's change? How does the status report change?
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
 Only Bob's `origin/master` advances to C2. His local `master` remains at C1 and his working tree remains unchanged. The status report now indicates that his branch is one commit behind its upstream and can be fast-forwarded.
+
+<!-- Stage 2.12: add diagram for solution 2. -->
 
 :::
 
@@ -2181,6 +2160,8 @@ Only Bob's `origin/master` advances to C2. His local `master` remains at C1 and 
 
 The push is rejected because C2 is not an ancestor of C3. A fast-forward-only pull cannot integrate the divergent histories. A merge conflict is not necessarily implied by divergence; whether changes conflict depends on the changes in the snapshots. Bob's `master` points to C3 and `origin/master` points to C2.
 
+<!-- Stage 2.12: add diagram for solution 3. -->
+
 :::
 
 <b>Question 4.</b> Bob merges `origin/master` into `master`, resolving any conflicts if necessary. The new merge commit is C4. Identify its parents. Bob then pushes successfully. Which references now point to C4? Can Alice subsequently integrate the new history using a fast-forward pull?
@@ -2188,6 +2169,8 @@ The push is rejected because C2 is not an ancestor of C3. A fast-forward-only pu
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
 The first parent of C4 is C3, Bob's previous current commit. Its second parent is C2, the commit identified by `origin/master`. After the successful push, Bob's `master` and `origin/master` and the central repository's `master` point to C4. Alice's two references still point to C2 until she retrieves the new history. She can use a fast-forward pull because C2 is an ancestor of C4.
+
+<!-- Stage 2.12: add diagram for solution 4. -->
 
 :::
 
