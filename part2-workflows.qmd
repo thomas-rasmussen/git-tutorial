@@ -1,4 +1,4 @@
-# Git workflows
+# Git workflows {#sec-git-workflows}
 
 Git is a flexible tool that can be used in many different ways. There is no single correct way to organize development with Git, and different projects may benefit from different workflows. To make effective use of Git, especially when collaborating with others, it is useful to establish a *Git workflow*.
 
