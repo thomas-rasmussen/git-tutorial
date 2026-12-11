@@ -1026,7 +1026,7 @@ f647ea1 (HEAD -> master) Add draft publication plan
 1486f51 Add project files
 ```
 
-Although Alice only changed the commit message, Git created a replacement commit with a different commit ID. The original commit and the replacement commit have the same parent and contain the same snapshot of the project files. However, the original commit is no longer part of the history of `master`.
+Although Alice only changed the commit message, Git created a replacement commit with a different commit ID (This is not immediately clear to the reader, since the original commit ID for the second commit is not shown. But at this point in the tutorial maybe that is fine?). The original commit and the replacement commit have the same parent and contain the same snapshot of the project files. However, the original commit is no longer part of the history of `master`.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -1109,6 +1109,8 @@ hint: use 'git pull' before pushing again.
 hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 ```
 
+TODO: "!" and "error" lines in output should be red, but are grey/white in rendered tutorial. Hint lines are also grey, but should be yellow.
+
 As we learned in the previous example, Git normally requires a fast-forward update when pushing to an existing branch. Replacing the shared commit with the amended commit would remove the shared commit from the history of the remote branch, so the push is rejected.
 
 Notice that this problem occurs even though Bob has not pushed any new commits. The non-fast-forward restriction does not depend on whether other collaborators have already created commits based on the shared history. Git cannot know which commits collaborators have retrieved or based their work on.
@@ -1188,7 +1190,7 @@ f647ea1 Add draft publication plan
 1486f51 Add project files
 ```
 
-Alice and Bob now have synchronized histories again. Both the shared publication plan commit and Bob's later contribution are part of the history of `master` in all three repositories.
+Alice and Bob now have synchronized histories again. Both the shared publication plan commit and Bob's later contribution are part of the history of `master` in all three repositories. (TODO: I feel like a diagram illustrating the states of the repositories at this point is warrented. Maybe we should consider adding commit IDs to the illustrations in the these exampels as well, since they are explicitly referenced in the examples? It would make it easier for the reader to retain an overview of the situation?)
 
 ## Reverting commits
 
@@ -1231,6 +1233,8 @@ index ea01c51..4c6140d 100644
  Project notes
 -Publish the draft on Friday.
 ```
+
+TODO: diff output above is not colored in rendered tutorial.
 
 The new commit removes the line of text that was added by commit `f647ea1`. All of the previous commits remain in the history of `master`, including the commit we have reverted.
 
@@ -1326,7 +1330,7 @@ Reverting is also useful in private history if we want to retain a record of wha
 
 Until now, each local repository in our examples has had only one configured remote. However, a local repository can have several remotes, each with its own name, location, and corresponding remote-tracking branches.
 
-For example, we might use one remote repository to collaborate with others and another remote repository to keep a copy of the committed work we choose to publish there.
+For example, we might use one remote repository to collaborate with others and another remote repository to keep a copy of the committed work we choose to publish there. (TODO: the point of this copy shold be clear. I'm assuming it is used as a backup?)
 
 Let us create a new local repository and two bare repositories to explore how this works. This example is independent of the previous examples.
 
@@ -1339,6 +1343,8 @@ The three repository directories will be organized as follows:
     ├── backup.git/
     └── origin.git/</pre>
 ```
+
+TODO: it is clear from the above directory structure that the additional remote is used as a backup. It should be as well in the previous text.
 
 ```{.terminal}
 $ mkdir -p ~/example03-remotes/remotes/origin.git
@@ -1360,6 +1366,8 @@ $ git commit -m "Add README"
  1 file changed, 1 insertion(+)
  create mode 100644 README.md
 ```
+
+TODO: We do not need the -p option when creating the non-remote project folder?
 
 ### Configuring and using multiple remotes
 
@@ -1636,6 +1644,8 @@ $ git commit -m "Add data check"
 $ git push
 ```
 
+TODO: has the "git clone <path> <name>" invocation been introduced earlier? IF not, this is confusing. the reader will try to clone with "git clone <path>" which will create directory named shared.git
+
 Cloning configured the remote named `origin` and established `origin/master` as the upstream of the local `master` branch. Under the assumed default push configuration, the matching branch names and upstream relationship allow us to omit the remote and branch arguments.
 
 :::
@@ -1679,6 +1689,8 @@ $ git add plan.txt
 $ git commit -m "Add summary task"
 $ git push
 ```
+
+TODO: here git merge is used to integrate the upstream changes. perfectly valid, but we have only/mainly used git pull --ff-only in this chapter. Streamline approach or present both approaches if not already done?
 
 Before fetching, the local branch and its remote-tracking upstream point to the same commit, so `git status` reports that the branch is up to date. It does not contact the central repository. Fetching updates `origin/master` and retrieves the new commit, but does not update `master` or the working tree. Merging integrates the change using a fast-forward merge.
 
@@ -2132,6 +2144,8 @@ The upstream is still `origin/master`. Removing `archive` deletes its configurat
 :::
 
 ### Exercise 6 - Understanding repository states
+
+TODO: I feel like it would be beneficial to add diagrams to this exercise.
 
 Consider two collaborators, Alice and Bob, who use a central bare repository. Assume that both local `master` branches have `origin/master` configured as their upstream, both working trees are clean, and the default fetch and push behavior described in this chapter applies.
 
