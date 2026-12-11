@@ -162,8 +162,8 @@ After the successful push, all three references point to the same commit.
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/part1-ch07-02.drawio.svg" alt="Alice's master and origin/master both point to C2 in her repository. The master branch in the central repository points to its copy of C2. Both histories contain C1 followed by C2.">
-  <figcaption>After the first push, all three branch references point to the same commit, C2, but are stored independently.</figcaption>
+  <img src="diagrams/part1-ch07-02.drawio.svg" alt="Alice's master and origin/master and the central repository's master all point to 1dd7b67. Both histories contain 6f352b9 followed by 1dd7b67.">
+  <figcaption>After the first push, all three branch references point to the same commit, <code>1dd7b67</code>, but are stored independently.</figcaption>
 </figure>
 ```
 
@@ -249,8 +249,8 @@ Neither `master` nor `origin/master` in Alice's repository has changed. Alice's 
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/part1-ch07-03.drawio.svg" alt="Alice has commits C1 and C2, with master and origin/master pointing to C2. The central repository and Bob's repository also contain C3, whose parent is C2. Their master branches point to C3, and Bob's origin/master points to C3.">
-  <figcaption>Alice's remote-tracking branch is out of date after Bob pushes C3.</figcaption>
+  <img src="diagrams/part1-ch07-03.drawio.svg" alt="Alice's master and origin/master still point to 1dd7b67. The central repository's master and Bob's master and origin/master point to f21ac86, whose parent is 1dd7b67.">
+  <figcaption>Alice's remote-tracking branch is out of date after Bob pushes <code>f21ac86</code>.</figcaption>
 </figure>
 ```
 
@@ -285,8 +285,8 @@ If you are using an older version of Git, you may not see `origin/HEAD` in Alice
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/part1-ch07-04.drawio.svg" alt="Alice now has C1, C2 and C3. Her master still points to C2, but origin/master points to C3. The central repository is unchanged, with master at C3.">
-  <figcaption>Fetching retrieves C3 and updates <code>origin/master</code> without advancing Alice's <code>master</code> branch. Bob's repository is unchanged and is not shown.</figcaption>
+  <img src="diagrams/part1-ch07-04.drawio.svg" alt="Alice has retrieved f21ac86; master still points to 1dd7b67, while origin/master and the central repository's master point to f21ac86.">
+  <figcaption>Fetching retrieves <code>f21ac86</code> and updates <code>origin/master</code> without advancing Alice's <code>master</code> branch. Bob's repository is unchanged and is not shown.</figcaption>
 </figure>
 ```
 
@@ -520,8 +520,8 @@ Alice and Bob have now made different commits based on the same parent commit. T
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/part1-ch07-05.drawio.svg" alt="Alice's master points to C5, whose parent is C4. Her origin/master points to C4. The central repository's master and Bob's master and origin/master point to C6, which also has C4 as its parent.">
-  <figcaption>The collaborators have made independent commits, C5 and C6. Earlier commits and symbolic HEAD references are omitted from this and the following diagrams of the running example.</figcaption>
+  <img src="diagrams/part1-ch07-05.drawio.svg" alt="Alice's master points to ebbe73c and origin/master to b9a703c. The central repository's master and Bob's master and origin/master point to a7f0124. Both new commits have parent b9a703c.">
+  <figcaption>The collaborators have made independent commits, <code>ebbe73c</code> and <code>a7f0124</code>. Earlier commits and symbolic HEAD references are omitted from this and the following diagrams of the running example.</figcaption>
 </figure>
 ```
 
@@ -651,12 +651,10 @@ Since the histories have diverged, Git creates a merge commit rather than perfor
 
 The first parent of the merge commit is Alice's commit `ebbe73c`, and its second parent is Bob's commit `a7f0124`. Its snapshot includes both collaborators' changes. Alice's `master` branch now points to the merge commit, but her `origin/master` still points to Bob's commit. The merge has not changed either the central repository or Bob's repository.
 
-<!-- Stage 2.12: expand the following diagram to include all three repositories. -->
-
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/part1-ch07-06.drawio.svg" alt="In Alice's repository, C5 and C6 share parent C4. The new merge commit M1 has C5 as its first parent and C6 as its second parent. Master points to M1, while origin/master still points to C6.">
-  <figcaption>The merge preserves both histories. Alice's <code>master</code> points to the merge commit M1, while <code>origin/master</code> remains unchanged until Alice pushes.</figcaption>
+  <img src="diagrams/part1-ch07-06.drawio.svg" alt="Alice's master points to merge commit 2b7dadb, whose first parent is ebbe73c and second parent is a7f0124. Her origin/master and both other repositories' branch references remain at a7f0124.">
+  <figcaption>The merge preserves both histories in Alice's repository. Neither the central repository nor Bob's repository has changed.</figcaption>
 </figure>
 ```
 
@@ -676,7 +674,12 @@ To ~/example01-remotes/remotes/project.git
 
 This time, the push succeeds. The commit that the remote `master` branch pointed to before the push is an ancestor of the merge commit. The remote branch can therefore advance to the merge commit without excluding any commits from its history. Alice's `origin/master` is also updated to point to the merge commit. Bob's repository remains unchanged.
 
-<!-- Stage 2.12: add diagram after Alice pushes. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-14.drawio.svg" alt="Alice's master and origin/master and the central repository's master point to merge commit 2b7dadb. Bob's master and origin/master still point to a7f0124.">
+  <figcaption>Pushing advances the central repository's <code>master</code> and Alice's <code>origin/master</code>. Bob has not yet retrieved the integrated history.</figcaption>
+</figure>
+```
 
 Bob can now retrieve the integrated history. Let us return to his repository and pull:
 
@@ -702,7 +705,12 @@ The `master` branches in all three repositories now point to the merge commit, a
 
 When collaborating, it is useful to fetch regularly and inspect the state of the histories before deciding how to integrate changes and push our own work. Even if we fetch immediately before pushing, another collaborator may push in the meantime. Git's normal fast-forward restriction prevents us from inadvertently replacing their contributions. If a push is rejected because the remote branch has advanced, retrieve and integrate the new changes before trying to push again.
 
-<!-- Stage 2.12: add diagram after Bob pulls. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-15.drawio.svg" alt="All three master branches and both origin/master references point to 2b7dadb, whose parents are ebbe73c and a7f0124.">
+  <figcaption>After Bob pulls, all three repositories have synchronized histories on <code>master</code>.</figcaption>
+</figure>
+```
 
 ## Working with branches in remote repositories
 
@@ -774,8 +782,8 @@ The remote-tracking branch `origin/update-readme` now exists in Bob's repository
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/part1-ch07-07.drawio.svg" alt="In Bob's repository, master and origin/master point to M1. The remote-tracking branch origin/update-readme points to C7, whose parent is M1. There is no local update-readme branch.">
-  <figcaption>Fetching retrieves C7 and creates <code>origin/update-readme</code>, but does not create a corresponding local branch.</figcaption>
+  <img src="diagrams/part1-ch07-07.drawio.svg" alt="In Bob's repository, master and origin/master point to 2b7dadb. Origin/update-readme points to 7902b47, whose parent is 2b7dadb. No local update-readme branch exists.">
+  <figcaption>Fetching retrieves <code>7902b47</code> and creates <code>origin/update-readme</code>, but does not create a corresponding local branch.</figcaption>
 </figure>
 ```
 
@@ -851,7 +859,12 @@ To ~/example01-remotes/remotes/project.git
 
 The changes on the development branch are now part of the history of `master` in the central repository.
 
-<!-- Stage 2.12: add diagram showing all three repositories after integrating and pushing the development branch. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-16.drawio.svg" alt="Alice's four displayed references and both branches in the central repository point to 4d5181d. Bob's update-readme and origin/update-readme point to 4d5181d, while his master and origin/master remain at 2b7dadb. Commit 7902b47 lies between them.">
+  <figcaption>The development branch is integrated and pushed, but Bob's <code>master</code> and <code>origin/master</code> have not advanced.</figcaption>
+</figure>
+```
 
 ### Deleting branches in remote repositories
 
@@ -903,7 +916,7 @@ Git has removed the stale remote-tracking branch `origin/update-readme`. It has 
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/part1-ch07-08.drawio.svg" alt="In Bob's repository, M1 is the parent of C7, which is the parent of C8. The local master points to M1, and local update-readme and origin/master point to C8. There is no origin/update-readme reference.">
+  <img src="diagrams/part1-ch07-08.drawio.svg" alt="In Bob's repository, master points to 2b7dadb. Update-readme and origin/master point to 4d5181d, whose parent is 7902b47. There is no origin/update-readme reference.">
   <figcaption>Pruning removes the stale <code>origin/update-readme</code> reference, not Bob's local <code>update-readme</code> branch.</figcaption>
 </figure>
 ```
@@ -997,8 +1010,8 @@ Although Alice only changed the commit message, Git created a replacement commit
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/part1-ch07-09.drawio.svg" alt="Before amending, master points to C2, whose parent is C1. After amending, master points to the replacement C2 prime, also with parent C1. The original C2 is absent from the new branch history.">
-  <figcaption>Amending C2 replaces it in the branch history with C2′. Only the history reachable from <code>master</code> is shown; the original commit is not necessarily deleted.</figcaption>
+  <img src="diagrams/part1-ch07-09.drawio.svg" alt="Before amending, master points to adc0cf9, whose parent is 1486f51. After amending, master points to replacement f647ea1 with the same parent.">
+  <figcaption>Amending <code>adc0cf9</code> replaces it in the branch history with <code>f647ea1</code>. Only the history reachable from <code>master</code> is shown; the original commit is not necessarily deleted.</figcaption>
 </figure>
 ```
 
@@ -1058,8 +1071,8 @@ The histories of Alice's local branch `master` and its upstream `origin/master` 
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/part1-ch07-10.drawio.svg" alt="Alice's master points to C2 double prime and origin/master points to C2 prime; both commits have parent C1. Central master remains at C2 prime. Bob's master points to C3, whose parent is C2 prime, and his origin/master points to C2 prime.">
-  <figcaption>Alice's second amendment changes only her local branch. Bob's work still depends on the published commit C2′.</figcaption>
+  <img src="diagrams/part1-ch07-10.drawio.svg" alt="Alice's master points to f0b414a and origin/master to f647ea1, which share parent 1486f51. Central master remains at f647ea1. Bob's master points to 64d4e32 and his origin/master to its parent f647ea1.">
+  <figcaption>Alice's second amendment changes only her local branch. Bob's work still depends on the shared commit <code>f647ea1</code>.</figcaption>
 </figure>
 ```
 
@@ -1092,7 +1105,7 @@ If Bob then fetched from the central repository, his remote-tracking branch `ori
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/part1-ch07-11.drawio.svg" alt="Hypothetical state of Bob's repository: master points to C3, whose parent is C2 prime. Origin/master points to C2 double prime. C2 prime and C2 double prime share parent C1.">
+  <img src="diagrams/part1-ch07-11.drawio.svg" alt="Hypothetical state: Bob's master points to 64d4e32, whose parent is f647ea1. Origin/master points to f0b414a. Both amended commits have parent 1486f51.">
   <figcaption>If Alice were to force the update and Bob subsequently fetched, Bob's local branch and its upstream would diverge. This state is hypothetical.</figcaption>
 </figure>
 ```
@@ -1159,7 +1172,12 @@ f647ea1 Add draft publication plan
 
 Alice and Bob now have synchronized histories again. Both the shared publication plan commit and Bob's later contribution are part of the history of `master` in all three repositories.
 
-<!-- Stage 2.12: add diagram showing restored shared history in all three repositories. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-17.drawio.svg" alt="All three master branches and both origin/master references point to 64d4e32, whose parent is f647ea1, following 1486f51.">
+  <figcaption>After Alice restores the shared history and integrates Bob's commit, all three repositories are synchronized on <code>master</code>.</figcaption>
+</figure>
+```
 
 ## Reverting commits
 
@@ -1209,8 +1227,8 @@ The new commit removes the line of text that was added by commit `f647ea1`. All 
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/part1-ch07-12.drawio.svg" alt="Before reverting, master points to C3 in the history C1, C2 prime, C3. After reverting C2 prime, master points to C4, whose parent is C3. All three original commits remain in the history.">
-  <figcaption>Reverting the changes in C2′ adds C4 without replacing or removing any existing commit from the branch history.</figcaption>
+  <img src="diagrams/part1-ch07-12.drawio.svg" alt="Before reverting, master points to 64d4e32 in the history 1486f51, f647ea1, 64d4e32. After reverting f647ea1, master points to 66f5d86, whose parent is 64d4e32.">
+  <figcaption>Reverting the changes in <code>f647ea1</code> adds <code>66f5d86</code> without replacing or removing any existing commit from the branch history.</figcaption>
 </figure>
 ```
 
@@ -1396,7 +1414,7 @@ The two remote-tracking branches now point to different commits. The histories h
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/part1-ch07-13.drawio.svg" alt="The local repository contains C1 and C2. Master and origin/master point to C2, but backup/master points to C1. The origin repository's master is at C2; the backup repository's master is at C1.">
+  <img src="diagrams/part1-ch07-13.drawio.svg" alt="The local master and origin/master point to 2c7e09d, but backup/master points to its parent 005a2b1. The origin repository's master is at 2c7e09d; the backup repository's master is at 005a2b1.">
   <figcaption>Pushing to <code>origin</code> advances its branch without updating the branch in <code>backup</code>.</figcaption>
 </figure>
 ```
@@ -2116,13 +2134,16 @@ The upstream is still `origin/master`. Removing `archive` deletes its configurat
 
 ### Exercise 6 - Understanding repository states
 
-<!-- Stage 2.12: add initial-state diagram and four solution diagrams. -->
-
 Consider two collaborators, Alice and Bob, who use a central bare repository. Assume that both local `master` branches have `origin/master` configured as their upstream, both working trees are clean, and the default fetch and push behavior described in this chapter applies.
 
 Initially, each `master` branch and each `origin/master` reference points to commit C1.
 
-<!-- Stage 2.12: initial-state diagram goes here, before Alice creates C2. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-18.drawio.svg" alt="All three master branches and both origin/master references point to C1.">
+  <figcaption>Initial repository states before Alice creates C2.</figcaption>
+</figure>
+```
 
 Alice creates commit C2, whose parent is C1, and pushes it successfully. Bob has not fetched since Alice's push.
 
@@ -2140,7 +2161,12 @@ Would `git status` in Bob's repository report that his branch is behind its upst
 
 Alice's `master` and `origin/master` point to C2, as does the central repository's `master`. Both of Bob's references still point to C1. His status report indicates that his branch is up to date with its upstream, because it compares two local references and does not contact the remote repository.
 
-<!-- Stage 2.12: add diagram for solution 1. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-19.drawio.svg" alt="Alice's master and origin/master and the central master point to C2. Bob's master and origin/master remain at C1.">
+  <figcaption>Repository states after Alice pushes C2.</figcaption>
+</figure>
+```
 
 :::
 
@@ -2150,7 +2176,12 @@ Alice's `master` and `origin/master` point to C2, as does the central repository
 
 Only Bob's `origin/master` advances to C2. His local `master` remains at C1 and his working tree remains unchanged. The status report now indicates that his branch is one commit behind its upstream and can be fast-forwarded.
 
-<!-- Stage 2.12: add diagram for solution 2. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-20.drawio.svg" alt="Bob's master remains at C1 and origin/master points to its child C2.">
+  <figcaption>Fetching advances only Bob's remote-tracking branch.</figcaption>
+</figure>
+```
 
 :::
 
@@ -2160,7 +2191,12 @@ Only Bob's `origin/master` advances to C2. His local `master` remains at C1 and 
 
 The push is rejected because C2 is not an ancestor of C3. A fast-forward-only pull cannot integrate the divergent histories. A merge conflict is not necessarily implied by divergence; whether changes conflict depends on the changes in the snapshots. Bob's `master` points to C3 and `origin/master` points to C2.
 
-<!-- Stage 2.12: add diagram for solution 3. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-21.drawio.svg" alt="Bob's master points to C3 and origin/master to C2. Both commits have parent C1.">
+  <figcaption>Bob's local branch and upstream have diverged.</figcaption>
+</figure>
+```
 
 :::
 
@@ -2170,7 +2206,12 @@ The push is rejected because C2 is not an ancestor of C3. A fast-forward-only pu
 
 The first parent of C4 is C3, Bob's previous current commit. Its second parent is C2, the commit identified by `origin/master`. After the successful push, Bob's `master` and `origin/master` and the central repository's `master` point to C4. Alice's two references still point to C2 until she retrieves the new history. She can use a fast-forward pull because C2 is an ancestor of C4.
 
-<!-- Stage 2.12: add diagram for solution 4. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part1-ch07-22.drawio.svg" alt="Bob's master and origin/master and the central master point to C4, with first parent C3 and second parent C2. Alice's master and origin/master still point to C2.">
+  <figcaption>Repository states after Bob merges and pushes C4.</figcaption>
+</figure>
+```
 
 :::
 
