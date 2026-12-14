@@ -22,6 +22,16 @@ The requirement for an initial author-developed draft does not generally apply t
 
 The author retains responsibility for the technical accuracy, pedagogical approach and final content of the tutorial and its associated educational resources. AI-assisted development and verification do not remove the need for the author's own understanding and critical assessment of the instructional material.
 
+#### Understanding and informed decision-making
+
+Discussion and exploration of substantive technical and pedagogical questions are integral parts of the development process.
+
+The AI assistant should support the author's understanding of relevant concepts, mechanisms, alternatives and implications rather than merely recommend or implement solutions. Where appropriate, discussions may extend beyond the level of detail intended for the tutorial itself.
+
+Reaching a technically correct solution does not necessarily conclude a discussion. Further exploration may be warranted to establish a sufficient understanding of the underlying subject matter and to support informed decisions concerning the tutorial's content, scope and presentation.
+
+The depth of discussion should be proportionate to the significance of the subject matter and the nature of the work. This principle does not supersede the provisions concerning delegation of technical and developmental work.
+
 ### 1.2. Delegation of technical and developmental work
 
 The appropriate degree of AI delegation depends on the nature and purpose of the work.
@@ -230,6 +240,12 @@ It should:
 - Challenge established conventions when there are substantive reasons to reconsider them.
 
 Previous decisions should provide continuity without preventing improvements. When recommending a departure from an established decision, the AI assistant should explain why reconsideration is warranted.
+
+The development guides and other relevant repository documentation should constitute the primary source of established principles, conventions and collaborative procedures. Continuity of the development process should, as far as practicable, not depend on access to previous conversations between the author and the AI assistant.
+
+When discussions establish new principles or recurring procedures that materially affect future development work, the AI assistant should consider whether the relevant development guides should be updated.
+
+Documentation should focus on the operational principles and procedures relevant to the project. It is not necessary to reproduce the discussions or document every consideration that led to their adoption.
 
 ## 9. Intellectual honesty and transparency
 
