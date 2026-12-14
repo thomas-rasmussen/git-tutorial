@@ -12,7 +12,8 @@ The guide applies to terminal blocks in the main text, examples, exercises, hint
 
 - Use formatting to convey meaning, not for decoration or emphasis unrelated to the output of the command.
 - Base formatting on the command and the structure of its output. Do not assign colours solely according to the position of words or the presence of particular strings.
-- Preserve the contents of terminal blocks, including commands, output, indentation, spaces, tabs, line breaks, and special characters. Formatting must not change the meaning or contents of the transcript.
+- Preserve the contents of terminal blocks, including commands, output, meaningful indentation and whitespace, line breaks, and special characters. Formatting must not change the meaning or contents of the transcript.
+- In authored terminal transcripts, use spaces instead of literal tabs when the tabs serve only to align output. Preserve the apparent alignment at the intended tab stops. Retain literal tabs where they are significant to the example, such as tab-delimited file contents, literal command arguments or whitespace changes in a diff. The formatter itself must preserve the text and whitespace supplied in the source.
 - Leave text in the default terminal style unless a formatting convention applies. In particular, do not introduce general syntax highlighting for shell commands.
 - Apply equivalent formatting to equivalent output, regardless of the chapter or whether the output occurs in an example or an exercise solution.
 - Use semantic CSS classes for ordinary terminal output, including manually formatted output. Use general-purpose classes only when no appropriate semantic class exists or when a deliberate exception is needed.
@@ -511,7 +512,7 @@ nothing to commit, working tree clean
 ```
 ````
 
-Write the transcript as literal text. Do not insert HTML tags, HTML entities, or ANSI escape sequences to represent formatting. For example, write `<file>` rather than `&lt;file&gt;` when the intended displayed text is `<file>`. Preserve meaningful indentation, internal blank lines, tabs, and other whitespace. Do not add blank lines merely to create padding; the stylesheet controls spacing.
+Write the transcript as literal text. Do not insert HTML tags, HTML entities, or ANSI escape sequences to represent formatting. For example, write `<file>` rather than `&lt;file&gt;` when the intended displayed text is `<file>`. Preserve meaningful indentation, internal blank lines, and other whitespace. Replace alignment-only tabs with spaces when preparing the transcript (for example, in `git remote -v` output); use the intended tab stops rather than replacing every tab with an arbitrary number of spaces. Keep literal tabs when their identity matters. Do not add blank lines merely to create padding; the stylesheet controls spacing.
 
 The `terminal` class belongs to the fenced code block itself, not to an enclosing fenced div. Ordinary code blocks, inline code, and other illustrations are not terminal transcripts.
 
@@ -631,7 +632,7 @@ The dispatcher order is status, patch staging, diff, branch, GitHub CLI, and com
 
 ### Tab preservation
 
-Enable `preserve-tabs: true` in the HTML format configuration in `_quarto.yml`. Pandoc otherwise expands tabs within literal code blocks before the Lua filter receives their text, using a default tab stop of four spaces. This can change alignment and prevent recognition of tab-indented Git status entries. Preserve literal tabs so that `styles.css` controls their displayed width (currently eight spaces). The requirement was verified with representative tutorial transcripts using Quarto 1.11.9 and Pandoc 3.10. Apply the same option when rendering isolated test documents, and include tab-indented entries in regression tests. This setting applies to literal code generally, not just terminal blocks.
+Enable `preserve-tabs: true` in the HTML format configuration in `_quarto.yml`. Pandoc otherwise expands tabs within literal code blocks before the Lua filter receives their text, using a default tab stop of four spaces. This can change alignment and prevent recognition of tab-indented Git status entries. Retain this setting even though authored transcripts should normally use spaces for alignment: significant literal tabs and older transcripts must remain intact, and `styles.css` controls their displayed width (currently eight spaces). For example, the status formatter accepts both a literal tab and eight spaces as entry indentation. The requirement was verified with representative tutorial transcripts using Quarto 1.11.9 and Pandoc 3.10. Apply the same option when rendering isolated test documents, and retain regression coverage for tab-indented entries as well as their space-indented equivalents. This setting applies to literal code generally, not just terminal blocks.
 
 ### Regression tests
 

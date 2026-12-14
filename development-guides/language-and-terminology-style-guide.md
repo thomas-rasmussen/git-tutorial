@@ -171,9 +171,13 @@ A file can have both staged and unstaged changes. A path removed from the index 
 | Bare repository | A repository without a working tree of its own. |
 | Shared history | Commit history that other people or repositories may have based work on. Distinguish rewriting it from rewriting private history. |
 
-Use conventional expressions such as *push changes* and *fetch changes* when appropriate, but explain the relevant effects on repository data and references. In particular, fetching does not automatically integrate the fetched changes into the current branch.
+Use *exchange commits* as a general description of communication between repositories when discussing commit histories. This is a pedagogical simplification, not a claim that commits are the only objects transferred or that only branch references can be exchanged. Use *share commits* or *share changes* when explaining the motivation for collaboration. When the operation matters, prefer the specific verb *push* or *fetch*. Use *retrieve commits* to describe fetching and *integrate changes* to describe merging or other integration operations. Fetching does not itself integrate the retrieved changes into the current branch.
 
-Expand these conventions as the Remote repositories and Rebasing chapters are developed and reviewed. Do not attempt to document all remote and rebase terminology before its intended use has been established.
+Use *synchronize* with an explicit or clearly understood scope, such as synchronizing the histories of two branches. Do not imply that repositories have identical contents, configuration or working trees merely because their branch tips agree. Avoid alternating between *publish*, *share*, *exchange* and *push* as interchangeable descriptions of a particular operation. Use *publish* only when the intended meaning is making work available to others, rather than as a routine synonym for pushing.
+
+When describing a remote as a backup, specify that it contains the committed work pushed to it. Do not imply that it is a complete backup of the local repository or that a copy on the same computer protects against loss of that computer.
+
+Expand these conventions as further material, including the Rebasing chapter, is developed and reviewed. Do not attempt to document terminology before its intended use has been established.
 
 ### 6.6. Configuration and commands
 
