@@ -410,6 +410,8 @@ Consult the relevant development guides and technical documentation for detailed
 
 Distinguish successful execution, correct processing, correct generated output and correct visual presentation. Verification of one aspect does not necessarily establish correctness of the others.
 
+For iterative visual verification of the tutorial, prefer `quarto preview`, as described in the [README](../README.md#rendering-the-tutorial). Use a full `quarto render` when complete build verification is required and always before committing the regenerated tutorial. A successful preview and inspection of selected pages do not establish that the entire book renders correctly. Stop the preview before the full render, verify the resulting build and review generated changes in `docs/` before committing them. Do not commit intermediate generated files from previewing.
+
 ### 11.2. Regression verification
 
 For substantial implementation changes, establish relevant existing behavior before implementation where appropriate.

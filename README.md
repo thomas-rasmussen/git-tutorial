@@ -50,7 +50,15 @@ git clone https://github.com/thomas-rasmussen/git-tutorial.git
 cd git-tutorial
 ```
 
-Run the following command from the root of the repository to render the HTML book:
+During development, prefer the following command from the root of the repository for iterative reading and visual review:
+
+```bash
+quarto preview
+```
+
+This opens a local preview in the browser and updates it when source files change. Leave the preview running while reviewing or adjusting the tutorial, and stop it using `Ctrl+C` when finished.
+
+When complete build verification is required, or when preparing to commit the regenerated tutorial, stop any running preview and perform a full render from the repository root:
 
 ```bash
 quarto render
@@ -58,13 +66,9 @@ quarto render
 
 The rendered tutorial is written to the `docs/` directory, as specified in [`_quarto.yml`](_quarto.yml). Open `docs/index.html` to view the rendered tutorial locally. The rendered files in `docs/` are tracked in Git and used to publish the tutorial on GitHub Pages.
 
-During development, the tutorial can also be previewed using:
+Previewing can also modify generated files in `docs/`. Do not commit these intermediate changes. Before committing the regenerated tutorial, perform a full render, verify the result and review the generated changes with Git.
 
-```bash
-quarto preview
-```
-
-This opens a local preview in the browser and updates it when source files change. RStudio can also be used to render or preview the project, but is not required.
+RStudio can also be used to render or preview the project, but is not required.
 
 ## Rendering the seminar slides
 
