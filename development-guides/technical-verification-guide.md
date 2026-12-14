@@ -8,7 +8,7 @@ The AI assistant should conduct appropriate technical verification when reviewin
 
 This guide complements the [AI collaboration guide](ai-collaboration-guide.md) and the other development guides. It establishes how technical correctness should be assessed, while the specialized style guides establish conventions for the content, structure and presentation of the tutorial.
 
-The guide does not establish additional routine testing, documentation or maintenance obligations for the author. Its purpose is to improve the reliability of the tutorial without introducing unnecessary technical complexity or permanent testing infrastructure.
+The guide does not establish additional routine testing, documentation or maintenance obligations for the author beyond the proportionate author-led source-based verification described in section 5. Its purpose is to improve the reliability of the tutorial without introducing unnecessary technical complexity or permanent testing infrastructure.
 
 ## 2. General verification principles
 
@@ -78,12 +78,13 @@ Consult authoritative and version-appropriate documentation when establishing ge
 Relevant sources include:
 
 - Official Git documentation and command manuals.
+- Pro Git and other authoritative educational resources where appropriate.
 - Git release notes and Git for Windows documentation.
 - GitHub and GitHub CLI documentation.
 - Bash documentation.
 - Quarto, Pandoc, Lua and draw.io documentation where relevant.
 
-Prefer primary sources over third-party tutorials and informal explanations when establishing technical behavior.
+Prefer primary sources over third-party tutorials and informal explanations when establishing technical behavior. Consult the relevant material directly before claiming that a source supports an explanation. Distinguish documented statements from interpretations or inferences, and disclose when a source cannot be accessed or does not establish the claim. Do not present unconsulted references or presumed sources of the AI assistant's training as verification evidence.
 
 Local command manuals may describe the installed software version rather than the version assumed by the tutorial. Account for this distinction where relevant.
 
@@ -201,6 +202,29 @@ Evaluate pedagogical simplifications in accordance with the [language and termin
 A beginner-oriented explanation need not describe every possible exception. However, omitted qualifications must not create a materially incorrect understanding of the behavior being described.
 
 Investigate exceptions where they could affect the reader's understanding or ability to apply the material in practice.
+
+### 5.1. Author-led source-based verification
+
+Practical verification can establish observable behavior under specified conditions but does not necessarily establish the accuracy of an explanation of the underlying mechanisms. Source-based verification by the author provides an additional check on the AI assistant's interpretation of authoritative sources and complements the author's existing knowledge, prior research and practical experience.
+
+Before the detailed author review of a chapter or appendix, identify a proportionate selection of technical explanations for author-led source-based verification. Prioritize claims concerning:
+
+- Topics with which the author has less experience or about which the author has expressed uncertainty.
+- Underlying mechanisms, consequential simplifications and explanations that shape the reader's mental model.
+- Broad generalizations, version-dependent or configuration-dependent behavior, and relevant exceptions.
+- Substantial AI-assisted additions or revisions.
+
+For each selected explanation, provide the relevant passage or location in the reviewed revision, the specific claim to be evaluated, links to authoritative and version-appropriate sources actually consulted, the relevant sections where possible, and any material qualifications or outstanding uncertainties. Explain the evidentiary basis of the claim and distinguish direct documentary support from inference. A successful practical example is not by itself sufficient documentary support.
+
+The author determines the extent of the verification and may select additional claims for scrutiny. Discuss and resolve substantive discrepancies through the author review procedure in the [AI collaboration guide](ai-collaboration-guide.md#111-reviewing-chapters-and-appendices). Additional independent research, fixed sampling quotas, permanent verification records and a formal citation system in the published tutorial are not required solely for this purpose.
+
+Apply this approach to ongoing reviews and undertake targeted retrospective verification of previously reviewed instructional material where warranted, without comprehensively reopening chapters solely to satisfy this procedure.
+
+### 5.2. Sources as potential recommendations for readers
+
+During source-based verification, identify potentially useful additions to the Further resources appendix. Assess their technical reliability, pedagogical value, relevance to the tutorial's command-line scope, complementarity with existing recommendations, and accessibility to the intended audience. A source useful for technical verification is not necessarily a suitable recommendation for beginners.
+
+Reassess the appendix after the remaining chapter reviews. The author should evaluate and approve any proposed recommendations. The appendix should remain a curated set of recommendations rather than an exhaustive bibliography of sources consulted; additions are not required if the existing resources are sufficient.
 
 ## 6. Verifying commands
 
@@ -527,7 +551,7 @@ Minimize the effort required from the author.
 
 Distinguish technical verification from authorial approval of content, pedagogical approaches and implementation decisions.
 
-This guide does not establish additional routine testing, documentation, software installation or maintenance obligations for the author.
+The targeted author-led source-based verification described in section 5 serves a different purpose from requests for assistance with practical verification and should not be regarded as redundant solely because the AI assistant has already consulted the sources. This guide otherwise establishes no additional routine testing, documentation, software installation or maintenance obligations for the author.
 
 ## 14. Review checklist
 
@@ -564,6 +588,7 @@ Use the relevant questions below when conducting technical verification. The che
 - [ ] Are material verification limitations and outstanding uncertainties communicated?
 - [ ] Is previously conducted verification distinguished from newly performed verification?
 - [ ] Is any requested author involvement necessary and clearly specified?
+- [ ] Where applicable, have selected claims and the sources actually consulted been provided for author-led source-based verification, and have substantive discrepancies been addressed?
 
 ## 15. Maintaining this guide
 
