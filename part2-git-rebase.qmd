@@ -29,9 +29,9 @@ If we merge `feature` into `master`, Git combines the changes made on the two br
 In the simple history described above, rebasing `feature` onto `master` consists conceptually of the following steps:
 
 1. Identify the commits reachable from `feature` that are not reachable from `master` (C3 and C4 in this example).
-2. Start from the commit referenced by `master` (C2), temporarily detaching HEAD.
+2. Start from the commit referenced by `master` (C2), temporarily detaching `HEAD`.
 3. Reapply the changes introduced by C3, then the changes introduced by C4, creating new commits C3' and C4' in the process.
-4. Update `feature` to reference the final commit, C4', and associate HEAD with `feature` again.
+4. Update `feature` to reference the final commit, C4', and associate `HEAD` with `feature` again.
 
 How does Git reapply the changes introduced by an individual commit? Recall from the Branching and merging chapter that a three-way merge compares three snapshots. With its default merge-based mechanism, rebasing also uses a three-way comparison when replaying a non-merge commit. However, the snapshots play different roles.
 
@@ -77,9 +77,9 @@ $ touch file2.txt
 $ git add .
 $ git commit -m "C2"
 $ git log --oneline --all --graph
-* 26806c3 (HEAD -> master) C2
-| * 3aa6d72 (feature) C4
-| * 1e8657b C3
+* 3aa6d72 (feature) C4
+* 1e8657b C3
+| * 26806c3 (HEAD -> master) C2
 |/
 * 7639344 C1
 ```
@@ -104,6 +104,13 @@ We can now integrate the changes developed on `feature` into `master`:
 ```{.terminal}
 $ git switch master
 $ git merge --ff-only feature
+Updating 26806c3..d5843e4
+Fast-forward
+ file3.txt | 0
+ file4.txt | 0
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 file3.txt
+ create mode 100644 file4.txt
 $ git log --oneline --all --graph
 * d5843e4 (HEAD -> master, feature) C4
 * ffd1adb C3
@@ -170,10 +177,10 @@ The rebase stops when attempting to replay the second of the three feature commi
 $ git status
 interactive rebase in progress; onto f0250e2
 Last commands done (2 commands done):
-   pick c07f51a Document sources
-   pick c560465 Specify tables
+   pick c07f51a # Document sources
+   pick c560465 # Specify tables
 Next command to do (1 remaining command):
-   pick 47a4a3a Document methods
+   pick 47a4a3a # Document methods
   (use "git rebase --edit-todo" to view and edit)
 You are currently rebasing branch 'feature' on 'f0250e2'.
   (fix conflicts and then run "git rebase --continue")
@@ -198,9 +205,9 @@ $ git log --oneline --all --graph
 * 242e7c9 Add report
 ```
 
-Although we did not request an interactive rebase, the status output describes the operation in these terms because the default rebase mechanism uses the same machinery. Notice that HEAD references the new commit 898d52d directly, rather than referencing the `feature` branch. The branch still references the original tip. The changes from the second commit have not yet been recorded in a new commit.
+Although we did not request an interactive rebase, the status output describes the operation in these terms because the default rebase mechanism uses the same machinery. Notice that `HEAD` references the new commit `898d52d` directly, rather than referencing the `feature` branch. The branch still references the original tip. The changes from the second commit have not yet been recorded in a new commit.
 
-The status output also describes the staging area and working tree. Git has successfully incorporated the addition of tables.txt and staged it automatically. However, it cannot automatically combine the changes to report.txt, which is listed under "Unmerged paths". The working tree contains both files, but report.txt still needs to be resolved before Git can record the replacement commit. The previously replayed sources.txt already matches the snapshot referenced by HEAD.
+The status output also describes the staging area and working tree. Git has successfully incorporated the addition of `tables.txt` and staged it automatically. However, it cannot automatically combine the changes to `report.txt`, which is listed under "Unmerged paths". The working tree contains both files, but `report.txt` still needs to be resolved before Git can record the replacement commit. The previously replayed `sources.txt` already matches the snapshot referenced by `HEAD`.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -220,7 +227,7 @@ Draft report: include tables
 >>>>>>> c560465 (Specify tables)
 ```
 
-The part marked HEAD is the version in the history onto which the changes are being replayed (here, including the revised report title from `master`). The other part is the version from the original commit that Git is attempting to replay. Both histories changed the title relative to the original parent of the commit being replayed, so Git cannot automatically determine the intended result.
+The part marked `HEAD` is the version in the history onto which the changes are being replayed (here, including the revised report title from `master`). The other part is the version from the original commit that Git is attempting to replay. Both histories changed the title relative to the original parent of the commit being replayed, so Git cannot automatically determine the intended result.
 
 ### Aborting an ongoing rebase
 
@@ -240,7 +247,7 @@ $ git log --oneline --all --graph
 * 242e7c9 Add report
 ```
 
-The branch and the working tree have been restored to their original states in this example. HEAD is associated with `feature` again. The previously replayed commit is no longer reachable through these branches.
+The branch and the working tree have been restored to their original states in this example. `HEAD` is associated with `feature` again. The previously replayed commit is no longer reachable through these branches.
 
 ### Resolving conflicts and continuing
 
@@ -248,6 +255,9 @@ Restart the rebase. Git encounters the same conflict.
 
 ```{.terminal}
 $ git rebase master
+Auto-merging report.txt
+CONFLICT (content): Merge conflict in report.txt
+error: could not apply c560465... Specify tables
 ```
 
 Resolve the conflict by retaining the revised title and the instruction to include tables, then stage the resolved file.
@@ -258,10 +268,10 @@ $ git add report.txt
 $ git status
 interactive rebase in progress; onto f0250e2
 Last commands done (2 commands done):
-   pick c07f51a Document sources
-   pick c560465 Specify tables
+   pick c07f51a # Document sources
+   pick c560465 # Specify tables
 Next command to do (1 remaining command):
-   pick 47a4a3a Document methods
+   pick 47a4a3a # Document methods
   (use "git rebase --edit-todo" to view and edit)
 You are currently rebasing branch 'feature' on 'f0250e2'.
   (all conflicts fixed: run "git rebase --continue")
@@ -508,7 +518,7 @@ In a linear history, specifying a commit as the base selects the commits after t
 </figure>
 ```
 
-Return conceptually to the five-commit history before our first interactive rebase. Instead of looking up the ID of the base, we can identify it relative to HEAD. The expression `HEAD~4` follows four first-parent relationships from the current commit, identifying the same base as 4b0094b in the original example. The expression `HEAD^` identifies the first parent of the current commit.
+Return conceptually to the five-commit history before our first interactive rebase. Instead of looking up the ID of the base, we can identify it relative to `HEAD`. The expression `HEAD~4` follows four first-parent relationships from the current commit, identifying the same base as `4b0094b` in the original example. The expression `HEAD^` identifies the first parent of the current commit.
 
 Starting from the original history in each case:
 
@@ -566,6 +576,7 @@ pick 7d0b318 # Add methods</pre>
 Save and close the editor. When prompted to edit the message, replace it with "Add inclusion criteria", save and close the editor again.
 
 ```{.terminal}
+Successfully rebased and updated refs/heads/master.
 $ git log --oneline
 45da075 (HEAD -> master) Add methods
 9c3bd84 Add inclusion criteria
@@ -611,26 +622,27 @@ Alice's push is rejected because Bob has already updated the branch in the centr
 
 ```{.terminal}
 $ git fetch origin
+   6a6963d..f89d12e  master     -> origin/master
 $ git log --oneline --all --graph
 * 21c31f4 (HEAD -> master) Add results
-| * f89d12e (origin/master) Add methods
+| * f89d12e (origin/master, origin/HEAD) Add methods
 |/
 * 6a6963d Add report
 ```
 
-Alice can now rebase her unpublished commit onto the commit referenced by `origin/master`.
+Alice can now rebase her unpublished commit onto the commit referenced by `origin/master`. Git can also establish the symbolic reference `origin/HEAD` when fetching; it is not relevant to the rebase and is omitted from the diagrams.
 
 ```{.terminal}
 $ git rebase origin/master
 Successfully rebased and updated refs/heads/master.
 $ git log --oneline --all --graph
 * b7f452a (HEAD -> master) Add results
-* f89d12e (origin/master) Add methods
+* f89d12e (origin/master, origin/HEAD) Add methods
 * 6a6963d Add report
 $ git push
    f89d12e..b7f452a  master -> master
 $ git log --oneline --all --graph
-* b7f452a (HEAD -> master, origin/master) Add results
+* b7f452a (HEAD -> master, origin/master, origin/HEAD) Add results
 * f89d12e Add methods
 * 6a6963d Add report
 ```
@@ -648,7 +660,7 @@ Only Alice's unpublished commit has been replaced. Bob's published commit retain
 
 As an alternative to fetching and then rebasing explicitly, we can use `git pull --rebase`. With the upstream configuration and ordinary divergent history in the preceding example, it fetches the remote changes and rebases our local commits onto the updated upstream history. If a conflict occurs, the rebase can be continued or aborted using the commands introduced earlier. Aborting the rebase does not undo the preceding fetch.
 
-Use `git pull --ff-only` when only a fast-forward update is desired, `git pull --no-rebase` when integrating using merging, and `git pull --rebase` when integrating using rebasing.
+Use `git pull --ff-only` when only a fast-forward update is desired, `git pull --no-rebase` when integrating using merging, and `git pull --rebase` when integrating using rebasing. Merging may itself be a fast-forward if the histories have not diverged.
 
 ## Rewriting published history
 
@@ -775,20 +787,20 @@ $ git push --force-with-lease origin feature
  ! [rejected]        feature -> feature (stale info)
 ```
 
-The lease rejects the push because `origin/feature` still references d5594b8 in Alice's repository, but the actual remote branch now references Bob's commit. A forced push using `--force` would not provide this additional protection.
+The lease rejects the push because `origin/feature` still references `d5594b8` in Alice's repository, but the actual remote branch now references Bob's commit. A forced push using `--force` would not provide this additional protection.
 
 Because our central repository is local, we can inspect its feature branch directly without fetching anything into Alice's repository:
 
 ```{.terminal}
 $ cd ../central.git
 $ git log --oneline feature
-0ba19e5 Add notes
+0ba19e5 (feature) Add notes
 d5594b8 Add analysis plan
-0e6209f Initial commit
+0e6209f (HEAD -> master) Initial commit
 $ cd ../alice
 ```
 
-The actual remote tip is 0ba19e5, even though Alice's remote-tracking reference still points to d5594b8.
+The actual remote tip is `0ba19e5`, even though Alice's remote-tracking reference still points to `d5594b8`.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -805,12 +817,13 @@ Fetch Bob's changes into Alice's repository:
 
 ```{.terminal}
 $ git fetch origin
+   d5594b8..0ba19e5  feature    -> origin/feature
 $ git log --oneline --all --graph
 * 5f04193 (HEAD -> feature) Add project analysis plan
 | * 0ba19e5 (origin/feature) Add notes
 | * d5594b8 Add analysis plan
 |/
-* 0e6209f (origin/master, master) Initial commit
+* 0e6209f (origin/master, origin/HEAD, master) Initial commit
 ```
 
 ```{=html}
@@ -838,8 +851,8 @@ $ git push --force-with-lease origin feature
  + 0ba19e5...5f04193 feature -> feature (forced update)
 $ cd ../central.git
 $ git log --oneline feature
-5f04193 Add project analysis plan
-0e6209f Initial commit
+5f04193 (feature) Add project analysis plan
+0e6209f (HEAD -> master) Initial commit
 $ cd ../bob
 $ git fetch
 $ git log --oneline --all --graph
@@ -963,7 +976,7 @@ $ git branch -d feature-backup
 Deleted branch feature-backup (was 40702d1).
 ```
 
-Remember that `git reset --hard` can discard uncommitted changes. A temporary backup branch is not necessary for every routine rebase. A tag is also suitable, and arguably better expresses the intention of preserving a fixed reference to a commit rather than establishing another line of development. See @sec-git-references for information on tags.
+Remember that `git reset --hard` can discard staged and unstaged changes, and can delete untracked files that obstruct files it needs to restore. A temporary backup branch is not necessary for every routine rebase. A tag is also suitable, and arguably better expresses the intention of preserving a fixed reference to a commit rather than establishing another line of development. See @sec-git-references for information on tags.
 
 The backup branch example assumes the default configuration, in which automatic updating of other branch references during a rebase is disabled. If `rebase.updateRefs` is enabled, Git can update the backup branch as part of the rebase. A tag is not subject to that automatic branch-reference updating.
 
@@ -1016,7 +1029,7 @@ $ echo "Report draft" > README.txt
 $ git commit -am "Update README"
 ```
 
-<b>1. Inspect and predict.</b>
+<b>Step 1 - Inspect and predict</b>
 
 Inspect the commit history of both branches. Which commits will be replayed if you rebase `feature` onto `master`? Which branch reference will move?
 
@@ -1035,7 +1048,7 @@ The two feature commits will be replayed, and `feature` will be updated to refer
 
 :::
 
-<b>2. Rebase the feature branch.</b>
+<b>Step 2 - Rebase the feature branch</b>
 
 Perform the rebase and inspect the resulting history. Explain which commit identities changed.
 
@@ -1056,7 +1069,7 @@ Both replayed commits have new parents and therefore new commit identities. The 
 
 :::
 
-<b>3. Integrate the feature branch.</b>
+<b>Step 3 - Integrate the feature branch</b>
 
 Integrate `feature` into `master` without creating a merge commit. Inspect the history and explain whether any new commits were created by this integration.
 
@@ -1092,7 +1105,7 @@ $ rm -rf ~/ex01-rebase
 
 ### Exercise 2 - Understand rewritten commit histories
 
-Consider a repository with the following history. C1 is the root commit, C2 is its child, and C3 is a child of C2. The `master` branch references C3. Another child of C2 is C4, followed by C5, which is referenced by `feature`. HEAD is associated with `feature`.
+Consider a repository with the following history. C1 is the root commit, C2 is its child, and C3 is a child of C2. The `master` branch references C3. Another child of C2 is C4, followed by C5, which is referenced by `feature`. `HEAD` is associated with `feature`.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -1107,7 +1120,7 @@ Assume that the working tree and staging area are clean, there are no other bran
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-Git replays C4 and C5 onto C3, creating C4' with C3 as its parent and C5' with C4' as its parent. The feature branch references C5', HEAD is associated with feature, and master still references C3. C1, C2 and C3 are unchanged. The original C4 and C5 are no longer reachable through either branch but are not immediately deleted.
+Git replays C4 and C5 onto C3, creating C4' with C3 as its parent and C5' with C4' as its parent. The feature branch references C5', `HEAD` is associated with feature, and `master` still references C3. C1, C2 and C3 are unchanged. The original C4 and C5 are no longer reachable through either branch but are not immediately deleted.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -1122,7 +1135,7 @@ Git replays C4 and C5 onto C3, creating C4' with C3 as its parent and C5' with C
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-Switch to `master` and run `git merge --ff-only feature`. Master now references C5', as does feature. HEAD is associated with master. No commit is created.
+Switch to `master` and run `git merge --ff-only feature`. Master now references C5', as does feature. `HEAD` is associated with `master`. No commit is created.
 
 :::
 
@@ -1130,7 +1143,7 @@ Switch to `master` and run `git merge --ff-only feature`. Master now references 
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-The two original tips have diverged, so Git creates a merge commit whose first parent is C3 and whose second parent is C5. Master references the merge commit, feature still references C5, and HEAD is associated with master. All original commits retain their identities.
+The two original tips have diverged, so Git creates a merge commit whose first parent is C3 and whose second parent is C5. Master references the merge commit, feature still references C5, and `HEAD` is associated with `master`. All original commits retain their identities.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -1145,7 +1158,7 @@ The two original tips have diverged, so Git creates a merge commit whose first p
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-The two feature commits are replaced by one combined commit with C3 as its parent. The `feature` branch references that commit, HEAD is associated with `feature`, and `master` remains at C3. Even if its file contents equal those of C5' in Question 1, the combined commit has a different parent from C5', which has C4' as its parent. Commit identity depends on metadata as well as file contents.
+The two feature commits are replaced by one combined commit with C3 as its parent. The `feature` branch references that commit, `HEAD` is associated with `feature`, and `master` remains at C3. Even if its file contents equal those of C5' in Question 1, the combined commit has a different parent from C5', which has C4' as its parent. Commit identity depends on metadata as well as file contents.
 
 :::
 
@@ -1221,7 +1234,7 @@ $ cat methods.txt
 Mean and median
 ```
 
-Dropping the experimental commit has removed scratch.txt from the project. The other changes have been organized into two meaningful commits.
+Dropping the experimental commit has removed `scratch.txt` from the project. The other changes have been organized into two meaningful commits.
 
 :::
 
@@ -1257,7 +1270,7 @@ $ echo "Updated project README" > README.txt
 $ git commit -am "Update base code and README"
 ```
 
-<b>1. Start an interactive rebase.</b>
+<b>Step 1 - Start an interactive rebase</b>
 
 Rebase the feature branch onto `master` and combine both feature commits into one. Stop when Git reports the first conflict.
 
@@ -1280,7 +1293,7 @@ squash ac103ce # Add info on feature in README</pre>
 </div>
 ```
 
-Save and close the editor. Git stops at the conflict in basecode.txt:
+Save and close the editor. Git stops at the conflict in `basecode.txt`:
 
 ```{.terminal}
 Auto-merging basecode.txt
@@ -1290,9 +1303,9 @@ error: could not apply e2de78b... Implement feature
 
 :::
 
-<b>2. Inspect and resolve the first conflict.</b>
+<b>Step 2 - Inspect and resolve the first conflict</b>
 
-Inspect the repository state and the conflicted file. Explain why the conflict has arisen, which commit HEAD references and why feature.txt is already staged. Resolve the conflict, preserving the updated base code and the additional line introduced by the feature. Continue the rebase, retaining the commit message if prompted.
+Inspect the repository state and the conflicted file. Explain why the conflict has arisen, which commit `HEAD` references and why `feature.txt` is already staged. Resolve the conflict, preserving the updated base code and the additional line introduced by the feature. Continue the rebase, retaining the commit message if prompted.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
@@ -1332,7 +1345,7 @@ New code needed to implement feature
 >>>>>>> e2de78b (Implement feature)
 ```
 
-HEAD is detached at the tip of master because no feature commit has yet been successfully replayed. Git cannot automatically combine the replacement of the original line on master and the addition of a line next to it on the feature branch. The addition of feature.txt did not conflict and is already staged.
+`HEAD` is detached at the tip of `master` because no feature commit has yet been successfully replayed. Git cannot automatically combine the replacement of the original line on `master` and the addition of a line next to it on the feature branch. The addition of `feature.txt` did not conflict and is already staged.
 
 ```{.terminal}
 $ echo "Updated base code for project" > basecode.txt
@@ -1354,7 +1367,7 @@ error: could not apply ac103ce... Add info on feature in README
 
 :::
 
-<b>3. Inspect and resolve the second conflict.</b>
+<b>Step 3 - Inspect and resolve the second conflict</b>
 
 Inspect the repository state again. What has changed since the previous conflict? Resolve the second conflict, retaining the updated README title and the information about the new feature. Complete the rebase with the commit message "Implement feature".
 
@@ -1394,7 +1407,7 @@ This project now includes this awesome feature
 >>>>>>> ac103ce (Add info on feature in README)
 ```
 
-HEAD now references the successfully replayed first feature commit, 879847c. The `implement-feature` branch still references its original tip. The changes to feature.txt and basecode.txt are part of the current commit, so they are no longer listed as staged changes. Git is attempting to combine the second feature commit with the replayed first commit, but README.txt contains conflicting changes.
+`HEAD` now references the successfully replayed first feature commit, `879847c`. The `implement-feature` branch still references its original tip. The changes to `feature.txt` and `basecode.txt` are part of the current commit, so they are no longer listed as staged changes. Git is attempting to combine the second feature commit with the replayed first commit, but `README.txt` contains conflicting changes.
 
 ```{.terminal}
 $ echo "Updated project README" > README.txt
@@ -1411,7 +1424,7 @@ Successfully rebased and updated refs/heads/implement-feature.
 
 :::
 
-<b>4. Verify the result.</b>
+<b>Step 4 - Verify the result</b>
 
 Inspect the resulting history and file contents. Explain why the two original commits on `master` are unchanged and why the feature branch has only one additional commit.
 
@@ -1432,7 +1445,7 @@ $ cat feature.txt
 Implementation of feature
 ```
 
-The two commits on master were not selected for replay. The feature commits were replayed and combined into one new commit on top of master.
+The two commits on `master` were not selected for replay. The feature commits were replayed and combined into one new commit on top of `master`.
 
 :::
 
@@ -1480,7 +1493,7 @@ Successfully rebased and updated refs/heads/master.
 $ git push
    1864a01..e927931  master -> master
 $ git log --oneline --all --graph
-* e927931 (HEAD -> master, origin/master) Add methods
+* e927931 (HEAD -> master, origin/master, origin/HEAD) Add methods
 * 1864a01 Add criteria
 * 6305165 Add plan
 ```
@@ -1519,7 +1532,7 @@ $ git commit -am "Revise report"
 $ git push -u origin feature
 ```
 
-<b>1. Rewrite the published feature commits.</b>
+<b>Step 1 - Rewrite the published feature commits</b>
 
 Assume Alice is the only person who depends on the existing feature history. Combine the two feature commits into one, retaining the message "Add report". Publish the rewritten history with an appropriate forced-push safeguard and record the new published commit ID.
 
@@ -1539,11 +1552,11 @@ $ git log --oneline
 56660bd (origin/master, master) Initial commit
 ```
 
-In this example, the new published commit ID is 34da020. The ordinary lease succeeds because Alice's remote-tracking branch matches the actual remote branch tip.
+In this example, the new published commit ID is `34da020`. The ordinary lease succeeds because Alice's remote-tracking branch matches the actual remote branch tip.
 
 :::
 
-<b>2. Investigate a rejected lease.</b>
+<b>Step 2 - Investigate a rejected lease</b>
 
 Bob now publishes additional changes:
 
@@ -1573,14 +1586,14 @@ $ git log --oneline --all --graph
 | * b1c8ee5 (origin/feature) Add notes
 | * 34da020 Add report
 |/
-* 56660bd (origin/master, master) Initial commit
+* 56660bd (origin/master, origin/HEAD, master) Initial commit
 ```
 
-Before fetching, Alice's remote-tracking reference still pointed to 34da020, but the actual remote branch pointed to Bob's new commit. The lease rejected the unexpected update.
+Before fetching, Alice's remote-tracking reference still pointed to `34da020`, but the actual remote branch pointed to Bob's new commit. The lease rejected the unexpected update.
 
 :::
 
-<b>3. Protect Bob's work.</b>
+<b>Step 3 - Protect Bob's work</b>
 
 Would an ordinary lease still reject the push after fetching? Would performing that push be appropriate? Use an explicit lease to test whether the original expectation is still satisfied. Do not overwrite Bob's commit.
 
@@ -1602,7 +1615,7 @@ $ git reset --hard origin/feature
 $ git log --oneline --all --graph
 * b1c8ee5 (HEAD -> feature, origin/feature) Add notes
 * 34da020 Add report
-* 56660bd (origin/master, master) Initial commit
+* 56660bd (origin/master, origin/HEAD, master) Initial commit
 ```
 
 Bob's changes and the existing published history have been preserved. No additional push is necessary.
@@ -1702,9 +1715,15 @@ $ git add .
 $ git commit -m "Add README"
 ```
 
-<b>1. Reorder the commits.</b>
+<b>Step 1 - Reorder the commits</b>
 
-Rewrite the history so the README is added first and the feature is added second. Explain why both commit identities change. Consult the Git rebase documentation to determine how to include the root commit if necessary.
+Rewrite the history so the README is added first and the feature is added second. Explain why both commit identities change. Consult the Git rebase documentation if necessary.
+
+::: {.callout-tip title="Hint" collapse="true" icon="false"}
+
+Look for an option that includes the root commit in the selection, and consider how the order of instructions in the todo file affects the result.
+
+:::
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
@@ -1724,7 +1743,7 @@ The README commit is now the root commit instead of having the feature commit as
 
 :::
 
-<b>2. Combine all commits.</b>
+<b>Step 2 - Combine all commits</b>
 
 Starting from the result of Step 1, combine the two commits into a single root commit with an appropriate message. Verify that both files are retained.
 
@@ -1780,7 +1799,7 @@ The two features should have been introduced in separate commits. Consult the se
 $ git rebase -i HEAD^
 ```
 
-Change the single todo instruction from `pick` to `edit`. When Git pauses after processing the commit, use a mixed reset to move HEAD to its parent without discarding the changes in the working tree.
+Change the single todo instruction from `pick` to `edit`. When Git pauses after processing the commit, use a mixed reset to move `HEAD` to its parent without discarding the changes in the working tree.
 
 ```{.terminal}
 $ git reset HEAD^
@@ -1816,7 +1835,7 @@ $ git log --oneline
 56660bd Initial commit
 ```
 
-While paused, HEAD is detached. The two new commits form a replacement for the original selected commit. Continuing the rebase updates the master branch to reference the new tip.
+While paused, `HEAD` is detached. The two new commits form a replacement for the original selected commit. Continuing the rebase updates the `master` branch to reference the new tip.
 
 :::
 
@@ -1844,7 +1863,7 @@ $ echo "Third commit" >> file.txt
 $ git commit -am "Third commit"
 ```
 
-<b>1. Reorganize the history.</b>
+<b>Step 1 - Reorganize the history</b>
 
 Combine the second and third commits, without creating a backup branch.
 
@@ -1865,7 +1884,7 @@ e8ad3bf First commit
 
 :::
 
-<b>2. Recover the original history.</b>
+<b>Step 2 - Recover the original history</b>
 
 Decide that you prefer the original three-commit history. Use the reflog to identify the original branch tip and restore it.
 
@@ -1881,7 +1900,7 @@ a2588b0 HEAD@{4}: commit: Second commit
 e8ad3bf HEAD@{5}: commit (initial): First commit
 ```
 
-Find the entry for the original "Third commit", immediately before the rebase started. In this example, its ID is 99ad6b2. Substitute the corresponding ID from your own reflog. Check that you have no uncommitted changes to retain and restore the original state:
+Find the entry for the original "Third commit", immediately before the rebase started. In this example, its ID is `99ad6b2`. Substitute the corresponding ID from your own reflog. Check that you have no uncommitted changes to retain and restore the original state:
 
 ```{.terminal}
 $ git reset --hard 99ad6b2
@@ -1891,7 +1910,7 @@ a2588b0 Second commit
 e8ad3bf First commit
 ```
 
-The original commits are reachable through master again. No remote repository is involved.
+The original commits are reachable through `master` again. No remote repository is involved.
 
 :::
 
