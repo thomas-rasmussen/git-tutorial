@@ -17,7 +17,12 @@ As we learned in @sec-remotes, rewriting commit history that collaborators may d
 
 Consider a repository with two divergent branches. Both branches share commit C1. The `master` branch contains an additional commit C2, while `feature` contains commits C3 and C4.
 
-<!-- TODO(phase 2A): replace the opening diagram with before, replay and after states, including detached HEAD, original commits and parent arrows. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-01.drawio.svg" alt="Before rebasing, feature points to C4 descended from C3 and C1; master points to C2. After rebasing, feature points to C4 prime descended from C3 prime and C2. Master stays at C2, and the original C3 and C4 are still present without branch references.">
+  <figcaption>Rebasing creates a replacement history for the feature branch without moving the master branch.</figcaption>
+</figure>
+```
 
 If we merge `feature` into `master`, Git combines the changes made on the two branches in a three-way merge. Alternatively, we can first rebase `feature` onto `master` and then integrate it with a fast-forward merge.
 
@@ -103,7 +108,7 @@ When we perform a three-way merge of divergent branches, Git attempts to combine
 
 ### Example: inspecting an interrupted rebase
 
-We will create a repository in which a report is developed on two branches. The feature branch adds documentation of data sources, modifies the report title and adds a methods file. Meanwhile, the title is changed on `master`.
+We will create a repository in which a report is developed on two branches. The feature branch adds documentation of data sources, modifies the report title and adds a methods file. Meanwhile, the title is changed on `master`. The terminal transcript shows selected output from the rebase.
 
 ```{.terminal}
 $ mkdir ~/rebase-conflict
@@ -166,7 +171,12 @@ $ git log --oneline --all --graph
 
 Although we did not request an interactive rebase, the status output describes the operation in these terms because the default rebase mechanism uses the same machinery. Notice that HEAD references the new commit ba4beae directly, rather than referencing the `feature` branch. The branch still references the original tip. The changes from the second commit have not yet been recorded in a new commit.
 
-<!-- TODO(phase 2A): diagram of this precise interrupted state. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-02.drawio.svg" alt="Master points to 8b9130b, feature still points to 5715df3, and detached HEAD points to ba4beae, the first successfully replayed commit. Git is attempting to replay 3989d72 and has not yet processed 5715df3.">
+  <figcaption>The repository state at the first conflict: HEAD references the last successfully replayed commit directly.</figcaption>
+</figure>
+```
 
 Inspect the conflicted file:
 
@@ -223,7 +233,7 @@ Git opens an editor for the commit message. Keep the existing message, save and 
 $ git log --oneline --all --graph
 * c49b519 (HEAD -> feature) Document methods
 * d4fbce2 Specify tables
-* ba4beae Document sources
+* 7aa9dc1 Document sources
 * 8b9130b (master) Revise report title
 * 565785e Add report
 $ cat report.txt
@@ -237,13 +247,22 @@ nothing to commit, working tree clean
 
 All three feature commits have now been replayed, and the feature branch has been updated. If another conflict had occurred, we would have needed to resolve it before continuing again.
 
+Notice that the commit with the message "Document sources" can acquire a different commit ID when the rebase is restarted, even though its parent and file contents are unchanged (for example, because the committer timestamp differs).
+
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-03.drawio.svg" alt="After aborting, HEAD is associated with feature at its original tip 5715df3. After restarting and completing the rebase, HEAD is associated with feature at c49b519, descended from d4fbce2, 7aa9dc1 and the unchanged master commit 8b9130b.">
+  <figcaption>Aborting restores the original branch state; restarting and resolving the conflict produces a new feature history.</figcaption>
+</figure>
+```
+
 Git also offers `git rebase --skip`. This skips the changes from the commit currently being replayed and proceeds with the remaining commits. It is not a general method for resolving conflicts: use it only if you intend to omit the changes in that commit.
 
 ## Interactive rebasing
 
 Ordinary rebasing determines how to replay the selected commits automatically. With interactive rebasing, we can modify the instructions Git uses to process those commits.
 
-Use `git rebase -i <base>` to start an interactive rebase. Git opens a text editor with a file called `git-rebase-todo`. The file lists the selected commits in processing order, from oldest to newest, unlike the usual output of `git log`. Each line contains an action, a commit ID and the commit message's subject. We can edit the actions or reorder the lines before saving and closing the editor.
+Use `git rebase -i <base>` to start an interactive rebase. Git opens a text editor with a file called `git-rebase-todo`. In our linear examples, the file lists the selected commits from oldest to newest, unlike the usual output of `git log`. Each commit instruction contains an action, a commit ID and the commit message's subject. We can edit the actions or reorder the lines before saving and closing the editor.
 
 ### Consolidating related commits
 
@@ -325,6 +344,13 @@ Mean and median age
 
 We now have two meaningful commits instead of four, while retaining the final contents of both files. Committing frequently during development does not prevent us from producing a well-organized history. Nor does a well-organized history necessarily consist of as few commits as possible.
 
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-04.drawio.svg" alt="Before the interactive rebase, four development commits follow 4b0094b. Afterwards, 995e141 combines the criteria changes and 7c8af9e combines the methods changes, retaining the original base.">
+  <figcaption>Consolidating related commits while retaining two meaningful units of change.</figcaption>
+</figure>
+```
+
 ### Actions in the interactive rebase todo file
 
 <div class="tutorial-table-container">
@@ -351,7 +377,12 @@ The base does not have to be the tip of a different branch. It may be a commit i
 
 In a linear history, specifying a commit as the base selects the commits after that commit, not the base commit itself. The base is the starting point for the replay. We can specify it using a commit ID, a branch name or an expression identifying an ancestor. For details on such expressions, see @sec-git-references.
 
-<!-- TODO(phase 2A): diagram showing base and selected commits, including the root case. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-05.drawio.svg" alt="A linear history of C1 through C5, with master at C5. HEAD tilde 3 identifies C2; the three commits selected for replay are C3, C4 and C5.">
+  <figcaption>The base commit is not itself selected for replay.</figcaption>
+</figure>
+```
 
 For example, `git rebase -i HEAD~3` selects the three most recent commits in a linear history. `git rebase -i HEAD^` selects just the current commit if it has one parent. When we want to include the root commit, we cannot identify its parent as the base because it has no parent. Use `git rebase -i --root` instead.
 
@@ -463,6 +494,13 @@ $ git log --oneline --all --graph
 
 Only Alice's unpublished commit has been replaced. Bob's published commit retains its identity and is an ancestor of Alice's new commit. The ordinary push can therefore succeed as a fast-forward update. No forced push is necessary.
 
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-06.drawio.svg" alt="Before rebasing Alice's master and origin/master have diverged. After rebasing, origin/master still references Bob's commit f89d12e, which is the parent of Alice's new commit b7f452a, referenced by master.">
+  <figcaption>Alice's local repository before and after the rebase, before pushing. Bob's published commit is preserved.</figcaption>
+</figure>
+```
+
 ### Pulling with rebase
 
 As an alternative to fetching and then rebasing explicitly, we can use `git pull --rebase`. With the upstream configuration and ordinary divergent history in the preceding example, it fetches the remote changes and rebases our local commits onto the updated upstream history. If a conflict occurs, the rebase can be continued or aborted using the commands introduced earlier. Aborting the rebase does not undo the preceding fetch.
@@ -532,6 +570,13 @@ $ git push
 
 Git rejects the ordinary push because the proposed update to the remote feature branch would not be a fast-forward. For the sake of this demonstration, assume Alice knows that nobody else depends on the published feature commits. She can deliberately replace the remote history using `--force` (or `-f`).
 
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-07.drawio.svg" alt="Alice's feature points to the squashed commit f81c7b6, while origin/feature and the actual feature branch in the central repository still point to 1de9f53, which is not an ancestor of f81c7b6.">
+  <figcaption>The ordinary push is rejected because the proposed remote branch update would not be a fast-forward.</figcaption>
+</figure>
+```
+
 ```{.terminal}
 $ git push --force origin feature
  + 1de9f53...f81c7b6 feature -> feature (forced update)
@@ -586,6 +631,13 @@ $ git push --force-with-lease origin feature
 
 The lease rejects the push because `origin/feature` still references d5594b8 in Alice's repository, but the actual remote branch now references Bob's commit. A forced push using `--force` would not provide this additional protection.
 
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-08.drawio.svg" alt="Alice's feature points to 5f04193, her origin/feature points to d5594b8, and the central feature points to Bob's new commit 0ba19e5.">
+  <figcaption>Before fetching, the expected remote tip differs from the actual tip. The ordinary lease rejects the push.</figcaption>
+</figure>
+```
+
 A rejected lease is a reason to investigate the remote history and coordinate with collaborators, not a reason to try a more permissive push.
 
 ### The limitations of ordinary leases
@@ -602,7 +654,12 @@ $ git log --oneline --all --graph
 * 0e6209f (origin/master, master) Initial commit
 ```
 
-<!-- TODO(phase 2A): diagrams of the actual remote tip versus the remote-tracking reference before and after the fetch. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-09.drawio.svg" alt="After fetching, Alice's origin/feature and the central feature branch both point to 0ba19e5, while her local feature still points to 5f04193 and does not contain Bob's commit.">
+  <figcaption>Fetching updates the ordinary lease's expectation, without incorporating Bob's changes into Alice's local branch.</figcaption>
+</figure>
+```
 
 Fetching has updated `origin/feature` to reference Bob's commit. Alice's local feature branch is unchanged and does not contain Bob's changes. An ordinary lease would nevertheless now permit Alice to replace the remote branch: the expected and actual remote tips match.
 
@@ -632,6 +689,13 @@ $ git log --oneline --all --graph
 
 Bob's commit is no longer part of the history of the remote feature branch, even though it remains in his local repository. He now has to reconcile his work with the rewritten published history. For more information about recovery in such situations, see the section on recovering from upstream rebase in the [Git rebase documentation](https://git-scm.com/docs/git-rebase#_recovering_from_upstream_rebase){target="_blank"}.
 
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-10.drawio.svg" alt="Bob's local feature still points to 0ba19e5, but origin/feature and the actual remote feature point to 5f04193, which does not descend from his commit.">
+  <figcaption>After the forced push and Bob's fetch, his local branch and the published branch have diverged.</figcaption>
+</figure>
+```
+
 Prefer `--force-with-lease` to `--force` when deliberately rewriting published history. An explicitly specified expectation avoids depending on a remote-tracking reference that may be updated by fetching, including background fetching by another program. Neither type of lease establishes whether other collaborators have already based work on the history being replaced. Coordinate with them, and preserve established shared history unless there is a good reason and an agreed way to handle the consequences.
 
 ## Combining merging and rebasing
@@ -639,6 +703,13 @@ Prefer `--force-with-lease` to `--force` when deliberately rewriting published h
 Merging and rebasing are complementary operations. We might rebase a private feature branch onto the latest version of an integration branch, then integrate the feature using a fast-forward merge. Alternatively, we might reorganize the feature commits on their existing base using interactive rebasing, then integrate them using a three-way merge or deliberately create a merge commit.
 
 The organization of individual commits and the overall branching structure are different considerations. A nonlinear history can contain meaningful, well-organized commits; a linear history can contain poorly organized ones.
+
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-11.drawio.svg" alt="Three alternative histories: a three-way merge preserving the original feature commits, an ordinary rebase followed by fast-forward integration, and interactive consolidation on the original base followed by a merge commit.">
+  <figcaption>Merging and rebasing can be combined in different ways to organize and integrate changes.</figcaption>
+</figure>
+```
 
 <div class="tutorial-table-container">
 <table class="tutorial-table">
@@ -685,7 +756,14 @@ Change the second instruction to `fixup`, then save and close the editor. Use `g
 $ git diff feature-backup feature
 ```
 
-There is no output because the two branches reference commits with identical file contents. If we decide to restore the original history, and have established that no uncommitted changes need to be retained, we can use the following command while on `feature`:
+There is no output because the two branches reference commits with identical file contents.
+
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-12.drawio.svg" alt="In a conceptual history, feature and feature-backup initially reference C3. After squashing C2 and C3 into S, feature points to S while feature-backup still points to C3. Master remains at C1.">
+  <figcaption>The backup branch preserves the original history while the feature branch is rewritten.</figcaption>
+</figure>
+``` If we decide to restore the original history, and have established that no uncommitted changes need to be retained, we can use the following command while on `feature`:
 
 ```{.terminal}
 $ git reset --hard feature-backup
@@ -807,7 +885,12 @@ Git can perform a fast-forward merge because the tip of `feature` is a descendan
 
 Consider a repository with the following history. C1 is the root commit, C2 is its child, and C3 is a child of C2. The `master` branch references C3. Another child of C2 is C4, followed by C5, which is referenced by `feature`. HEAD is associated with `feature`.
 
-<!-- TODO(phase 2A): replace or supplement the verbal starting state with an exercise diagram; add solution diagrams where useful. -->
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-13.drawio.svg" alt="C1 is the parent of C2, which has children C3 and C4. C4 is the parent of C5. Master points to C3; feature points to C5 and HEAD is associated with feature.">
+  <figcaption>The starting repository state for the questions.</figcaption>
+</figure>
+```
 
 Assume that the working tree and staging area are clean, there are no other branch references, all changes can be combined without conflicts, and no commits become empty or are skipped. Each question starts from the original history unless otherwise stated.
 
@@ -1211,20 +1294,28 @@ Bob's changes and the existing published history have been preserved. No additio
 
 A developer has replaced two published commits on a feature branch with a single combined commit. The original history is C1, C2, C3, and the rewritten history is C1, C2'. C2' has C1 as its parent and contains the combined changes of C2 and C3. The developer's local feature branch always references C2'.
 
-<!-- TODO(phase 2A): add diagrams of the local branch, remote-tracking branch and central repository for the three scenarios. -->
-
 Consider the following three independent scenarios. C4 is a new commit created by another collaborator with C3 as its parent. Assume default push behavior, a single destination branch and no additional remote-side restrictions or intervening updates.
 
-<div class="tutorial-table-container">
-<table class="tutorial-table">
-<thead><tr><th>Scenario</th><th>Local origin/feature</th><th>Actual remote feature</th></tr></thead>
-<tbody>
-<tr><td>A</td><td>C3</td><td>C3</td></tr>
-<tr><td>B</td><td>C3</td><td>C4</td></tr>
-<tr><td>C</td><td>C4</td><td>C4</td></tr>
-</tbody>
-</table>
-</div>
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-14.drawio.svg" alt="Scenario A: local feature points to C2 prime; origin/feature and central feature both point to C3.">
+  <figcaption>Scenario A</figcaption>
+</figure>
+```
+
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-15.drawio.svg" alt="Scenario B: local feature points to C2 prime; origin/feature points to C3; central feature points to C4.">
+  <figcaption>Scenario B</figcaption>
+</figure>
+```
+
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-16.drawio.svg" alt="Scenario C: local feature points to C2 prime; origin/feature and central feature both point to C4.">
+  <figcaption>Scenario C</figcaption>
+</figure>
+```
 
 <b>Question 1.</b> For each scenario, determine whether an ordinary push, a push with `--force`, a push with `--force-with-lease` or a push with an explicit lease expecting C3 would be accepted. Explain the results.
 
@@ -1356,7 +1447,7 @@ $ git rebase --continue
 $ git log --oneline
 0a4dd7a (HEAD -> master) Add feature2
 0de3a32 Add feature1
-56660bd Initial commit
+6bff918 Initial commit
 ```
 
 While paused, HEAD is detached. The two new commits form a replacement for the original selected commit. Continuing the rebase updates the master branch to reference the new tip.
@@ -1404,7 +1495,7 @@ Decide that you prefer the original three-commit history. Use the reflog to iden
 $ git reflog
 ```
 
-Find the entry for the original "Third commit", immediately before the rebase started. In this example its ID is 99ad6b2. Substitute the corresponding ID from your own reflog. Check that you have no uncommitted changes to retain and restore the original state:
+Find the entry for the original "Third commit", immediately before the rebase started. In the illustrative transcript below, its ID is 99ad6b2. Substitute the corresponding ID from your own reflog. Check that you have no uncommitted changes to retain and restore the original state:
 
 ```{.terminal}
 $ git reset --hard 99ad6b2
