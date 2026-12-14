@@ -301,6 +301,12 @@ Before concluding Phase 2, the author should review the revised material indepen
 
 An important purpose of the author review is to determine whether the revised material remains consistent with the author's intended learning objectives, scope, progression and pedagogical approach. Extensive AI-assisted revisions may introduce departures from the author's original intentions, including departures that were not apparent when individual changes were discussed. Such departures should be identified and critically assessed rather than automatically accepted or reversed.
 
+As part of this review, the author should also conduct targeted source-based verification of selected technical explanations. Practical verification and agreement with the author's existing understanding are valuable but do not necessarily establish the accuracy of explanations of underlying mechanisms. The purpose of author-led source-based verification is to strengthen the author's critical assessment of AI-assisted explanations and is not to repeat research already conducted by the author.
+
+Before the detailed author review, the AI assistant should identify explanations that warrant particular scrutiny and provide the relevant passages, specific claims, authoritative sources actually consulted, and material qualifications or uncertainties, following the [technical verification guide](technical-verification-guide.md#5-verifying-technical-explanations). The author should evaluate selected claims against these sources and may select additional claims for verification. The extent of this verification is at the author's discretion, taking into account prior research, familiarity with the subject, and the complexity and significance of the explanations.
+
+Independent research beyond consultation of supporting sources is not required. No fixed sampling requirements, permanent verification records or additional review phase should be introduced for this purpose. Findings should be discussed and addressed through the existing author feedback procedure.
+
 The author may record observations, questions and suggestions as TODO comments in the source files. This is particularly useful when feedback relates to specific passages, examples or exercises.
 
 The AI assistant should:
@@ -388,6 +394,8 @@ The AI assistant should provide a clear assessment of:
 - Whether the material satisfies its intended learning objectives.
 - Whether it is consistent with relevant style guides and established conventions.
 - Whether further revisions are warranted.
+
+The final review should also consider whether the applicable author-led source-based verification has taken place and whether substantive discrepancies or uncertainties arising from it have been resolved. Do not treat successful practical verification as a substitute for assessing the accuracy of technical explanations.
 
 If no substantive problems remain, the AI assistant should explicitly state this and recommend concluding the review.
 
