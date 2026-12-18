@@ -2,16 +2,7 @@
 
 When working on a project, we sometimes want to change an existing commit history. Git allows us to do this through an operation called *rebasing*.
 
-Suppose we are developing a new feature on a branch named `feature`. While we are working on this branch, a bug is fixed on the `master` branch. We want to incorporate the bug fix into our development branch before continuing our work. As we learned in @sec-branching-and-merging, we can accomplish this by merging `master` into `feature`. Alternatively, we can rebase `feature` onto `master`. This allows us to incorporate the bug fix without creating a merge commit.
-
-```{=html}
-<figure class="tutorial-figure">
-  <img src="diagrams/part2-git-rebase-20.drawio.svg" alt="Before rebasing, master references C2 (Fix bug) and feature references C3 (Add feature), both descended from C1. After rebasing, master still references C2 and feature references the replacement commit C3 prime (Add feature), descended from C2. The original C3 is omitted.">
-  <figcaption>Rebasing feature onto master incorporates the bug fix into the feature branch without creating a merge commit. The original feature commit is omitted from the resulting branch history shown here.</figcaption>
-</figure>
-```
-
-Another use of rebasing is to reorganize an existing commit history. Suppose we are writing an analysis plan. We commit a first draft of the plan and subsequently add a definition that we forgot to include in the first draft. After committing this change, we discover a mistake in the definition, correct it, and make another commit.
+Suppose we are writing an analysis plan. We commit a first draft of the plan and subsequently add a definition that we forgot to include in the first draft. After committing this change, we discover a mistake in the definition, correct it, and make another commit.
 
 Although making frequent commits is useful during development, we may prefer to combine the last two commits into a single commit that adds the correct definition. This makes the commit history easier to understand for someone reviewing how the analysis plan was developed.
 
@@ -20,17 +11,45 @@ Rebasing allows us to do this, as well as change commit messages, reorder commit
 ```{=html}
 <figure class="tutorial-figure">
   <img src="diagrams/part2-git-rebase-21.drawio.svg" alt="Before rebasing, the history on master consists of C1 (First draft of analysis plan), C2 (Add definition), and C3 (Correct definition). After rebasing, master points to C2 prime (Add definition), which combines the changes from C2 and C3 and has C1 as its parent.">
-  <figcaption>Rebasing combines the last two commits into a single commit that adds the correct definition to the first draft of the analysis plan.</figcaption>
+  <figcaption>Using rebasing to combine two commits into a single commit that adds the correct definition to the first draft of the analysis plan.</figcaption>
+</figure>
+```
+
+Now suppose we are developing a new feature on a branch named `feature`. While we are working on this branch, a bug is fixed on the `master` branch. We want to incorporate the bug fix into our development branch before continuing our work. As we learned in @sec-branching-and-merging, we can accomplish this by merging `master` into `feature`. Alternatively, we can rebase `feature` onto `master`. This allows us to incorporate the bug fix without creating a merge commit.
+
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-20.drawio.svg" alt="Before rebasing, master references C2 (Fix bug) and feature references C3 (Add feature), both descended from C1. After rebasing, master still references C2 and feature references the replacement commit C3 prime (Add feature), descended from C2. The original C3 is omitted.">
+  <figcaption>Using rebasing to incorporate the bug fix from the master branch into the feature branch without creating a merge commit.</figcaption>
 </figure>
 ```
 
 Both uses of rebasing can involve rewriting commit history. As we learned in @sec-remotes, rewriting shared history can cause problems if other collaborators have based their work on it. Throughout this chapter, we will distinguish between rewriting private history (history that has not been shared with others) and rewriting shared history (history that has been made available to others).
 
-## Rebasing branches
+## How rebasing works
 
-### How rebasing works
+We can understand both examples by asking two questions:
 
-Let us now examine how rebasing a branch works using a history with two commits on `feature`. Both branches share commit C1. The `master` branch contains an additional commit C2, while `feature` contains commits C3 and C4.
+- Which commits should Git replay, and should it keep their changes separate or combine them?
+- Which commit should Git start from when it replays those changes?
+
+### Rewriting a commit history
+
+Let us return to the analysis plan. We want to keep the first draft (C1) as a separate commit. The next commit (C2) adds a definition, and the last commit (C3) corrects it. We want someone reading the history to see the addition of the correct definition as a single change.
+
+Our starting point is C1. We call this commit the *base* of the rebase. In this linear history, we select the commits that follow C1, namely C2 and C3. C1 itself stays unchanged.
+
+To see what each commit contributed, compare the snapshot it records with the snapshot recorded by its parent. Comparing C2 with C1 tells us what was added to the first draft. Comparing C3 with C2 tells us how the definition was corrected. Applying a commit's changes again is called *replaying* the commit.
+
+With *interactive rebasing*, we can tell Git how to process the selected commits. Here we ask Git to apply the addition and the correction in that order and combine them into one commit. We will see how to give Git these instructions later in the chapter.
+
+The resulting commit, C2' (read “C2 prime”), has C1 as its parent. It records the same snapshot as C3, so the finished analysis plan is unchanged. Git updates `master` to point to C2'. If we now follow the history back from `master`, we go directly from the plan with the correct definition to the first draft.
+
+### Changing the base of a sequence of commits
+
+In the second example, we wanted the feature to include a bug fix made on `master`. This time we want to keep the changes we made on `feature` in their original order and replay them on a different base.
+
+Suppose we have now made two commits on `feature` since the branches diverged. Both branches share C1. The bug fix is in C2 on `master`, and our work on `feature` consists of C3 and C4.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -39,16 +58,16 @@ Let us now examine how rebasing a branch works using a history with two commits 
 </figure>
 ```
 
-If we merge `feature` into `master`, Git combines the changes made on the two branches in a three-way merge. Alternatively, we can first rebase `feature` onto `master` and then integrate it with a fast-forward merge.
+We are on `feature` and want to rebase it onto `master`. In this example, Git proceeds as follows:
 
-In the simple history described above, rebasing `feature` onto `master` consists conceptually of the following steps:
+1. Select the commits reachable from `feature` that are not reachable from `master`. These are C3 and C4. C1 is already part of both histories.
+2. Start from C2, the new base identified by `master`. During the replay, `HEAD` is temporarily detached.
+3. Replay C3 onto C2 to create C3'. Then replay C4 onto C3' to create C4'.
+4. Update `feature` to point to C4' and associate `HEAD` with `feature` again.
 
-1. Identify the commits reachable from `feature` that are not reachable from `master` (C3 and C4 in this example).
-2. Start from the commit referenced by `master` (C2), temporarily detaching `HEAD`.
-3. Reapply the changes introduced by C3, then the changes introduced by C4, creating new commits C3' and C4' in the process.
-4. Update `feature` to reference the final commit, C4', and associate `HEAD` with `feature` again.
+The bug fix is now part of the history of `feature`. The `master` branch still points to C2.
 
-How does Git reapply the changes introduced by an individual commit? Recall from the Branching and merging chapter that a three-way merge compares three snapshots. With its default merge-based mechanism, rebasing also uses a three-way comparison when replaying a non-merge commit. However, the snapshots play different roles.
+How does Git reapply the changes introduced by an individual commit? Recall from @sec-branching-and-merging that a three-way merge compares three snapshots. With its default merge-based mechanism, rebasing also uses a three-way comparison when replaying a non-merge commit. However, the snapshots play different roles.
 
 When Git replays C3 onto C2, it compares C1 (the original parent of C3), C3 (the original commit) and C2 (the commit onto which the changes are being reapplied). Git attempts to incorporate the changes from C1 to C3 into the snapshot recorded in C2. If successful, the resulting snapshot is recorded in C3', with C2 as its parent.
 
@@ -63,11 +82,23 @@ Next, Git replays C4. The three snapshots are now C3 (the original parent of C4)
 
 Notice that the original parent of the commit being replayed is the comparison base. In the second replay, C3 is not a common ancestor of C4 and C3'. This differs from a three-way merge of divergent branch tips, where Git ordinarily uses their common ancestor as the comparison base. Each replay can encounter conflicts, even if the previous replay completed without conflicts.
 
-A commit cannot be modified in place. The parent of C3' is C2, rather than C1, and the parent of C4' is C3', rather than C3. Their commit identities therefore differ from those of the original commits. The original commits are not immediately deleted; they may still be reachable through other references or recoverable using the reflog.
+We can also combine the two uses of rebasing. For example, we could ask Git to combine the changes from C3 and C4 into a single commit as it replays them onto C2.
 
-Notice that `master` has not moved. Rebasing `feature` onto `master` incorporates the changes from `master` into the history of `feature`, not the other way around. We can subsequently integrate the rebased branch into `master` with a fast-forward merge.
+### What happens to the original commits?
 
-In a simple conflict-free example such as this, merging the two branches directly and rebasing followed by a fast-forward merge can result in identical file contents. The histories are nevertheless different. In general, the two approaches are not guaranteed to result in identical file contents.
+A commit cannot be modified in place. In the analysis plan example, C2' records the same snapshot as C3, but its parent is C1 instead of C2. In the feature example, C3' has a different parent from C3. That in turn gives C4' a different parent from C4. In each case, changing the parent changes the commit ID.
+
+Follow the parent arrows from `feature` in the After panel of the branch diagram. We reach C4', C3', C2 and C1. The original C3 and C4 still exist, although neither branch leads to them. The introductory diagrams show only the histories reachable from the branches shown.
+
+Another branch or a tag may still point to an original commit. Even if no branch or tag leads to it, we may be able to recover it using the reflog (see @sec-git-reflog).
+
+Rebasing our branch leaves a collaborator's copy of the branch unchanged. If they have already based work on C4, their history still includes C4, while ours now includes C4'. We will return to this problem when we discuss rewriting shared history.
+
+## Rebasing branches
+
+Let us try rebasing a development branch in a repository. We will first incorporate the changes from `master` into `feature` by rebasing. We will then integrate the completed feature into `master`. After the rebase, C2 will be an ancestor of C4', so this second step can be a fast-forward merge.
+
+We could also merge `feature` directly into `master` while the branches are still divergent. That would create a merge commit. In this example, both approaches give us the same file contents with different commit histories. In general, the two approaches can also produce different file contents.
 
 ### Example: rebasing a development branch
 
@@ -343,13 +374,13 @@ Git also offers `git rebase --skip`. This skips the changes from the commit curr
 
 ## Interactive rebasing
 
-Ordinary rebasing determines how to replay the selected commits automatically. With interactive rebasing, we can modify the instructions Git uses to process those commits.
+In the development branch example, Git replayed the selected commits in their original order on a new base. Let us return to the other use of rebasing we saw in the introduction. We want to combine related commits while keeping their existing base. An ordinary rebase onto that base would normally leave the branch unchanged. With interactive rebasing, we can edit the instructions Git uses to process the commits.
 
 Use `git rebase -i <base>` to start an interactive rebase. Git opens a text editor with a file called `git-rebase-todo`. In our linear examples, the file lists the selected commits from oldest to newest, unlike the usual output of `git log`. Each commit instruction contains an action, a commit ID and the commit message's subject. We can edit the actions or reorder the lines before saving and closing the editor.
 
 ### Consolidating related commits
 
-Suppose we are writing an analysis plan and have made several small commits while developing it. We want to retain separate commits for defining inclusion criteria and specifying the analysis methods, but consolidate the corresponding corrections.
+We will use a slightly longer version of the analysis plan example. We want to retain separate commits for defining inclusion criteria and specifying the analysis methods, but consolidate the corresponding corrections.
 
 ```{.terminal}
 $ mkdir ~/rebase-organize
@@ -522,9 +553,7 @@ Using `edit`, we can pause at a commit, amend it or even replace it with several
 
 ## Rewriting commits on the current branch
 
-The base does not have to be the tip of a different branch. It may be a commit in the history of the current branch, as in the preceding example.
-
-In a linear history, specifying a commit as the base selects the commits after that commit, not the base commit itself. The base is the starting point for the replay. We can specify it using a commit ID, a branch name or an expression identifying an ancestor. For details on such expressions, see @sec-git-references.
+In the preceding example, we identified the base by its commit ID. We can also identify it by counting back from the tip of the current branch. For example, to select the last three commits in a linear history, we can use `HEAD~3` to identify the commit immediately before them. See @sec-git-references for more about referring to ancestors.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -533,7 +562,7 @@ In a linear history, specifying a commit as the base selects the commits after t
 </figure>
 ```
 
-Return conceptually to the five-commit history before our first interactive rebase. Instead of looking up the ID of the base, we can identify it relative to `HEAD`. The expression `HEAD~4` follows four first-parent relationships from the current commit, identifying the same base as `4b0094b` in the original example. The expression `HEAD^` identifies the first parent of the current commit.
+In the original five-commit history of the analysis plan, we selected the last four commits. Starting from that history, `HEAD~4` follows four first-parent relationships from the current commit and identifies the same base as `4b0094b`. The expression `HEAD^` identifies the first parent of the current commit.
 
 Starting from the original history in each case:
 
@@ -551,8 +580,6 @@ Starting from the original history in each case:
 </div>
 
 When we want to include the root commit, we cannot identify its parent as the base because it has no parent. Use `--root` instead.
-
-An ordinary `git rebase` onto an ancestor of the current commit normally has no work to do. Interactive rebasing allows us to reorganize the history even though we are keeping the same base.
 
 ### Example: changing an earlier commit message
 
