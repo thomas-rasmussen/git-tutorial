@@ -1,21 +1,32 @@
 # Rebasing {#sec-git-rebase}
 
-When developing a project, we often make commits as we work, including commits that correct or improve changes made in earlier commits. We may also work on a development branch while changes are being made on another branch. Rebasing provides a way to reorganize these commits or to reapply their changes onto a different starting point.
+When working on a project, we sometimes want to change an existing commit history. Git allows us to do this through an operation called *rebasing*.
 
-There are two principal reasons to rebase:
+Suppose we are developing a new feature on a branch named `feature`. While we are working on this branch, a bug is fixed on the `master` branch. We want to incorporate the bug fix into our development branch before continuing our work. As we learned in @sec-branching-and-merging, we can accomplish this by merging `master` into `feature`. Alternatively, we can rebase `feature` onto `master`. This allows us to incorporate the bug fix without creating a merge commit.
 
-- To change the base of a sequence of commits, for example to incorporate developments on another branch into a development branch before continuing work.
-- To reorganize a sequence of commits, for example to combine related changes into meaningful commits, change commit messages, or change the order of commits.
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-20.drawio.svg" alt="Before rebasing, master references C2 (Fix bug) and feature references C3 (Add feature), both descended from C1. After rebasing, master still references C2 and feature references the replacement commit C3 prime (Add feature), descended from C2. The original C3 is omitted.">
+  <figcaption>Rebasing feature onto master incorporates the bug fix into the feature branch without creating a merge commit. The original feature commit is omitted from the resulting branch history shown here.</figcaption>
+</figure>
+```
 
-These two purposes can be combined. Rebasing can also facilitate a linear commit history, although a linear history is not necessarily preferable in every project.
+Another use of rebasing is to reorganize an existing commit history. Suppose we are writing an analysis plan and have made one commit defining the inclusion criteria and another correcting a mistake in those criteria. Although making frequent commits is useful during development, we may prefer to combine these two commits afterward so that the commit history is easier to understand. Rebasing allows us to do this, as well as change commit messages, reorder commits, and make other changes to the commit history.
 
-As we learned in @sec-remotes, rewriting commit history that collaborators may depend on can cause problems. Throughout this chapter, we will distinguish between rewriting unpublished history and deliberately rewriting published history.
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-21.drawio.svg" alt="Before rebasing, master references C3 (Correct criteria), preceded by C2 (Define criteria) and C1 (Add plan). After rebasing, master references C2 prime (Define criteria), descended from C1 and containing the combined changes of C2 and C3. The original C2 and C3 are omitted.">
+  <figcaption>Combining two related commits into a single replacement commit preserves their combined changes while simplifying the branch history.</figcaption>
+</figure>
+```
+
+Both uses of rebasing can involve rewriting commit history. As we learned in @sec-remotes, rewriting shared history can cause problems if other collaborators have based their work on it. Throughout this chapter, we will distinguish between rewriting private history (history that has not been shared with others) and rewriting shared history (history that has been made available to others).
 
 ## Rebasing branches
 
 ### How rebasing works
 
-Consider a repository with two divergent branches. Both branches share commit C1. The `master` branch contains an additional commit C2, while `feature` contains commits C3 and C4.
+Let us now examine how rebasing a branch works using a history with two commits on `feature`. Both branches share commit C1. The `master` branch contains an additional commit C2, while `feature` contains commits C3 and C4.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -589,7 +600,7 @@ Notice that both selected commits have new identities, even though we only chang
 
 We saw in @sec-remotes how collaborators can integrate divergent histories using a merge. When the local commits have not been shared, rebasing provides another way to integrate the changes without rewriting the existing history in the central repository.
 
-### Example: rebasing unpublished local changes
+### Example: rebasing local changes that have not been shared
 
 We will use two clones of a local bare repository. Alice and Bob independently add sections to a report.
 
@@ -630,7 +641,7 @@ $ git log --oneline --all --graph
 * 6a6963d Add report
 ```
 
-Alice can now rebase her unpublished commit onto the commit referenced by `origin/master`. Git can also establish the symbolic reference `origin/HEAD` when fetching; it is not relevant to the rebase and is omitted from the diagrams.
+Alice can now rebase her local commit onto the commit referenced by `origin/master`. Git can also establish the symbolic reference `origin/HEAD` when fetching; it is not relevant to the rebase and is omitted from the diagrams.
 
 ```{.terminal}
 $ git rebase origin/master
@@ -647,12 +658,12 @@ $ git log --oneline --all --graph
 * 6a6963d Add report
 ```
 
-Only Alice's unpublished commit has been replaced. Bob's published commit retains its identity and is an ancestor of Alice's new commit. The ordinary push can therefore succeed as a fast-forward update. No forced push is necessary, assuming the remote branch has not advanced again in the meantime.
+Only Alice's local commit has been replaced. Bob's commit retains its identity and is an ancestor of Alice's new commit. The ordinary push can therefore succeed as a fast-forward update. No forced push is necessary, assuming the remote branch has not advanced again in the meantime.
 
 ```{=html}
 <figure class="tutorial-figure">
   <img src="diagrams/part2-git-rebase-06.drawio.svg" alt="Before rebasing Alice's master and origin/master have diverged. After rebasing, origin/master still references Bob's commit f89d12e, which is the parent of Alice's new commit b7f452a, referenced by master.">
-  <figcaption>Alice's local repository before and after the rebase, before pushing. Bob's published commit is preserved.</figcaption>
+  <figcaption>Alice's local repository before and after the rebase, before pushing. Bob's commit is preserved.</figcaption>
 </figure>
 ```
 
@@ -662,15 +673,15 @@ As an alternative to fetching and then rebasing explicitly, we can use `git pull
 
 Use `git pull --ff-only` when only a fast-forward update is desired, `git pull --no-rebase` when integrating using merging, and `git pull --rebase` when integrating using rebasing. Merging may itself be a fast-forward if the histories have not diverged.
 
-## Rewriting published history
+## Rewriting shared history
 
-As discussed in @sec-remotes, Git normally rejects non-fast-forward pushes to branches because they would replace part of the existing history. Sometimes we deliberately want to perform such an update, for example after organizing commits on a published personal development branch that other collaborators have agreed not to base work on.
+As discussed in @sec-remotes, Git normally rejects non-fast-forward pushes to branches because they would replace part of the existing history. Sometimes we deliberately want to perform such an update, for example after organizing commits on a shared personal development branch that other collaborators have agreed not to base work on.
 
-Publishing a branch and making its history safe to rewrite are different questions. Even a branch that no one else has pushed to may have been used as a base for unpublished work. Coordinate with affected collaborators before rewriting published history.
+Sharing a branch does not necessarily mean that other collaborators depend on its history. However, even if nobody else has pushed to the branch, someone may already have based local work on its commits. Coordinate with affected collaborators before rewriting shared history.
 
 ### Performing a forced push
 
-We will deliberately rewrite published history in disposable local repositories to investigate the effects of forced pushes. Do not reproduce this demonstration in an existing shared repository.
+We will deliberately rewrite shared history in disposable local repositories to investigate the effects of forced pushes. Do not reproduce this demonstration in an existing shared repository.
 
 ```{.terminal}
 $ mkdir ~/rebase-force
@@ -724,7 +735,7 @@ $ git push
  ! [rejected]        feature -> feature (non-fast-forward)
 ```
 
-Git rejects the ordinary push because the proposed update to the remote feature branch would not be a fast-forward. In forced-push commands, explicitly specify the remote and branch you intend to update. The option `--force` applies to every reference included in the push; with some configurations, a push without explicit destinations can update multiple branches. For the sake of this demonstration, assume Alice knows that nobody else depends on the published feature commits. She can deliberately replace the remote history using `--force` (or `-f`).
+Git rejects the ordinary push because the proposed update to the remote feature branch would not be a fast-forward. In forced-push commands, explicitly specify the remote and branch you intend to update. The option `--force` applies to every reference included in the push; with some configurations, a push without explicit destinations can update multiple branches. For the sake of this demonstration, assume Alice knows that nobody else depends on the shared feature commits. She can deliberately replace the remote history using `--force` (or `-f`).
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -742,13 +753,13 @@ The output here and below is selected from the push diagnostics. The remote bran
 
 ### Performing a forced push with a lease
 
-A forced push using `--force` permits a non-fast-forward update without requiring the remote branch to match an independently established expected commit. If someone has published additional changes, they may be overwritten.
+A forced push using `--force` permits a non-fast-forward update without requiring the remote branch to match an independently established expected commit. If someone has pushed additional commits to the branch, those commits may no longer be part of the remote branch's history after the forced push.
 
 The option `--force-with-lease` provides an additional check. In its ordinary form, Git uses the local remote-tracking reference to determine the expected tip of the remote branch. It refuses to update that branch if its actual tip differs from this expectation. Other restrictions imposed by the remote repository may still prevent a push.
 
-A lease compares the current value of the remote reference with an expected value. It does not check whether the reference has changed and then returned to that value, whether the proposed history incorporates the remote changes, or whether anyone depends on the history being replaced. A successful lease check is not a guarantee that rewriting published history is appropriate.
+A lease compares the current value of the remote reference with an expected value. It does not check whether the reference has changed and then returned to that value, whether the proposed history incorporates the remote changes, or whether anyone depends on the history being replaced. A successful lease check is not a guarantee that rewriting shared history is appropriate.
 
-Alice changes the message of her consolidated commit and uses a lease to publish the replacement:
+Alice changes the message of her consolidated commit and uses a lease when pushing the replacement commit:
 
 ```{.terminal}
 $ git commit --amend -m "Add analysis plan"
@@ -761,7 +772,7 @@ $ git log --oneline --all --graph
 
 The push succeeds because the actual remote tip matched the expectation provided by `origin/feature` before the push. Git updates the remote-tracking reference as well.
 
-Record the commit ID of the new published feature commit. In this example it is `d5594b8`. We will use it as an explicit expectation later.
+Record the commit ID of the new tip of the remote feature branch. In this example it is `d5594b8`. We will use it as an explicit expectation later.
 
 ### An unexpected change in the remote repository
 
@@ -844,7 +855,7 @@ $ git push --force-with-lease=feature:d5594b8 origin feature
 
 The explicit lease rejects the update even after the fetch, because the actual remote tip is not the one we intended to replace.
 
-To demonstrate the limitation of the ordinary lease, we will now deliberately overwrite Bob's published history in our disposable repository. This is not a recommended response to a rejected lease.
+To demonstrate the limitation of the ordinary lease, we will now deliberately replace Bob's commit in the history of the remote branch in our disposable repository. This is not a recommended response to a rejected lease.
 
 ```{.terminal}
 $ git push --force-with-lease origin feature
@@ -863,16 +874,16 @@ $ git log --oneline --all --graph
 * 0e6209f (origin/master, origin/HEAD, master) Initial commit
 ```
 
-Bob's commit is no longer part of the history of the remote feature branch, even though it remains in his local repository. He now has to reconcile his work with the rewritten published history. For more information about recovery in such situations, see the section on recovering from upstream rebase in the [Git rebase documentation](https://git-scm.com/docs/git-rebase#_recovering_from_upstream_rebase){target="_blank"}.
+Bob's commit is no longer part of the history of the remote feature branch, even though it remains in his local repository. He now has to reconcile his work with the rewritten history of the remote branch. For more information about recovery in such situations, see the section on recovering from upstream rebase in the [Git rebase documentation](https://git-scm.com/docs/git-rebase#_recovering_from_upstream_rebase){target="_blank"}.
 
 ```{=html}
 <figure class="tutorial-figure">
   <img src="diagrams/part2-git-rebase-10.drawio.svg" alt="Bob's local feature still points to 0ba19e5, but origin/feature and the actual remote feature point to 5f04193, which does not descend from his commit.">
-  <figcaption>After the forced push and Bob's fetch, his local branch and the published branch have diverged.</figcaption>
+  <figcaption>After the forced push and Bob's fetch, his local branch and the remote branch have diverged.</figcaption>
 </figure>
 ```
 
-Prefer `--force-with-lease` to `--force` when deliberately rewriting published history. An explicitly specified expectation avoids depending on a remote-tracking reference that may be updated by fetching, including background fetching by another program. Neither type of lease establishes whether other collaborators have already based work on the history being replaced. Coordinate with them, and preserve established shared history unless there is a good reason and an agreed way to handle the consequences.
+Prefer `--force-with-lease` to `--force` when deliberately rewriting the history of a remote branch. An explicitly specified expectation avoids depending on a remote-tracking reference that may be updated by fetching, including background fetching by another program. Neither type of lease establishes whether other collaborators have already based work on the history being replaced. Coordinate with them, and preserve established shared history unless there is a good reason and an agreed way to handle the consequences.
 
 ## Combining merging and rebasing
 
@@ -882,7 +893,7 @@ The organization of individual commits and the overall branching structure are d
 
 Consider two questions separately: should the existing development commits be reorganized, and how should the development branch be integrated? A linear history can make the sequence of changes easier to follow. Merge commits can record when separate lines of development were integrated and identify the boundaries of a development effort. Meaningful individual commits can make changes easier to understand, review and investigate in either history structure.
 
-For example, interactive rebasing can consolidate small unpublished corrective commits even if we plan to integrate using a merge commit. If the private development history is already well organized and the project favors a linear history, rebasing onto the integration branch followed by a fast-forward merge may be suitable. When other developers depend on the existing commits, preserving those commits is usually preferable. These are considerations, not universal rules.
+For example, interactive rebasing can consolidate small corrective commits that have not yet been shared even if we plan to integrate using a merge commit. If the private development history is already well organized and the project favors a linear history, rebasing onto the integration branch followed by a fast-forward merge may be suitable. When other developers depend on the existing commits, preserving those commits is usually preferable. These are considerations, not universal rules.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -903,7 +914,7 @@ For example, interactive rebasing can consolidate small unpublished corrective c
 </table>
 </div>
 
-Consider preserving history when the existing commits are important to collaborators, reviews or investigations. Consider reorganizing unpublished development commits when doing so makes the changes easier to understand. Respect the workflow established for the project you are contributing to. If the goal is to undo changes in established shared history, `git revert` is generally preferable to rewriting those commits.
+Consider preserving history when the existing commits are important to collaborators, reviews or investigations. Consider reorganizing development commits that have not yet been shared when doing so makes the changes easier to understand. Respect the workflow established for the project you are contributing to. If the goal is to undo changes in established shared history, `git revert` is generally preferable to rewriting those commits.
 
 ## Precautions and recovery
 
@@ -980,13 +991,13 @@ Remember that `git reset --hard` can discard staged and unstaged changes, and ca
 
 The backup branch example assumes the default configuration, in which automatic updating of other branch references during a rebase is disabled. If `rebase.updateRefs` is enabled, Git can update the backup branch as part of the rebase. A tag is not subject to that automatic branch-reference updating.
 
-Even without a backup reference, the original commits may still be recoverable. If a rebase is ongoing, use `git rebase --abort`; if it has finished, identify the original tip through a backup reference or reflog before deliberately restoring it with `git reset`. If you decide to keep the rebased history instead, the backup branch may not be merged into the current branch, so ordinary branch deletion can refuse to delete it. Only force-delete the backup if you are sure you no longer need it. See @sec-git-reflog for an introduction to the reflog and the optional recovery exercise below. Recovery is not guaranteed indefinitely. Restoring a local branch also does not restore a published branch automatically.
+Even without a backup reference, the original commits may still be recoverable. If a rebase is ongoing, use `git rebase --abort`; if it has finished, identify the original tip through a backup reference or reflog before deliberately restoring it with `git reset`. If you decide to keep the rebased history instead, the backup branch may not be merged into the current branch, so ordinary branch deletion can refuse to delete it. Only force-delete the backup if you are sure you no longer need it. See @sec-git-reflog for an introduction to the reflog and the optional recovery exercise below. Recovery is not guaranteed indefinitely. Restoring a local branch also does not restore a remote branch automatically.
 
 ## Summary
 
 Rebasing allows us to replay changes onto a new base or reorganize existing commits. Replayed commits may have new identities even when their changes and messages are preserved. Ordinary rebasing can facilitate fast-forward integration, while interactive rebasing allows us to control how selected commits are processed. Resolve conflicts as they arise, inspect repository states and distinguish aborting an ongoing rebase from restoring a completed one.
 
-Rebasing unpublished commits onto changes fetched from a remote repository need not rewrite the history in the remote repository. Rewriting published history requires particular care. Leases check an expected remote state; they are not a substitute for coordination.
+Rebasing local commits that have not been shared onto changes fetched from a remote repository need not rewrite the history in the remote repository. Rewriting shared history requires particular care. Leases check an expected remote state; they are not a substitute for coordination.
 
 <div class="tutorial-table-container">
 <table class="tutorial-table">
@@ -1458,7 +1469,7 @@ $ rm -rf ~/ex04-rebase
 
 ### Exercise 5 - Integrate remotely developed changes
 
-Create the following central repository and clones. Alice and Bob have independently developed changes, and Bob has already published his.
+Create the following central repository and clones. Alice and Bob have independently developed changes, and Bob has already pushed his changes.
 
 ```{.terminal}
 $ mkdir ~/ex05-rebase
@@ -1483,7 +1494,7 @@ $ git add .
 $ git commit -m "Add methods"
 ```
 
-Integrate Bob's changes using rebasing in a single pull operation, then publish the integrated changes. Inspect the commit history and explain why Bob's commit retains its identity and a forced push is unnecessary.
+Integrate Bob's changes using rebasing in a single pull operation, then push the integrated changes. Inspect the commit history and explain why Bob's commit retains its identity and a forced push is unnecessary.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
@@ -1498,7 +1509,7 @@ $ git log --oneline --all --graph
 * 6305165 Add plan
 ```
 
-The pull fetches Bob's commit and replays Alice's unpublished commit onto it. Bob's published commit is not rewritten. After the rebase, Alice's new commit is a descendant of the current remote branch tip, so the push is a fast-forward update.
+The pull fetches Bob's commit and replays Alice's local commit onto it. Bob's commit is not rewritten. After the rebase, Alice's new commit is a descendant of the current remote branch tip, so the push is a fast-forward update.
 
 :::
 
@@ -1509,7 +1520,7 @@ $ cd
 $ rm -rf ~/ex05-rebase
 ```
 
-### Exercise 6 - Rewrite a published development branch
+### Exercise 6 - Rewrite the history of a shared development branch
 
 This exercise takes place entirely in disposable local repositories.
 
@@ -1532,9 +1543,9 @@ $ git commit -am "Revise report"
 $ git push -u origin feature
 ```
 
-<b>Step 1 - Rewrite the published feature commits</b>
+<b>Step 1 - Rewrite the shared feature commits</b>
 
-Assume Alice is the only person who depends on the existing feature history. Combine the two feature commits into one, retaining the message "Add report". Publish the rewritten history with an appropriate forced-push safeguard and record the new published commit ID.
+Assume Alice is the only person who depends on the existing feature history. Combine the two feature commits into one, retaining the message "Add report". Push the rewritten history with an appropriate forced-push safeguard and record the commit ID of the new tip of the remote branch.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
@@ -1552,13 +1563,13 @@ $ git log --oneline
 56660bd (origin/master, master) Initial commit
 ```
 
-In this example, the new published commit ID is `34da020`. The ordinary lease succeeds because Alice's remote-tracking branch matches the actual remote branch tip.
+In this example, the new remote branch tip is `34da020`. The ordinary lease succeeds because Alice's remote-tracking branch matches the actual remote branch tip.
 
 :::
 
 <b>Step 2 - Investigate a rejected lease</b>
 
-Bob now publishes additional changes:
+Bob now pushes additional changes:
 
 ```{.terminal}
 $ cd ..
@@ -1573,7 +1584,7 @@ $ cd ../alice
 $ git commit --amend -m "Add project report"
 ```
 
-Attempt to publish Alice's amended commit using an ordinary lease. Explain why the push fails. Fetch the remote changes and inspect the resulting history.
+Attempt to push Alice's amended commit using an ordinary lease. Explain why the push fails. Fetch the remote changes and inspect the resulting history.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
@@ -1601,14 +1612,14 @@ Alice decides that changing the commit message is not important enough to justif
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-Fetching updated `origin/feature` to match the actual remote tip, so an ordinary lease would now permit the non-fast-forward push. It would be inappropriate here because it would remove Bob's commit from the published history without coordination. An explicit lease expecting the commit recorded in Step 1 still rejects it (substitute your actual commit ID):
+Fetching updated `origin/feature` to match the actual remote tip, so an ordinary lease would now permit the non-fast-forward push. It would be inappropriate here because it would remove Bob's commit from the history of the remote branch without coordination. An explicit lease expecting the commit recorded in Step 1 still rejects it (substitute your actual commit ID):
 
 ```{.terminal}
 $ git push --force-with-lease=feature:34da020 origin feature
  ! [rejected]        feature -> feature (stale info)
 ```
 
-Alice has no uncommitted changes to retain and the only unpublished change is the amended message. She can deliberately abandon her amendment:
+Alice has no uncommitted changes to retain and the only local change that has not been shared is the amended commit message. She can deliberately abandon her amendment:
 
 ```{.terminal}
 $ git reset --hard origin/feature
@@ -1618,7 +1629,7 @@ $ git log --oneline --all --graph
 * 56660bd (origin/master, origin/HEAD, master) Initial commit
 ```
 
-Bob's changes and the existing published history have been preserved. No additional push is necessary.
+Bob's changes and the existing shared history have been preserved. No additional push is necessary.
 
 :::
 
@@ -1631,7 +1642,7 @@ $ rm -rf ~/ex06-rebase
 
 ### Exercise 7 - Understand forced pushes
 
-A developer has replaced two published commits on a feature branch with a single combined commit. The original history is C1, C2, C3, and the rewritten history is C1, C2'. C2' has C1 as its parent and contains the combined changes of C2 and C3. The developer's local feature branch always references C2'.
+A developer has replaced two shared commits on a feature branch with a single combined commit. The original history is C1, C2, C3, and the rewritten history is C1, C2'. C2' has C1 as its parent and contains the combined changes of C2 and C3. The developer's local feature branch always references C2'.
 
 Consider the following three independent scenarios. C4 is a new commit created by another collaborator with C3 as its parent. Assume default push behavior, a single destination branch and no additional remote-side restrictions or intervening updates.
 
@@ -1683,11 +1694,11 @@ Fetching from origin updates the remote-tracking reference to C4 but does not in
 
 :::
 
-<b>Question 3.</b> In scenario A, a collaborator has already retrieved C3 and started developing unpublished changes on top of it. Would either type of lease prevent replacing the published history? Should the developer proceed without consulting the collaborator?
+<b>Question 3.</b> In scenario A, a collaborator has already retrieved C3 and started developing local changes on top of it. Would either type of lease prevent replacing the shared history? Should the developer proceed without consulting the collaborator?
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
-Neither lease would reject the push under these assumptions: the actual remote tip still matches the expected value. However, the collaborator depends on C3, so rewriting the published history without coordination would be inappropriate. The technical checks cannot establish whether collaborators have based unpublished work on the existing commits.
+Neither lease would reject the push under these assumptions: the actual remote tip still matches the expected value. However, the collaborator depends on C3, so rewriting the shared history without coordination would be inappropriate. The technical checks cannot establish whether collaborators have based local work on the existing commits.
 
 :::
 
