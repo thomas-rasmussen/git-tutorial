@@ -15,7 +15,7 @@ Rebasing allows us to do this, as well as change commit messages, reorder commit
 </figure>
 ```
 
-Now suppose we are developing a new feature on a branch named `feature`. While we are working on this branch, a bug is fixed on the `master` branch. We want to incorporate the bug fix into our development branch before continuing our work. As we learned in @sec-branching-and-merging, we can accomplish this by merging `master` into `feature`. Alternatively, we can rebase `feature` onto `master`. This allows us to incorporate the bug fix without creating a merge commit.
+Now suppose we are working on a different project. We are developing a new feature on a branch named `feature`. While we are working on this branch, a bug is fixed on the `master` branch. We want to incorporate the bug fix into our development branch before continuing our work. As we learned in @sec-branching-and-merging, we can accomplish this by merging `master` into `feature`. Alternatively, we can rebase `feature` onto `master`. This allows us to incorporate the bug fix without creating a merge commit.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -28,18 +28,26 @@ Both uses of rebasing can involve rewriting commit history. As we learned in @se
 
 ## How rebasing works
 
-We can understand both examples by asking two questions:
+We have now seen two examples of what we can accomplish using rebasing. But how does Git actually accomplish this?
 
-- Which commits should Git replay, and should it keep their changes separate or combine them?
-- Which commit should Git start from when it replays those changes?
+Recall that a commit records a snapshot of the project. By comparing the snapshot recorded in a commit with the snapshot recorded in its parent, Git can determine which changes were introduced by that commit.
+
+Git can then attempt to apply those changes again, potentially to a different snapshot of the project. This is referred to as *replaying a commit*.
+
+Rebasing involves selecting a sequence of commits and replaying the changes introduced by those commits. When performing a rebase, we therefore need to consider two questions:
+
+- Which commits should Git replay, and how should it process them?
+- Onto which commit should Git replay the changes?
+
+We will examine these questions in more detail using the two examples from the introduction.
 
 ### Rewriting a commit history
 
-Let us return to the analysis plan. We want to keep the first draft (C1) as a separate commit. The next commit (C2) adds a definition, and the last commit (C3) corrects it. We want someone reading the history to see the addition of the correct definition as a single change.
+Let us return to the analysis plan. We want to keep the first draft (C1) as a separate commit and combine the two subsequent commits (C2 and C3) into a single commit.
 
-Our starting point is C1. We call this commit the *base* of the rebase. In this linear history, we select the commits that follow C1, namely C2 and C3. C1 itself stays unchanged.
+Our starting point is C1. We call this commit the *base* of the rebase. The commits selected for replay are C2 and C3.
 
-To see what each commit contributed, compare the snapshot it records with the snapshot recorded by its parent. Comparing C2 with C1 tells us what was added to the first draft. Comparing C3 with C2 tells us how the definition was corrected. Applying a commit's changes again is called *replaying* the commit.
+Replaying C2 involves adding the definition to the first draft of the analysis plan, while replaying C3 involves correcting that definition.
 
 With *interactive rebasing*, we can tell Git how to process the selected commits. Here we ask Git to apply the addition and the correction in that order and combine them into one commit. We will see how to give Git these instructions later in the chapter.
 
