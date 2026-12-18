@@ -46,7 +46,7 @@ Rebasing involves selecting a sequence of commits and replaying the changes intr
 
 We can control which commits Git selects for replay. By default, the last commit in the sequence is the current commit. To determine where the sequence begins, Git also considers the commit onto which we want to replay the changes. We call this commit the *base* of the rebase.
 
-To determine which commits Git selects in a simple history, we start with all the commits reachable from the current commit, including the current commit itself. We then exclude the base and all its ancestors. This leaves us with the commits that are reachable from the current commit but are not reachable from the base.
+For now, we can use the following simplified explanation of how Git selects commits for replay. We start with all the commits reachable from the current commit, including the current commit itself. We then exclude the base and all its ancestors. This leaves us with the commits that are reachable from the current commit but are not reachable from the base.
 
 Git normally replays the selected commits one at a time, starting with the oldest commit. We can also control how Git processes the selected commits. For example, we can change their order or combine several commits into a single commit.
 
@@ -80,8 +80,6 @@ With *interactive rebasing*, we can tell Git how to process the selected commits
 
 The resulting commit, C2', has C1 as its parent. It records the same snapshot as C3, so the finished analysis plan is unchanged. Git updates `master` to point to C2'. If we now follow the history back from `master`, we go directly from the plan with the correct definition to the first draft.
 
-We can also combine commits while changing their base.
-
 ### What happens to the original commits?
 
 As we have seen in both examples, rebasing can cause some of the original commits to become unreachable. This happens when the original commits are no longer reachable from any remaining reference.
@@ -90,9 +88,11 @@ As discussed in @sec-branching-and-merging, these commits still exist in the rep
 
 ## Rebasing branches
 
-Now that we understand how rebasing works, let us see how we can perform a rebase in practice using Git.
+To rebase the current branch onto the commit that another branch points to, we can use `git rebase <branch>`. In the first example in the introduction, we could therefore switch to `feature` and run `git rebase master` to incorporate the bug fix into our development branch.
 
-We will start by learning how to rebase one branch onto another. Suppose we are working on a project with two divergent branches, `master` and `feature`. Both branches share a common ancestor, C1. We have made one additional commit (C2) on `master` and two additional commits (C3 and C4) on `feature`.
+### Example: rebasing a development branch
+
+Let us extend this example by adding a second commit on the `feature` branch. The two branches, `master` and `feature`, share a common ancestor, C1. We have made one additional commit (C2) on `master` and two additional commits (C3 and C4) on `feature`.
 
 We want to incorporate the changes made on `master` into `feature` and subsequently integrate `feature` into `master` with a fast-forward merge. The Before panel shows the repository after we have switched to `feature`.
 
@@ -106,8 +106,6 @@ We want to incorporate the changes made on `master` into `feature` and subsequen
 The current branch, `feature`, points to C4. From C4, we can reach C4, C3 and C1. The new base is C2, the commit that `master` points to. Excluding C2 and its ancestor C1 leaves us with C3 and C4, which Git selects for replay.
 
 When we rebase `feature` onto `master`, Git will first replay C3 onto C2 to create C3'. It will then replay C4 onto C3' to create C4'. Since C2 will be an ancestor of C4', we can subsequently integrate `feature` into `master` with a fast-forward merge.
-
-### Example: rebasing a development branch
 
 Let us create a repository with the commit history described above. We will use empty files to represent the changes introduced by each commit so that we can focus on the commit history.
 
@@ -135,7 +133,7 @@ $ git log --oneline --all --graph
 <span class="fmt-git-graph-line-1">|/</span>
 * <span class="fmt-git-commit-id">7639344</span> C1</pre>
 
-To rebase the current branch onto the commit that another branch points to, we can use `git rebase <branch>`. We therefore switch to `feature` and rebase it onto `master`:
+We now switch to `feature` and rebase it onto `master`:
 
 <pre class="terminal">$ git switch feature
 $ git rebase master
@@ -172,18 +170,6 @@ $ git log --oneline --all --graph
 ```
 
 Both branches now reference the same commit, and no merge commit has been created.
-
-### Does rebasing always create new commits?
-
-In the preceding example, rebasing `feature` onto `master` resulted in the creation of two new commits. However, rebasing does not always create new commits.
-
-Now consider a repository with two branches, `master` and `feature`. Suppose we are on the `feature` branch and run `git rebase master`. If the histories of the two branches have not diverged, there are three possible situations:
-
-- **Both branches reference the same commit.** There is nothing to rebase, and Git reports that the current branch is up to date.
-- **The `feature` branch is ahead of `master`.** The history of `feature` already includes all the commits on `master`. Git therefore reports that the current branch is up to date.
-- **The `feature` branch is behind `master`.** Git simply advances the `feature` branch to reference the same commit as `master`, performing a fast-forward.
-
-Even when the histories of the two branches have diverged, Git may skip commits whose changes are already present on the other branch. For example, suppose two developers independently correct the same typo in a file, one on `master` and the other on `feature`. Each commits only that correction. Although the commits have different IDs, Git can recognize that they introduce identical changes. When we rebase `feature` onto `master`, Git skips the commit that corrected the typo on `feature`.
 
 ## Interactive rebasing
 
@@ -419,6 +405,18 @@ $ git log --oneline
 ```
 
 Both selected commits have new identities, even though we only changed the first commit message. The second commit has a new parent. The root commit and the final file contents have not changed.
+
+## Does rebasing always create new commits?
+
+In the examples we have seen so far, rebasing has resulted in the creation of new commits. However, rebasing does not always create new commits.
+
+Let us consider an ordinary rebase in a repository with two branches, `master` and `feature`. Suppose we are on the `feature` branch and run `git rebase master`. If the histories of the two branches have not diverged, there are three possible situations:
+
+- **Both branches point to the same commit.** There is nothing to rebase, and Git reports that the current branch is up to date.
+- **The `feature` branch is ahead of `master`.** The history of `feature` already includes all the commits on `master`. Git therefore reports that the current branch is up to date.
+- **The `feature` branch is behind `master`.** Git simply advances the `feature` branch to point to the same commit as `master`, performing a fast-forward.
+
+Even when the histories of the two branches have diverged, Git may skip commits whose changes are already present on the other branch. For example, suppose two developers independently correct the same typo in a file, one on `master` and the other on `feature`. Each commits only that correction. Although the commits have different IDs, Git can recognize that they introduce identical changes. According to our simplified explanation, Git would select the commit on `feature` because we cannot reach it from `master`. In practice, Git skips this commit because `master` already contains the same change.
 
 ## Handling conflicts during rebasing
 
