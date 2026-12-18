@@ -92,7 +92,7 @@ When we rebase `feature` onto `master`, Git will first replay C3 onto C2 to crea
 
 ### Example: rebasing a development branch
 
-Let us create a repository with the commit history described above. We will use empty files to represent the changes introduced by each commit so that we can focus on the commit history. To make it easier to relate the terminal output to the diagram, we will use C1, C2, C3 and C4 as our commit messages.
+Let us create a repository with the commit history described above. We will use empty files to represent the changes introduced by each commit so that we can focus on the commit history.
 
 <pre class="terminal">$ mkdir ~/rebase-example
 $ cd ~/rebase-example
@@ -112,9 +112,9 @@ $ touch file2.txt
 $ git add file2.txt
 $ git commit -m "C2"
 $ git log --oneline --all --graph
-* <span class="fmt-git-commit-id">3aa6d72</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> C4
-* <span class="fmt-git-commit-id">1e8657b</span> C3
-<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">26806c3</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> C2
+* <span class="fmt-git-commit-id">26806c3</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> C2
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">3aa6d72</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> C4
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">1e8657b</span> C3
 <span class="fmt-git-graph-line-1">|/</span>
 * <span class="fmt-git-commit-id">7639344</span> C1</pre>
 
