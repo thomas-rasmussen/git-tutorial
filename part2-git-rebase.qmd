@@ -11,12 +11,16 @@ Suppose we are developing a new feature on a branch named `feature`. While we ar
 </figure>
 ```
 
-Another use of rebasing is to reorganize an existing commit history. Suppose we are writing an analysis plan and have made one commit defining the inclusion criteria and another correcting a mistake in those criteria. Although making frequent commits is useful during development, we may prefer to combine these two commits afterward so that the commit history is easier to understand. Rebasing allows us to do this, as well as change commit messages, reorder commits, and make other changes to the commit history.
+Another use of rebasing is to reorganize an existing commit history. Suppose we are writing an analysis plan. We commit a first draft of the plan and subsequently add a definition that we forgot to include in the first draft. After committing this change, we discover a mistake in the definition, correct it, and make another commit.
+
+Although making frequent commits is useful during development, we may prefer to combine the last two commits into a single commit that adds the correct definition. This makes the commit history easier to understand for someone reviewing how the analysis plan was developed.
+
+Rebasing allows us to do this, as well as change commit messages, reorder commits, and make other changes to the commit history.
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/part2-git-rebase-21.drawio.svg" alt="Before rebasing, master references C3 (Correct criteria), preceded by C2 (Define criteria) and C1 (Add plan). After rebasing, master references C2 prime (Define criteria), descended from C1 and containing the combined changes of C2 and C3. The original C2 and C3 are omitted.">
-  <figcaption>Combining two related commits into a single replacement commit preserves their combined changes while simplifying the branch history.</figcaption>
+  <img src="diagrams/part2-git-rebase-21.drawio.svg" alt="Before rebasing, the history on master consists of C1 (First draft of analysis plan), C2 (Add definition), and C3 (Correct definition). After rebasing, master points to C2 prime (Add definition), which combines the changes from C2 and C3 and has C1 as its parent.">
+  <figcaption>Rebasing combines the last two commits into a single commit that adds the correct definition to the first draft of the analysis plan.</figcaption>
 </figure>
 ```
 
