@@ -118,7 +118,7 @@ $ git log --oneline --all --graph
 <span class="fmt-git-graph-line-1">|/</span>
 * <span class="fmt-git-commit-id">7639344</span> C1</pre>
 
-To rebase the current branch onto the commit that another branch points to, we use `git rebase <branch>`. We therefore switch to `feature` and rebase it onto `master`:
+To rebase the current branch onto the commit that another branch points to, we can use `git rebase <branch>`. We therefore switch to `feature` and rebase it onto `master`:
 
 <pre class="terminal">$ git switch feature
 $ git rebase master
@@ -170,36 +170,36 @@ Even when the histories of the two branches have diverged, Git may skip commits 
 
 ## Interactive rebasing
 
-In the development branch example, Git replayed the selected commits in their original order on a new base. In the analysis plan example from the introduction, we want to combine related commits while keeping their existing base. An ordinary rebase onto that base would normally leave the branch unchanged. With interactive rebasing, we can edit the instructions Git uses to process the commits.
+In the development branch example, Git replayed the selected commits in their original order on a new base. We had no opportunity to change the order of the commits, modify their commit messages, or combine several commits into one. In the analysis plan example from the introduction, however, we want to combine two commits into a single commit. To accomplish this, we need more control over how Git replays the commits. We can obtain this control through *interactive rebasing*.
 
-To start an interactive rebase, we use `git rebase -i <base>`. Git opens a text editor with a file called `git-rebase-todo`. In our linear examples, the file lists the selected commits from oldest to newest, unlike the usual output of `git log`. Each commit instruction contains an action, a commit ID and the commit message's subject. We can edit the actions or reorder the lines before saving and closing the editor.
+To start an interactive rebase, we can use `git rebase -i <base>`. Git opens a text editor with a file called `git-rebase-todo`. In our linear examples, the file lists the selected commits from oldest to newest. This is the reverse of the usual output of `git log`, which lists commits from newest to oldest. Each commit instruction contains an action, a commit ID and the commit message's subject. We can edit the actions or reorder the lines before saving and closing the editor.
 
-### Consolidating related commits
+### Example: combining two commits
 
-We recreate the history of the analysis plan. In our first draft, we forgot to define the baseline visit. We add the definition, but we mistakenly identify the last visit as the baseline. We then correct the definition in a separate commit. The following transcript shows only the output of `git log`:
+Let us return to the analysis plan example from the introduction. We commit a first draft of the analysis plan, subsequently add a missing definition, and finally correct a mistake in the definition. The following transcript shows only the output of `git log`:
 
 ```{.terminal}
 $ mkdir ~/rebase-organize
 $ cd ~/rebase-organize
 $ git init
-$ echo "Analysis plan" > plan.txt
+$ echo "First draft of analysis plan" > plan.txt
 $ git add plan.txt
 $ git commit -m "First draft of analysis plan"
-$ echo "Baseline: last visit" >> plan.txt
+$ echo "Incorrect definition" >> plan.txt
 $ git commit -am "Add definition"
-$ echo "Analysis plan" > plan.txt
-$ echo "Baseline: first visit" >> plan.txt
+$ echo "First draft of analysis plan" > plan.txt
+$ echo "Correct definition" >> plan.txt
 $ git commit -am "Correct definition"
 $ git log --oneline
-d67c191 (HEAD -> master) Correct definition
-77e3f17 Add definition
-5797eb7 First draft of analysis plan
+a7509fb (HEAD -> master) Correct definition
+6582f8e Add definition
+0e53aad First draft of analysis plan
 ```
 
-We want to combine "Add definition" and "Correct definition" into a single commit. The commit immediately before them, "First draft of analysis plan", is our base. We identify it by its commit ID in our own `git log` output. In this example, the ID is `5797eb7`:
+We want to combine "Add definition" and "Correct definition" into a single commit. The commit immediately before them, "First draft of analysis plan", is our base. We identify it by its commit ID in our own `git log` output. In this example, the ID is `0e53aad`:
 
 ```{.terminal}
-$ git rebase -i 5797eb7
+$ git rebase -i 0e53aad
 ```
 
 Git selects the two commits that follow the base. The base itself remains unchanged.
@@ -210,10 +210,10 @@ Git opens the todo file in the configured text editor. The initial file contains
 <div class="text-editor">
   <div class="text-editor-header">git-rebase-todo</div>
   <div class="text-editor-body">
-<pre>pick 77e3f17 # Add definition
-pick d67c191 # Correct definition
+<pre>pick 6582f8e # Add definition
+pick a7509fb # Correct definition
 
-# Rebase 5797eb7..d67c191 onto 5797eb7 (2 commands)
+# Rebase 0e53aad..a7509fb onto 0e53aad (2 commands)
 #
 # Commands:
 # p, pick &lt;commit&gt; = use commit
@@ -255,8 +255,8 @@ The default action, `pick`, tells Git to retain the commit's changes when replay
 <div class="text-editor">
   <div class="text-editor-header">git-rebase-todo</div>
   <div class="text-editor-body">
-<pre>pick 77e3f17 # Add definition
-squash d67c191 # Correct definition</pre>
+<pre>pick 6582f8e # Add definition
+squash a7509fb # Correct definition</pre>
   </div>
 </div>
 ```
@@ -295,11 +295,11 @@ We save and close the editor. Git completes the rebase, and we inspect the commi
 ```{.terminal}
 Successfully rebased and updated refs/heads/master.
 $ git log --oneline
-ed8336c (HEAD -> master) Add definition
-5797eb7 First draft of analysis plan
+66c23f6 (HEAD -> master) Add definition
+0e53aad First draft of analysis plan
 $ cat plan.txt
-Analysis plan
-Baseline: first visit
+First draft of analysis plan
+Correct definition
 ```
 
 The first draft still has the same commit ID. A single new commit now adds the correct definition to that draft. The contents of `plan.txt` are unchanged by the rebase.
@@ -322,13 +322,13 @@ Since we wanted to keep the message "Add definition", we could have used `fixup`
 </table>
 </div>
 
-We can also reorder the lines to change the order in which Git processes commits. If changes depend on one another, reordering or dropping commits can cause conflicts or alter the resulting project. Unlike consolidating related changes without conflicts, these operations need not preserve the final file contents.
+We can also reorder the lines to change the order in which Git processes commits. If changes depend on one another, reordering or dropping commits can cause conflicts or change the final file contents.
 
 Using `edit`, we can pause at a commit, amend it or even replace it with several commits before continuing. We will explore splitting a commit in an exercise.
 
 ### Specifying which commits to rewrite
 
-When we consolidated related commits in the analysis plan example, we identified the base by its commit ID. We can also identify it by counting back from the tip of the current branch. For example, to select the last three commits in a linear history, we can use `HEAD~3` to identify the commit immediately before them. See @sec-git-references for more about referring to ancestors.
+When we combined the two commits in the analysis plan example, we identified the base by its commit ID. We can also identify it by counting back from the tip of the current branch. For example, to select the last three commits in a linear history, we can use `HEAD~3` to identify the commit immediately before them. See @sec-git-references for more about referring to ancestors.
 
 ```{=html}
 <figure class="tutorial-figure">
@@ -337,7 +337,7 @@ When we consolidated related commits in the analysis plan example, we identified
 </figure>
 ```
 
-In our analysis plan example, we wanted to select the last two commits. Before the rebase, `HEAD~2` identified the first draft (`5797eb7`). We could therefore have used `git rebase -i HEAD~2`. The expression `HEAD^` takes us back just one generation, to the first parent of the current commit.
+In our analysis plan example, we wanted to select the last two commits. Before the rebase, `HEAD~2` identified the first draft (`0e53aad`). We could therefore have used `git rebase -i HEAD~2`. The expression `HEAD^` takes us back just one generation, to the first parent of the current commit.
 
 The following table shows which commits each command would select starting from the original three-commit history of the analysis plan.
 
@@ -345,7 +345,7 @@ The following table shows which commits each command would select starting from 
 <table class="tutorial-table">
 <thead><tr><th>Command</th><th>Commits selected</th></tr></thead>
 <tbody>
-<tr><td><code>git rebase -i 5797eb7</code></td><td>Add definition and Correct definition.</td></tr>
+<tr><td><code>git rebase -i 0e53aad</code></td><td>Add definition and Correct definition.</td></tr>
 <tr><td><code>git rebase -i HEAD~2</code></td><td>The same two commits.</td></tr>
 <tr><td><code>git rebase -i HEAD^</code></td><td>Correct definition only.</td></tr>
 <tr><td><code>git rebase -i --root</code></td><td>All three commits, including the first draft.</td></tr>
