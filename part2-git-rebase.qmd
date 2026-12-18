@@ -10,16 +10,18 @@ Rebasing allows us to do this, as well as change commit messages, reorder commit
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/part2-git-rebase-21.drawio.svg" alt="Before rebasing, the history on master consists of C1 (First draft of analysis plan), C2 (Add definition), and C3 (Correct definition). After rebasing, master points to C2 prime (Add definition), which combines the changes from C2 and C3 and has C1 as its parent.">
+  <img src="diagrams/part2-git-rebase-21.drawio.svg" alt="Before rebasing, the history on master consists of C1 (First draft of analysis plan), C2 (Add definition), and C3 (Correct definition). After rebasing, master points to C2 prime (Add definition), which combines the changes from C2 and C3 and has C1 as its parent. Dashed lines show that the original C2 and C3 still exist but are unreachable from master.">
   <figcaption>Using rebasing to combine two commits into a single commit that adds the correct definition to the first draft of the analysis plan.</figcaption>
 </figure>
 ```
+
+In the After panel, the dashed boxes and arrows show commits that still exist in the repository but can no longer be reached by following the history from any of the branches shown.
 
 Now suppose we are working on a different project. We are developing a new feature on a branch named `feature`. While we are working on this branch, a bug is fixed on the `master` branch. We want to incorporate the bug fix into our development branch before continuing our work. As we learned in @sec-branching-and-merging, we can accomplish this by merging `master` into `feature`. Alternatively, we can rebase `feature` onto `master`. This allows us to incorporate the bug fix without creating a merge commit.
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/part2-git-rebase-20.drawio.svg" alt="Before rebasing, master references C2 (Fix bug) and feature references C3 (Add feature), both descended from C1. After rebasing, master still references C2 and feature references the replacement commit C3 prime (Add feature), descended from C2. The original C3 is omitted.">
+  <img src="diagrams/part2-git-rebase-20.drawio.svg" alt="Before rebasing, master references C2 (Fix bug) and feature references C3 (Add feature), both descended from C1. After rebasing, master still references C2 and feature references the replacement commit C3 prime (Add feature), descended from C2. The original C3 still points to C1. Dashed lines show that neither branch reaches C3.">
   <figcaption>Using rebasing to incorporate the bug fix from the master branch into the feature branch without creating a merge commit.</figcaption>
 </figure>
 ```
@@ -55,56 +57,32 @@ The resulting commit, C2' (read “C2 prime”), has C1 as its parent. It record
 
 ### Changing the base of a sequence of commits
 
-In the second example, we wanted the feature to include a bug fix made on `master`. This time we want to keep the changes we made on `feature` in their original order and replay them on a different base.
+Let us return to the second diagram in the introduction. We want to incorporate the bug fix on `master` into our work on `feature`. Which commits should Git replay, and where should it start?
 
-Suppose we have now made two commits on `feature` since the branches diverged. Both branches share C1. The bug fix is in C2 on `master`, and our work on `feature` consists of C3 and C4.
+Following the history back from `feature`, we find C3 and C1. Since C1 is also part of the history of `master`, only C3 needs to be replayed. Its original parent is C1. We want to use C2, the commit containing the bug fix, as the new base.
 
-```{=html}
-<figure class="tutorial-figure">
-  <img src="diagrams/part2-git-rebase-01.drawio.svg" alt="Before rebasing, feature points to C4 descended from C3 and C1; master points to C2. After rebasing, feature points to C4 prime descended from C3 prime and C2. Master stays at C2, and the original C3 and C4 are still present without branch references.">
-  <figcaption>Rebasing creates a replacement history for the feature branch without moving the master branch.</figcaption>
-</figure>
-```
+Git applies the changes introduced by C3 to the snapshot recorded in C2. This creates C3' with C2 as its parent. Git then updates `feature` to point to C3'. The feature branch now includes the bug fix, while `master` still points to C2.
 
-We are on `feature` and want to rebase it onto `master`. In this example, Git proceeds as follows:
-
-1. Select the commits reachable from `feature` that are not reachable from `master`. These are C3 and C4. C1 is already part of both histories.
-2. Start from C2, the new base identified by `master`. During the replay, `HEAD` is temporarily detached.
-3. Replay C3 onto C2 to create C3'. Then replay C4 onto C3' to create C4'.
-4. Update `feature` to point to C4' and associate `HEAD` with `feature` again.
-
-The bug fix is now part of the history of `feature`. The `master` branch still points to C2.
-
-How does Git reapply the changes introduced by an individual commit? Recall from @sec-branching-and-merging that a three-way merge compares three snapshots. With its default merge-based mechanism, rebasing also uses a three-way comparison when replaying a non-merge commit. However, the snapshots play different roles.
-
-When Git replays C3 onto C2, it compares C1 (the original parent of C3), C3 (the original commit) and C2 (the commit onto which the changes are being reapplied). Git attempts to incorporate the changes from C1 to C3 into the snapshot recorded in C2. If successful, the resulting snapshot is recorded in C3', with C2 as its parent.
-
-Next, Git replays C4. The three snapshots are now C3 (the original parent of C4), C4 (the original commit) and C3' (the commit created by the previous replay). Git attempts to incorporate the changes from C3 to C4 into the snapshot recorded in C3'. The resulting commit, C4', has C3' as its parent.
-
-```{=html}
-<figure class="tutorial-figure">
-  <img src="diagrams/part2-git-rebase-17.drawio.svg" alt="Two successive replays: C1, C3 and C2 supply the snapshots for C3 prime; C3, C4 and C3 prime supply the snapshots for C4 prime.">
-  <figcaption>The three snapshots used to replay each non-merge commit with the default merge-based mechanism.</figcaption>
-</figure>
-```
-
-Notice that the original parent of the commit being replayed is the comparison base. In the second replay, C3 is not a common ancestor of C4 and C3'. This differs from a three-way merge of divergent branch tips, where Git ordinarily uses their common ancestor as the comparison base. Each replay can encounter conflicts, even if the previous replay completed without conflicts.
-
-We can also combine the two uses of rebasing. For example, we could ask Git to combine the changes from C3 and C4 into a single commit as it replays them onto C2.
+If we have several commits to replay, Git processes them one at a time. We can also combine related commits while changing their base.
 
 ### What happens to the original commits?
 
-A commit cannot be modified in place. In the analysis plan example, C2' records the same snapshot as C3, but its parent is C1 instead of C2. In the feature example, C3' has a different parent from C3. That in turn gives C4' a different parent from C4. In each case, changing the parent changes the commit ID.
+A commit cannot be modified in place. In the analysis plan example, C2' records the same snapshot as C3, but its parent is C1 instead of C2. In the feature example, C3' has C2 as its parent instead of C1. In both cases the replacement commit has a new commit ID.
 
-Follow the parent arrows from `feature` in the After panel of the branch diagram. We reach C4', C3', C2 and C1. The original C3 and C4 still exist, although neither branch leads to them. The introductory diagrams show only the histories reachable from the branches shown.
+To see why the original commits are shown with dashed lines, follow the parent arrows in the After panel of each diagram.
 
-Another branch or a tag may still point to an original commit. Even if no branch or tag leads to it, we may be able to recover it using the reflog (see @sec-git-reflog).
+- In the analysis plan example, `master` leads from C2' directly to C1. Neither C2 nor C3 is part of that history anymore.
+- In the feature example, `feature` leads from C3' to C2 and then to C1. Starting from `master` takes us from C2 to C1. Neither branch leads to the original C3.
 
-Rebasing our branch leaves a collaborator's copy of the branch unchanged. If they have already based work on C4, their history still includes C4, while ours now includes C4'. We will return to this problem when we discuss rewriting shared history.
+The original commits still exist. Another branch or a tag could keep them reachable. Even if no branch or tag leads to them, we may be able to recover them using the reflog (see @sec-git-reflog).
+
+Rebasing our branch leaves a collaborator's copy of the branch unchanged. If they have already based work on C3 in the feature example, their history still includes C3, while ours now includes C3'. We will return to this problem when we discuss rewriting shared history.
 
 ## Rebasing branches
 
-Let us try rebasing a development branch in a repository. We will first incorporate the changes from `master` into `feature` by rebasing. We will then integrate the completed feature into `master`. After the rebase, C2 will be an ancestor of C4', so this second step can be a fast-forward merge.
+Let us extend the development branch example by adding one more commit, C4, on `feature` after C3. We will use empty files to represent the changes so that we can focus on the commit history.
+
+When we rebase `feature` onto `master`, Git will first replay C3 onto C2 to create C3'. It will then replay C4 onto C3' to create C4'. Since C2 will be an ancestor of C4', we can then integrate `feature` into `master` with a fast-forward merge.
 
 We could also merge `feature` directly into `master` while the branches are still divergent. That would create a merge commit. In this example, both approaches give us the same file contents with different commit histories. In general, the two approaches can also produce different file contents.
 
@@ -190,7 +168,7 @@ Ordinary rebasing also omits merge commits from the sequence being replayed by d
 
 ## Handling conflicts during rebasing
 
-When we perform a three-way merge of divergent branches, Git attempts to combine the changes made on both branches relative to their common ancestor. When rebasing, Git instead attempts to incorporate the changes from each selected commit separately. It may therefore stop several times during a single rebase. A conflict at an intermediate commit can occur even when the changes represented by the two original branch tips could have been merged without a conflict.
+Git replays the selected commits one at a time. If Git cannot automatically apply the changes introduced by a commit, it stops so that we can resolve the conflict. After we resolve it and continue, Git may encounter another conflict when replaying a later commit.
 
 ### Example: inspecting an interrupted rebase
 
@@ -259,7 +237,7 @@ $ git log --oneline --all --graph
 * 242e7c9 Add report
 ```
 
-Although we did not request an interactive rebase, the status output describes the operation in these terms because the default rebase mechanism uses the same machinery. Notice that `HEAD` references the new commit `898d52d` directly, rather than referencing the `feature` branch. The branch still references the original tip. The changes from the second commit have not yet been recorded in a new commit.
+Although we did not request an interactive rebase, the status output describes the operation in these terms because the default rebase mechanism uses the same machinery. During the rebase, `HEAD` is temporarily *detached*. Here it points directly to the new commit `898d52d`. The branch still references the original tip. The changes from the second commit have not yet been recorded in a new commit.
 
 The status output also describes the staging area and working tree. Git has successfully incorporated the addition of `tables.txt` and staged it automatically. However, it cannot automatically combine the changes to `report.txt`, which is listed under "Unmerged paths". The working tree contains both files, but `report.txt` still needs to be resolved before Git can record the replacement commit. The previously replayed `sources.txt` already matches the snapshot referenced by `HEAD`.
 
