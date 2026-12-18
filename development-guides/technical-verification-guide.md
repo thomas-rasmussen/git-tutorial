@@ -268,6 +268,12 @@ For running examples, consider dependencies between instructional sections. For 
 
 Successful execution of individual commands does not establish that the complete instructional sequence is correct.
 
+#### Commit timing in automated examples
+
+When generating example repositories programmatically, give successive commits distinct, increasing committer timestamps to reflect a reader entering the commands one at a time. Space commit times at least one second apart, including when switching between branches. Keep any delays or timestamp settings in the temporary verification procedure. Preserve the intended timing when an example specifically depends on it.
+
+Running several commands together can give commits on divergent branches the same timestamp. In that case, `git log --oneline --all --graph` may display the branches in a different order. If the graph differs, compare the branch tips and parent relationships, then check the committer timestamps. Use the layout representative of manual entry for the tutorial and verify that the graph colors follow the displayed lines.
+
 ### 7.2. Instructional commands and verification commands
 
 Distinguish between:
@@ -571,6 +577,7 @@ Use the relevant questions below when conducting technical verification. The che
 - [ ] Are practical examples and exercise solutions reproducible from their stated starting conditions?
 - [ ] Do conceptual exercises have sound technical assumptions and conclusions?
 - [ ] Are terminal transcripts technically accurate and internally consistent?
+- [ ] When generating commit histories automatically, did the timing reflect manual entry and were any differences in graph order checked?
 - [ ] Do diagrams and other representations accurately describe the intended technical relationships and states?
 - [ ] Are dependencies between revised material and subsequent instructional material accounted for?
 
