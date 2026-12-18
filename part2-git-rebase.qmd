@@ -2,7 +2,18 @@
 
 When working on a project, we sometimes want to change an existing commit history. Git allows us to do this through an operation called *rebasing*.
 
-Suppose we are writing an analysis plan. We commit a first draft of the plan and subsequently add a definition that we forgot to include in the first draft. After committing this change, we discover a mistake in the definition, correct it, and make another commit.
+Suppose we are developing a new feature on a branch named `feature`. While we are working on this branch, a bug is fixed on the `master` branch. We want to incorporate the bug fix into our development branch before continuing our work. As we learned in @sec-branching-and-merging, we can accomplish this by merging `master` into `feature`. Alternatively, we can rebase `feature` onto `master`. This allows us to incorporate the bug fix without creating a merge commit.
+
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-20.drawio.svg" alt="Before rebasing, master references C2 (Fix bug) and feature references C3 (Add feature), both descended from C1. After rebasing, master still references C2 and feature references the replacement commit C3 prime (Add feature), descended from C2. The original C3 still points to C1. Dashed lines show that neither branch reaches C3.">
+  <figcaption>Using rebasing to incorporate the bug fix from the master branch into the feature branch without creating a merge commit. The original commit C3 is now unreachable.</figcaption>
+</figure>
+```
+
+In the After panel, we use dashed lines to show that the original commit C3 still exists in the repository, even though we can no longer reach it from either branch.
+
+Now suppose we are writing an analysis plan. We commit a first draft of the plan and subsequently add a definition that we forgot to include in the first draft. After committing this change, we discover a mistake in the definition, correct it, and make another commit.
 
 Although making frequent commits is useful during development, we may prefer to combine the last two commits into a single commit that adds the correct definition. This makes the commit history easier to understand for someone reviewing how the analysis plan was developed.
 
@@ -12,17 +23,6 @@ Rebasing allows us to do this, as well as change commit messages, reorder commit
 <figure class="tutorial-figure">
   <img src="diagrams/part2-git-rebase-21.drawio.svg" alt="Before rebasing, the history on master consists of C1 (First draft of analysis plan), C2 (Add definition), and C3 (Correct definition). After rebasing, master points to C2 prime (Add definition), which combines the changes from C2 and C3 and has C1 as its parent. C1 and C2 prime occupy the top row. Dashed boxes and arrows on the lower row show that the original C2 and C3 still exist but are unreachable from master.">
   <figcaption>Using rebasing to combine two commits into a single commit that adds the correct definition to the first draft of the analysis plan. The original commits C2 and C3 are now unreachable.</figcaption>
-</figure>
-```
-
-In the After panel, the dashed boxes and arrows show commits that still exist in the repository but can no longer be reached by following the history from any of the branches shown.
-
-Now suppose we are working on a different project. We are developing a new feature on a branch named `feature`. While we are working on this branch, a bug is fixed on the `master` branch. We want to incorporate the bug fix into our development branch before continuing our work. As we learned in @sec-branching-and-merging, we can accomplish this by merging `master` into `feature`. Alternatively, we can rebase `feature` onto `master`. This allows us to incorporate the bug fix without creating a merge commit.
-
-```{=html}
-<figure class="tutorial-figure">
-  <img src="diagrams/part2-git-rebase-20.drawio.svg" alt="Before rebasing, master references C2 (Fix bug) and feature references C3 (Add feature), both descended from C1. After rebasing, master still references C2 and feature references the replacement commit C3 prime (Add feature), descended from C2. The original C3 still points to C1. Dashed lines show that neither branch reaches C3.">
-  <figcaption>Using rebasing to incorporate the bug fix from the master branch into the feature branch without creating a merge commit. The original commit C3 is now unreachable.</figcaption>
 </figure>
 ```
 
@@ -52,9 +52,23 @@ Git normally replays the selected commits one at a time, starting with the oldes
 
 Let us examine how this works using the two examples from the introduction.
 
-### Rewriting a commit history
+### Changing the base of a sequence of commits
 
-Let us return to the first diagram in the introduction. We want to keep the first draft of the analysis plan (C1) as a separate commit and combine the two subsequent commits (C2 and C3) into a single commit.
+Let us return to the first example in the introduction. We want to incorporate the bug fix on `master` into our work on `feature`. Which commits should Git replay, and where should it start?
+
+The current branch, `feature`, points to C3, so C3 is the last commit in the sequence. We want to replay the changes onto C2, the commit containing the bug fix on `master`. C2 is therefore the new base.
+
+From the current commit (C3), we can reach C3 and C1. We exclude the base (C2) and all its ancestors. Since we cannot reach C2 from C3, only its ancestor C1 needs to be removed from our list. This leaves us with C3, which Git selects for replay.
+
+Git applies the changes introduced by C3 to the snapshot recorded in C2. This creates C3' (read “C3 prime”) with C2 as its parent. Git then updates `feature` to point to C3'. The feature branch now includes the bug fix, while `master` still points to C2.
+
+If we have several commits to replay, Git processes them one at a time.
+
+### Combining commits
+
+In the first example, we replayed the changes onto a new base. In the second example from the introduction, we keep the existing base and change how Git processes the selected commits.
+
+We want to keep the first draft of the analysis plan (C1) as a separate commit and combine the two subsequent commits (C2 and C3) into a single commit.
 
 The current branch, `master`, points to C3, so C3 is the last commit in the sequence. We want to replay the changes onto C1. C1 is therefore the base of the rebase.
 
@@ -64,19 +78,9 @@ Replaying C2 involves adding the definition to the first draft of the analysis p
 
 With *interactive rebasing*, we can tell Git how to process the selected commits. Here we ask Git to apply the addition and the correction in that order and combine them into one commit. We will see how to give Git these instructions later in the chapter.
 
-The resulting commit, C2' (read “C2 prime”), has C1 as its parent. It records the same snapshot as C3, so the finished analysis plan is unchanged. Git updates `master` to point to C2'. If we now follow the history back from `master`, we go directly from the plan with the correct definition to the first draft.
+The resulting commit, C2', has C1 as its parent. It records the same snapshot as C3, so the finished analysis plan is unchanged. Git updates `master` to point to C2'. If we now follow the history back from `master`, we go directly from the plan with the correct definition to the first draft.
 
-### Changing the base of a sequence of commits
-
-Let us return to the second diagram in the introduction. We want to incorporate the bug fix on `master` into our work on `feature`. Which commits should Git replay, and where should it start?
-
-The current branch, `feature`, points to C3, so C3 is the last commit in the sequence. We want to replay the changes onto C2, the commit containing the bug fix on `master`. C2 is therefore the new base.
-
-From the current commit (C3), we can reach C3 and C1. We exclude the base (C2) and all its ancestors. Since we cannot reach C2 from C3, only its ancestor C1 needs to be removed from our list. This leaves us with C3, which Git selects for replay.
-
-Git applies the changes introduced by C3 to the snapshot recorded in C2. This creates C3' with C2 as its parent. Git then updates `feature` to point to C3'. The feature branch now includes the bug fix, while `master` still points to C2.
-
-If we have several commits to replay, Git processes them one at a time. We can also combine related commits while changing their base.
+We can also combine commits while changing their base.
 
 ### What happens to the original commits?
 
