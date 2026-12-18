@@ -160,7 +160,7 @@ Both branches now reference the same commit, and no merge commit has been create
 
 In the preceding example, rebasing `feature` onto `master` resulted in the creation of two new commits. However, rebasing does not always create new commits.
 
-Suppose we are on the `feature` branch and run `git rebase master`. If the histories of the two branches have not diverged, there are three possible situations:
+Now consider a repository with two branches, `master` and `feature`. Suppose we are on the `feature` branch and run `git rebase master`. If the histories of the two branches have not diverged, there are three possible situations:
 
 - **Both branches reference the same commit.** There is nothing to rebase, and Git reports that the current branch is up to date.
 - **The `feature` branch is ahead of `master`.** The history of `feature` already includes all the commits on `master`. Git therefore reports that the current branch is up to date.
@@ -168,13 +168,268 @@ Suppose we are on the `feature` branch and run `git rebase master`. If the histo
 
 Even when the histories of the two branches have diverged, Git may skip commits whose changes are already present on the other branch. For example, suppose two developers independently correct the same typo in a file, one on `master` and the other on `feature`. Each commits only that correction. Although the commits have different IDs, Git can recognize that they introduce identical changes. When we rebase `feature` onto `master`, Git skips the commit that corrected the typo on `feature`.
 
+## Interactive rebasing
+
+In the development branch example, Git replayed the selected commits in their original order on a new base. Let us return to the other use of rebasing we saw in the introduction. We want to combine related commits while keeping their existing base. An ordinary rebase onto that base would normally leave the branch unchanged. With interactive rebasing, we can edit the instructions Git uses to process the commits.
+
+Use `git rebase -i <base>` to start an interactive rebase. Git opens a text editor with a file called `git-rebase-todo`. In our linear examples, the file lists the selected commits from oldest to newest, unlike the usual output of `git log`. Each commit instruction contains an action, a commit ID and the commit message's subject. We can edit the actions or reorder the lines before saving and closing the editor.
+
+### Consolidating related commits
+
+We will use a slightly longer version of the analysis plan example. We want to retain separate commits for defining inclusion criteria and specifying the analysis methods, but consolidate the corresponding corrections.
+
+```{.terminal}
+$ mkdir ~/rebase-organize
+$ cd ~/rebase-organize
+$ git init
+$ echo "Analysis plan" > plan.txt
+$ git add .
+$ git commit -m "Add plan"
+$ echo "Adults" > criteria.txt
+$ git add .
+$ git commit -m "Define criteria"
+$ echo "Adults aged 18 or older" > criteria.txt
+$ git commit -am "Clarify criteria"
+$ echo "Mean age" > methods.txt
+$ git add .
+$ git commit -m "Add methods"
+$ echo "Mean and median age" > methods.txt
+$ git commit -am "Expand methods"
+$ git log --oneline
+b6584da (HEAD -> master) Expand methods
+e047bb5 Add methods
+15f5eb0 Clarify criteria
+9efa8de Define criteria
+4b0094b Add plan
+```
+
+To reorganize the four most recent commits, use the commit before them as the base.
+
+```{.terminal}
+$ git rebase -i 4b0094b
+```
+
+Substitute the commit ID of "Add plan" from your own log. This commit is the base, not the first commit to be replayed. Git selects the four subsequent commits. We will discuss other ways of specifying the base below.
+
+Git opens the todo file in the configured text editor. The initial file contains the commit instructions and explanatory comments. The following illustrates its contents; the precise wording may vary with the Git version:
+
+```{=html}
+<div class="text-editor">
+  <div class="text-editor-header">git-rebase-todo</div>
+  <div class="text-editor-body">
+<pre>pick 9efa8de # Define criteria
+pick 15f5eb0 # Clarify criteria
+pick e047bb5 # Add methods
+pick b6584da # Expand methods
+
+# Rebase 4b0094b..b6584da onto 4b0094b (4 commands)
+#
+# Commands:
+# p, pick &lt;commit&gt; = use commit
+# r, reword &lt;commit&gt; = use commit, but edit the commit message
+# e, edit &lt;commit&gt; = use commit, but stop for amending
+# s, squash &lt;commit&gt; = use commit, but meld into previous commit
+# f, fixup [-C | -c] &lt;commit&gt; = like "squash" but keep only the previous
+#                    commit's log message, unless -C is used, in which case
+#                    keep only this commit's message; -c is same as -C but
+#                    opens the editor
+# x, exec &lt;command&gt; = run command (the rest of the line) using shell
+# b, break = stop here (continue rebase later with 'git rebase --continue')
+# d, drop &lt;commit&gt; = remove commit
+# l, label &lt;label&gt; = label current HEAD with a name
+# t, reset &lt;label&gt; = reset HEAD to a label
+# m, merge [-C &lt;commit&gt; | -c &lt;commit&gt;] &lt;label&gt; [# &lt;oneline&gt;]
+#         create a merge commit using the original merge commit's
+#         message (or the oneline, if no original merge commit was
+#         specified); use -c &lt;commit&gt; to reword the commit message
+# u, update-ref &lt;ref&gt; = track a placeholder for the &lt;ref&gt; to be updated
+#                       to this position in the new commits. The &lt;ref&gt; is
+#                       updated at the end of the rebase
+#
+# These lines can be re-ordered; they are executed from top to bottom.
+#
+# If you remove a line here THAT COMMIT WILL BE LOST.
+#
+# However, if you remove everything, the rebase will be aborted.
+#</pre>
+  </div>
+</div>
+```
+
+As usual, lines beginning with `#` are comments and can be left unchanged. The subjects following the commit IDs are also explanatory, not instructions to change commit messages. Git lists abbreviated action names, but we will use the full names for readability. We will focus on a subset of the available actions. In subsequent illustrations, the explanatory comments are omitted.
+
+The default action, `pick`, tells Git to retain the commit's changes when replaying it. To combine a commit with the preceding commit in the resulting history, we can use `squash` or `fixup`. The difference is primarily how Git handles the commit messages. Edit the instructions to read:
+
+```{=html}
+<div class="text-editor">
+  <div class="text-editor-header">git-rebase-todo</div>
+  <div class="text-editor-body">
+<pre>pick 9efa8de # Define criteria
+squash 15f5eb0 # Clarify criteria
+pick e047bb5 # Add methods
+fixup b6584da # Expand methods</pre>
+  </div>
+</div>
+```
+
+Save and close the editor. Git processes the instructions from top to bottom. When processing `squash`, Git opens the commit message editor. The relevant portion of the file is:
+
+```{=html}
+<div class="text-editor">
+  <div class="text-editor-header">COMMIT_EDITMSG</div>
+  <div class="text-editor-body">
+<pre># This is a combination of 2 commits.
+# This is the 1st commit message:
+
+Define criteria
+
+# This is the commit message #2:
+
+Clarify criteria</pre>
+  </div>
+</div>
+```
+
+Replace the non-comment lines with a suitable combined message. In this example, retain "Define criteria":
+
+```{=html}
+<div class="text-editor">
+  <div class="text-editor-header">COMMIT_EDITMSG</div>
+  <div class="text-editor-body">
+<pre>Define criteria</pre>
+  </div>
+</div>
+```
+
+Save and close the editor. Git resumes processing the remaining instructions automatically; no additional command is necessary. The ordinary `fixup` action combines the changes while retaining the preceding commit's message, without requesting additional message editing.
+
+```{.terminal}
+Successfully rebased and updated refs/heads/master.
+```
+
+```{.terminal}
+$ git log --oneline
+7c8af9e (HEAD -> master) Add methods
+995e141 Define criteria
+4b0094b Add plan
+$ cat criteria.txt
+Adults aged 18 or older
+$ cat methods.txt
+Mean and median age
+```
+
+We now have two meaningful commits instead of four, while retaining the final contents of both files. Committing frequently during development does not prevent us from producing a well-organized history. Nor does a well-organized history necessarily consist of as few commits as possible.
+
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-04.drawio.svg" alt="Before the interactive rebase, four development commits follow 4b0094b. Afterwards, 995e141 combines the criteria changes and 7c8af9e combines the methods changes, retaining the original base.">
+  <figcaption>Consolidating related commits while retaining two meaningful units of change.</figcaption>
+</figure>
+```
+
+### Actions in the interactive rebase todo file
+
+<div class="tutorial-table-container">
+<table class="tutorial-table">
+<thead><tr><th>Action</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>pick</code></td><td>Keep the changes and message of the selected commit.</td></tr>
+<tr><td><code>reword</code></td><td>Keep the changes but edit the commit message.</td></tr>
+<tr><td><code>edit</code></td><td>Replay the commit and pause so that it can be modified.</td></tr>
+<tr><td><code>squash</code></td><td>Combine with the preceding commit and edit the combined message.</td></tr>
+<tr><td><code>fixup</code></td><td>Combine with the preceding commit, normally retaining the preceding message.</td></tr>
+<tr><td><code>drop</code></td><td>Omit the commit from the replay.</td></tr>
+</tbody>
+</table>
+</div>
+
+We can also reorder the lines to change the order in which Git processes commits. If changes depend on one another, reordering or dropping commits can cause conflicts or alter the resulting project. Unlike consolidating related changes without conflicts, these operations need not preserve the final file contents.
+
+Using `edit`, we can pause at a commit, amend it or even replace it with several commits before continuing. We will explore splitting a commit in an exercise.
+
+### Specifying which commits to rewrite
+
+When we consolidated related commits in the analysis plan example, we identified the base by its commit ID. We can also identify it by counting back from the tip of the current branch. For example, to select the last three commits in a linear history, we can use `HEAD~3` to identify the commit immediately before them. See @sec-git-references for more about referring to ancestors.
+
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-05.drawio.svg" alt="A linear history of C1 through C5, with master at C5. HEAD tilde 3 identifies C2; the three commits selected for replay are C3, C4 and C5.">
+  <figcaption>The base commit is not itself selected for replay.</figcaption>
+</figure>
+```
+
+In the original five-commit history of the analysis plan, we selected the last four commits. Starting from that history, `HEAD~4` follows four first-parent relationships from the current commit and identifies the same base as `4b0094b`. The expression `HEAD^` identifies the first parent of the current commit.
+
+Starting from the original history in each case:
+
+<div class="tutorial-table-container">
+<table class="tutorial-table">
+<thead><tr><th>Command</th><th>Commits selected</th></tr></thead>
+<tbody>
+<tr><td><code>git rebase -i 4b0094b</code></td><td>The four commits following Add plan.</td></tr>
+<tr><td><code>git rebase -i HEAD~4</code></td><td>The same four commits.</td></tr>
+<tr><td><code>git rebase -i HEAD~2</code></td><td>The two most recent commits.</td></tr>
+<tr><td><code>git rebase -i HEAD^</code></td><td>The current commit.</td></tr>
+<tr><td><code>git rebase -i --root</code></td><td>All five commits, including the root commit.</td></tr>
+</tbody>
+</table>
+</div>
+
+When we want to include the root commit, we cannot identify its parent as the base because it has no parent. Use `--root` instead.
+
+### Example: changing an earlier commit message
+
+```{.terminal}
+$ mkdir ~/rebase-reword
+$ cd ~/rebase-reword
+$ git init
+$ touch README.txt
+$ git add .
+$ git commit -m "Initial commit"
+$ touch criteria.txt
+$ git add .
+$ git commit -m "Add file"
+$ touch methods.txt
+$ git add .
+$ git commit -m "Add methods"
+$ git log --oneline
+7d0b318 (HEAD -> master) Add methods
+7484842 Add file
+6ba8cff Initial commit
+$ git rebase -i HEAD~2
+```
+
+In the editor, change the instruction for the first selected commit to `reword`:
+
+```{=html}
+<div class="text-editor">
+  <div class="text-editor-header">git-rebase-todo</div>
+  <div class="text-editor-body">
+<pre>reword 7484842 # Add file
+pick 7d0b318 # Add methods</pre>
+  </div>
+</div>
+```
+
+Save and close the editor. When prompted to edit the message, replace it with "Add inclusion criteria", save and close the editor again.
+
+```{.terminal}
+Successfully rebased and updated refs/heads/master.
+$ git log --oneline
+45da075 (HEAD -> master) Add methods
+9c3bd84 Add inclusion criteria
+6ba8cff Initial commit
+```
+
+Notice that both selected commits have new identities, even though we only changed the first commit message. The second commit has a new parent. The root commit and the final file contents have not changed.
+
 ## Handling conflicts during rebasing
 
-Git replays the selected commits one at a time. If Git cannot automatically apply the changes introduced by a commit, it stops so that we can resolve the conflict. After we resolve it and continue, Git may encounter another conflict when replaying a later commit.
+Conflicts can occur during both ordinary and interactive rebases. Git replays the selected commits one at a time. If Git cannot automatically apply the changes introduced by a commit, it stops so that we can resolve the conflict. After we resolve it and continue, Git may encounter another conflict when replaying a later commit.
 
 ### Example: inspecting an interrupted rebase
 
-We will create a repository in which a report is developed on two branches. The feature branch adds documentation of data sources, modifies the report title and adds a list of tables in the same commit, then adds a methods file. Meanwhile, the title is changed on `master`. The terminal transcript shows selected output from the rebase.
+To see how Git handles a conflict during an ordinary rebase, we will create a repository in which a report is developed on two branches. The feature branch adds documentation of data sources, modifies the report title and adds a list of tables in the same commit, then adds a methods file. Meanwhile, the title is changed on `master`. The terminal transcript shows selected output from the rebase.
 
 ```{.terminal}
 $ mkdir ~/rebase-conflict
@@ -359,261 +614,6 @@ The first replayed commit has the same ID in these two executions. It can also a
 ```
 
 Git also offers `git rebase --skip`. This skips the changes from the commit currently being replayed and proceeds with the remaining commits. It is not a general method for resolving conflicts: use it only if you intend to omit the changes in that commit.
-
-## Interactive rebasing
-
-In the development branch example, Git replayed the selected commits in their original order on a new base. Let us return to the other use of rebasing we saw in the introduction. We want to combine related commits while keeping their existing base. An ordinary rebase onto that base would normally leave the branch unchanged. With interactive rebasing, we can edit the instructions Git uses to process the commits.
-
-Use `git rebase -i <base>` to start an interactive rebase. Git opens a text editor with a file called `git-rebase-todo`. In our linear examples, the file lists the selected commits from oldest to newest, unlike the usual output of `git log`. Each commit instruction contains an action, a commit ID and the commit message's subject. We can edit the actions or reorder the lines before saving and closing the editor.
-
-### Consolidating related commits
-
-We will use a slightly longer version of the analysis plan example. We want to retain separate commits for defining inclusion criteria and specifying the analysis methods, but consolidate the corresponding corrections.
-
-```{.terminal}
-$ mkdir ~/rebase-organize
-$ cd ~/rebase-organize
-$ git init
-$ echo "Analysis plan" > plan.txt
-$ git add .
-$ git commit -m "Add plan"
-$ echo "Adults" > criteria.txt
-$ git add .
-$ git commit -m "Define criteria"
-$ echo "Adults aged 18 or older" > criteria.txt
-$ git commit -am "Clarify criteria"
-$ echo "Mean age" > methods.txt
-$ git add .
-$ git commit -m "Add methods"
-$ echo "Mean and median age" > methods.txt
-$ git commit -am "Expand methods"
-$ git log --oneline
-b6584da (HEAD -> master) Expand methods
-e047bb5 Add methods
-15f5eb0 Clarify criteria
-9efa8de Define criteria
-4b0094b Add plan
-```
-
-To reorganize the four most recent commits, use the commit before them as the base.
-
-```{.terminal}
-$ git rebase -i 4b0094b
-```
-
-Substitute the commit ID of "Add plan" from your own log. This commit is the base, not the first commit to be replayed. Git selects the four subsequent commits. We will discuss other ways of specifying the base below.
-
-Git opens the todo file in the configured text editor. The initial file contains the commit instructions and explanatory comments. The following illustrates its contents; the precise wording may vary with the Git version:
-
-```{=html}
-<div class="text-editor">
-  <div class="text-editor-header">git-rebase-todo</div>
-  <div class="text-editor-body">
-<pre>pick 9efa8de # Define criteria
-pick 15f5eb0 # Clarify criteria
-pick e047bb5 # Add methods
-pick b6584da # Expand methods
-
-# Rebase 4b0094b..b6584da onto 4b0094b (4 commands)
-#
-# Commands:
-# p, pick &lt;commit&gt; = use commit
-# r, reword &lt;commit&gt; = use commit, but edit the commit message
-# e, edit &lt;commit&gt; = use commit, but stop for amending
-# s, squash &lt;commit&gt; = use commit, but meld into previous commit
-# f, fixup [-C | -c] &lt;commit&gt; = like "squash" but keep only the previous
-#                    commit's log message, unless -C is used, in which case
-#                    keep only this commit's message; -c is same as -C but
-#                    opens the editor
-# x, exec &lt;command&gt; = run command (the rest of the line) using shell
-# b, break = stop here (continue rebase later with 'git rebase --continue')
-# d, drop &lt;commit&gt; = remove commit
-# l, label &lt;label&gt; = label current HEAD with a name
-# t, reset &lt;label&gt; = reset HEAD to a label
-# m, merge [-C &lt;commit&gt; | -c &lt;commit&gt;] &lt;label&gt; [# &lt;oneline&gt;]
-#         create a merge commit using the original merge commit's
-#         message (or the oneline, if no original merge commit was
-#         specified); use -c &lt;commit&gt; to reword the commit message
-# u, update-ref &lt;ref&gt; = track a placeholder for the &lt;ref&gt; to be updated
-#                       to this position in the new commits. The &lt;ref&gt; is
-#                       updated at the end of the rebase
-#
-# These lines can be re-ordered; they are executed from top to bottom.
-#
-# If you remove a line here THAT COMMIT WILL BE LOST.
-#
-# However, if you remove everything, the rebase will be aborted.
-#</pre>
-  </div>
-</div>
-```
-
-As usual, lines beginning with `#` are comments and can be left unchanged. The subjects following the commit IDs are also explanatory, not instructions to change commit messages. Git lists abbreviated action names, but we will use the full names for readability. We will focus on a subset of the available actions. In subsequent illustrations, the explanatory comments are omitted.
-
-The default action, `pick`, tells Git to retain the commit's changes when replaying it. To combine a commit with the preceding commit in the resulting history, we can use `squash` or `fixup`. The difference is primarily how Git handles the commit messages. Edit the instructions to read:
-
-```{=html}
-<div class="text-editor">
-  <div class="text-editor-header">git-rebase-todo</div>
-  <div class="text-editor-body">
-<pre>pick 9efa8de # Define criteria
-squash 15f5eb0 # Clarify criteria
-pick e047bb5 # Add methods
-fixup b6584da # Expand methods</pre>
-  </div>
-</div>
-```
-
-Save and close the editor. Git processes the instructions from top to bottom. When processing `squash`, Git opens the commit message editor. The relevant portion of the file is:
-
-```{=html}
-<div class="text-editor">
-  <div class="text-editor-header">COMMIT_EDITMSG</div>
-  <div class="text-editor-body">
-<pre># This is a combination of 2 commits.
-# This is the 1st commit message:
-
-Define criteria
-
-# This is the commit message #2:
-
-Clarify criteria</pre>
-  </div>
-</div>
-```
-
-Replace the non-comment lines with a suitable combined message. In this example, retain "Define criteria":
-
-```{=html}
-<div class="text-editor">
-  <div class="text-editor-header">COMMIT_EDITMSG</div>
-  <div class="text-editor-body">
-<pre>Define criteria</pre>
-  </div>
-</div>
-```
-
-Save and close the editor. Git resumes processing the remaining instructions automatically; no additional command is necessary. The ordinary `fixup` action combines the changes while retaining the preceding commit's message, without requesting additional message editing.
-
-```{.terminal}
-Successfully rebased and updated refs/heads/master.
-```
-
-```{.terminal}
-$ git log --oneline
-7c8af9e (HEAD -> master) Add methods
-995e141 Define criteria
-4b0094b Add plan
-$ cat criteria.txt
-Adults aged 18 or older
-$ cat methods.txt
-Mean and median age
-```
-
-We now have two meaningful commits instead of four, while retaining the final contents of both files. Committing frequently during development does not prevent us from producing a well-organized history. Nor does a well-organized history necessarily consist of as few commits as possible.
-
-```{=html}
-<figure class="tutorial-figure">
-  <img src="diagrams/part2-git-rebase-04.drawio.svg" alt="Before the interactive rebase, four development commits follow 4b0094b. Afterwards, 995e141 combines the criteria changes and 7c8af9e combines the methods changes, retaining the original base.">
-  <figcaption>Consolidating related commits while retaining two meaningful units of change.</figcaption>
-</figure>
-```
-
-### Actions in the interactive rebase todo file
-
-<div class="tutorial-table-container">
-<table class="tutorial-table">
-<thead><tr><th>Action</th><th>Effect</th></tr></thead>
-<tbody>
-<tr><td><code>pick</code></td><td>Keep the changes and message of the selected commit.</td></tr>
-<tr><td><code>reword</code></td><td>Keep the changes but edit the commit message.</td></tr>
-<tr><td><code>edit</code></td><td>Replay the commit and pause so that it can be modified.</td></tr>
-<tr><td><code>squash</code></td><td>Combine with the preceding commit and edit the combined message.</td></tr>
-<tr><td><code>fixup</code></td><td>Combine with the preceding commit, normally retaining the preceding message.</td></tr>
-<tr><td><code>drop</code></td><td>Omit the commit from the replay.</td></tr>
-</tbody>
-</table>
-</div>
-
-We can also reorder the lines to change the order in which Git processes commits. If changes depend on one another, reordering or dropping commits can cause conflicts or alter the resulting project. Unlike consolidating related changes without conflicts, these operations need not preserve the final file contents.
-
-Using `edit`, we can pause at a commit, amend it or even replace it with several commits before continuing. We will explore splitting a commit in an exercise.
-
-## Rewriting commits on the current branch
-
-In the preceding example, we identified the base by its commit ID. We can also identify it by counting back from the tip of the current branch. For example, to select the last three commits in a linear history, we can use `HEAD~3` to identify the commit immediately before them. See @sec-git-references for more about referring to ancestors.
-
-```{=html}
-<figure class="tutorial-figure">
-  <img src="diagrams/part2-git-rebase-05.drawio.svg" alt="A linear history of C1 through C5, with master at C5. HEAD tilde 3 identifies C2; the three commits selected for replay are C3, C4 and C5.">
-  <figcaption>The base commit is not itself selected for replay.</figcaption>
-</figure>
-```
-
-In the original five-commit history of the analysis plan, we selected the last four commits. Starting from that history, `HEAD~4` follows four first-parent relationships from the current commit and identifies the same base as `4b0094b`. The expression `HEAD^` identifies the first parent of the current commit.
-
-Starting from the original history in each case:
-
-<div class="tutorial-table-container">
-<table class="tutorial-table">
-<thead><tr><th>Command</th><th>Commits selected</th></tr></thead>
-<tbody>
-<tr><td><code>git rebase -i 4b0094b</code></td><td>The four commits following Add plan.</td></tr>
-<tr><td><code>git rebase -i HEAD~4</code></td><td>The same four commits.</td></tr>
-<tr><td><code>git rebase -i HEAD~2</code></td><td>The two most recent commits.</td></tr>
-<tr><td><code>git rebase -i HEAD^</code></td><td>The current commit.</td></tr>
-<tr><td><code>git rebase -i --root</code></td><td>All five commits, including the root commit.</td></tr>
-</tbody>
-</table>
-</div>
-
-When we want to include the root commit, we cannot identify its parent as the base because it has no parent. Use `--root` instead.
-
-### Example: changing an earlier commit message
-
-```{.terminal}
-$ mkdir ~/rebase-reword
-$ cd ~/rebase-reword
-$ git init
-$ touch README.txt
-$ git add .
-$ git commit -m "Initial commit"
-$ touch criteria.txt
-$ git add .
-$ git commit -m "Add file"
-$ touch methods.txt
-$ git add .
-$ git commit -m "Add methods"
-$ git log --oneline
-7d0b318 (HEAD -> master) Add methods
-7484842 Add file
-6ba8cff Initial commit
-$ git rebase -i HEAD~2
-```
-
-In the editor, change the instruction for the first selected commit to `reword`:
-
-```{=html}
-<div class="text-editor">
-  <div class="text-editor-header">git-rebase-todo</div>
-  <div class="text-editor-body">
-<pre>reword 7484842 # Add file
-pick 7d0b318 # Add methods</pre>
-  </div>
-</div>
-```
-
-Save and close the editor. When prompted to edit the message, replace it with "Add inclusion criteria", save and close the editor again.
-
-```{.terminal}
-Successfully rebased and updated refs/heads/master.
-$ git log --oneline
-45da075 (HEAD -> master) Add methods
-9c3bd84 Add inclusion criteria
-6ba8cff Initial commit
-```
-
-Notice that both selected commits have new identities, even though we only changed the first commit message. The second commit has a new parent. The root commit and the final file contents have not changed.
 
 ## Integrating changes from remote repositories
 
