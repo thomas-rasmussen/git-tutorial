@@ -185,9 +185,10 @@ Use a Before/After diagram when comparing two repository states makes the effect
 
 - Place a thin, neutral-grey transition arrow in the gap between the panels, pointing from left to right or from top to bottom according to the panel arrangement.
 - Use `#64748B`, an open arrowhead and a stroke of approximately 2 units. Keep the arrow visually subordinate to the states.
-- Center the command above a horizontal transition arrow or place it beside a vertical transition arrow in regular monospace text, using `#475569`.
+- Introduce Git commands and options in the accompanying or preceding text before using them in a diagram. For a conceptual illustration, use a short descriptive label such as “Rebasing feature onto master”.
+- Center the label above a horizontal transition arrow or place it beside a vertical transition arrow. Use regular monospace text for commands and regular sans-serif text for descriptions, both in `#475569`.
 - Do not put the command in a box or add a terminal prompt (`$`) to the command label.
-- Allow sufficient space for the entire command between the panels.
+- Allow sufficient space for the entire label between the panels.
 - The transition arrow represents an operation, not a Git reference or parent relationship. It points from Before to After, whereas parent arrows point from a commit towards its ancestors.
 
 ### Typical operations
