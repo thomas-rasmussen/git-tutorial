@@ -156,19 +156,17 @@ $ git log --oneline --all --graph
 
 Both branches now reference the same commit, and no merge commit has been created.
 
-### Additional considerations when rebasing
+### Does rebasing always create new commits?
 
-The example above deliberately uses simple divergent histories without merge commits, and assumes that every selected change needs to be replayed. Rebasing does not always create replacement commits.
+In the preceding example, rebasing `feature` onto `master` resulted in the creation of two new commits. However, rebasing does not always create new commits.
 
-- If the specified base is already an ancestor of the current commit, an ordinary rebase normally reports that the branch is up to date.
-- If the current branch is behind the specified branch in a linear history, Git can advance the current branch to the specified tip without creating commits.
-- When the histories have diverged, Git generally needs to replay selected changes onto the new base.
+Suppose we are on the `feature` branch and run `git rebase master`. If the histories of the two branches have not diverged, there are three possible situations:
 
-For the ordinary rebase with an explicitly specified upstream used here, that upstream identifies both the history against which commits are selected and the new base. The `--onto` option allows these roles to be specified separately; its use is beyond the scope of this tutorial.
+- **Both branches reference the same commit.** There is nothing to rebase, and Git reports that the current branch is up to date.
+- **The `feature` branch is ahead of `master`.** The history of `feature` already includes all the commits on `master`. Git therefore reports that the current branch is up to date.
+- **The `feature` branch is behind `master`.** Git simply advances the `feature` branch to reference the same commit as `master`, performing a fast-forward.
 
-There need not be a one-to-one correspondence between the original and resulting commits. Git can skip a commit whose equivalent changes are already present upstream. A commit can also become empty during replay because its changes are already incorporated into the new history; by default, ordinary rebasing can omit such a commit. This is different from a commit that was intentionally empty when originally created. The [Git documentation](https://git-scm.com/docs/git-rebase){target="_blank"} describes options for controlling these behaviors.
-
-Ordinary rebasing also omits merge commits from the sequence being replayed by default, so it can flatten the branching structure. The `--rebase-merges` option attempts to recreate that structure using new merge commits, not necessarily the original merge commits or identical conflict resolutions. We will focus on replaying non-merge commits.
+Even when the histories of the two branches have diverged, Git may skip commits whose changes are already present on the other branch. For example, suppose two developers independently correct the same typo in a file, one on `master` and the other on `feature`. Each commits only that correction. Although the commits have different IDs, Git can recognize that they introduce identical changes. When we rebase `feature` onto `master`, Git skips the commit that corrected the typo on `feature`.
 
 ## Handling conflicts during rebasing
 
