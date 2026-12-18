@@ -10,8 +10,8 @@ Rebasing allows us to do this, as well as change commit messages, reorder commit
 
 ```{=html}
 <figure class="tutorial-figure">
-  <img src="diagrams/part2-git-rebase-21.drawio.svg" alt="Before rebasing, the history on master consists of C1 (First draft of analysis plan), C2 (Add definition), and C3 (Correct definition). After rebasing, master points to C2 prime (Add definition), which combines the changes from C2 and C3 and has C1 as its parent. Dashed lines show that the original C2 and C3 still exist but are unreachable from master.">
-  <figcaption>Using rebasing to combine two commits into a single commit that adds the correct definition to the first draft of the analysis plan.</figcaption>
+  <img src="diagrams/part2-git-rebase-21.drawio.svg" alt="Before rebasing, the history on master consists of C1 (First draft of analysis plan), C2 (Add definition), and C3 (Correct definition). After rebasing, master points to C2 prime (Add definition), which combines the changes from C2 and C3 and has C1 as its parent. C1 and C2 prime occupy the top row. Dashed boxes and arrows on the lower row show that the original C2 and C3 still exist but are unreachable from master.">
+  <figcaption>Using rebasing to combine two commits into a single commit that adds the correct definition to the first draft of the analysis plan. The original commits C2 and C3 are now unreachable.</figcaption>
 </figure>
 ```
 
@@ -22,7 +22,7 @@ Now suppose we are working on a different project. We are developing a new featu
 ```{=html}
 <figure class="tutorial-figure">
   <img src="diagrams/part2-git-rebase-20.drawio.svg" alt="Before rebasing, master references C2 (Fix bug) and feature references C3 (Add feature), both descended from C1. After rebasing, master still references C2 and feature references the replacement commit C3 prime (Add feature), descended from C2. The original C3 still points to C1. Dashed lines show that neither branch reaches C3.">
-  <figcaption>Using rebasing to incorporate the bug fix from the master branch into the feature branch without creating a merge commit.</figcaption>
+  <figcaption>Using rebasing to incorporate the bug fix from the master branch into the feature branch without creating a merge commit. The original commit C3 is now unreachable.</figcaption>
 </figure>
 ```
 
@@ -36,6 +36,8 @@ Recall that a commit records a snapshot of the project. By comparing the snapsho
 
 Git can then attempt to apply those changes again, potentially to a different snapshot of the project. This is referred to as *replaying a commit*.
 
+Recall from @sec-undoing-changes that an existing commit cannot be modified. Consequently, when we change the parent of a commit or combine several commits into one, Git must create a new commit.
+
 Rebasing involves selecting a sequence of commits and replaying the changes introduced by those commits. When performing a rebase, we therefore need to consider two questions:
 
 - Which commits should Git replay, and how should it process them?
@@ -45,7 +47,7 @@ We will examine these questions in more detail using the two examples from the i
 
 ### Rewriting a commit history
 
-Let us return to the analysis plan. We want to keep the first draft (C1) as a separate commit and combine the two subsequent commits (C2 and C3) into a single commit.
+Let us return to the first diagram in the introduction. We want to keep the first draft of the analysis plan (C1) as a separate commit and combine the two subsequent commits (C2 and C3) into a single commit.
 
 Our starting point is C1. We call this commit the *base* of the rebase. The commits selected for replay are C2 and C3.
 
@@ -67,16 +69,9 @@ If we have several commits to replay, Git processes them one at a time. We can a
 
 ### What happens to the original commits?
 
-A commit cannot be modified in place. In the analysis plan example, C2' records the same snapshot as C3, but its parent is C1 instead of C2. In the feature example, C3' has C2 as its parent instead of C1. In both cases the replacement commit has a new commit ID.
+As we have seen in both examples, rebasing can cause some of the original commits to become unreachable. This happens when the original commits are no longer reachable from any remaining reference.
 
-To see why the original commits are shown with dashed lines, follow the parent arrows in the After panel of each diagram.
-
-- In the analysis plan example, `master` leads from C2' directly to C1. Neither C2 nor C3 is part of that history anymore.
-- In the feature example, `feature` leads from C3' to C2 and then to C1. Starting from `master` takes us from C2 to C1. Neither branch leads to the original C3.
-
-The original commits still exist. Another branch or a tag could keep them reachable. Even if no branch or tag leads to them, we may be able to recover them using the reflog (see @sec-git-reflog).
-
-Rebasing our branch leaves a collaborator's copy of the branch unchanged. If they have already based work on C3 in the feature example, their history still includes C3, while ours now includes C3'. We will return to this problem when we discuss rewriting shared history.
+As discussed in @sec-branching-and-merging, these commits still exist in the repository and can often be recovered. We will explore how to recover such commits in @sec-git-reflog.
 
 ## Rebasing branches
 
