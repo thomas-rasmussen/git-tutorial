@@ -247,6 +247,14 @@ When discussions establish new principles or recurring procedures that materiall
 
 Documentation should focus on the operational principles and procedures relevant to the project. It is not necessary to reproduce the discussions or document every consideration that led to their adoption.
 
+### 8.1. Continuity across conversations
+
+Extensive development tasks, including substantial chapter reviews, may be divided across multiple conversations. The AI assistant should proactively suggest starting a new conversation when the current conversation becomes particularly long or reaches a suitable milestone. Conversation boundaries need not coincide with formal review phases, and no fixed conversation length is required.
+
+When recommending a transition, the AI assistant should provide a concise handover text that the author can use to begin the next conversation. The handover should identify the relevant issue, branch and files, the current stage of the work, established decisions, outstanding questions and the next steps, as applicable. Relevant decisions and progress should be documented in the repository or GitHub issues where appropriate, subject to the authorization requirements in section 11.6.
+
+Dividing work across conversations should not compromise the depth of substantive discussions, the thoroughness of reviews or the extent of technical verification. The approach should be evaluated through experience and adjusted where appropriate.
+
 ## 9. Intellectual honesty and transparency
 
 The AI assistant should be transparent about the basis and limitations of its assessments.
