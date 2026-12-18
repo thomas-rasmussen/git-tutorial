@@ -75,15 +75,26 @@ As discussed in @sec-branching-and-merging, these commits still exist in the rep
 
 ## Rebasing branches
 
-Let us extend the development branch example by adding one more commit, C4, on `feature` after C3. We will use empty files to represent the changes so that we can focus on the commit history.
+Now that we understand how rebasing works, let us see how we can perform a rebase in practice using Git.
 
-When we rebase `feature` onto `master`, Git will first replay C3 onto C2 to create C3'. It will then replay C4 onto C3' to create C4'. Since C2 will be an ancestor of C4', we can then integrate `feature` into `master` with a fast-forward merge.
+We will start by learning how to rebase one branch onto another. Suppose we are working on a project with two divergent branches, `master` and `feature`. Both branches share a common ancestor, C1. We have made one additional commit (C2) on `master` and two additional commits (C3 and C4) on `feature`.
 
-We could also merge `feature` directly into `master` while the branches are still divergent. That would create a merge commit. In this example, both approaches give us the same file contents with different commit histories. In general, the two approaches can also produce different file contents.
+We want to incorporate the changes made on `master` into `feature` and subsequently integrate `feature` into `master` with a fast-forward merge. The Before panel shows the repository after we have switched to `feature`.
+
+```{=html}
+<figure class="tutorial-figure">
+  <img src="diagrams/part2-git-rebase-01.drawio.svg" alt="Before rebasing, master points to C2 and feature points to C4, whose parent is C3. C2 and C3 share the parent C1. After rebasing, feature points to C4 prime, which follows C3 prime and C2. HEAD stays on feature in both panels, and master still points to C2. Dashed outlines and arrows mark the original C3 and C4 as unreachable.">
+  <figcaption>Rebasing the feature branch onto the master branch. Git replays C3 and C4 onto C2, creating C3' and C4'. The original commits C3 and C4 are now unreachable.</figcaption>
+</figure>
+```
+
+When we rebase `feature` onto `master`, Git will first replay C3 onto C2 to create C3'. It will then replay C4 onto C3' to create C4'. Since C2 will be an ancestor of C4', we can subsequently integrate `feature` into `master` with a fast-forward merge.
 
 ### Example: rebasing a development branch
 
-Create the following repository. Throughout the chapter, routine setup output and some incidental diagnostics are omitted; commit IDs and local paths may differ from yours.
+Let us create a repository with the commit history described above. We will use empty files to represent the changes introduced by each commit so that we can focus on the commit history.
+
+Throughout the chapter, routine setup output and some incidental diagnostics are omitted; commit IDs and local paths may differ from yours.
 
 ```{.terminal}
 $ mkdir ~/rebase-example
