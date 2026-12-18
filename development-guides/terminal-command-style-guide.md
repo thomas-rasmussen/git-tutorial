@@ -81,6 +81,10 @@ Avoid redundant path prefixes. For example, prefer `git add file.txt` over `git 
 
 Use explicit path prefixes when required for correctness or when the path notation itself is being introduced or illustrated.
 
+### Staging files
+
+When staging a single file, specify its name explicitly, as in `git add file1.txt`. When staging several files, list their names if the selection matters. Use `git add .` when the example calls for staging all changes in the current directory and its subdirectories or specifically illustrates the scope of the command.
+
 ### Command simplicity
 
 Prefer simple, readable commands over more compact or technically advanced alternatives. In particular:
