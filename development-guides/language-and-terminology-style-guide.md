@@ -116,6 +116,8 @@ Describe staging as updating the proposed snapshot, not as placing a collection 
 | Unreachable commit | A commit not reachable by following parent relationships from references (including detached `HEAD`, where applicable). Distinguish lack of reachability from deletion of the object; reflogs may still provide access to it. |
 | Reflog | A local log of updates to a reference. Do not confuse it with the commit history displayed by `git log`. |
 
+Distinguish rewriting commit history from modifying a commit object. Once created, a commit cannot be modified in place. Amending creates a replacement commit. Rebasing can also create replacement commits, for example when replaying changes onto a different parent. When explaining these operations, describe what changes in the branch history and avoid implying that Git edits the original commit.
+
 Use *commit history* rather than alternate between terms such as *commit log* and *commit history* for variety. A log or log output is a representation of history, not the history itself.
 
 Avoid implying that a commit contains only the changes made since its parent commit. A diff describes differences between snapshots; it is not the snapshot itself. It is nevertheless natural to say that a commit introduces changes.

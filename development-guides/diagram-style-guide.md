@@ -101,7 +101,7 @@ Keep comparable elements the same size within a diagram. Maintain consistent int
 
 ### Unreachable commits
 
-- When a diagram explains how a commit becomes unreachable, keep the original commit visible in the After panel. Use a dashed outline for its box and dashed arrows from that commit to its original parents. Retain the usual shape, colors, identifier and subject. Keep the original commit in place where practical.
+- When a diagram explains how a commit becomes unreachable, keep the original commit visible in the After panel. Use a dashed outline for its box and dashed arrows from that commit to its original parents. Retain the usual shape, colors, identifier and subject. Keep the original commit in place where practical. Preserving the central branch’s first-parent history on the primary horizontal axis takes precedence. If a replacement commit occupies the original position, move the unreachable history to a lower row.
 - Determine reachability by following parent arrows from every relevant reference, including branches and tags. A commit remains reachable if any such path leads to it, even when no reference points to it directly. Use solid outlines and arrows for reachable commits.
 - Explain the dashed styling at its first appearance. State which references the diagram considers. A dashed commit still exists in the repository and may be recoverable through the reflog.
 - When a rebase creates replacement commits, show their actual parents. Do not draw arrows between original commits and their replacements merely to indicate which changes were replayed.
@@ -177,7 +177,7 @@ Use a Before/After diagram when comparing two repository states makes the effect
 - Use two equally sized, light-grey panels with identical styling and headings `Before` and `After`.
 - Prefer positioning Before on the left and After on the right. When the states are too wide to remain readable side by side, stack equally sized panels vertically with Before above After. Preserve the relative positions of unchanged elements in either arrangement.
 - Add short subtitles only where they clarify the states (e.g. "Current branch: master", "Current branch: feature").
-- Keep all unchanged elements in exactly the same relative positions in both panels. Reserve room in the Before panel for elements that will appear in the After panel. Leave empty space in the After panel where elements have disappeared.
+- Keep unchanged elements in the same relative positions in both panels. Commits that become unreachable may move to a lower row as described in [Unreachable commits](#unreachable-commits). Reserve room in the Before panel for elements that will appear in the After panel. Leave empty space in the After panel where elements have disappeared.
 - Do not independently recenter or rearrange the commit history in either panel. Readers should be able to identify the effect of the command by comparing the two states.
 - When a reference changes its target, reposition its box as needed to maintain the established alignment with its target. Preserve all unchanged reference relationships.
 
@@ -370,7 +370,7 @@ Before finalizing a diagram, check the following:
 - [ ] Branch references and HEAD point to the correct targets, using the established colors and positioning where applicable. Reference arrows have sufficient space, and references are arranged in a balanced, unambiguous layout.
 - [ ] Multiple-repository panels have consistent widths and padding where appropriate, with heights suited to their contents. Linear histories do not reserve unnecessary vertical levels.
 - [ ] Divergent histories and merges preserve the actual commit topology.
-- [ ] The Before/After panels keep unchanged elements in the same positions and show only the intended state changes.
+- [ ] The Before/After panels keep the central branch’s first-parent history on the primary horizontal axis and preserve the positions of unchanged elements. Unreachable commits move to a lower row when needed.
 - [ ] Dashed commit outlines and parent arrows agree with reachability from the references represented in the diagram.
 - [ ] Transition arrows are visually distinct from parent and reference arrows.
 - [ ] Labels, commands and file contents agree with the surrounding text.
