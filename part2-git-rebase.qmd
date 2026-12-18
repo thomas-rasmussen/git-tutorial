@@ -44,19 +44,21 @@ Rebasing involves selecting a sequence of commits and replaying the changes intr
 - Onto which commit should Git replay the changes?
 - How should Git process the selected commits?
 
-We can control which commits Git selects for replay. By default, Git uses the current commit, at the tip of the current branch, as the last commit in the sequence. We can trace the history of the branch back from this commit by following the parent relationships.
+We can control which commits Git selects for replay. By default, the last commit in the sequence is the current commit. To determine where the sequence begins, Git also considers the commit onto which we want to replay the changes. We call this commit the *base* of the rebase.
 
-We also specify the commit onto which Git should replay the changes. We call this commit the *base* of the rebase.
+To determine which commits Git selects in a simple history, we start with all the commits reachable from the current commit, including the current commit itself. We then exclude the base and all its ancestors. This leaves us with the commits that are reachable from the current commit but are not reachable from the base.
 
-In the two examples from the introduction, Git selects all commits that are reachable from the current commit but are not reachable from the base. Git then replays the selected commits, starting with the oldest.
+Git normally replays the selected commits one at a time, starting with the oldest commit. We can also control how Git processes the selected commits. For example, we can change their order or combine several commits into a single commit.
+
+Let us examine how this works using the two examples from the introduction.
 
 ### Rewriting a commit history
 
 Let us return to the first diagram in the introduction. We want to keep the first draft of the analysis plan (C1) as a separate commit and combine the two subsequent commits (C2 and C3) into a single commit.
 
-The current branch, `master`, points to C3. We want to replay the changes onto C1, so C1 is the base of the rebase.
+The current branch, `master`, points to C3, so C3 is the last commit in the sequence. We want to replay the changes onto C1. C1 is therefore the base of the rebase.
 
-From C3, we can reach C3, C2 and C1. From C1, we can reach only C1 itself. Git therefore selects C2 and C3 for replay.
+From the current commit (C3), we can reach C3, C2 and C1. We exclude the base (C1) and all its ancestors. Since C1 has no ancestors, we exclude only C1. This leaves us with C2 and C3, which Git selects for replay.
 
 Replaying C2 involves adding the definition to the first draft of the analysis plan, while replaying C3 involves correcting that definition.
 
@@ -68,9 +70,9 @@ The resulting commit, C2' (read “C2 prime”), has C1 as its parent. It record
 
 Let us return to the second diagram in the introduction. We want to incorporate the bug fix on `master` into our work on `feature`. Which commits should Git replay, and where should it start?
 
-The current branch, `feature`, points to C3. We want to change the base from C1, the parent of C3, to C2, the commit containing the bug fix on `master`.
+The current branch, `feature`, points to C3, so C3 is the last commit in the sequence. We want to replay the changes onto C2, the commit containing the bug fix on `master`. C2 is therefore the new base.
 
-From C3, we can reach C3 and C1. From C2, we can reach C2 and C1. Since C1 is reachable from both commits, Git selects only C3 for replay.
+From the current commit (C3), we can reach C3 and C1. We exclude the base (C2) and all its ancestors. Since we cannot reach C2 from C3, only its ancestor C1 needs to be removed from our list. This leaves us with C3, which Git selects for replay.
 
 Git applies the changes introduced by C3 to the snapshot recorded in C2. This creates C3' with C2 as its parent. Git then updates `feature` to point to C3'. The feature branch now includes the bug fix, while `master` still points to C2.
 
@@ -97,7 +99,7 @@ We want to incorporate the changes made on `master` into `feature` and subsequen
 </figure>
 ```
 
-In the Before panel, C3 and C4 are the only commits reachable from the current commit (C4) that are not also reachable from the new base (C2). Git therefore selects C3 and C4 for replay.
+The current branch, `feature`, points to C4. From C4, we can reach C4, C3 and C1. The new base is C2, the commit that `master` points to. Excluding C2 and its ancestor C1 leaves us with C3 and C4, which Git selects for replay.
 
 When we rebase `feature` onto `master`, Git will first replay C3 onto C2 to create C3'. It will then replay C4 onto C3' to create C4'. Since C2 will be an ancestor of C4', we can subsequently integrate `feature` into `master` with a fast-forward merge.
 
@@ -213,7 +215,7 @@ We want to combine "Add definition" and "Correct definition" into a single commi
 $ git rebase -i 0e53aad
 ```
 
-In this example, the base is an ancestor of the current commit. Git selects every commit after the base up to and including the current commit. These are "Add definition" and "Correct definition". The base itself remains unchanged.
+In this example, the base is an ancestor of the current commit. Excluding the base and all its ancestors leaves us with the commits following the base up to and including the current commit. Git therefore selects "Add definition" and "Correct definition" for replay.
 
 Git opens the todo file in the configured text editor. The initial file contains the commit instructions and explanatory comments. The following illustrates its contents; the precise wording may vary with the Git version:
 
