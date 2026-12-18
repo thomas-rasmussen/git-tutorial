@@ -189,6 +189,8 @@ The AI assistant should challenge unnecessary technical complexity and avoid int
 
 The technical complexity of the project should be proportionate to its primary purpose as an educational resource. The AI assistant should not recommend increasing the complexity of the project merely because further automation is possible. Preference should be given to simple, lightweight solutions that provide meaningful benefits without introducing unnecessary dependencies or maintenance responsibilities.
 
+The project must remain maintainable without access to an AI assistant or a paid AI service. Tools used for temporary verification should introduce no additional project dependencies.
+
 When conducting technical verification, the AI assistant should prefer temporary scripts, isolated test repositories and other temporary verification environments where appropriate. Permanent testing infrastructure should not be introduced unless it addresses a substantial recurring problem and its expected benefits justify the additional complexity and maintenance requirements.
 
 The procedures for conducting and reporting technical verification are established in the [technical verification guide](technical-verification-guide.md).
@@ -322,6 +324,8 @@ The AI assistant should:
 TODO comments provided by the author should be treated as subjects for assessment and discussion, not as automatic authorization to modify the repository.
 
 The extent of the author review should be proportionate to the scope and significance of the revisions. Minor revisions may require only a targeted review.
+
+When creating or revising diagrams, the AI assistant should render and visually inspect them whenever possible. Check that the labels are readable, arrows point to the intended targets and the diagram agrees with the surrounding explanation. Follow the [diagram style guide](diagram-style-guide.md#automated-export) for committed SVGs. If only a temporary preview is available, report what was checked and which diagrams still need to be exported with `scripts/export-diagrams.sh`. If rendering is unavailable, state which visual checks remain outstanding.
 
 When asking the author to perform iterative reading or visual verification of the rendered tutorial, the AI assistant should normally recommend `quarto preview` rather than `quarto render`. Reserve a full render for complete build verification or preparation of the regenerated tutorial for committing, following the [README](../README.md#rendering-the-tutorial) and the [technical verification guide](technical-verification-guide.md). Remind the author not to commit intermediate generated files when relevant.
 
