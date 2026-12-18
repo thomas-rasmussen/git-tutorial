@@ -92,50 +92,48 @@ When we rebase `feature` onto `master`, Git will first replay C3 onto C2 to crea
 
 ### Example: rebasing a development branch
 
-Let us create a repository with the commit history described above. We will use empty files to represent the changes introduced by each commit so that we can focus on the commit history.
+Let us create a repository with the commit history described above. We will use empty files to represent the changes introduced by each commit so that we can focus on the commit history. To make it easier to relate the terminal output to the diagram, we will use C1, C2, C3 and C4 as our commit messages.
 
-Throughout the chapter, routine setup output and some incidental diagnostics are omitted; commit IDs and local paths may differ from yours.
-
-```{.terminal}
-$ mkdir ~/rebase-example
+<pre class="terminal">$ mkdir ~/rebase-example
 $ cd ~/rebase-example
 $ git init
 $ touch file1.txt
-$ git add .
+$ git add file1.txt
 $ git commit -m "C1"
 $ git switch -c feature
 $ touch file3.txt
-$ git add .
+$ git add file3.txt
 $ git commit -m "C3"
 $ touch file4.txt
-$ git add .
+$ git add file4.txt
 $ git commit -m "C4"
 $ git switch master
 $ touch file2.txt
-$ git add .
+$ git add file2.txt
 $ git commit -m "C2"
 $ git log --oneline --all --graph
-* 3aa6d72 (feature) C4
-* 1e8657b C3
-| * 26806c3 (HEAD -> master) C2
-|/
-* 7639344 C1
-```
+* <span class="fmt-git-commit-id">3aa6d72</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> C4
+* <span class="fmt-git-commit-id">1e8657b</span> C3
+<span class="fmt-git-graph-line-1">|</span> * <span class="fmt-git-commit-id">26806c3</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> C2
+<span class="fmt-git-graph-line-1">|/</span>
+* <span class="fmt-git-commit-id">7639344</span> C1</pre>
 
-To rebase the current branch onto the commit referenced by another branch, use `git rebase <branch>`. Switch to `feature` and rebase it onto `master`:
+To rebase the current branch onto the commit referenced by another branch, we use `git rebase <branch>`. We therefore switch to `feature` and rebase it onto `master`:
 
-```{.terminal}
-$ git switch feature
+<pre class="terminal">$ git switch feature
 $ git rebase master
 Successfully rebased and updated refs/heads/feature.
 $ git log --oneline --all --graph
-* d5843e4 (HEAD -> feature) C4
-* ffd1adb C3
-* 26806c3 (master) C2
-* 7639344 C1
-```
+* <span class="fmt-git-commit-id">d5843e4</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-head">HEAD</span> <span class="fmt-git-ref-punctuation">-&gt;</span> <span class="fmt-git-ref-local">feature</span><span class="fmt-git-ref-punctuation">)</span> C4
+* <span class="fmt-git-commit-id">ffd1adb</span> C3
+* <span class="fmt-git-commit-id">26806c3</span> <span class="fmt-git-ref-punctuation">(</span><span class="fmt-git-ref-local">master</span><span class="fmt-git-ref-punctuation">)</span> C2
+* <span class="fmt-git-commit-id">7639344</span> C1</pre>
 
-The commits with the messages C3 and C4 now have different commit IDs. The commits C1 and C2 are unchanged. The `master` branch still references C2.
+Notice that the commits with the messages C3 and C4 now have different commit IDs. Git has created two new commits but retained the original commit messages.
+
+The commits `ffd1adb` and `d5843e4` therefore correspond to C3' and C4' in the diagram, respectively.
+
+The commits C1 and C2 are unchanged, and the `master` branch still references C2.
 
 We can now integrate the changes developed on `feature` into `master`:
 
