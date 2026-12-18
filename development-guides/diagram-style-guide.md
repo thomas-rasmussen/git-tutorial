@@ -99,6 +99,13 @@ Keep comparable elements the same size within a diagram. Maintain consistent int
 - Connect arrows to the boundaries of commit boxes. Do not let arrows run through the boxes or text.
 - Introduce bends only when needed to avoid crossing or obscuring elements.
 
+### Unreachable commits
+
+- When a diagram explains how a commit becomes unreachable, keep the original commit visible in the After panel. Use a dashed outline for its box and dashed arrows from that commit to its original parents. Retain the usual shape, colors, identifier and subject. Keep the original commit in place where practical.
+- Determine reachability by following parent arrows from every relevant reference, including branches and tags. A commit remains reachable if any such path leads to it, even when no reference points to it directly. Use solid outlines and arrows for reachable commits.
+- Explain the dashed styling at its first appearance. State which references the diagram considers. A dashed commit still exists in the repository and may be recoverable through the reflog.
+- When a rebase creates replacement commits, show their actual parents. Do not draw arrows between original commits and their replacements merely to indicate which changes were replayed.
+
 ### Divergent histories
 
 - Represent the first-parent history of the central branch (e.g. `master`) along the primary horizontal axis.
@@ -364,6 +371,7 @@ Before finalizing a diagram, check the following:
 - [ ] Multiple-repository panels have consistent widths and padding where appropriate, with heights suited to their contents. Linear histories do not reserve unnecessary vertical levels.
 - [ ] Divergent histories and merges preserve the actual commit topology.
 - [ ] The Before/After panels keep unchanged elements in the same positions and show only the intended state changes.
+- [ ] Dashed commit outlines and parent arrows agree with reachability from the references represented in the diagram.
 - [ ] Transition arrows are visually distinct from parent and reference arrows.
 - [ ] Labels, commands and file contents agree with the surrounding text.
 - [ ] There are no unnecessary annotations, crossed arrows, clipped labels or misleading visual encodings.
