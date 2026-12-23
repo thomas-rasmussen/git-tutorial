@@ -74,7 +74,15 @@ Use monospace fonts for Git commands, reference names, commit identifiers, filen
 | Parent/reference arrows | Stroke 1.6; filled triangular arrowhead |
 | Transition arrow | Stroke approximately 2; open arrowhead |
 
-Keep comparable elements the same size within a diagram. Maintain consistent internal padding and whitespace without reserving unnecessary empty space. Allow approximately 25–30 draw.io units of unobstructed space between a reference box and its target commit box so that the arrow and its arrowhead are clearly recognizable. A gap of 28 units was used successfully in the Remote repositories chapter diagrams. A gap of approximately 23 units between vertically aligned reference boxes remains a useful starting point. These dimensions are recommended defaults, not mandatory measurements; adjust them to the layout and rendered readability.
+### Spacing
+
+Keep comparable elements the same size within a diagram. Use the following spacing recommendations as starting points in draw.io units.
+
+- **Panel margins.** Leave about 16 units between the lowest element and the bottom edge of the panel. In panels without a heading, use the same margin above the uppermost element. In panels with a heading, leave about 16 units between the heading box and the uppermost diagram element.
+- **Reference arrows.** Allow 25–30 units of unobstructed space between a reference box and its target commit box so that the arrow and its arrowhead are easy to recognize. A gap of 28 units worked well in the Remote repositories chapter.
+- **Stacked references.** Leave about 23 units between vertically aligned reference boxes.
+
+Adjust these distances for readability, visual balance and consistency across related diagrams. For example, panel margins of 14–17 units worked well in the Rebasing chapter. Remove unused space left by an empty row unless it helps readers compare corresponding elements across panels.
 
 ## 4. Commits and commit histories
 
@@ -99,9 +107,17 @@ Keep comparable elements the same size within a diagram. Maintain consistent int
 - Connect arrows to the boundaries of commit boxes. Do not let arrows run through the boxes or text.
 - Introduce bends only when needed to avoid crossing or obscuring elements.
 
+### Unreachable commits
+
+- When a diagram explains how a commit becomes unreachable, keep the original commit visible in the After panel. Use a dashed outline for its box and dashed arrows from that commit to its original parents. Retain the usual shape, colors, identifier and subject. Keep the original commit in place where practical. Preserving the central branch’s first-parent history on the primary horizontal axis takes precedence. If a replacement commit occupies the original position, move the unreachable history to a lower row.
+- Determine reachability by following parent arrows from every relevant reference, including branches and tags. A commit remains reachable if any such path leads to it, even when no reference points to it directly. Use solid outlines and arrows for reachable commits.
+- Explain the dashed styling at its first appearance. State which references the diagram considers. A dashed commit still exists in the repository and may be recoverable through the reflog.
+- When a rebase creates replacement commits, show their actual parents. Do not draw arrows between original commits and their replacements merely to indicate which changes were replayed.
+
 ### Divergent histories
 
 - Represent the first-parent history of the central branch (e.g. `master`) along the primary horizontal axis.
+- When a local central branch (e.g. `master`) and its remote-tracking branch (e.g. `origin/master`) have diverged, keep the local branch’s first-parent history on the primary horizontal axis. Place the divergent history of the remote-tracking branch below it. This keeps the first parent of a merge into the local branch on the same axis as the merge commit.
 - Place divergent development histories on separate horizontal levels below that axis.
 - Represent common ancestors only once. Connect divergent histories back to their common parent with direct diagonal arrows.
 - Where practical, align sibling commits vertically, particularly when they share the same parent. The layout represents the topology of the commit graph, not a time scale. There is no need to encode the precise chronological order of independent commits.
@@ -143,7 +159,7 @@ Do not include `HEAD` in every diagram by default. Include it when the current b
 ### Multiple repository diagrams
 
 - Use a separate, clearly titled panel for each repository whose state is relevant to the explanation. A commit with the same identifier represents the same commit in each repository, but its references belong to that repository alone.
-- In vertically stacked repository panels, maintain consistent widths, heading placement and internal padding. Size each panel's height according to the elements it actually contains. A repository with fewer reference boxes or a linear history need not occupy as much vertical space as a repository with more references or divergent histories. This differs from Before/After comparisons, where equal panel sizes and consistent element positions are important.
+- In vertically stacked repository panels, maintain consistent widths, heading placement and internal padding. Size each panel's height according to the elements it actually contains. A repository with fewer reference boxes or a linear history need not occupy as much vertical space as a repository with more references or divergent histories. For comparisons of the same repository at different stages, follow the [Before/After conventions](#7-beforeafter-diagrams).
 - Align the horizontal positions of corresponding commits across repository panels when practical. Use separate vertical levels to represent divergent histories within a repository; keep linear histories on a single horizontal axis. Do not reserve an unused vertical level merely to align different repository panels or distinguish independent commits that are in separate repositories. Commit identifiers and messages establish their identities. Preserve the topology of divergent histories and merges within each repository.
 - Stack repository panels vertically when placing them side by side would make labels too small or histories too cramped.
 - Keep parent and reference arrows within their own repository panels. When illustrating communication rather than a commit history, use neutral operation arrows between repository panels; distinguish them from parent and reference arrows. Place operation labels sufficiently close to the corresponding arrows to make the association clear without overlap.
@@ -167,10 +183,11 @@ Use a Before/After diagram when comparing two repository states makes the effect
 
 ### State panels
 
-- Use two equally sized, light-grey panels with identical styling and headings `Before` and `After`.
-- Prefer positioning Before on the left and After on the right. When the states are too wide to remain readable side by side, stack equally sized panels vertically with Before above After. Preserve the relative positions of unchanged elements in either arrangement.
+- Use two light gray panels with identical styling and headings `Before` and `After`.
+- Prefer side-by-side panels of equal height, with Before on the left and After on the right.
+- When the states are too wide to remain readable side by side, stack panels of equal width with Before above After. Align corresponding elements relative to the top of each panel. The panels may have different heights to avoid unused space below the content.
 - Add short subtitles only where they clarify the states (e.g. "Current branch: master", "Current branch: feature").
-- Keep all unchanged elements in exactly the same relative positions in both panels. Reserve room in the Before panel for elements that will appear in the After panel. Leave empty space in the After panel where elements have disappeared.
+- Keep unchanged elements in the same relative positions in both panels. Commits that become unreachable may move to a lower row as described in [Unreachable commits](#unreachable-commits). Reserve space for elements that appear or disappear only where needed to keep unchanged elements aligned.
 - Do not independently recenter or rearrange the commit history in either panel. Readers should be able to identify the effect of the command by comparing the two states.
 - When a reference changes its target, reposition its box as needed to maintain the established alignment with its target. Preserve all unchanged reference relationships.
 
@@ -178,9 +195,12 @@ Use a Before/After diagram when comparing two repository states makes the effect
 
 - Place a thin, neutral-grey transition arrow in the gap between the panels, pointing from left to right or from top to bottom according to the panel arrangement.
 - Use `#64748B`, an open arrowhead and a stroke of approximately 2 units. Keep the arrow visually subordinate to the states.
-- Center the command above a horizontal transition arrow or place it beside a vertical transition arrow in regular monospace text, using `#475569`.
+- Introduce Git commands and options in the accompanying or preceding text before using them in a diagram. For a conceptual illustration, use a short descriptive label such as “Rebasing feature onto master”.
+- Center the label above a horizontal transition arrow.
+- Center a vertical transition arrow horizontally between the panels. Left-align its label about 12 draw.io units to the right of the arrow.
+- Use regular monospace text for commands and regular sans-serif text for descriptions, both in `#475569`.
 - Do not put the command in a box or add a terminal prompt (`$`) to the command label.
-- Allow sufficient space for the entire command between the panels.
+- Allow sufficient space for the entire label between the panels.
 - The transition arrow represents an operation, not a Git reference or parent relationship. It points from Before to After, whereas parent arrows point from a commit towards its ancestors.
 
 ### Typical operations
@@ -234,6 +254,13 @@ Using branch-associated colors for conflicting file contents is a deliberate exc
 - Ensure alternative text describes the relevant relationships or state change, not just the colors and shapes. For example: "Before and after switching to feature. HEAD points to master before the switch and to feature afterwards. Both branches point to C2 in both states."
 - Keep terminology, branch names, commit identifiers and commands consistent with the surrounding tutorial text.
 
+### Lettering panels
+
+- When comparing independent scenarios, use capital letters (A, B, C, …) to identify the panels in the text, caption and alternative text.
+- Place each letter in the upper-left corner of its panel, separate from the centered heading. Use the same bold type, size and color as the heading. Omit punctuation and decorative borders around the letter.
+- For successive states of the same scenario, use descriptive headings such as `Before` and `After` without letters.
+- If a lettered panel contains a Before/After comparison, keep the light gray background of the outer panel. Place the two states in white subpanels with subtle borders. Put the transition arrow and its label in the gap between them, following the [Before/After conventions](#7-beforeafter-diagrams).
+
 ### Embedding diagrams in the tutorial
 
 Use the semantic HTML figure structure documented in the [visual design guide](visual-design-guide.md#6-figures-in-the-tutorial): a `figure` with class `tutorial-figure`, an `img` with meaningful alternative text, and a `figcaption` where appropriate. Let `styles.css` control shared figure alignment, spacing, responsive sizing and caption presentation. Preserve individual image widths only when justified by readability or layout. Avoid Markdown image syntax and redundant inline presentation rules for tutorial diagrams.
@@ -284,7 +311,7 @@ This checkpoint is part of the final individual chapter and appendix reviews, ra
 
 ### Export settings
 
-Use the following settings for all SVG exports, whether generated by the export script or exported manually in draw.io Desktop:
+The export script uses the following settings for SVGs committed to the repository.
 
 | Setting | Value | CLI option |
 |---|---|---|
@@ -298,7 +325,9 @@ Use a transparent canvas in the exported SVG. This does not mean removing the ex
 
 ### Automated export
 
-Use [`scripts/export-diagrams.sh`](../scripts/export-diagrams.sh) to generate SVG files from the editable sources. Run the script manually using Git Bash. It requires draw.io Desktop and its command-line interface, but no additional XML parser or programming language. The script applies the standard export settings automatically.
+Generate every SVG diagram committed to the repository from its editable source using [`scripts/export-diagrams.sh`](../scripts/export-diagrams.sh). Run the script manually using Git Bash. It requires draw.io Desktop and its command-line interface, but no additional XML parser or programming language. The script applies the standard export settings automatically.
+
+Other rendering methods may be used for temporary visual checks during development. Keep these previews outside the repository and never commit them. Check the script-generated SVGs in the rendered tutorial before finalizing the review, since previews may differ from the exported figures.
 
 By default, the script expects the draw.io executable at `/c/Program Files/draw.io/draw.io.exe`. If draw.io is installed elsewhere, set the `DRAWIO` environment variable to the executable path when invoking the script.
 
@@ -329,7 +358,7 @@ Do not integrate the export script into Quarto rendering or require draw.io to r
 - Preserve existing export filenames where practical during active development. Renumber chapter-specific diagrams when finalizing a chapter or appendix review, following the procedure above. If a filename changes, update all affected references.
 - Crop exported SVGs to the diagram and ensure text and arrows are not clipped. With the export border set to zero, any intended outer spacing must be provided by the diagram layout or figure styling.
 - Check the rendered figure in the tutorial at its actual display width; adjust the layout if text becomes too small or command labels do not fit. Verify that the intended colors are retained with both light and dark browser color preferences.
-- Review the resulting changes with Git and commit the updated source and exports together, along with any affected chapter source.
+- Review the changes with Git and commit the updated source and exports together with any affected chapter source whenever possible. If the script is unavailable during an iterative review, identify any pending exports when sharing source changes on the feature branch. Regenerate, review and commit those SVGs before integrating the branch.
 - Avoid unnecessary renaming of legacy source files or exports during intermediate development. This does not preclude deliberate naming standardization or the final review checkpoint described above.
 
 ## 11. Reference examples from Chapter 6
@@ -361,14 +390,16 @@ Before finalizing a diagram, check the following:
 - [ ] Branch references and HEAD point to the correct targets, using the established colors and positioning where applicable. Reference arrows have sufficient space, and references are arranged in a balanced, unambiguous layout.
 - [ ] Multiple-repository panels have consistent widths and padding where appropriate, with heights suited to their contents. Linear histories do not reserve unnecessary vertical levels.
 - [ ] Divergent histories and merges preserve the actual commit topology.
-- [ ] The Before/After panels keep unchanged elements in the same positions and show only the intended state changes.
+- [ ] Side-by-side Before/After panels have equal heights. Stacked Before/After panels have equal widths and consistent top alignment.
+- [ ] The Before/After panels keep the central branch’s first-parent history on the primary horizontal axis and preserve the positions of unchanged elements. Unreachable commits move to a lower row when needed.
+- [ ] Dashed commit outlines and parent arrows agree with reachability from the references represented in the diagram.
 - [ ] Transition arrows are visually distinct from parent and reference arrows.
 - [ ] Labels, commands and file contents agree with the surrounding text.
 - [ ] There are no unnecessary annotations, crossed arrows, clipped labels or misleading visual encodings.
 - [ ] The figure remains readable at its rendered size and uses the standard embedding conventions, including appropriate alternative text.
 - [ ] Source and page names follow the naming convention, and exported SVG filenames match the chapter source references.
 - [ ] At the final individual chapter or appendix review (and when finalizing subsequent changes to the diagram sequence), chapter-specific pages and export numbers follow their order of appearance without gaps. All affected references have been checked, obsolete exports have been removed where safe, and the rendered figures display the intended diagrams.
-- [ ] SVGs have been regenerated from the editable source using the export script or equivalent manual settings: transparent background, Light appearance, zero border and no embedded diagram data.
+- [ ] All new and revised SVG diagrams were generated from their editable sources using `scripts/export-diagrams.sh`. No temporary previews are staged for commit.
 - [ ] The rendered figure retains its intended colors with light and dark browser color preferences.
 - [ ] Editable source, SVG export and any affected caption or alternative text are consistent.
 
