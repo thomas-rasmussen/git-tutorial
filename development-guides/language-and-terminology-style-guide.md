@@ -116,6 +116,8 @@ Describe staging as updating the proposed snapshot, not as placing a collection 
 | Unreachable commit | A commit not reachable by following parent relationships from references (including detached `HEAD`, where applicable). Distinguish lack of reachability from deletion of the object; reflogs may still provide access to it. |
 | Reflog | A local log of updates to a reference. Do not confuse it with the commit history displayed by `git log`. |
 
+Distinguish rewriting commit history from modifying a commit object. Once created, a commit cannot be modified in place. Amending creates a replacement commit. Rebasing can also create replacement commits, for example when replaying changes onto a different parent. When explaining these operations, describe what changes in the branch history and avoid implying that Git edits the original commit.
+
 Use *commit history* rather than alternate between terms such as *commit log* and *commit history* for variety. A log or log output is a representation of history, not the history itself.
 
 Avoid implying that a commit contains only the changes made since its parent commit. A diff describes differences between snapshots; it is not the snapshot itself. It is nevertheless natural to say that a commit introduces changes.
@@ -169,11 +171,12 @@ A file can have both staged and unstaged changes. A path removed from the index 
 | Remote-tracking branch | A local reference tracking the state of a branch in another repository. It reflects information obtained through communication with that repository, not necessarily its current state. |
 | Upstream branch | The branch configured as the upstream of a local branch, normally represented locally by a remote-tracking branch or, in some configurations, another local branch. Do not equate an upstream with a remote repository. |
 | Bare repository | A repository without a working tree of its own. |
-| Shared history | Commit history that other people or repositories may have based work on. Distinguish rewriting it from rewriting private history. |
+| Private history | Commit history that has not been made available to others. |
+| Shared history | Commit history that has been made available to others, regardless of whether they have retrieved it or based work on it. |
 
 Use *exchange commits* as a general description of communication between repositories when discussing commit histories. This is a pedagogical simplification, not a claim that commits are the only objects transferred or that only branch references can be exchanged. Use *share commits* or *share changes* when explaining the motivation for collaboration. When the operation matters, prefer the specific verb *push* or *fetch*. Use *retrieve commits* to describe fetching and *integrate changes* to describe merging or other integration operations. Fetching does not itself integrate the retrieved changes into the current branch.
 
-Use *synchronize* with an explicit or clearly understood scope, such as synchronizing the histories of two branches. Do not imply that repositories have identical contents, configuration or working trees merely because their branch tips agree. Avoid alternating between *publish*, *share*, *exchange* and *push* as interchangeable descriptions of a particular operation. Use *publish* only when the intended meaning is making work available to others, rather than as a routine synonym for pushing.
+Use *synchronize* with an explicit or clearly understood scope, such as synchronizing the histories of two branches. Do not imply that repositories have identical contents, configuration or working trees merely because their branch tips agree. Use *push* for the Git operation and *share* for making commit history available to others. Use *private history* and *shared history* consistently rather than *unpublished history* and *published history*. Whether collaborators have based work on shared history is a separate consideration; distinguish the availability of the history from dependence on it. Avoid using *publish* as an alternative technical term for pushing or sharing commit history; preserve verbatim command output and ordinary uses of the word in other contexts.
 
 When describing a remote as a backup, specify that it contains the committed work pushed to it. Do not imply that it is a complete backup of the local repository or that a copy on the same computer protects against loss of that computer.
 

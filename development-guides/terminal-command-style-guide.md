@@ -8,6 +8,14 @@ This style guide applies to Git commands, Git Bash commands, GitHub CLI commands
 
 ## General conventions
 
+### Inline commands and terminal blocks
+
+Use inline code when explaining what a command does or describing what someone could do in a hypothetical situation. For example, when revisiting an earlier example, we might explain how `git tag feature-backup` would preserve access to the original history without expecting readers to recreate the repository or run the command.
+
+Use a terminal block when presenting commands for readers to run as they follow a worked example, complete an exercise, or work through a solution. This distinction helps readers recognise when to follow along in their own terminal.
+
+See the [terminal output formatting style guide](terminal-output-formatting-style-guide.md) for prompts, command output, and output-only excerpts.
+
 ### Spacing
 
 Use a single space to separate command names, subcommands, options, option values, and positional arguments, except where the syntax requires otherwise or where one of the conventions below specifies a different form.
@@ -80,6 +88,10 @@ The preference for double quotation marks applies only when the two forms are fu
 Avoid redundant path prefixes. For example, prefer `git add file.txt` over `git add ./file.txt` when the two invocations are equivalent.
 
 Use explicit path prefixes when required for correctness or when the path notation itself is being introduced or illustrated.
+
+### Staging files
+
+When staging a single file, specify its name explicitly, as in `git add file1.txt`. When staging several files, list their names if the selection matters. Use `git add .` when the example calls for staging all changes in the current directory and its subdirectories or specifically illustrates the scope of the command.
 
 ### Command simplicity
 

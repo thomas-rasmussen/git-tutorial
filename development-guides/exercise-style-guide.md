@@ -103,6 +103,8 @@ Where appropriate, progress from guided practice to more independent tasks. Begi
 
 Conceptual questions can also be useful at the beginning of an exercise or chapter's exercise set, for example to establish the reader's understanding before asking them to apply it. Do not impose a fixed order on the four exercise types.
 
+Conceptual exercises are particularly suitable for exploring complex repository states and relationships. By removing the need to establish and manipulate repositories, they allow readers to concentrate on reasoning about Git's behavior. Where appropriate, use conceptual exercises to explore situations that would be unnecessarily demanding to reproduce in a practical exercise.
+
 Use the degree of guidance deliberately. An exercise should not give away the decision that it is intended to teach, nor should it require the reader to discover an unfamiliar command accidentally.
 
 | Degree or purpose of guidance | Example instruction |
@@ -226,6 +228,8 @@ A solution is a learning resource, not merely an answer key. Match the level of 
 | Conceptual | Clear reasoning about Git's behavior, including the relevant repository state or relationships. Commands or diagrams may support the explanation but are not always necessary. |
 
 - Answer every question explicitly and address all constraints in the task.
+- When an exercise or step contains multiple questions, generally address them in the same order in the solution. Make it easy for readers to identify the answer to each question. Combine closely related answers when doing so improves the explanation.
+- In longer conceptual exercises with several related questions, consider numbering the questions and using matching numbered headings in a single collapsible solution for each group. Give each heading a short description of the topic it addresses. Restart numbering for each group. If a short explanation answers the questions clearly, keep it together without separate headings.
 - Show commands in executable order using the exercise's actual filenames, branches, and repository state. Do not require additional unstated setup.
 - Include output where it helps the reader verify a result or interpret Git's behavior. Omit irrelevant or repetitive output when it adds no learning value.
 - Explain why the result follows when reasoning is part of the learning objective. Avoid repeating explanations from the chapter in full when a brief explanation is sufficient.

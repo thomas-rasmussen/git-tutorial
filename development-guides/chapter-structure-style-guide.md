@@ -155,6 +155,8 @@ Maintain a logical heading hierarchy in the Quarto source.
 - Use level-two headings for major sections and level-three headings for their subsections. Introduce deeper levels only when warranted by the material.
 - Do not use a heading level merely to achieve a visual appearance. Do not skip levels or introduce an additional level-one heading inside an ordinary chapter.
 - Use informative headings that reflect the organization of the material, following the sentence-case and grammatical conventions in the language and terminology style guide.
+- Integrate examples into the sections they illustrate when the explanation leads naturally into the demonstration. Moving from a concept to a practical example does not by itself warrant a new subsection.
+- Give an example its own subsection when it illustrates a distinct application, introduces a substantial stage of a running example, or would be useful to locate directly in the table of contents. Prefer a descriptive heading that identifies the subject or operation.
 - Use stable section identifiers for material that needs to be cross-referenced. Check affected cross-references when changing the organization of a chapter.
 
 The default headings for summaries and exercise sections are `## Summary` and `## Exercises`. Individual exercise headings follow the exercise style guide.
