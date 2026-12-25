@@ -4,6 +4,7 @@ set -euo pipefail
 
 # Configuration. DRAWIO can also be supplied as an environment variable.
 DRAWIO=${DRAWIO:-'/c/Program Files/draw.io/draw.io.exe'}
+REQUIRED_DRAWIO_VERSION=32.7.4
 EXPORT_OPTIONS=(--format svg --border 0 --transparent --svg-theme light)
 EXPORT_TIMEOUT=60  # Seconds to wait for a detached Windows export.
 
@@ -133,6 +134,13 @@ if $dry_run; then
 fi
 
 command -v "$DRAWIO" >/dev/null 2>&1 || die "draw.io not found: $DRAWIO. Set DRAWIO to the executable path."
+
+# Windows draw.io may print a leading blank line and CRLF line endings.
+# Reject a mismatch before creating temporary exports or replacing SVGs.
+drawio_version=$("$DRAWIO" --version | awk '{ sub(/\r$/, ""); if (NF) print }') \
+    || die "Cannot determine draw.io version: $DRAWIO."
+[[ $drawio_version == "$REQUIRED_DRAWIO_VERSION" ]] \
+    || die "draw.io version '${drawio_version:-unknown}' does not match required version $REQUIRED_DRAWIO_VERSION."
 
 # Export to a fresh temporary directory on the same filesystem. Existing
 # SVGs are replaced only after a new, nonempty SVG has been produced.
