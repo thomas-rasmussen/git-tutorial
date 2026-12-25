@@ -1,3 +1,4 @@
 /.quarto/
+/git-tutorial.Rproj
 .Rproj.user/
 **/*.quarto_ipynb
