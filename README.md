@@ -25,12 +25,11 @@ See the [Preface](https://thomas-rasmussen.github.io/git-tutorial/) and the [Git
 
 The tutorial is written in [Quarto](https://quarto.org/) Markdown (`.qmd`) and rendered as an HTML book. It uses Quarto's Lumen theme, with custom styling defined in [`styles.css`](styles.css). HTML is also used within the source files where needed.
 
-The tutorial has been developed using the following tools:
+You can edit the source files in any text editor. Use the Quarto CLI from the command line to preview and render the tutorial.
 
 | Tool | Purpose | Required to render the tutorial? |
 |---|---|---|
 | [Quarto CLI](https://quarto.org/docs/get-started/) | Rendering the tutorial and seminar slides | Yes |
-| [RStudio](https://posit.co/products/open-source/rstudio/) | Editing source files and working with the Quarto project | No |
 | Git for Windows (including Git Bash) | Version control, developing and testing examples and exercises, and running maintenance scripts | No |
 | [draw.io Desktop](https://github.com/jgraph/drawio-desktop) | Creating, editing and exporting diagrams | No |
 | GitHub CLI | Developing and testing examples involving GitHub | No |
@@ -67,8 +66,6 @@ quarto render
 The rendered tutorial is written to the `docs/` directory, as specified in [`_quarto.yml`](_quarto.yml). Open `docs/index.html` to view the rendered tutorial locally. The rendered files in `docs/` are tracked in Git and used to publish the tutorial on GitHub Pages.
 
 Previewing can also modify generated files in `docs/`. Do not commit these intermediate changes. Before committing the regenerated tutorial, perform a full render, verify the result and review the generated changes with Git.
-
-RStudio can also be used to render or preview the project, but is not required.
 
 ## Rendering the seminar slides
 
@@ -156,7 +153,6 @@ The shared visual framework uses a neutral slate palette, component-specific sty
 | `development-guides/` | Authoring, maintenance and collaboration guidelines |
 | `docs/` | Rendered HTML tutorial published on GitHub Pages |
 | `slides.qmd` / `slides.html` | Seminar slide source and rendered presentation |
-| `git-tutorial.Rproj` | RStudio project file |
 
 ## Development guides
 
