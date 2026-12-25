@@ -29,9 +29,9 @@ You can edit the source files in any text editor. Use the Quarto CLI from the co
 
 | Tool | Purpose | Required to render the tutorial? |
 |---|---|---|
-| [Quarto CLI](https://quarto.org/docs/get-started/) | Rendering the tutorial and seminar slides | Yes |
+| [Quarto CLI 1.11.10](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.10) | Rendering the tutorial and seminar slides | Yes |
 | Git for Windows (including Git Bash) | Version control, developing and testing examples and exercises, and running maintenance scripts | No |
-| [draw.io Desktop](https://github.com/jgraph/drawio-desktop) | Creating, editing and exporting diagrams | No |
+| [draw.io Desktop 32.7.4](https://github.com/jgraph/drawio-desktop/releases/tag/v32.7.4) | Creating, editing and exporting diagrams | No |
 | GitHub CLI | Developing and testing examples involving GitHub | No |
 
 The source files do not contain executable R, Python or other computational code cells. No R or Python installation, additional language packages or LaTeX installation is required to render the HTML tutorial. The Git commands presented in the tutorial are examples, not commands executed during rendering.
@@ -42,12 +42,29 @@ The tutorial was initially developed without the use of generative AI. During su
 
 ## Rendering the tutorial
 
-Install Quarto and obtain a local copy of the repository, for example by cloning it:
+Use the exact versions listed above on each computer where you generate files. Git tracks the rendered book and exported diagrams, so switching tool versions can produce changes even when the sources are identical.
+
+On Windows, install Quarto using the MSI installer linked from the release page above. Open a new Git Bash terminal and check the versions before previewing or rendering, especially after an update or when switching computers.
+
+```bash
+quarto --version
+quarto pandoc --version
+```
+
+Expect Quarto 1.11.10 and its bundled Pandoc 3.10 (Lua 5.4). If you need several Quarto versions, extract the Windows ZIP for each release to a separate directory. To select a version for the current Git Bash session, put the directory containing its `quarto.exe` first on `PATH`. For example, if that directory is `C:\Tools\quarto-1.11.10\bin`, run the following command and repeat the version checks.
+
+```bash
+export PATH="/c/Tools/quarto-1.11.10/bin:$PATH"
+```
+
+Obtain a local copy of the repository, for example by cloning it:
 
 ```bash
 git clone https://github.com/thomas-rasmussen/git-tutorial.git
 cd git-tutorial
 ```
+
+**Check the version before rendering.** [`_quarto.yml`](_quarto.yml) specifies the required Quarto version. A full render can clear `docs/` before Quarto reports a version mismatch. If that happens, inspect `git status`. If `docs/` was clean beforehand and the only changes are the resulting deletions, run `git restore docs/` from the repository root to recover the tracked files.
 
 During development, prefer the following command from the root of the repository for iterative reading and visual review:
 
@@ -83,7 +100,13 @@ The rendered presentation is written to `slides.html` in the root of the reposit
 
 The editable `.drawio` files and the generated SVG files are stored in [`diagrams/`](diagrams/). When creating or modifying a diagram, edit its `.drawio` source and regenerate the corresponding SVGs using [`scripts/export-diagrams.sh`](scripts/export-diagrams.sh).
 
-The script requires Git Bash and draw.io Desktop with a command-line interface supporting the specified SVG export options. By default, it expects draw.io to be installed at `/c/Program Files/draw.io/draw.io.exe`. If it is installed elsewhere, the executable path can be specified using the `DRAWIO` environment variable.
+Use the draw.io Desktop release listed above for editing and exporting diagrams. Run the export script in Git Bash. It checks the exact version before exporting and stops on a mismatch without replacing any SVGs. The `--help` and `--dry-run` options work without draw.io.
+
+By default, the script uses `/c/Program Files/draw.io/draw.io.exe`. To select a different installation, set `DRAWIO` to the path of its executable. Check the selected version in Git Bash with the following command.
+
+```bash
+"${DRAWIO:-/c/Program Files/draw.io/draw.io.exe}" --version
+```
 
 Run the following commands in Git Bash from the root of the repository:
 
@@ -101,7 +124,7 @@ bash scripts/export-diagrams.sh --dry-run part1-ch06
 bash scripts/export-diagrams.sh --help
 ```
 
-The intended export settings are SVG format, a transparent background, Light appearance, zero export border and no embedded copy of the editable diagram.
+The script exports transparent SVGs with Light appearance, zero border and no embedded copy of the editable diagram. It uses `--embed-svg-fonts false` to keep native SVG text as a fallback for HTML labels. This avoids embedding PNGs that can differ between computers. In viewers that use the fallback, some formatting such as bold text within a label may be lost.
 
 The export script is run manually and is independent of Quarto rendering. When diagrams are modified, review the regenerated SVGs and commit them together with their editable sources. See the [diagram style guide](development-guides/diagram-style-guide.md) for the naming conventions, visual conventions and detailed export procedure.
 
