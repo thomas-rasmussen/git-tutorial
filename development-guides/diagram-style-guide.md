@@ -325,13 +325,22 @@ The export script uses the following settings for SVGs committed to the reposito
 | Border width | 0 pixels | `--border 0` |
 | Transparent background | Enabled | `--transparent` |
 | Appearance | Light (not Automatic) | `--svg-theme light` |
+| Embed fonts | Disabled | `--embed-svg-fonts false` |
 | Include a copy of the diagram | Disabled | Omit `--embed-diagram` |
 
 Use a transparent canvas in the exported SVG. This does not mean removing the explicit white fills from commit boxes, file cards or other diagram elements. Set Appearance to Light in the advanced SVG export settings so that the diagram retains its intended colors regardless of the browser's color scheme. Do not embed editable diagram data in SVGs: the separate `.drawio` source is the authoritative editable version.
 
+For HTML-formatted labels, draw.io can embed PNG images as fallbacks for viewers that cannot display the HTML. These images can differ between computers even when the source and draw.io version are identical. With `--embed-svg-fonts false`, the tested exports retained the HTML labels and used native SVG text for the fallbacks. This also reduced file sizes.
+
+Fallback text may lose formatting such as bold emphasis within a label. Keep the meaning clear without that emphasis. When changing export settings, check representative multiline labels, file paths and mixed formatting in the rendered tutorial and inspect the fallback text for omissions or truncation.
+
 ### Automated export
 
 Generate every SVG diagram committed to the repository from its editable source using [`scripts/export-diagrams.sh`](../scripts/export-diagrams.sh). Run the script manually using Git Bash. It requires draw.io Desktop and its command-line interface, but no additional XML parser or programming language. The script applies the standard export settings automatically.
+
+Use the exact draw.io Desktop release listed in the [README](../README.md#development-tools-and-dependencies) for editing and exporting. The script checks the selected executable against `REQUIRED_DRAWIO_VERSION` before exporting. If the version cannot be determined or does not match, the script stops without replacing any SVGs. Neither `--help` nor `--dry-run` checks the installed version.
+
+For changes to the required version or export settings, follow the [upgrade procedure](technical-verification-guide.md#114-upgrading-rendering-tools) and commit the regenerated output separately from the configuration changes.
 
 Other rendering methods may be used for temporary visual checks during development. Keep these previews outside the repository and never commit them. Check the script-generated SVGs in the rendered tutorial before finalizing the review, since previews may differ from the exported figures.
 

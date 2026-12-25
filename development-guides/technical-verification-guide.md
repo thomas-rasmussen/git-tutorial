@@ -464,6 +464,16 @@ Inspect affected source files and relevant generated files. Ensure that generate
 
 Communicate any implementation, integration or rendering checks that could not be completed in the available environment.
 
+### 11.4. Upgrading rendering tools
+
+Use the same versions and export settings on the computers used to generate tracked files. A tool update can change many files even when the tutorial sources are unchanged. Keep upgrades separate from content revisions so the generated changes can be reviewed on their own.
+
+1. **Prepare the upgrade.** Start with a clean working tree on a dedicated branch. Agree on the exact release and update the applicable requirement, including the patch version. Set `quarto-required` in [`_quarto.yml`](../_quarto.yml) for Quarto or `REQUIRED_DRAWIO_VERSION` in the [export script](../scripts/export-diagrams.sh) for draw.io Desktop. Update the release links and version information in the [README](../README.md#development-tools-and-dependencies). Keep the [diagram export settings](diagram-style-guide.md#export-settings) consistent with the script.
+2. **Check the active tools.** On the first computer, select the intended releases and follow the README version checks. Verify Quarto and its bundled Pandoc with `quarto --version` and `quarto pandoc --version`. For diagram exports, check the executable selected by `DRAWIO` or the script's default path. A full render can clear `docs/` before rejecting a Quarto version mismatch. Use a disposable copy for deliberate mismatch tests.
+3. **Regenerate and inspect the output.** After a draw.io upgrade or a change to the export settings, run `bash scripts/export-diagrams.sh` without arguments to regenerate all diagrams. For a Quarto-only upgrade, reuse the tracked SVGs. Run the [terminal output regression tests](../tests/terminal-output/README.md) with the bundled Pandoc. Stop any running preview, run `quarto render` for the full book, then run `quarto render slides.qmd` for the slides. Inspect terminal formatting, navigation, diagrams and slides, including representative multiline and formatted labels.
+4. **Review and commit.** Check `git status --short` and `git diff --stat`. Review new assets and deletions as well as modified files. Investigate unexpected changes. Commit the regenerated output separately from changes to the requirements, scripts and documentation.
+5. **Verify repeatability.** Repeat the same generation steps on the first computer without changing the sources. Then check out the same commit on the second computer with a clean working tree, verify the active versions there and repeat the generation steps. Expect a clean working tree after each run. Investigate any differences before integration, checking for line-ending conversions and comparing affected files directly when necessary. For an exact byte comparison, run `sha256sum` on the same files on both computers.
+
 ## 12. Temporary and isolated verification resources
 
 ### 12.1. Isolation
