@@ -294,7 +294,13 @@ Examples:
 | `app-git-index.drawio` | `01` | `app-git-index-01.drawio.svg` |
 | `app-git-references.drawio` | `01` | `app-git-references-01.drawio.svg` |
 
+### Removing or replacing diagrams
+
+Whenever you remove or replace a diagram, check the tutorial, seminar slides and other repository materials for uses of the old diagram. If it is no longer used, remove its obsolete SVG export and the corresponding page from the multi-page draw.io file or delete the obsolete standalone source. Preserve any source or export still needed by another diagram or by the replacement.
+
 ### Diagram ordering and numbering during final reviews
+
+During the final review of each chapter or appendix, check every diagram against this guide. Bring the source file organization, page names, SVG filenames and visual design into line with the conventions above.
 
 Stable page names and export filenames minimize unnecessary changes during active development. Temporary gaps or out-of-order numbers are acceptable at this stage, but should not become a permanent naming convention.
 
@@ -307,7 +313,7 @@ As part of the final individual review of each chapter or appendix, arrange chap
 - Render the affected material and verify that each figure shows the intended diagram, not merely that the referenced SVG exists. Check the final page order, filenames, links, captions and alternative text.
 - Review and commit the source, exports, reference updates and obsolete-file removals together.
 
-This checkpoint is part of the final individual chapter and appendix reviews, rather than a requirement to renumber diagrams after every intermediate edit. Coordinate the conventions with #23 (tutorial structure, file naming and cross-references), and coordinate any broader unused-diagram cleanup with #15.
+This checkpoint is part of the final individual chapter and appendix reviews, rather than a requirement to renumber diagrams after every intermediate edit. Coordinate the conventions with #23 (tutorial structure, file naming and cross-references).
 
 ### Export settings
 
@@ -398,6 +404,7 @@ Before finalizing a diagram, check the following:
 - [ ] There are no unnecessary annotations, crossed arrows, clipped labels or misleading visual encodings.
 - [ ] The figure remains readable at its rendered size and uses the standard embedding conventions, including appropriate alternative text.
 - [ ] Source and page names follow the naming convention, and exported SVG filenames match the chapter source references.
+- [ ] For each removed or replaced diagram, check for other uses and remove obsolete source pages, standalone sources and SVG exports.
 - [ ] At the final individual chapter or appendix review (and when finalizing subsequent changes to the diagram sequence), chapter-specific pages and export numbers follow their order of appearance without gaps. All affected references have been checked, obsolete exports have been removed where safe, and the rendered figures display the intended diagrams.
 - [ ] All new and revised SVG diagrams were generated from their editable sources using `scripts/export-diagrams.sh`. No temporary previews are staged for commit.
 - [ ] The rendered figure retains its intended colors with light and dark browser color preferences.
