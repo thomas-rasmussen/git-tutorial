@@ -5,6 +5,8 @@ project:
     browser: true
     watch-inputs: true
     
+quarto-required: "1.11.10"
+
 page-navigation: true
 book:
   title: "Git tutorial"
