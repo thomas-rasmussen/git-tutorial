@@ -181,6 +181,16 @@ Testing Git on another operating system may provide sufficient assurance of ordi
 
 Communicate environmental differences and limitations when they materially affect the conclusions that can be drawn from verification.
 
+### 4.1. Checking Git behavior across versions
+
+Before running examples or exercises, check `git --version` in the shell that will run the commands. Include the version and platform in the verification summary when the version falls below the reader minimum or when the environment affects how to interpret the result. One entry per environment is sufficient.
+
+- **Older than the reader minimum.** You can still check the sequence of steps and inspect the resulting repository state. Report what worked in that environment. If Git rejects an option, check its availability in the minimum supported version before treating the failure as a problem with the tutorial.
+- **Compatibility with the reader minimum.** Consult documentation for the minimum version or test on that version when a command, option or behavior may depend on the release. A successful run on a newer version alone cannot settle that question.
+- **Differences in terminal output.** Apply section 9.2. If a difference affects what readers must do or how they interpret the result, check the relevant step on the reference version before revising the transcript to match another environment.
+
+If a material question remains unresolved, repeat the affected steps in a suitable environment. When the AI assistant cannot perform that check independently, identify what remains uncertain and request a focused check from the author as described in section 13.4. A version difference alone does not require the author to rerun an exercise.
+
 ## 5. Verifying technical explanations
 
 Assess whether technical explanations accurately describe the concepts, operations and relationships they are intended to explain.
