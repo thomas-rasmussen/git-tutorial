@@ -1596,7 +1596,7 @@ Imagine that you are preparing an analysis at work and want to continue working 
 
 Create a bare repository named `shared.git` in `~/ex01-remotes/`. In the same parent directory, create a working repository named `work` containing a file named `plan.txt` with the line `Analysis plan`. Commit the file with the message "Add analysis plan".
 
-Configure `shared.git` as a remote named `origin` in the working repository. Publish the `master` branch and configure its upstream.
+Configure `shared.git` as a remote named `origin` in the working repository. Push the `master` branch and configure its upstream.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
@@ -1850,9 +1850,9 @@ $ cd ~/ex03-remotes
 $ git clone ~/ex03-remotes/shared.git bob
 ```
 
-<b>Step 1. Publish the development branch.</b>
+<b>Step 1. Share the development branch.</b>
 
-In Alice's repository, create and switch to `document-input`. Append the line `Input: data.csv` to `README.md` and commit the change with the message "Document input". Publish the branch and configure its upstream.
+In Alice's repository, create and switch to `document-input`. Append the line `Input: data.csv` to `README.md` and commit the change with the message "Document input". Push the branch and configure its upstream.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
@@ -1894,7 +1894,7 @@ Fetching creates `origin/document-input`, but no corresponding local branch. The
 
 <b>Step 3. Integrate and delete the branch.</b>
 
-Return to Alice's repository. Retrieve and integrate Bob's contribution into the development branch. Switch to `master` and integrate the completed development branch. Publish the integrated history, delete `document-input` in the central repository, and delete Alice's local development branch.
+Return to Alice's repository. Retrieve and integrate Bob's contribution into the development branch. Switch to `master` and integrate the completed development branch. Push the integrated history, delete `document-input` in the central repository, and delete Alice's local development branch.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
@@ -2026,7 +2026,7 @@ The commit with the message "Add publication task" is the parent of Alice's curr
 
 <b>Step 2. Share the change.</b>
 
-Publish the new commit and integrate it in Bob's repository. Why is a normal push sufficient? Why would resetting `master` to the initial commit not meet the requirements of this exercise?
+Push the new commit and integrate it in Bob's repository. Why is a normal push sufficient? Why would resetting `master` to the initial commit not meet the requirements of this exercise?
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
@@ -2067,7 +2067,7 @@ $ git commit -m "Add report"
 
 <b>Step 1. Configure the remotes.</b>
 
-Configure the two remotes with the names `origin` and `archive`. Publish `master` to both, configuring only `origin/master` as the upstream of the local branch.
+Configure the two remotes with the names `origin` and `archive`. Push `master` to both, configuring only `origin/master` as the upstream of the local branch.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
