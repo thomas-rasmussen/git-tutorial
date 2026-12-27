@@ -182,7 +182,9 @@ Git aliases let you define shortcuts for Git commands. Aliases are particularly 
 $ git config set --global alias.st status
 ```
 
-As seen above, aliases are settings in configuration files in the `alias` section. The value specifies the Git command and any additional arguments to use. If the alias value contains spaces, enclose the value in quotes. Choose a descriptive alias name that does not conflict with an existing Git subcommand.
+As seen above, aliases are settings in configuration files in the `alias` section. The value specifies the Git command and any additional arguments to use. If the alias value contains spaces, enclose the value in quotes.
+
+Choose a descriptive alias name that does not conflict with an existing Git subcommand. If you give an alias the same name as an existing Git command, Git normally runs the command and leaves the alias in your configuration. An alias that works today can therefore stop working if a later version of Git introduces a command with the same name.
 
 A more practical example is the `git log` command. Unlike graphical Git clients, Git's command-line interface does not display the commit history as a graph by default. However, `git log --graph` can display a text-based representation of the history. For example, the following command displays a compact, text-based graph of the commit history:
 
