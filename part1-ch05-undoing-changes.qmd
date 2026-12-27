@@ -4,12 +4,14 @@ When working with Git, you will inevitably make mistakes or make changes that yo
 
 Git provides several commands for undoing changes, depending on whether the changes are in the working tree, the staging area, or have already been committed. Some commands allow you to undo changes while preserving your work, whereas others permanently discard changes.
 
-In this chapter, you will learn how to use `git commit --amend` to modify the current commit, `git restore` to discard and unstage changes, and `git reset` to undo commits. You will also learn which operations can permanently discard uncommitted changes.
+In this chapter, you will learn how to use `git commit --amend` to replace the current commit, `git restore` to discard and unstage changes, and `git reset` to undo commits. You will also learn which operations can permanently discard uncommitted changes.
 
 
 ## Amending the current commit
 
-Common mistakes include forgetting to stage changes before making a commit and making typos in commit messages. You could make an additional commit to include forgotten changes, but this would make the commit history less tidy. Furthermore, an additional commit cannot correct a typo in an earlier commit message. Both problems can be corrected using `git commit --amend`, which replaces the current commit with a new commit. This allows you to include additional staged changes, update the commit message, or both.
+Common mistakes include forgetting to stage changes before making a commit and making typos in commit messages. You could make an additional commit to include forgotten changes, but this would make the commit history less tidy. Furthermore, an additional commit cannot correct a typo in an earlier commit message.
+
+Once Git has created a commit, it cannot modify that commit. However, you can use `git commit --amend` to replace the current commit with a new commit. This allows you to include additional staged changes, update the commit message, or both. Even if you only change the commit message, Git creates a new commit.
 
 Let's illustrate this with an example. First, we create a repository, add a file named `file1.txt`, and commit it:
 
@@ -38,7 +40,9 @@ $ cat file1.txt
 Updated contents
 ```
 
-Notice that the current commit has been replaced with a new commit with a different commit ID. Here we used the `-m` option to specify the new commit message directly. If you amend the commit without specifying `-m`, Git opens a text editor with the existing commit message already filled in. You can then change it if you want to.
+Notice that the current commit is now `32c7f65` instead of `1d38fb6`. The different commit IDs tell us that these are two different commits. The original commit remains unchanged, but the new commit has replaced it in the commit history.
+
+Here we used the `-m` option to specify the new commit message directly. If you amend the commit without specifying `-m`, Git opens a text editor with the existing commit message already filled in. You can then change it if you want to.
 
 It's important to understand that amending a commit rewrites the history of your repository, which can cause problems when the commit has already been shared with others. We will explain when this is problematic in @sec-git-rebase.
 
@@ -285,13 +289,13 @@ The choice of mode therefore determines whether the working tree and staging are
 
 In this chapter, you learned how to undo changes and correct mistakes in a Git repository.
 
-- `git commit --amend` allows you to modify the current commit, for example to correct its commit message or include additional changes.
+- `git commit --amend` replaces the current commit with a new commit, allowing you to correct the commit message or include additional changes. Once created, a commit cannot be modified.
 
 - `git restore` allows you to discard changes in the working tree or unstage changes without discarding them. You can also use it to restore earlier versions of files.
 
 - `git reset` allows you to make an earlier commit the current commit. Depending on the options used, you can either preserve or discard the changes introduced by subsequent commits.
 
-Some of these operations can permanently discard changes, while others modify the commit history. You should therefore use them carefully, particularly when discarding uncommitted changes or rewriting commits that have already been shared with others.
+Some of these operations can permanently discard changes, while others rewrite the commit history. You should therefore use them carefully, particularly when discarding uncommitted changes or rewriting commits that have already been shared with others.
 
 
 ## Exercises
@@ -311,7 +315,7 @@ $ git commit -m "Add file1.txt"
 
 <b>1. Update `file1.txt` by amending the commit.</b>
 
-Change the line in `file1.txt` from `Draft of contents` to `Contents`, stage the changes, and amend the changes to the existing commit. Keep the existing commit message. Run `git log --oneline` before and after amending the commit, and explain what has changed and why.
+Change the line in `file1.txt` from `Draft of contents` to `Contents`, stage the changes, and amend the current commit. Keep the existing commit message. Run `git log --oneline` before and after amending the commit, and explain what has changed and why.
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
@@ -325,7 +329,7 @@ $ git log --oneline
 8d1a459 (HEAD -> master) Add file1.txt
 ```
 
-The commit ID has changed because amending the commit replaces it with a new commit.
+The commit message is unchanged, but the commit ID is different. Git has created a new commit containing the updated version of `file1.txt` and replaced the original commit in the commit history.
 
 :::
 
@@ -338,7 +342,7 @@ $ echo "More content" >> file1.txt
 $ git add file1.txt
 ```
 
-In Step 1 we had to either use the `-m` option to specify the new commit message, or confirm the commit message in a text editor. However, opening a text editor or using the `-m` option is inconvenient when we want to retain the existing commit message. Consult the `git commit` documentation to find an option that allows us to reuse the existing commit message without launching a text editor, and use this option to amend the commit with the new changes.
+In Step 1, we used the `-m` option to specify the existing commit message again. Alternatively, we could have confirmed the existing commit message in a text editor. However, opening a text editor or using the `-m` option is inconvenient when we want to retain the existing commit message. Consult the `git commit` documentation to find an option that allows us to reuse the existing commit message without launching a text editor, and use this option to amend the commit with the new changes.
 
 ::: {.callout-tip title="Hint 1" collapse="true" icon="false"}
 
