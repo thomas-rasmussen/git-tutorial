@@ -1,6 +1,8 @@
 project:
   type: book
   output-dir: docs
+  resources:
+    - presentations/dce-git-seminar.html
   preview: 
     browser: true
     watch-inputs: true
