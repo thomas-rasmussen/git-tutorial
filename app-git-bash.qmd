@@ -180,13 +180,15 @@ The terminal also has many useful shortcut keys. An extensive list can be found 
       <td><kbd>Ctrl+l</kbd></td>
     </tr>
     <tr>
-      <td>Interrupt/kill current process (SIGINT)</td>
+      <td>Interrupt a running command</td>
       <td><kbd>Ctrl+c</kbd></td>
     </tr>
   </tbody>
 </table>
 </div>
 ```
+
+If a command appears to be stuck or takes longer than expected, you can usually press {{< kbd Ctrl+c>}} to interrupt it and return to the shell prompt. Some programs are designed to run continuously until you stop them. Pressing {{< kbd Ctrl+c>}} is a normal way to stop such programs. Keep in mind that interrupting a command that modifies files may leave those changes incomplete.
 
 
 ### Comments
