@@ -2,9 +2,13 @@
 
 A tutorial for beginners with no prior experience with Git. The aim is to teach readers how to use Git from the terminal while also developing a basic understanding of how Git works.
 
+Part I covers the fundamentals of Git. Part II contains standalone chapters on additional topics, and the appendices provide supplementary material. The chapters include examples and exercises designed to help readers develop practical skills.
+
 The rendered tutorial is available at [https://thomas-rasmussen.github.io/git-tutorial/](https://thomas-rasmussen.github.io/git-tutorial/).
 
-Part I covers the fundamentals of Git. Part II contains standalone chapters on additional topics, and the appendices provide supplementary material. The chapters include examples and exercises designed to help readers develop practical skills.
+## Presentations
+
+- [DCE Git seminar slides](https://thomas-rasmussen.github.io/git-tutorial/presentations/dce-git-seminar.html)
 
 ## Prerequisites for following the tutorial
 
