@@ -1467,7 +1467,7 @@ origin  ~/example03-remotes/remotes/origin.git (push)</pre>
 <p>Imagine that you are preparing an analysis at work and want to continue working at home. In this exercise, two directories on the same computer represent the two computers. The goal is to exchange committed work through a central repository.</p>
 <p><b>Step 1. Set up the repositories.</b></p>
 <p>Create a bare repository named <code>shared.git</code> in <code>~/ex01-remotes/</code>. In the same parent directory, create a working repository named <code>work</code> containing a file named <code>plan.txt</code> with the line <code>Analysis plan</code>. Commit the file with the message “Add analysis plan”.</p>
-<p>Configure <code>shared.git</code> as a remote named <code>origin</code> in the working repository. Publish the <code>master</code> branch and configure its upstream.</p>
+<p>Configure <code>shared.git</code> as a remote named <code>origin</code> in the working repository. Push the <code>master</code> branch and configure its upstream.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1760,8 +1760,8 @@ $ git remote add origin ~/ex03-remotes/shared.git
 $ git push -u origin master
 $ cd ~/ex03-remotes
 $ git clone ~/ex03-remotes/shared.git bob</pre>
-<p><b>Step 1. Publish the development branch.</b></p>
-<p>In Alice’s repository, create and switch to <code>document-input</code>. Append the line <code>Input: data.csv</code> to <code>README.md</code> and commit the change with the message “Document input”. Publish the branch and configure its upstream.</p>
+<p><b>Step 1. Share the development branch.</b></p>
+<p>In Alice’s repository, create and switch to <code>document-input</code>. Append the line <code>Input: data.csv</code> to <code>README.md</code> and commit the change with the message “Document input”. Push the branch and configure its upstream.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1814,7 +1814,7 @@ $ git push</pre>
 </div>
 </div>
 <p><b>Step 3. Integrate and delete the branch.</b></p>
-<p>Return to Alice’s repository. Retrieve and integrate Bob’s contribution into the development branch. Switch to <code>master</code> and integrate the completed development branch. Publish the integrated history, delete <code>document-input</code> in the central repository, and delete Alice’s local development branch.</p>
+<p>Return to Alice’s repository. Retrieve and integrate Bob’s contribution into the development branch. Switch to <code>master</code> and integrate the completed development branch. Push the integrated history, delete <code>document-input</code> in the central repository, and delete Alice’s local development branch.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1964,7 +1964,7 @@ Results and interpretation.</pre>
 </div>
 </div>
 <p><b>Step 2. Share the change.</b></p>
-<p>Publish the new commit and integrate it in Bob’s repository. Why is a normal push sufficient? Why would resetting <code>master</code> to the initial commit not meet the requirements of this exercise?</p>
+<p>Push the new commit and integrate it in Bob’s repository. Why is a normal push sufficient? Why would resetting <code>master</code> to the initial commit not meet the requirements of this exercise?</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -2006,7 +2006,7 @@ $ echo "Draft report" &gt; report.txt
 $ git add report.txt
 $ git commit -m "Add report"</pre>
 <p><b>Step 1. Configure the remotes.</b></p>
-<p>Configure the two remotes with the names <code>origin</code> and <code>archive</code>. Publish <code>master</code> to both, configuring only <code>origin/master</code> as the upstream of the local branch.</p>
+<p>Configure the two remotes with the names <code>origin</code> and <code>archive</code>. Push <code>master</code> to both, configuring only <code>origin/master</code> as the upstream of the local branch.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
