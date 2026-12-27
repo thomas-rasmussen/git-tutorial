@@ -29,7 +29,7 @@ You can edit the source files in any text editor. Use the Quarto CLI from the co
 
 | Tool | Purpose | Required to render the tutorial? |
 |---|---|---|
-| [Quarto CLI 1.11.10](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.10) | Rendering the tutorial and seminar slides | Yes |
+| [Quarto CLI 1.11.10](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.10) | Rendering the tutorial and presentations | Yes |
 | Git for Windows (including Git Bash) | Version control, developing and testing examples and exercises, and running maintenance scripts | No |
 | [draw.io Desktop 32.7.4](https://github.com/jgraph/drawio-desktop/releases/tag/v32.7.4) | Creating, editing and exporting diagrams | No |
 | GitHub CLI | Developing and testing examples involving GitHub | No |
@@ -54,7 +54,7 @@ If your editor saves a file with CRLF line endings, Git may warn that CRLF will 
 
 ## Rendering the tutorial
 
-Use the exact versions listed above on each computer where you generate files. Git tracks the rendered book and exported diagrams, so switching tool versions can produce changes even when the sources are identical.
+Use the exact versions listed above on each computer where you generate files. Git tracks the rendered book, presentations and exported diagrams, so switching tool versions can produce changes even when the sources are identical.
 
 On Windows, install Quarto using the MSI installer linked from the release page above. Open a new Git Bash terminal and check the versions before previewing or rendering, especially after an update or when switching computers.
 
@@ -96,17 +96,31 @@ The rendered tutorial is written to the `docs/` directory, as specified in [`_qu
 
 Previewing can also modify generated files in `docs/`. Do not commit these intermediate changes. Before committing the regenerated tutorial, perform a full render, verify the result and review the generated changes with Git.
 
-## Rendering the seminar slides
+## Rendering and publishing presentations
 
-The repository also contains slides for a seminar based on the tutorial. The slides are written in [`slides.qmd`](slides.qmd) and use Quarto's Reveal.js format.
+The [DCE Git seminar slides](https://thomas-rasmussen.github.io/git-tutorial/presentations/dce-git-seminar.html) are a standalone Reveal.js presentation. The [source](presentations/dce-git-seminar.qmd) and the self-contained HTML file are both tracked in `presentations/`.
 
-Render the slides separately from the book by running:
+### Updating a presentation
+
+From the repository root, render the presentation you changed, then render the book:
 
 ```bash
-quarto render slides.qmd
+quarto render presentations/dce-git-seminar.qmd
+quarto render
 ```
 
-The rendered presentation is written to `slides.html` in the root of the repository. The slides are not part of the book and are not published on GitHub Pages.
+The first command writes `presentations/dce-git-seminar.html`. For a local review of the slides alone, you can stop here.
+
+The second command copies the existing HTML file into `docs/presentations/` using `project.resources` in [`_quarto.yml`](_quarto.yml). Rendering the book alone leaves the slides as last rendered, even if a shared diagram has changed. Rerender the presentation when you want it to reflect those changes.
+
+Open the copy in `docs/presentations/` to check it. Review and commit the source changes and both HTML files together. GitHub Pages serves the copy in `docs/` once the changes are published from `main`.
+
+### Adding a presentation
+
+1. Create a descriptively named `.qmd` file in `presentations/`. Use the seminar's YAML header as a starting point, change the title and keep `embed-resources: true` under `format.revealjs`.
+2. Refer to shared assets relative to the presentation source. For example, use `![The Git index](../diagrams/app-git-index01.drawio.svg)` to reuse an existing diagram.
+3. Render the new presentation individually. Add its HTML path (for example, `presentations/my-talk.html`) to the existing `project.resources` list in `_quarto.yml`. Leave the book's chapter and appendix lists unchanged so the presentation stays out of the tutorial navigation.
+4. Render the book, check the copy and commit the configuration, source and both HTML files. Use the published HTML filename in the link you share with participants.
 
 ## Maintaining diagrams
 
@@ -186,8 +200,8 @@ The shared visual framework uses a neutral slate palette, component-specific sty
 | `filters/` | Lua filters used during rendering |
 | `tests/` | Regression tests for automatic terminal output formatting |
 | `development-guides/` | Authoring, maintenance and collaboration guidelines |
-| `docs/` | Rendered HTML tutorial published on GitHub Pages |
-| `slides.qmd` / `slides.html` | Seminar slide source and rendered presentation |
+| `docs/` | Rendered tutorial and presentation copies published on GitHub Pages |
+| `presentations/` | Presentation sources and self-contained HTML files |
 
 ## Development guides
 

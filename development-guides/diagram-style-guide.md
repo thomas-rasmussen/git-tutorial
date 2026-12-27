@@ -296,7 +296,7 @@ Examples:
 
 ### Removing or replacing diagrams
 
-Whenever you remove or replace a diagram, check the tutorial, seminar slides and other repository materials for uses of the old diagram. If it is no longer used, remove its obsolete SVG export and the corresponding page from the multi-page draw.io file or delete the obsolete standalone source. Preserve any source or export still needed by another diagram or by the replacement.
+Whenever you remove or replace a diagram, check the tutorial, all presentation sources in `presentations/` and other repository materials for uses of the old diagram. Embedded copies in rendered slides can still display correctly after a source path breaks. If it is no longer used, remove its obsolete SVG export and the corresponding page from the multi-page draw.io file or delete the obsolete standalone source. Preserve any source or export still needed by another diagram or by the replacement.
 
 ### Diagram ordering and numbering during final reviews
 
