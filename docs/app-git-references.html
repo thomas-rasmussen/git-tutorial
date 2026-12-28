@@ -268,7 +268,7 @@ ul.task-list li input[type="checkbox"] {
   </ul></li>
   <li><a href="#remote-tracking-branches" id="toc-remote-tracking-branches" class="nav-link" data-scroll-target="#remote-tracking-branches"><span class="header-section-number">D.4</span> Remote-tracking branches</a></li>
   <li><a href="#tags" id="toc-tags" class="nav-link" data-scroll-target="#tags"><span class="header-section-number">D.5</span> Tags</a></li>
-  <li><a href="#identifying-commits-using-references" id="toc-identifying-commits-using-references" class="nav-link" data-scroll-target="#identifying-commits-using-references"><span class="header-section-number">D.6</span> Identifying commits using references</a></li>
+  <li><a href="#identifying-commits-using-revision-expressions" id="toc-identifying-commits-using-revision-expressions" class="nav-link" data-scroll-target="#identifying-commits-using-revision-expressions"><span class="header-section-number">D.6</span> Identifying commits using revision expressions</a></li>
   <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">D.7</span> Summary</a></li>
   <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">D.8</span> Exercises</a>
   <ul class="collapse">
@@ -441,9 +441,9 @@ d8a31c27bf04e95a619d36c852fd0ab7e1439c65</pre>
 <p>Although lightweight and annotated tags differ in how they are associated with Git objects, both types of tags can be used to identify particular commits in the history of a repository.</p>
 <p>We can create a lightweight tag named <code>v1.0</code> that points to the current commit using <code>git tag v1.0</code>. If we instead wish to create a lightweight tag that points to another commit, we can specify that commit using <code>git tag v1.0 &lt;commit&gt;</code>. We can use <code>git tag</code> without any arguments to list the tags in the repository.</p>
 </section>
-<section id="identifying-commits-using-references" class="level2" data-number="D.6">
-<h2 data-number="D.6" class="anchored" data-anchor-id="identifying-commits-using-references"><span class="header-section-number">D.6</span> Identifying commits using references</h2>
-<p>Throughout this tutorial, we have used both commit IDs and Git references to identify particular commits. We can also identify commits relative to other commits using expressions such as <code>HEAD^</code> and <code>HEAD~2</code>.</p>
+<section id="identifying-commits-using-revision-expressions" class="level2" data-number="D.6">
+<h2 data-number="D.6" class="anchored" data-anchor-id="identifying-commits-using-revision-expressions"><span class="header-section-number">D.6</span> Identifying commits using revision expressions</h2>
+<p>Throughout this tutorial, we have used both commit IDs and Git references to identify particular commits. We can also identify commits relative to other commits using <em>revision expressions</em> such as <code>HEAD^</code> and <code>HEAD~2</code>.</p>
 <p>Although we have primarily used these expressions in combination with <code>HEAD</code>, we can also use them in combination with other references, such as branch references and tags.</p>
 <p>For example, the following table shows different ways of identifying commits using the <code>master</code> branch reference.</p>
 <div class="tutorial-table-container">
@@ -484,7 +484,7 @@ d8a31c27bf04e95a619d36c852fd0ab7e1439c65</pre>
   <img src="diagrams/git-references15.drawio.svg" alt="A commit history illustrating how commits are identified relative to master by following parent relationships." class="figure-img">
   <figcaption>Identifying commits using the <code>master</code> branch reference</figcaption>
 </figure>
-<p>It is useful to distinguish between references, such as <code>master</code> and <code>HEAD</code>, and expressions that use these references, such as <code>master^</code> and <code>HEAD~2</code>. These expressions are not themselves references but are evaluated by Git to identify particular commits.</p>
+<p>It is useful to distinguish between references, such as <code>master</code> and <code>HEAD</code>, and revision expressions that use these references, such as <code>master^</code> and <code>HEAD~2</code>. Git evaluates these expressions to identify particular commits. The expressions <code>master^</code> and <code>HEAD~2</code> are not themselves references.</p>
 <p>For example, when we use <code>master~2</code> in a Git command, Git first determines which commit the <code>master</code> reference points to and then follows the first parent twice to identify the requested commit.</p>
 <p>When a Git command accepts a commit ID as an argument, we can generally use one of these expressions instead. For example, we can use <code>git diff master~2 master</code> to compare the versions of files in the commits identified by <code>master~2</code> and <code>master</code>.</p>
 <p>Git supports many other expressions for identifying commits. We can find a more comprehensive description of these expressions in the manual page accessed using <code>git help revisions</code>.</p>
@@ -547,7 +547,7 @@ d8a31c27bf04e95a619d36c852fd0ab7e1439c65</pre>
 
 </div>
 <p>We have also used <code>git show-ref</code> to display references and their associated object IDs and examined the contents of the <code>.git/HEAD</code> file to determine whether <code>HEAD</code> points to a branch reference or directly to the current commit.</p>
-<p>Git references can also be used in expressions such as <code>HEAD^</code> and <code>master~2</code> to identify commits relative to those identified by the references.</p>
+<p>We can use revision expressions such as <code>HEAD^</code> and <code>master~2</code> to identify commits relative to the commits that <code>HEAD</code> and <code>master</code> point to.</p>
 </section>
 <section id="exercises" class="level2" data-number="D.8">
 <h2 data-number="D.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">D.8</span> Exercises</h2>
@@ -986,7 +986,7 @@ ref: refs/heads/feature</pre>
 </div>
 </div>
 <ol start="9" type="1">
-<li>Which commits are identified by the expressions <code>master^</code>, <code>dev~2</code>, <code>origin/master~2</code>, and <code>HEAD^</code>?</li>
+<li>Which commits are identified by the revision expressions <code>master^</code>, <code>dev~2</code>, <code>origin/master~2</code>, and <code>HEAD^</code>?</li>
 </ol>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
