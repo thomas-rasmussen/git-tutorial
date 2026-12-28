@@ -13,13 +13,20 @@ Consult the [AI collaboration guide](ai-collaboration-guide.md) for review proce
 - Write for readers with no prior knowledge of Git, taking account of the material they are expected to have read.
 - Prefer clear, direct and idiomatic language. Use familiar words when they convey the intended meaning as accurately as more specialized expressions.
 - Make the subject, action and relevant repository state clear. Avoid ambiguous pronouns and references such as "this" or "it" when the reader might reasonably interpret them in more than one way.
-- Organize paragraphs around coherent ideas. Separate distinct ideas where doing so makes an explanation easier to follow.
 - Explain the purpose or consequence of an operation where it matters. Do not merely restate what a command or its output says.
 - Use technical terms consistently. Repeating an established term is often clearer than introducing a synonym for stylistic variety.
 - Avoid unnecessary repetition, filler and vague claims. Retain repetition that reinforces a concept or helps the reader follow an example.
 - Preserve meaningful distinctions and qualifications. Conciseness should not come at the expense of accuracy or comprehensibility.
 
 Do not impose arbitrary sentence lengths, paragraph lengths or restrictions on grammatical constructions. Judge the effectiveness of the text in context.
+
+### 2.1. Paragraphing
+
+Organize paragraphs around coherent ideas and aim for connected, flowing prose. Allow an explanation to develop over several sentences within the same paragraph. Keep closely related observations, explanations, examples, qualifications and consequences together when they contribute to the same line of reasoning.
+
+Start a new paragraph when there is a meaningful shift in focus or when doing so makes a complex explanation easier to follow. Avoid unnecessarily fragmenting an explanation into a succession of short paragraphs. Use single-sentence paragraphs deliberately.
+
+Consider the rhythm and continuity of the surrounding prose, particularly in sections already interrupted by terminal transcripts, diagrams and other supporting material.
 
 ## 3. Authorial voice and tone
 
@@ -275,6 +282,7 @@ Link to authoritative external documentation where it provides useful reference 
 Use this checklist during drafting and detailed language and technical reviews. The checklist is not a requirement to generate feedback in every category.
 
 - [ ] Is the explanation clear, idiomatic and appropriate for the reader's assumed knowledge?
+- [ ] When read as a whole, does the passage develop a connected explanation, with paragraph breaks that help the reader follow the reasoning?
 - [ ] Are important technical terms introduced and used consistently, with meaningful distinctions preserved?
 - [ ] Does the explanation establish or reinforce an accurate mental model without unnecessary implementation detail?
 - [ ] Are material assumptions, defaults, limitations and consequences expressed accurately?
