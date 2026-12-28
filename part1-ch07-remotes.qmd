@@ -384,7 +384,7 @@ If the local branch contains commits not in the history of its upstream, Git rep
 
 ## Pulling
 
-We can use `git pull` to fetch commits and integrate the retrieved history into the current branch in a single operation. In the examples in this chapter, we will use either fast-forward-only integration or merging. We can specify the source explicitly, for example with `git pull --ff-only origin master`. In our example, we can omit the remote and branch arguments because we have configured an upstream for the current branch.
+We can use `git pull` to fetch commits and integrate the retrieved history into the current branch in a single operation. In the examples in this chapter, we will use either fast-forward-only integration or merging. We can specify the source explicitly, for example with `git pull --ff-only origin master`. As with `git merge --ff-only`, the `--ff-only` option ensures that Git will not create a merge commit. In our example, we can omit the remote and branch arguments because we have configured an upstream for the current branch.
 
 The following options allow us to be explicit about how we want to integrate the retrieved history:
 

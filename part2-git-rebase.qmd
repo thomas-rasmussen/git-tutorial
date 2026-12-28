@@ -152,7 +152,7 @@ The commits `ffd1adb` and `d5843e4` therefore correspond to C3' and C4' in the d
 
 The commits C1 and C2 are unchanged, and the `master` branch still points to C2.
 
-We can now integrate the changes developed on `feature` into `master` using a fast-forward merge. As we learned in @sec-branching-and-merging, Git performs a fast-forward merge by default when possible. Since we specifically want to avoid creating a merge commit, we use the `--ff-only` option. If a fast-forward merge is impossible, Git will refuse to merge the branches.
+We can now integrate the changes developed on `feature` into `master` using a fast-forward merge. Since we specifically want to avoid creating a merge commit, we use the `--ff-only` option introduced in @sec-branching-and-merging.
 
 ```{.terminal}
 $ git switch master

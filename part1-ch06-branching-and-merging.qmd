@@ -378,6 +378,10 @@ In the graphical representation of the commit history, we can see two lines conn
 
 In the output from `git merge`, Git reports that it used the `ort` merge strategy. This is the default merge strategy in recent versions of Git when merging two branches that require a three-way merge. We will not go into the details of how merge strategies work in this tutorial.
 
+By default, Git performs a fast-forward merge when possible and creates a merge commit when the histories of the two branches have diverged, provided that the changes can be combined automatically.
+
+Sometimes we want to merge branches only if a fast-forward merge is possible. We can specify this requirement using the `--ff-only` option. For example, if we had used `git merge --ff-only update-file2` instead of `git merge update-file2` in the preceding example, Git would have refused to merge the branches because their histories had diverged.
+
 
 ### Merge conflicts
 
@@ -637,7 +641,7 @@ We can also change the name of a branch without changing its commit history. We 
 
 Branches allow us to develop changes independently in the same Git repository. A branch is a movable reference to a commit, and `HEAD` normally points to the reference for the current branch. When we create a commit while on a branch, Git updates the reference for that branch to point to the new commit. The other branch references remain unchanged.
 
-We can integrate changes from another branch into the current branch using `git merge`. If the current commit is an ancestor of the commit that the other branch points to, Git can perform a fast-forward merge without creating a new commit. If the histories have diverged, Git normally creates a merge commit that connects the histories of the two branches. If Git cannot combine all changes automatically, we must either resolve the conflicts and conclude the merge or abort the merge.
+We can integrate changes from another branch into the current branch using `git merge`. If the current commit is an ancestor of the commit that the other branch points to, Git can perform a fast-forward merge without creating a new commit. If the histories have diverged, Git normally creates a merge commit that connects the histories of the two branches. If Git cannot combine all changes automatically, we must either resolve the conflicts and conclude the merge or abort the merge. We can use `git merge --ff-only` to require a fast-forward merge.
 
 When we no longer need a branch and it has been fully merged, we can delete it using `git branch -d`. Deleting a branch removes its reference but does not remove commits from the histories of other branches. We can forcibly delete a branch using `git branch -D`, but doing so may make commits difficult to find again if they cannot be reached from any remaining reference.
 
