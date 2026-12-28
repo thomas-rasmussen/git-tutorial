@@ -439,7 +439,7 @@ $ git log --oneline --all --graph
 <p>Notice that the commits with the messages C3 and C4 now have different commit IDs. Git has created two new commits but retained the original commit messages.</p>
 <p>The commits <code>ffd1adb</code> and <code>d5843e4</code> therefore correspond to C3’ and C4’ in the diagram, respectively.</p>
 <p>The commits C1 and C2 are unchanged, and the <code>master</code> branch still points to C2.</p>
-<p>We can now integrate the changes developed on <code>feature</code> into <code>master</code> using a fast-forward merge. As we learned in <a href="part1-ch06-branching-and-merging.html" class="quarto-xref"><span>Chapter 6</span></a>, Git performs a fast-forward merge by default when possible. Since we specifically want to avoid creating a merge commit, we use the <code>--ff-only</code> option. If a fast-forward merge is impossible, Git will refuse to merge the branches.</p>
+<p>We can now integrate the changes developed on <code>feature</code> into <code>master</code> using a fast-forward merge. Since we specifically want to avoid creating a merge commit, we use the <code>--ff-only</code> option introduced in <a href="part1-ch06-branching-and-merging.html" class="quarto-xref"><span>Chapter 6</span></a>.</p>
 <pre class="terminal">$ git switch master
 $ git merge --ff-only feature
 Updating 26806c3..d5843e4
