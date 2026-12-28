@@ -41,10 +41,11 @@ Use the following colors as the standard palette. Hexadecimal values are intende
 | Development branch, e.g. `feature` | `#CCFBF1` | `#0D9488` | `#0F766E` |
 | `HEAD` | `#FEF3C7` | `#D97706` | `#92400E` |
 | Remote-tracking branch, e.g. `origin/master` | `#EDE9FE` | `#8B5CF6` | `#6D28D9` |
+| Tag, e.g. `tag: v1.0` | `#FCE7F3` | `#EC4899` | `#9D174D` |
 
 Use the same reference color consistently within a diagram and across diagrams belonging to the same example. Use the branch name as the primary means of identifying a branch. Do not assign a different color to every development branch merely to distinguish its name.
 
-The palette does not yet assign dedicated styles to tags or other kinds of references. Extend the palette only where a new distinction has a pedagogical purpose; document the extension here rather than inventing unrelated colors in individual diagrams.
+Prefix tag names with `tag:` followed by a space so readers can distinguish tags from branches without relying on color. Apply the tag colors to the reference box and its outgoing arrow. When showing an annotated tag, keep the tag object and the arrow from that object to its target neutral.
 
 ## 3. Typography and geometry
 
@@ -421,6 +422,6 @@ Before finalizing a diagram, check the following:
 
 ## 13. Maintaining this guide
 
-Treat this document as the reference for future diagram revisions. Extend it when new concepts require additional conventions, such as tags or rebasing. Preserve the existing conventions unless a deliberate, documented change improves the visual language of the tutorial as a whole.
+Treat this document as the reference for future diagram revisions. Extend it when new concepts require additional conventions. Preserve the existing conventions unless a deliberate, documented change improves the visual language of the tutorial as a whole.
 
 When requesting diagram revisions, refer to `development-guides/diagram-style-guide.md` and the relevant reference diagrams. Use the written conventions as the authoritative starting point rather than reproducing incidental details of an older diagram.
