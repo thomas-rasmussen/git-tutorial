@@ -27,20 +27,20 @@ Use the following colors as the standard palette. Hexadecimal values are intende
 | Canvas and commit/file backgrounds | White | `#FFFFFF` |
 | Panel background | Very light slate | `#F8FAFC` |
 | Panel border and file-header separator | Light slate | `#E2E8F0` |
-| Commit and file borders | Slate | `#CBD5E1` |
+| File borders | Slate | `#CBD5E1` |
 | Primary text and commit labels | Dark slate | `#1E293B` |
-| Parent arrows and secondary text | Dark grey | `#475569` |
-| Subtitles, annotations and transition arrows | Muted grey | `#64748B` |
+| Parent arrows and secondary text | Dark gray | `#475569` |
+| Commit borders, subtitles, annotations and transition arrows | Muted gray | `#64748B` |
 | Conflict-marker background | Light grey | `#F1F5F9` |
 
 ### References
 
 | Reference | Fill | Border | Text and arrow |
 |---|---|---|---|
-| Central branch, e.g. `master` | `#DBEAFE` | `#93C5FD` | `#1D4ED8` |
-| Development branch, e.g. `feature` | `#CCFBF1` | `#5EEAD4` | `#0F766E` |
-| `HEAD` | `#FEF3C7` | `#FCD34D` | `#92400E` |
-| Remote-tracking branch, e.g. `origin/master` | `#EDE9FE` | `#C4B5FD` | `#6D28D9` |
+| Central branch, e.g. `master` | `#DBEAFE` | `#3B82F6` | `#1D4ED8` |
+| Development branch, e.g. `feature` | `#CCFBF1` | `#0D9488` | `#0F766E` |
+| `HEAD` | `#FEF3C7` | `#D97706` | `#92400E` |
+| Remote-tracking branch, e.g. `origin/master` | `#EDE9FE` | `#8B5CF6` | `#6D28D9` |
 
 Use the same reference color consistently within a diagram and across diagrams belonging to the same example. Use the branch name as the primary means of identifying a branch. Do not assign a different color to every development branch merely to distinguish its name.
 
@@ -66,7 +66,7 @@ Use monospace fonts for Git commands, reference names, commit identifiers, filen
 
 | Element | Baseline geometry / stroke |
 |---|---|
-| Commit box | Rounded rectangle; white fill, slate border 1.6; size to fit identifier and subject, with consistent padding and modest corner radius |
+| Commit box | Rounded rectangle; white fill, muted gray border 1.6; size to fit identifier and subject, with consistent padding and modest corner radius |
 | Branch reference box | Approximately 100 × 32; border 1.3; corner radius 5 |
 | `HEAD` box | Approximately 92 × 32; same border and corners as branch boxes |
 | Longer branch name | Widen box to fit comfortably; do not reduce font excessively |
@@ -88,7 +88,7 @@ Adjust these distances for readability, visual balance and consistency across re
 
 ### Commits
 
-- Represent every commit by a white rounded rectangle with the standard slate border and a bold, dark monospace identifier. Use this shape for both concrete and conceptual commit-history diagrams.
+- Represent every commit by a white rounded rectangle with a bold, dark monospace identifier. Use muted gray (`#64748B`) for commit borders so that the darker parent arrows (`#475569`) stand out. Apply this convention to both concrete and conceptual commit-history diagrams.
 - Use the same styling for initial commits, newly created commits, ordinary commits and merge commits.
 - Do not color a commit according to the branch on which it was created. A commit can be part of the histories of multiple branches.
 - Do not highlight a newly created commit merely because it is new; its appearance in the After panel conveys this information.
@@ -109,7 +109,7 @@ Adjust these distances for readability, visual balance and consistency across re
 
 ### Unreachable commits
 
-- When a diagram explains how a commit becomes unreachable, keep the original commit visible in the After panel. Use a dashed outline for its box and dashed arrows from that commit to its original parents. Retain the usual shape, colors, identifier and subject. Keep the original commit in place where practical. Preserving the central branch’s first-parent history on the primary horizontal axis takes precedence. If a replacement commit occupies the original position, move the unreachable history to a lower row.
+- When a diagram explains how a commit becomes unreachable, keep the original commit visible in the After panel. Use a dashed outline for its box and dashed arrows from that commit to its original parents. Change only the line style. Retain the usual border and arrow colors, shape, fill, identifier and subject. Keep the original commit in place where practical. Preserving the central branch’s first-parent history on the primary horizontal axis takes precedence. If a replacement commit occupies the original position, move the unreachable history to a lower row.
 - Determine reachability by following parent arrows from every relevant reference, including branches and tags. A commit remains reachable if any such path leads to it, even when no reference points to it directly. Use solid outlines and arrows for reachable commits.
 - Explain the dashed styling at its first appearance. State which references the diagram considers. A dashed commit still exists in the repository and may be recoverable through the reflog.
 - When a rebase creates replacement commits, show their actual parents. Do not draw arrows between original commits and their replacements merely to indicate which changes were replayed.
@@ -400,7 +400,7 @@ Editable source: [part1-ch06.drawio](../diagrams/part1-ch06.drawio).
 Before finalizing a diagram, check the following:
 
 - [ ] The diagram has a clear pedagogical purpose and accurately represents Git behavior.
-- [ ] Commit boxes are neutral rounded rectangles and parent arrows point to the correct parents.
+- [ ] Commit boxes are neutral rounded rectangles. Parent arrows are darker than the borders and point to the correct parents.
 - [ ] Concrete example commit IDs and subject lines match the terminal output; conceptual identifiers are used only where appropriate. Any omission of subject lines from concrete diagrams is justified and consistent within the sequence.
 - [ ] Branch references and HEAD point to the correct targets, using the established colors and positioning where applicable. Reference arrows have sufficient space, and references are arranged in a balanced, unambiguous layout.
 - [ ] Multiple-repository panels have consistent widths and padding where appropriate, with heights suited to their contents. Linear histories do not reserve unnecessary vertical levels.
