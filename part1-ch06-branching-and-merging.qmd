@@ -330,6 +330,8 @@ $ git log --oneline --all --graph
 
 The histories of the two branches have now diverged. The history of each branch contains a commit that is not part of the history of the other branch. In the graphical representation of the commit history, we can see that the two most recent commits share the same parent commit.
 
+Git may display commits on divergent branches in a different order from that shown in the examples in this tutorial. This can happen, for example, when several commits are created within the same second. Regardless of the order in which the commits are displayed, the parent relationships between them remain the same.
+
 ```{=html}
 <figure class="tutorial-figure">
   <img src="diagrams/part1-ch06-07.drawio.svg" alt="Two commits on different branches, both pointing to the common ancestor C1. HEAD points to master.">
