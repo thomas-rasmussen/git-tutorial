@@ -253,9 +253,9 @@ Although lightweight and annotated tags differ in how they are associated with G
 We can create a lightweight tag named `v1.0` that points to the current commit using `git tag v1.0`. If we instead wish to create a lightweight tag that points to another commit, we can specify that commit using `git tag v1.0 <commit>`. We can use `git tag` without any arguments to list the tags in the repository.
 
 
-## Identifying commits using references
+## Identifying commits using revision expressions
 
-Throughout this tutorial, we have used both commit IDs and Git references to identify particular commits. We can also identify commits relative to other commits using expressions such as `HEAD^` and `HEAD~2`.
+Throughout this tutorial, we have used both commit IDs and Git references to identify particular commits. We can also identify commits relative to other commits using *revision expressions* such as `HEAD^` and `HEAD~2`.
 
 Although we have primarily used these expressions in combination with `HEAD`, we can also use them in combination with other references, such as branch references and tags.
 
@@ -303,7 +303,7 @@ For example, the following table shows different ways of identifying commits usi
 </figure>
 ```
 
-It is useful to distinguish between references, such as `master` and `HEAD`, and expressions that use these references, such as `master^` and `HEAD~2`. These expressions are not themselves references but are evaluated by Git to identify particular commits.
+It is useful to distinguish between references, such as `master` and `HEAD`, and revision expressions that use these references, such as `master^` and `HEAD~2`. Git evaluates these expressions to identify particular commits. The expressions `master^` and `HEAD~2` are not themselves references.
 
 For example, when we use `master~2` in a Git command, Git first determines which commit the `master` reference points to and then follows the first parent twice to identify the requested commit.
 
@@ -378,7 +378,7 @@ The following table shows examples of the short and full names of the references
 
 We have also used `git show-ref` to display references and their associated object IDs and examined the contents of the `.git/HEAD` file to determine whether `HEAD` points to a branch reference or directly to the current commit.
 
-Git references can also be used in expressions such as `HEAD^` and `master~2` to identify commits relative to those identified by the references.
+We can use revision expressions such as `HEAD^` and `master~2` to identify commits relative to the commits that `HEAD` and `master` point to.
 
 
 ## Exercises
@@ -720,7 +720,7 @@ The current commit would then be C3, and the repository would be in a detached H
 
 :::
 
-9. Which commits are identified by the expressions `master^`, `dev~2`, `origin/master~2`, and `HEAD^`?
+9. Which commits are identified by the revision expressions `master^`, `dev~2`, `origin/master~2`, and `HEAD^`?
 
 ::: {.callout-note title="Solution" collapse="true" icon="false"}
 
