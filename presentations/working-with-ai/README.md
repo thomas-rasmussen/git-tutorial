@@ -37,6 +37,7 @@ Further details about the planning and development of the presentation are avail
 | [Presentation brief](01-presentation-brief.md) | Purpose, intended audience, scope, duration and presentation principles |
 | [Independent reflections](02-independent-reflections.md) | Reflection questions and the author's independently prepared answers |
 | [Discussion conclusions](03-discussion-conclusions.md) | Summary of eight discussions exploring the author's experiences and their relevance to everyday research activities |
+| [Presentation priorities](04-presentation-priorities.md) | Central messages, candidate examples, supplementary material and exclusions |
 
 ## Use of generative AI
 
